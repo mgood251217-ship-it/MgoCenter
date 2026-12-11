@@ -1,0 +1,84 @@
+const API_URL = (import.meta.env.VITE_API_URL || '/api/center').replace(/\/+$/, '')
+
+export class ApiError extends Error {
+  constructor(message, status = 0) {
+    super(message)
+    this.name = 'ApiError'
+    this.status = status
+  }
+}
+
+export function getToken() {
+  return sessionStorage.getItem('mgo-center-token') || ''
+}
+
+export function setToken(token) {
+  sessionStorage.setItem('mgo-center-token', token)
+}
+
+export function clearToken() {
+  sessionStorage.removeItem('mgo-center-token')
+}
+
+async function request(path, options = {}) {
+  const token = getToken()
+  const headers = new Headers(options.headers || {})
+
+  if (options.body !== undefined) {
+    headers.set('Content-Type', 'application/json')
+  }
+  if (token && options.auth !== false) {
+    headers.set('Authorization', `Bearer ${token}`)
+  }
+
+  let response
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    })
+  } catch {
+    throw new ApiError('API Center tidak dapat dihubungi.')
+  }
+
+  let payload
+  try {
+    payload = await response.json()
+  } catch {
+    throw new ApiError('Respons API Center tidak valid.', response.status)
+  }
+
+  if (!response.ok || payload.success === false) {
+    if (response.status === 401) clearToken()
+    throw new ApiError(payload.message || 'Permintaan API Center gagal.', response.status)
+  }
+
+  return payload.data
+}
+
+export const api = {
+  login(usernames, password, recaptchaResponse = '') {
+    return request('/auth/login', {
+      method: 'POST',
+      auth: false,
+      body: {
+        usernames,
+        password,
+        'g-recaptcha-response': recaptchaResponse,
+      },
+    })
+  },
+  session() {
+    return request('/auth/session')
+  },
+  logout() {
+    return request('/auth/logout', { method: 'POST', body: {} })
+  },
+  dashboard() {
+    return request('/dashboard')
+  },
+  get(path) {
+    return request(path)
+  },
+}
