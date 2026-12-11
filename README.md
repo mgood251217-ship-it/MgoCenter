@@ -31,6 +31,8 @@ berjalan pada alamat lain.
   `Button/Button.jsx` dan `Button/Button.css`.
 - `src/pages`: halaman login, dashboard, dan modul Center.
 - `src/config/modules.js`: daftar route modul yang diturunkan dari Center lama.
+- `DataPreview`: menampilkan data API sebagai tabel atau ringkasan.
+- `ApiAction`: menjalankan aksi POST/DELETE dengan path dan JSON body.
 
 ## Perintah
 

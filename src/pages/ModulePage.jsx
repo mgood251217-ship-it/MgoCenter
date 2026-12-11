@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api/client'
+import ApiAction from '../components/ApiAction/ApiAction'
+import Button from '../components/Button/Button'
+import DataPreview from '../components/DataPreview/DataPreview'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './ModulePage.css'
 
-export default function ModulePage({ title, description, endpoint }) {
+export default function ModulePage({ title, description, endpoint, actions = [] }) {
   const [result, setResult] = useState({ endpoint: '', data: null, error: '' })
+  const [reloadKey, setReloadKey] = useState(0)
   const current = result.endpoint === endpoint
   const data = current ? result.data : null
   const error = current ? result.error : ''
@@ -28,11 +32,21 @@ export default function ModulePage({ title, description, endpoint }) {
     return () => {
       active = false
     }
-  }, [endpoint])
+  }, [endpoint, reloadKey])
 
   return (
     <div>
-      <PageHeader title={title} description={description} />
+      <PageHeader
+        title={title}
+        description={description}
+        actions={
+          endpoint ? (
+            <Button variant="secondary" onClick={() => setReloadKey((key) => key + 1)}>
+              Muat ulang
+            </Button>
+          ) : null
+        }
+      />
       {!endpoint ? (
         <section className="module-card">
           <h2>Modul siap dipindahkan</h2>
@@ -45,14 +59,23 @@ export default function ModulePage({ title, description, endpoint }) {
         <section className="module-card">
           {error ? <p className="page-error" role="alert">{error}</p> : null}
           {!data && !error ? <p className="page-loading">Memuat data...</p> : null}
-          {data ? (
-            <>
-              <h2>Data API</h2>
-              <pre>{JSON.stringify(data, null, 2)}</pre>
-            </>
-          ) : null}
+          {data ? <DataPreview data={data} /> : null}
         </section>
       )}
+      {actions.length ? (
+        <section className="module-actions">
+          <h2>Aksi API</h2>
+          <div>
+            {actions.map((action) => (
+              <ApiAction
+                key={`${action.method || 'POST'}-${action.path}-${action.label}`}
+                {...action}
+                onSuccess={() => setReloadKey((key) => key + 1)}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   )
 }

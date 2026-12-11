@@ -77,6 +77,12 @@ export const api = {
   logout() {
     return request('/auth/logout', { method: 'POST', body: {} })
   },
+  post(path, body) {
+    return request(path, { method: 'POST', body })
+  },
+  delete(path, body = {}) {
+    return request(path, { method: 'DELETE', body })
+  },
   dashboard() {
     return request('/dashboard')
   },

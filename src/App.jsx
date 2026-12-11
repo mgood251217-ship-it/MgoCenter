@@ -6,6 +6,7 @@ import { centerModules } from './config/modules'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import ModulePage from './pages/ModulePage'
+import OrderPage from './pages/OrderPage'
 
 function ProtectedRoute() {
   const { authenticated, loading } = useAuth()
@@ -23,7 +24,10 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          {centerModules.map((module) => (
+          <Route path="/order" element={<OrderPage />} />
+          {centerModules
+            .filter((module) => module.path !== 'order')
+            .map((module) => (
             <Route
               key={module.path}
               path={`/${module.path}`}
@@ -32,10 +36,11 @@ function AppRoutes() {
                   title={module.title}
                   description={module.description}
                   endpoint={module.endpoint}
+                  actions={module.actions}
                 />
               }
             />
-          ))}
+            ))}
         </Route>
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
