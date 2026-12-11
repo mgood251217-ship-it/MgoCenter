@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import ModulePage from './pages/ModulePage'
 import OrderPage from './pages/OrderPage'
+import ProductsPage from './pages/ProductsPage'
 import StoresPage from './pages/StoresPage'
 import TransactionsPage from './pages/TransactionsPage'
 import UsersPage from './pages/UsersPage'
@@ -27,6 +28,7 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/products" element={<ProductsPage />} />
           <Route path="/order" element={<OrderPage />} />
           <Route path="/stores" element={<StoresPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
@@ -35,6 +37,7 @@ function AppRoutes() {
             .filter(
               (module) =>
                 module.path !== 'order' &&
+                module.path !== 'products' &&
                 module.path !== 'stores' &&
                 module.path !== 'transactions' &&
                 module.path !== 'users'

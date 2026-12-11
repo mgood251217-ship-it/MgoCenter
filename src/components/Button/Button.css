@@ -53,3 +53,9 @@
   background: #dc2626;
   border-color: #dc2626;
 }
+
+.button-success {
+  color: #fff;
+  background: #059669;
+  border-color: #059669;
+}
