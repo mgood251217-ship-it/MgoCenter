@@ -8,6 +8,12 @@
     var(--color-page);
 }
 
+.login-toolbar {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+}
+
 .login-card {
   width: min(100%, 420px);
   overflow: hidden;
@@ -88,4 +94,9 @@
   background: #fee2e2;
   border-radius: 8px;
   font-size: 0.82rem;
+}
+
+:root[data-theme="dark"] .login-error {
+  color: #fda4af;
+  background: #451f2b;
 }

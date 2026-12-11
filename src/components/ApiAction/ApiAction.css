@@ -44,6 +44,16 @@
   font-size: 0.78rem;
 }
 
+:root[data-theme="dark"] .api-action-success {
+  color: #6ee7b7;
+  background: #12392f;
+}
+
+:root[data-theme="dark"] .api-action-error {
+  color: #fda4af;
+  background: #451f2b;
+}
+
 .api-action-success {
   color: #15803d;
   background: #dcfce7;

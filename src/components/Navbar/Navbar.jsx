@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import useAuth from '../../auth/useAuth'
 import Button from '../Button/Button'
+import ThemeToggle from '../ThemeToggle/ThemeToggle'
 import './Navbar.css'
 
 export default function Navbar() {
@@ -14,13 +15,16 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <div>
+      <div className="navbar-title">
         <strong>App Center</strong>
         <span className="navbar-user">{administrator?.name || administrator?.username}</span>
       </div>
-      <Button variant="danger" onClick={handleLogout}>
-        Logout
-      </Button>
+      <div className="navbar-actions">
+        <ThemeToggle />
+        <Button variant="danger" onClick={handleLogout}>
+          Logout
+        </Button>
+      </div>
     </header>
   )
 }

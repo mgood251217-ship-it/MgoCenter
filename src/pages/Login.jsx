@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
+import ThemeToggle from '../components/ThemeToggle/ThemeToggle'
 import './Login.css'
 
 const recaptchaSiteKey =
@@ -62,6 +63,9 @@ export default function Login() {
 
   return (
     <main className="login-page">
+      <div className="login-toolbar">
+        <ThemeToggle />
+      </div>
       <section className="login-card">
         <header className="login-card-header">
           <span className="login-mark">M</span>

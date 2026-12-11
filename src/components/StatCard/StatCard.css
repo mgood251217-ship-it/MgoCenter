@@ -52,3 +52,23 @@
   color: #dc2626;
   background: #fee2e2;
 }
+
+:root[data-theme="dark"] .tone-blue {
+  color: #93c5fd;
+  background: #19304f;
+}
+
+:root[data-theme="dark"] .tone-green {
+  color: #6ee7b7;
+  background: #12392f;
+}
+
+:root[data-theme="dark"] .tone-orange {
+  color: #fcd34d;
+  background: #443318;
+}
+
+:root[data-theme="dark"] .tone-red {
+  color: #fda4af;
+  background: #451f2b;
+}
