@@ -4,7 +4,23 @@ import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
 import './Login.css'
 
-const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY || ''
+const recaptchaSiteKey =
+  import.meta.env.VITE_RECAPTCHA_SITE_KEY ||
+  '6LfKclYtAAAAAD9zWKtWXNNl-n3hahu0GmNXthVE'
+
+async function waitForRecaptcha() {
+  const deadline = Date.now() + 10000
+
+  while (!window.grecaptcha?.ready) {
+    if (Date.now() >= deadline) {
+      throw new Error('Verifikasi reCAPTCHA belum siap. Muat ulang halaman.')
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100))
+  }
+
+  await new Promise((resolve) => window.grecaptcha.ready(resolve))
+  return window.grecaptcha
+}
 
 export default function Login() {
   const { authenticated, login } = useAuth()
@@ -29,14 +45,10 @@ export default function Login() {
     setLoading(true)
 
     try {
-      let recaptchaResponse = ''
-      if (recaptchaSiteKey) {
-        if (!window.grecaptcha) throw new Error('Verifikasi reCAPTCHA belum siap.')
-        await new Promise((resolve) => window.grecaptcha.ready(resolve))
-        recaptchaResponse = await window.grecaptcha.execute(recaptchaSiteKey, {
-          action: 'login',
-        })
-      }
+      const recaptcha = await waitForRecaptcha()
+      const recaptchaResponse = await recaptcha.execute(recaptchaSiteKey, {
+        action: 'login',
+      })
       await login(usernames, password, recaptchaResponse)
       navigate('/dashboard', { replace: true })
     } catch (cause) {

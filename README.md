@@ -20,8 +20,8 @@ berjalan pada alamat lain.
 - `VITE_API_URL`: base URL API, default `https://api.mgood.my.id/api/center`.
   Gunakan `/api/center` untuk development melalui proxy Vite.
 - `VITE_API_PROXY_TARGET`: target proxy development.
-- `VITE_RECAPTCHA_SITE_KEY`: site key reCAPTCHA production. Kosongkan untuk
-  localhost.
+- `VITE_RECAPTCHA_SITE_KEY`: site key reCAPTCHA production. Bila tidak diisi,
+  frontend memakai site key Center production.
 
 ## Struktur
 
