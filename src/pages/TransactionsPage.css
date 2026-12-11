@@ -1,0 +1,114 @@
+.transaction-filter-card,
+.transaction-form-card,
+.transaction-table-card {
+  margin-top: 18px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.transaction-filter-card {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.transaction-filter-card label,
+.transaction-form-card label {
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.transaction-filter-card input,
+.transaction-filter-card select,
+.transaction-form-card input,
+.transaction-form-card select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.transaction-form-card h2,
+.transaction-table-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+}
+
+.transaction-form-card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.transaction-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+}
+
+.transaction-table-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.transaction-table-card header span {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.transaction-table-scroll {
+  overflow-x: auto;
+}
+
+.transaction-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.transaction-table-card th,
+.transaction-table-card td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.transaction-table-card th {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  font-size: 0.75rem;
+}
+
+.transaction-table-card td span {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 1000px) {
+  .transaction-filter-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .transaction-filter-card,
+  .transaction-form-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-form-actions {
+    grid-column: auto;
+  }
+}

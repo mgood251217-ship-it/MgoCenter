@@ -7,6 +7,9 @@ import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
 import ModulePage from './pages/ModulePage'
 import OrderPage from './pages/OrderPage'
+import StoresPage from './pages/StoresPage'
+import TransactionsPage from './pages/TransactionsPage'
+import UsersPage from './pages/UsersPage'
 
 function ProtectedRoute() {
   const { authenticated, loading } = useAuth()
@@ -25,8 +28,17 @@ function AppRoutes() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/order" element={<OrderPage />} />
+          <Route path="/stores" element={<StoresPage />} />
+          <Route path="/transactions" element={<TransactionsPage />} />
+          <Route path="/users" element={<UsersPage />} />
           {centerModules
-            .filter((module) => module.path !== 'order')
+            .filter(
+              (module) =>
+                module.path !== 'order' &&
+                module.path !== 'stores' &&
+                module.path !== 'transactions' &&
+                module.path !== 'users'
+            )
             .map((module) => (
             <Route
               key={module.path}

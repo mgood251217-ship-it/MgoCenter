@@ -1,0 +1,107 @@
+.user-form-card,
+.user-table-card {
+  margin-top: 18px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.user-form-card h2,
+.user-table-card h2 {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+}
+
+.user-form-card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.user-form-card label {
+  align-self: end;
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.user-form-card input,
+.user-form-card select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.user-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.user-table-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.user-table-card header span {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.user-table-scroll {
+  overflow-x: auto;
+}
+
+.user-table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.user-table-card th,
+.user-table-card td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.user-table-card th {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  font-size: 0.75rem;
+}
+
+.user-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-row-actions select {
+  min-height: 38px;
+  padding: 0 8px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+  .user-form-card form {
+    grid-template-columns: 1fr;
+  }
+
+  .user-form-actions {
+    grid-column: auto;
+  }
+}

@@ -25,8 +25,9 @@ export function clearToken() {
 async function request(path, options = {}) {
   const token = getToken()
   const headers = new Headers(options.headers || {})
+  const formData = options.body instanceof FormData
 
-  if (options.body !== undefined) {
+  if (options.body !== undefined && !formData) {
     headers.set('Content-Type', 'application/json')
   }
   if (token && options.auth !== false) {
@@ -38,7 +39,10 @@ async function request(path, options = {}) {
     response = await fetch(`${API_URL}${path}`, {
       ...options,
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body:
+        options.body === undefined || formData
+          ? options.body
+          : JSON.stringify(options.body),
     })
   } catch {
     throw new ApiError('API Center tidak dapat dihubungi.')
@@ -79,6 +83,9 @@ export const api = {
   },
   post(path, body) {
     return request(path, { method: 'POST', body })
+  },
+  postForm(path, formData) {
+    return request(path, { method: 'POST', body: formData })
   },
   delete(path, body = {}) {
     return request(path, { method: 'DELETE', body })
