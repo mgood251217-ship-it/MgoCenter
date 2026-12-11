@@ -1,7 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthContext'
 import useAuth from './auth/useAuth'
-import AppLayout from './components/AppLayout'
+import AppLayout from './components/AppLayout/AppLayout'
 import { centerModules } from './config/modules'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'

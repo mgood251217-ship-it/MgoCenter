@@ -1,4 +1,6 @@
-const API_URL = (import.meta.env.VITE_API_URL || '/api/center').replace(/\/+$/, '')
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'https://api.mgood.my.id/api/center'
+).replace(/\/+$/, '')
 
 export class ApiError extends Error {
   constructor(message, status = 0) {

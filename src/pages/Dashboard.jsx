@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api/client'
-import PageHeader from '../components/PageHeader'
-import StatCard from '../components/StatCard'
+import PageHeader from '../components/PageHeader/PageHeader'
+import StatCard from '../components/StatCard/StatCard'
 import './Dashboard.css'
 
 export default function Dashboard() {

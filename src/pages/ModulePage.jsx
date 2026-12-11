@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api/client'
-import PageHeader from '../components/PageHeader'
+import PageHeader from '../components/PageHeader/PageHeader'
 import './ModulePage.css'
 
 export default function ModulePage({ title, description, endpoint }) {

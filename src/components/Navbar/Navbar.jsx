@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom'
-import useAuth from '../auth/useAuth'
-import Button from './Button'
+import useAuth from '../../auth/useAuth'
+import Button from '../Button/Button'
 import './Navbar.css'
 
 export default function Navbar() {

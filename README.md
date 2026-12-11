@@ -16,7 +16,7 @@ Development memakai proxy Vite ke `http://127.0.0.1:5000`. Ubah
 
 ## Environment
 
-- `VITE_API_URL`: base URL API, default `/api/center`.
+- `VITE_API_URL`: base URL API, default `https://api.mgood.my.id/api/center`.
 - `VITE_API_PROXY_TARGET`: target proxy development.
 - `VITE_RECAPTCHA_SITE_KEY`: site key reCAPTCHA production. Kosongkan untuk
   localhost.
@@ -25,8 +25,8 @@ Development memakai proxy Vite ke `http://127.0.0.1:5000`. Ubah
 
 - `src/api`: client API dan token sesi.
 - `src/auth`: provider autentikasi.
-- `src/components`: komponen reusable; komponen dengan CSS memakai pasangan
-  `Nama.jsx` dan `Nama.css`.
+- `src/components`: komponen reusable, satu folder per komponen seperti
+  `Button/Button.jsx` dan `Button/Button.css`.
 - `src/pages`: halaman login, dashboard, dan modul Center.
 - `src/config/modules.js`: daftar route modul yang diturunkan dari Center lama.
 
