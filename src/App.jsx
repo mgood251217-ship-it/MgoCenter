@@ -5,12 +5,12 @@ import AppLayout from './components/AppLayout/AppLayout'
 import { centerModules } from './config/modules'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
-import ModulePage from './pages/ModulePage'
-import OrderPage from './pages/OrderPage'
-import ProductsPage from './pages/ProductsPage'
-import StoresPage from './pages/StoresPage'
-import TransactionsPage from './pages/TransactionsPage'
-import UsersPage from './pages/UsersPage'
+import Module from './pages/Module'
+import Order from './pages/Order'
+import Products from './pages/Products'
+import Stores from './pages/Stores'
+import Transactions from './pages/Transactions'
+import Users from './pages/Users'
 
 function ProtectedRoute() {
   const { authenticated, loading } = useAuth()
@@ -28,11 +28,11 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/order" element={<OrderPage />} />
-          <Route path="/stores" element={<StoresPage />} />
-          <Route path="/transactions" element={<TransactionsPage />} />
-          <Route path="/users" element={<UsersPage />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/order" element={<Order />} />
+          <Route path="/stores" element={<Stores />} />
+          <Route path="/transactions" element={<Transactions />} />
+          <Route path="/users" element={<Users />} />
           {centerModules
             .filter(
               (module) =>
@@ -47,7 +47,7 @@ function AppRoutes() {
               key={module.path}
               path={`/${module.path}`}
               element={
-                <ModulePage
+                <Module
                   title={module.title}
                   description={module.description}
                   endpoint={module.endpoint}

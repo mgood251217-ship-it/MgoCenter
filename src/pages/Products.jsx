@@ -4,7 +4,7 @@ import { api } from '../api/client'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
 import PageHeader from '../components/PageHeader/PageHeader'
-import './ProductsPage.css'
+import './Products.css'
 
 const emptyProduct = {
   name: '',
@@ -69,7 +69,7 @@ function buildQuery(storeId, filters) {
   return query.toString()
 }
 
-export default function ProductsPage() {
+export default function Products() {
   const { administrator } = useAuth()
   const [data, setData] = useState({
     stores: [],

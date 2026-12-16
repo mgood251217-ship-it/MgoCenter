@@ -4,9 +4,9 @@ import ApiAction from '../components/ApiAction/ApiAction'
 import Button from '../components/Button/Button'
 import DataPreview from '../components/DataPreview/DataPreview'
 import PageHeader from '../components/PageHeader/PageHeader'
-import './ModulePage.css'
+import './Module.css'
 
-export default function ModulePage({ title, description, endpoint, actions = [] }) {
+export default function Module({ title, description, endpoint, actions = [] }) {
   const [result, setResult] = useState({ endpoint: '', data: null, error: '' })
   const [reloadKey, setReloadKey] = useState(0)
   const current = result.endpoint === endpoint

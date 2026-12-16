@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
 import PageHeader from '../components/PageHeader/PageHeader'
-import './TransactionsPage.css'
+import './Transactions.css'
 
 function queryString(filters) {
   const params = new URLSearchParams()
@@ -14,7 +14,7 @@ function queryString(filters) {
   return params.toString()
 }
 
-export default function TransactionsPage() {
+export default function Transactions() {
   const [data, setData] = useState({
     stores: [],
     current_store_id: '',

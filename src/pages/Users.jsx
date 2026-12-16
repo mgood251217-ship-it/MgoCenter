@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
 import PageHeader from '../components/PageHeader/PageHeader'
-import './UsersPage.css'
+import './Users.css'
 
 const emptyForm = {
   name: '',
@@ -19,7 +19,7 @@ function flattenUsers(groupedUsers) {
   )
 }
 
-export default function UsersPage() {
+export default function Users() {
   const [data, setData] = useState({
     groupedUsers: {},
     deletedUsers: [],

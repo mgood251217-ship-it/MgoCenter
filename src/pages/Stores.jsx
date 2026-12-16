@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
 import PageHeader from '../components/PageHeader/PageHeader'
-import './StoresPage.css'
+import './Stores.css'
 
 const emptyForm = {
   name: '',
@@ -13,7 +13,7 @@ const emptyForm = {
   owner_id: '',
 }
 
-export default function StoresPage() {
+export default function Stores() {
   const [data, setData] = useState({ stores: [], all_users: [] })
   const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)

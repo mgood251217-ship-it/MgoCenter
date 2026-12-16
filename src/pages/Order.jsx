@@ -3,9 +3,9 @@ import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import DataPreview from '../components/DataPreview/DataPreview'
 import PageHeader from '../components/PageHeader/PageHeader'
-import './OrderPage.css'
+import './Order.css'
 
-export default function OrderPage() {
+export default function Order() {
   const [searchParams] = useSearchParams()
   const [result, setResult] = useState({
     storeId: '',
