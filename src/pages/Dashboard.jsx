@@ -62,25 +62,25 @@ export default function Dashboard() {
               label="Total Cabang"
               value={data.totalCabang}
               tone="blue"
-              icon="▦"
+              icon="fa-store"
             />
             <StatCard
               label="Total User"
               value={data.totalUsers}
               tone="green"
-              icon="♙"
+              icon="fa-users"
             />
             <StatCard
               label="Total Order"
               value={data.totalOrders}
               tone="orange"
-              icon="▤"
+              icon="fa-shopping-cart"
             />
             <StatCard
               label="Total Transaksi"
               value={data.totalTransaksiFormatted}
               tone="red"
-              icon="◈"
+              icon="fa-wallet"
             />
           </section>
           <section className="map-wrapper">
