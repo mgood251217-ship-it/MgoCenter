@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
+import Modal from '../components/Modal/Modal'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './Products.css'
 
@@ -101,6 +102,21 @@ export default function Products() {
   const [product, setProduct] = useState(emptyProduct)
   const [finishing, setFinishing] = useState(emptyFinishing)
   const [category, setCategory] = useState(emptyCategory)
+  const [selectedProductIds, setSelectedProductIds] = useState([])
+  const [bulkCategoryId, setBulkCategoryId] = useState('')
+  const [copyRequest, setCopyRequest] = useState(null)
+  const [copyTargets, setCopyTargets] = useState([])
+  const [finishingProductId, setFinishingProductId] = useState(null)
+  const [selectedFinishingIds, setSelectedFinishingIds] = useState([])
+  const [finishingMigrationId, setFinishingMigrationId] = useState(null)
+  const [targetFinishingId, setTargetFinishingId] = useState('')
+  const [migrationSource, setMigrationSource] = useState(null)
+  const [sourceVariants, setSourceVariants] = useState([])
+  const [targetProductId, setTargetProductId] = useState('')
+  const [targetVariants, setTargetVariants] = useState([])
+  const [variantMapping, setVariantMapping] = useState({})
+  const [deleteMigrationSource, setDeleteMigrationSource] = useState(false)
+  const [migrationLoading, setMigrationLoading] = useState(false)
   const allAccess = administrator?.access === 'ALL'
 
   const loadProducts = useCallback(async () => {
@@ -143,11 +159,14 @@ export default function Products() {
 
   function updateFilters(updater) {
     setLoading(true)
+    setSelectedProductIds([])
     setFilters(updater)
   }
 
   function changeStore(event) {
     setLoading(true)
+    setSelectedProductIds([])
+    setBulkCategoryId('')
     setStoreId(event.target.value)
     updateFilters((current) => ({
       ...current,
@@ -174,12 +193,14 @@ export default function Products() {
   }
 
   function openProduct(row = null) {
+    setError('')
     setEditingProductId(row?.product_id || null)
     setProduct(row ? productForm(row) : emptyProduct)
     setProductFormVisible(true)
   }
 
   function openFinishing(row = null) {
+    setError('')
     setEditingFinishingId(row?.finishing_id || null)
     setFinishing(row ? productForm(row) : emptyFinishing)
     setFinishingFormVisible(true)
@@ -281,6 +302,209 @@ export default function Products() {
     }
   }
 
+  function toggleProductSelection(productId) {
+    const id = String(productId)
+    setSelectedProductIds((current) =>
+      current.includes(id) ? current.filter((value) => value !== id) : [...current, id]
+    )
+  }
+
+  function togglePageSelection(checked) {
+    const pageIds = data.products.map((row) => String(row.product_id))
+    setSelectedProductIds((current) => {
+      const remaining = current.filter((id) => !pageIds.includes(id))
+      return checked ? [...remaining, ...pageIds] : remaining
+    })
+  }
+
+  function openCopy(type, ids) {
+    setError('')
+    setCopyRequest({ type, ids: ids.map(String) })
+    setCopyTargets([])
+  }
+
+  async function submitCopy(event) {
+    event.preventDefault()
+    if (!copyRequest || !copyTargets.length) return
+    setSaving(true)
+    setError('')
+    setMessage('')
+    try {
+      const kind = copyRequest.type === 'product' ? 'products' : 'finishings'
+      const result = await api.post(`/stores/${storeId}/${kind}/copy`, {
+        [copyRequest.type === 'product' ? 'product_ids' : 'finishing_ids']: copyRequest.ids,
+        target_store_ids: copyTargets,
+      })
+      setCopyRequest(null)
+      const copiedCount = copyRequest.type === 'product' ? result.products : result.finishings
+      const itemLabel = copyRequest.type === 'product' ? 'produk' : 'finishing'
+      setMessage(`${formatNumber(copiedCount || 0)} ${itemLabel} disalin; ${formatNumber(result.skipped || 0)} data yang sudah tersedia dilewati.`)
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  function openProductFinishings(row) {
+    setError('')
+    setFinishingProductId(row.product_id)
+    setSelectedFinishingIds(
+      (data.product_finishing_links || [])
+        .filter((item) => Number(item.product_id) === Number(row.product_id))
+        .map((item) => String(item.finishing_id))
+    )
+  }
+
+  async function submitProductFinishings(event) {
+    event.preventDefault()
+    setSaving(true)
+    setError('')
+    setMessage('')
+    try {
+      await api.post(`/stores/${storeId}/products/${finishingProductId}/finishings`, {
+        finishing_ids: selectedFinishingIds,
+      })
+      setFinishingProductId(null)
+      setMessage('Pengaturan finishing produk berhasil disimpan.')
+      await loadProducts()
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function submitFinishingMigration(event) {
+    event.preventDefault()
+    if (!finishingMigrationId || !targetFinishingId) return
+    setSaving(true)
+    setError('')
+    setMessage('')
+    try {
+      await api.post(`/stores/${storeId}/finishings/migrate`, {
+        source_finishing_id: finishingMigrationId,
+        target_finishing_id: targetFinishingId,
+      })
+      setFinishingMigrationId(null)
+      setMessage('Referensi finishing berhasil dimigrasikan.')
+      await loadProducts()
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function openProductMigration(row) {
+    setMigrationSource(row)
+    setSourceVariants([])
+    setTargetProductId('')
+    setTargetVariants([])
+    setVariantMapping({})
+    setDeleteMigrationSource(false)
+    setMigrationLoading(true)
+    setError('')
+    try {
+      const variants = await api.get(`/stores/${storeId}/products/${row.product_id}/variants`)
+      setSourceVariants(variants || [])
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setMigrationLoading(false)
+    }
+  }
+
+  async function changeMigrationTarget(event) {
+    const id = event.target.value
+    setError('')
+    setTargetProductId(id)
+    setTargetVariants([])
+    setVariantMapping({})
+    if (!id) return
+    setMigrationLoading(true)
+    try {
+      const variants = await api.get(`/stores/${storeId}/products/${id}/variants`)
+      setTargetVariants(variants || [])
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setMigrationLoading(false)
+    }
+  }
+
+  async function submitProductMigration(event) {
+    event.preventDefault()
+    if (!migrationSource || !targetProductId) return
+    setSaving(true)
+    setError('')
+    setMessage('')
+    try {
+      const body = {
+        source_product_id: migrationSource.product_id,
+        target_product_id: targetProductId,
+        delete_source_products: deleteMigrationSource ? 1 : 0,
+      }
+      if (sourceVariants.length && targetVariants.length) {
+        body.source_variant_ids = Object.fromEntries(
+          sourceVariants.map((variant) => [variant.id, variantMapping[variant.id] || ''])
+        )
+      } else if (!sourceVariants.length && targetVariants.length) {
+        body.target_variant_id = variantMapping.default || ''
+      }
+      await api.post(`/stores/${storeId}/products/migrate`, body)
+      setMigrationSource(null)
+      setMessage('Item order berhasil dimigrasikan ke produk tujuan.')
+      await loadProducts()
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function updateSelectedCategory(event) {
+    event.preventDefault()
+    if (!selectedProductIds.length || !bulkCategoryId) return
+    setSaving(true)
+    setError('')
+    setMessage('')
+    try {
+      await api.post(`/stores/${storeId}/products/bulk-category`, {
+        product_ids: selectedProductIds,
+        category_id: bulkCategoryId,
+      })
+      setSelectedProductIds([])
+      setBulkCategoryId('')
+      setMessage('Kategori produk terpilih berhasil diperbarui.')
+      await loadProducts()
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function deleteSelectedProducts() {
+    if (!selectedProductIds.length) return
+    if (!window.confirm(`Hapus ${selectedProductIds.length} produk terpilih? Produk yang masih dipakai di order akan dilewati.`)) return
+    setSaving(true)
+    setError('')
+    setMessage('')
+    try {
+      const result = await api.post(`/stores/${storeId}/products/bulk-delete`, {
+        product_ids: selectedProductIds,
+      })
+      setSelectedProductIds([])
+      setMessage(`${formatNumber(result.deleted || 0)} produk dihapus; ${formatNumber(result.skipped || 0)} produk yang masih dipakai dilewati.`)
+      await loadProducts()
+    } catch (cause) {
+      setError(cause.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
   async function refreshCache() {
     setError('')
     setMessage('')
@@ -310,16 +534,19 @@ export default function Products() {
   return (
     <div>
       <PageHeader
+        className="products-page-header"
         title="Data Produk & Finishing"
         actions={
           <>
             {allAccess ? (
               <>
                 <Button variant="secondary" onClick={refreshCache}>
+                  <i className="fas fa-sync-alt" aria-hidden="true" />{' '}
                   Update Cache Semua Cabang
                 </Button>
                 {storeId ? (
                   <Button variant="secondary" onClick={refreshStoreCache}>
+                    <i className="fas fa-sync-alt" aria-hidden="true" />{' '}
                     Update Cache
                   </Button>
                 ) : null}
@@ -331,39 +558,47 @@ export default function Products() {
                   className="button button-secondary"
                   to={`/price-tiers?store_id=${storeId}&category_id=${filters.category_id}`}
                 >
+                  <i className="fas fa-layer-group" aria-hidden="true" />{' '}
                   Harga Bertingkat
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/promotions?store_id=${storeId}&category_id=${filters.category_id}`}
                 >
+                  <i className="fas fa-gift" aria-hidden="true" />{' '}
                   Promo Beli Gratis
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/product-variants?store_id=${storeId}&category_id=${filters.category_id}`}
                 >
+                  <i className="fas fa-list" aria-hidden="true" />{' '}
                   Varian Produk
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/package-prices?store_id=${storeId}`}
                 >
+                  <i className="fas fa-boxes-stacked" aria-hidden="true" />{' '}
                   Harga Paket
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/laser-conversions?store_id=${storeId}`}
                 >
+                  <i className="fas fa-print" aria-hidden="true" />{' '}
                   Konversi Print Laser
                 </Link>
-                <Button onClick={() => setCategoryFormVisible(true)}>
+                <Button onClick={() => { setError(''); setCategoryFormVisible(true) }}>
+                  <i className="fas fa-tags" aria-hidden="true" />{' '}
                   Tambah Kategori
                 </Button>
                 <Button onClick={() => openProduct()}>
+                  <i className="fas fa-box" aria-hidden="true" />{' '}
                   Tambah Produk
                 </Button>
                 <Button variant="success" onClick={() => openFinishing()}>
+                  <i className="fas fa-layer-group" aria-hidden="true" />{' '}
                   Tambah Finishing
                 </Button>
               </>
@@ -376,60 +611,52 @@ export default function Products() {
 
       <section className="product-filter-card">
         <form onSubmit={submitSearch}>
-          <label htmlFor="product-store">Pilih Toko</label>
-          <select id="product-store" value={storeId} onChange={changeStore}>
-            {!data.stores.length ? (
-              <option value="">Tidak ada toko tersedia</option>
-            ) : null}
-            {data.stores.map((store) => (
-              <option key={store.store_id} value={store.store_id}>
-                {store.name}
-              </option>
-            ))}
-          </select>
-          <label htmlFor="product-category">Kategori</label>
-          <select
-            id="product-category"
-            value={filters.category_id}
-            onChange={changeCategory}
-          >
-            <option value="0">Semua Kategori</option>
-            {data.categories.map((item) => (
-              <option key={item.category_id} value={item.category_id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-          <label htmlFor="product-search">Cari Data</label>
-          <input
-            id="product-search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Ketik nama produk, varian, atau finishing..."
-          />
-          <label htmlFor="product-limit">Tampilkan (Produk)</label>
-          <select
-            id="product-limit"
-            value={filters.limit}
-            onChange={(event) =>
-              updateFilters((current) => ({
-                ...current,
-                limit: event.target.value,
-                page: '1',
-              }))
-            }
-          >
-            <option value="25">25</option>
-            <option value="50">50</option>
-            <option value="100">100</option>
-          </select>
-          <Button type="submit">Cari</Button>
+          <div className="product-filter-field">
+            <label htmlFor="product-store">Pilih Toko</label>
+            <select id="product-store" value={storeId} onChange={changeStore}>
+              {!data.stores.length ? <option value="">Tidak ada toko tersedia</option> : null}
+              {data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}
+            </select>
+          </div>
+          <div className="product-filter-field">
+            <label htmlFor="product-category">Kategori</label>
+            <select id="product-category" value={filters.category_id} onChange={changeCategory}>
+              <option value="0">Semua Kategori</option>
+              {data.categories.map((item) => <option key={item.category_id} value={item.category_id}>{item.name}</option>)}
+            </select>
+          </div>
+          <div className="product-filter-field product-search-field">
+            <label htmlFor="product-search">Cari Data</label>
+            <input
+              id="product-search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Ketik nama produk, varian, atau finishing..."
+            />
+          </div>
+          <div className="product-filter-field">
+            <label htmlFor="product-limit">Tampilkan (Produk)</label>
+            <select
+              id="product-limit"
+              value={filters.limit}
+              onChange={(event) => updateFilters((current) => ({ ...current, limit: event.target.value, page: '1' }))}
+            >
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+          <Button type="submit"><i className="fas fa-search" aria-hidden="true" /> Cari</Button>
         </form>
       </section>
 
       {productFormVisible ? (
-        <section className="product-form-card">
-          <h2>{editingProductId ? 'Edit Produk' : 'Tambah Produk Baru'}</h2>
+        <Modal
+          title={editingProductId ? 'Edit Produk' : 'Tambah Produk Baru'}
+          onClose={() => setProductFormVisible(false)}
+          closeDisabled={saving}
+        >
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
           <form onSubmit={submitProductForm}>
             <label htmlFor="product-name">Nama Produk</label>
             <input
@@ -514,14 +741,16 @@ export default function Products() {
               </Button>
             </div>
           </form>
-        </section>
+        </Modal>
       ) : null}
 
       {finishingFormVisible ? (
-        <section className="product-form-card">
-          <h2>
-            {editingFinishingId ? 'Edit Finishing' : 'Tambah Finishing Baru'}
-          </h2>
+        <Modal
+          title={editingFinishingId ? 'Edit Finishing' : 'Tambah Finishing Baru'}
+          onClose={() => setFinishingFormVisible(false)}
+          closeDisabled={saving}
+        >
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
           <form onSubmit={submitFinishingForm}>
             <label htmlFor="finishing-name">Nama Finishing</label>
             <input
@@ -609,12 +838,16 @@ export default function Products() {
               </Button>
             </div>
           </form>
-        </section>
+        </Modal>
       ) : null}
 
       {categoryFormVisible ? (
-        <section className="product-form-card">
-          <h2>Tambah Kategori</h2>
+        <Modal
+          title="Tambah Kategori"
+          onClose={() => setCategoryFormVisible(false)}
+          closeDisabled={saving}
+        >
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
           <form onSubmit={submitCategoryForm}>
             <label htmlFor="category-name">Nama Kategori</label>
             <input
@@ -635,7 +868,7 @@ export default function Products() {
               </Button>
             </div>
           </form>
-        </section>
+        </Modal>
       ) : null}
 
       {loading ? <p className="page-loading">Memuat katalog...</p> : null}
@@ -643,15 +876,48 @@ export default function Products() {
         <>
           <section className="product-table-card" id="daftar-produk">
             <header>
-              <h2>Daftar Produk</h2>
+              <h2><i className="fas fa-box" aria-hidden="true" /> Daftar Produk</h2>
               <span>
                 {currentStore?.name || 'Toko'} · {data.total_items} produk
               </span>
             </header>
+            {data.products.length ? (
+              <form className="product-bulk-actions" onSubmit={updateSelectedCategory}>
+                <label htmlFor="bulk-product-category">Kategori tujuan</label>
+                <select
+                  id="bulk-product-category"
+                  value={bulkCategoryId}
+                  onChange={(event) => setBulkCategoryId(event.target.value)}
+                >
+                  <option value="">Pilih kategori</option>
+                  {data.categories.map((item) => (
+                    <option key={item.category_id} value={item.category_id}>{item.name}</option>
+                  ))}
+                </select>
+                <Button type="submit" variant="secondary" disabled={saving || !selectedProductIds.length || !bulkCategoryId}>
+                  Ganti Kategori
+                </Button>
+                <Button type="button" variant="danger" disabled={saving || !selectedProductIds.length} onClick={deleteSelectedProducts}>
+                  Hapus Terpilih
+                </Button>
+                <Button type="button" variant="secondary" disabled={saving || !selectedProductIds.length} onClick={() => openCopy('product', selectedProductIds)}>
+                  Salin ke Cabang
+                </Button>
+                <small aria-live="polite">{selectedProductIds.length} produk dipilih.</small>
+              </form>
+            ) : null}
             <div className="product-table-scroll">
-              <table>
+              <table className="catalog-products-table">
                 <thead>
                   <tr>
+                    <th className="product-select-column">
+                      <input
+                        type="checkbox"
+                        checked={data.products.length > 0 && data.products.every((row) => selectedProductIds.includes(String(row.product_id)))}
+                        onChange={(event) => togglePageSelection(event.target.checked)}
+                        aria-label="Pilih semua produk pada halaman ini"
+                      />
+                    </th>
                     <th>No</th>
                     <th>ID Produk</th>
                     <th>Kategori</th>
@@ -668,6 +934,14 @@ export default function Products() {
                   {data.products.length ? (
                     data.products.map((row, index) => (
                       <tr key={row.product_id}>
+                        <td className="product-select-column">
+                          <input
+                            type="checkbox"
+                            checked={selectedProductIds.includes(String(row.product_id))}
+                            onChange={() => toggleProductSelection(row.product_id)}
+                            aria-label={`Pilih produk ${row.name}`}
+                          />
+                        </td>
                         <td>
                           {(Number(data.current_page) - 1) *
                             Number(data.limit) +
@@ -689,7 +963,13 @@ export default function Products() {
                         <td>
                           {row.global_product ? (
                             <>
-                              <strong>{row.global_product.global_name}</strong>
+                              <strong>
+                                {allAccess ? (
+                                  <Link to={`/global-products?tab=prices&global_id=${row.global_product.global_product_id}&store_id=${storeId}`}>
+                                    {row.global_product.global_name}
+                                  </Link>
+                                ) : row.global_product.global_name}
+                              </strong>
                               <small>
                                 Maklun: {formatRupiah(row.global_product.reasonable_price)}
                                 <br />
@@ -719,17 +999,17 @@ export default function Products() {
                         <td>{formatNumber(row.order_item_count)}</td>
                         <td>
                           <div className="product-row-actions">
-                            <Button
+                              <Button
                               variant="secondary"
                               onClick={() => openProduct(row)}
                             >
-                              Edit
+                                <i className="fas fa-pen" aria-hidden="true" /> Edit
                             </Button>
                             <Button
                               variant="danger"
                               onClick={() => deleteItem('product', row.product_id)}
                             >
-                              Hapus
+                                <i className="fas fa-trash" aria-hidden="true" /> Hapus
                             </Button>
                             <Link
                               className="button button-secondary"
@@ -737,13 +1017,37 @@ export default function Products() {
                             >
                               Edit Varian
                             </Link>
+                            <Button variant="secondary" onClick={() => openCopy('product', [row.product_id])}>
+                              <i className="fas fa-copy" aria-hidden="true" /> Salin
+                            </Button>
+                            {allAccess && data.global_products_ready ? (
+                              <Link
+                                className="button button-secondary"
+                                to={`/global-products?tab=links&store_id=${storeId}&product_id=${row.product_id}`}
+                              >
+                                {row.global_product ? 'Ubah Hubungan' : 'Hubungkan Master'}
+                              </Link>
+                            ) : null}
+                            <Button
+                              variant="secondary"
+                              disabled={!Number(row.order_item_count)}
+                              onClick={() => openProductMigration(row)}
+                              title={!Number(row.order_item_count) ? 'Tidak ada item order untuk dimigrasikan' : 'Pindahkan item order ke produk lain'}
+                            >
+                              <i className="fas fa-exchange-alt" aria-hidden="true" /> Migrasi
+                            </Button>
+                            {data.finishing_settings_ready ? (
+                              <Button variant="secondary" onClick={() => openProductFinishings(row)}>
+                                <i className="fas fa-layer-group" aria-hidden="true" /> Atur Finishing
+                              </Button>
+                            ) : null}
                           </div>
                         </td>
                       </tr>
                     ))
                   ) : (
                     <tr>
-                      <td colSpan="10" className="product-empty">
+                      <td colSpan="11" className="product-empty">
                         Tidak ada produk ditemukan
                       </td>
                     </tr>
@@ -813,7 +1117,7 @@ export default function Products() {
 
           <section className="product-table-card">
             <header>
-              <h2>Daftar Finishing</h2>
+              <h2><i className="fas fa-layer-group" aria-hidden="true" /> Daftar Finishing</h2>
               <span>{data.finishings.length} finishing</span>
             </header>
             <div className="product-table-scroll">
@@ -881,7 +1185,7 @@ export default function Products() {
                               variant="secondary"
                               onClick={() => openFinishing(row)}
                             >
-                              Edit
+                              <i className="fas fa-pen" aria-hidden="true" /> Edit
                             </Button>
                             <Button
                               variant="danger"
@@ -889,7 +1193,20 @@ export default function Products() {
                                 deleteItem('finishing', row.finishing_id)
                               }
                             >
-                              Hapus
+                              <i className="fas fa-trash" aria-hidden="true" /> Hapus
+                            </Button>
+                            <Button variant="secondary" onClick={() => openCopy('finishing', [row.finishing_id])}>
+                              <i className="fas fa-copy" aria-hidden="true" /> Salin
+                            </Button>
+                            <Button
+                              variant="secondary"
+                              onClick={() => {
+                                setError('')
+                                setFinishingMigrationId(row.finishing_id)
+                                setTargetFinishingId('')
+                              }}
+                            >
+                              <i className="fas fa-exchange-alt" aria-hidden="true" /> Migrasi
                             </Button>
                           </div>
                         </td>
@@ -909,7 +1226,7 @@ export default function Products() {
 
           <section className="product-table-card">
             <header>
-              <h2>Daftar Kategori</h2>
+              <h2><i className="fas fa-tags" aria-hidden="true" /> Daftar Kategori</h2>
               <span>{data.categories.length} kategori</span>
             </header>
             <div className="product-table-scroll">
@@ -973,6 +1290,175 @@ export default function Products() {
             </div>
           </section>
         </>
+      ) : null}
+      {copyRequest ? (
+        <Modal
+          title={`Salin ${copyRequest.type === 'product' ? 'Produk' : 'Finishing'} ke Cabang`}
+          onClose={() => setCopyRequest(null)}
+          closeDisabled={saving}
+          size="small"
+        >
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
+          <form onSubmit={submitCopy}>
+            <fieldset className="copy-store-list">
+              <legend>Pilih cabang tujuan</legend>
+              {data.stores
+                .filter((store) => String(store.store_id) !== String(storeId))
+                .map((store) => (
+                  <label key={store.store_id}>
+                    <input
+                      type="checkbox"
+                      checked={copyTargets.includes(String(store.store_id))}
+                      onChange={(event) => setCopyTargets((current) =>
+                        event.target.checked
+                          ? [...current, String(store.store_id)]
+                          : current.filter((id) => id !== String(store.store_id))
+                      )}
+                    />
+                    {store.name}
+                  </label>
+                ))}
+              {data.stores.every((store) => String(store.store_id) === String(storeId)) ? (
+                <p className="page-loading">Tidak ada cabang lain yang tersedia.</p>
+              ) : null}
+            </fieldset>
+            <div className="product-form-actions">
+              <Button type="submit" loading={saving} disabled={!copyTargets.length}>Salin</Button>
+              <Button variant="secondary" onClick={() => setCopyRequest(null)}>Batal</Button>
+            </div>
+          </form>
+        </Modal>
+      ) : null}
+      {finishingProductId ? (
+        <Modal
+          title="Atur Finishing Produk"
+          onClose={() => setFinishingProductId(null)}
+          closeDisabled={saving}
+          size="small"
+        >
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
+          <form onSubmit={submitProductFinishings}>
+            <fieldset className="copy-store-list">
+              <legend>Pilih finishing yang tersedia untuk produk ini</legend>
+              {(data.migration_finishings || data.finishings).map((item) => (
+                <label key={item.finishing_id}>
+                  <input
+                    type="checkbox"
+                    checked={selectedFinishingIds.includes(String(item.finishing_id))}
+                    onChange={(event) => setSelectedFinishingIds((current) =>
+                      event.target.checked
+                        ? [...current, String(item.finishing_id)]
+                        : current.filter((id) => id !== String(item.finishing_id))
+                    )}
+                  />
+                  {item.name} <small>({item.category || data.categories.find((category) => Number(category.category_id) === Number(item.category_id))?.name || 'Tanpa Kategori'})</small>
+                </label>
+              ))}
+              {!data.finishings.length ? <p className="page-loading">Belum ada finishing pada toko ini.</p> : null}
+            </fieldset>
+            <div className="product-form-actions">
+              <Button type="submit" loading={saving}>Simpan</Button>
+              <Button variant="secondary" onClick={() => setFinishingProductId(null)}>Batal</Button>
+            </div>
+          </form>
+        </Modal>
+      ) : null}
+      {finishingMigrationId ? (
+        <Modal
+          title="Migrasi Finishing"
+          onClose={() => setFinishingMigrationId(null)}
+          closeDisabled={saving}
+          size="small"
+        >
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
+          <form onSubmit={submitFinishingMigration}>
+            <label htmlFor="target-finishing">Gabungkan referensi ke finishing</label>
+            <select
+              id="target-finishing"
+              value={targetFinishingId}
+              onChange={(event) => setTargetFinishingId(event.target.value)}
+              required
+            >
+              <option value="">Pilih finishing tujuan</option>
+              {(data.migration_finishings || data.finishings)
+                .filter((item) => Number(item.finishing_id) !== Number(finishingMigrationId))
+                .filter((item) => normalizeUnit(item.unit_type) === normalizeUnit((data.migration_finishings || data.finishings).find((row) => Number(row.finishing_id) === Number(finishingMigrationId))?.unit_type))
+                .map((item) => (
+                  <option key={item.finishing_id} value={item.finishing_id}>
+                    {item.name} ({item.category || 'Tanpa Kategori'})
+                  </option>
+                ))}
+            </select>
+            <p className="modal-help-text">Semua referensi finishing asal pada produk dan transaksi akan diarahkan ke pilihan ini.</p>
+            <div className="product-form-actions">
+              <Button type="submit" loading={saving}>Migrasikan</Button>
+              <Button variant="secondary" onClick={() => setFinishingMigrationId(null)}>Batal</Button>
+            </div>
+          </form>
+        </Modal>
+      ) : null}
+      {migrationSource ? (
+        <Modal
+          title="Migrasi Item Order"
+          onClose={() => setMigrationSource(null)}
+          closeDisabled={saving}
+          size="large"
+        >
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
+          <form onSubmit={submitProductMigration}>
+            <label htmlFor="migration-target-product">Produk tujuan</label>
+            <select id="migration-target-product" value={targetProductId} onChange={changeMigrationTarget} required>
+              <option value="">Pilih produk dalam kategori yang sama</option>
+              {(data.migration_products || data.products)
+                .filter((item) => Number(item.product_id) !== Number(migrationSource.product_id))
+                .filter((item) => Number(item.category_id || 0) === Number(migrationSource.category_id || 0))
+                .filter((item) => !sourceVariants.length || Number(item.variant_count) > 0)
+                .map((item) => <option key={item.product_id} value={item.product_id}>{item.name}</option>)}
+            </select>
+            {migrationLoading ? <p className="modal-help-text">Memuat pilihan varian...</p> : null}
+            {sourceVariants.length && targetVariants.length ? (
+              <fieldset className="migration-variant-list">
+                <legend>Pasangkan varian sumber ke varian tujuan</legend>
+                {sourceVariants.map((variant) => (
+                  <label key={variant.id} htmlFor={`migration-variant-${variant.id}`}>
+                    <span>{Object.values(variant.options || {}).join(' / ') || `Varian #${variant.id}`}</span>
+                    <select
+                      id={`migration-variant-${variant.id}`}
+                      value={variantMapping[variant.id] || ''}
+                      onChange={(event) => setVariantMapping((current) => ({ ...current, [variant.id]: event.target.value }))}
+                      required
+                    >
+                      <option value="">Pilih varian tujuan</option>
+                      {targetVariants.map((target) => <option key={target.id} value={target.id}>{Object.values(target.options || {}).join(' / ') || `Varian #${target.id}`}</option>)}
+                    </select>
+                  </label>
+                ))}
+              </fieldset>
+            ) : !sourceVariants.length && targetVariants.length ? (
+              <>
+                <label htmlFor="migration-target-variant">Varian tujuan</label>
+                <select
+                  id="migration-target-variant"
+                  value={variantMapping.default || ''}
+                  onChange={(event) => setVariantMapping({ default: event.target.value })}
+                  required
+                >
+                  <option value="">Pilih varian tujuan</option>
+                  {targetVariants.map((variant) => <option key={variant.id} value={variant.id}>{Object.values(variant.options || {}).join(' / ') || `Varian #${variant.id}`}</option>)}
+                </select>
+              </>
+            ) : null}
+            <label className="product-checkbox">
+              <input type="checkbox" checked={deleteMigrationSource} onChange={(event) => setDeleteMigrationSource(event.target.checked)} />
+              Hapus produk sumber setelah migrasi
+            </label>
+            <p className="modal-help-text">Migrasi hanya berlaku untuk produk dalam toko dan kategori yang sama. Konfigurasi paket dan konversi laser dikelola melalui halamannya sendiri.</p>
+            <div className="product-form-actions">
+              <Button type="submit" loading={saving} disabled={migrationLoading || Boolean(sourceVariants.length && targetProductId && !targetVariants.length)}>Migrasikan</Button>
+              <Button variant="secondary" onClick={() => setMigrationSource(null)}>Batal</Button>
+            </div>
+          </form>
+        </Modal>
       ) : null}
     </div>
   )

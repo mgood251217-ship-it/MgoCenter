@@ -1,8 +1,8 @@
 import './PageHeader.css'
 
-export default function PageHeader({ title, description, actions }) {
+export default function PageHeader({ title, description, actions, className = '' }) {
   return (
-    <header className="page-header">
+    <header className={`page-header ${className}`.trim()}>
       <div>
         <h1>{title}</h1>
         {description ? <p>{description}</p> : null}
