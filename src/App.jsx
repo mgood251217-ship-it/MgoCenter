@@ -4,6 +4,7 @@ import useAuth from './auth/useAuth'
 import AppLayout from './components/AppLayout/AppLayout'
 import { centerModules } from './config/modules'
 import Dashboard from './pages/Dashboard'
+import GlobalProducts from './pages/GlobalProducts'
 import Login from './pages/Login'
 import LaserConversions from './pages/LaserConversions'
 import Module from './pages/Module'
@@ -34,6 +35,7 @@ function AppRoutes() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/global-products" element={<GlobalProducts />} />
           <Route path="/product-variants" element={<ProductVariants />} />
           <Route path="/laser-conversions" element={<LaserConversions />} />
           <Route path="/package-prices" element={<PackagePrices />} />
@@ -48,6 +50,7 @@ function AppRoutes() {
               (module) =>
                 module.path !== 'order' &&
                 module.path !== 'products' &&
+                module.path !== 'global-products' &&
                 module.path !== 'product-variants' &&
                 module.path !== 'laser-conversions' &&
                 module.path !== 'package-prices' &&

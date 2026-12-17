@@ -19,6 +19,7 @@ const icons = {
   history: 'fa-history',
   home: 'fa-home',
   industry: 'fa-industry',
+  link: 'fa-link',
   'layer-group': 'fa-layer-group',
   list: 'fa-list',
   'list-alt': 'fa-list-alt',
