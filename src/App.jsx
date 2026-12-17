@@ -9,6 +9,7 @@ import LaserConversions from './pages/LaserConversions'
 import Module from './pages/Module'
 import Order from './pages/Order'
 import PackagePrices from './pages/PackagePrices'
+import Promotions from './pages/Promotions'
 import Products from './pages/Products'
 import ProductVariants from './pages/ProductVariants'
 import Stores from './pages/Stores'
@@ -35,6 +36,7 @@ function AppRoutes() {
           <Route path="/product-variants" element={<ProductVariants />} />
           <Route path="/laser-conversions" element={<LaserConversions />} />
           <Route path="/package-prices" element={<PackagePrices />} />
+          <Route path="/promotions" element={<Promotions />} />
           <Route path="/order" element={<Order />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
@@ -47,6 +49,7 @@ function AppRoutes() {
                 module.path !== 'product-variants' &&
                 module.path !== 'laser-conversions' &&
                 module.path !== 'package-prices' &&
+                module.path !== 'promotions' &&
                 module.path !== 'stores' &&
                 module.path !== 'transactions' &&
                 module.path !== 'users'
