@@ -1,0 +1,100 @@
+.drive-card {
+  display: grid;
+  gap: 22px;
+  max-width: 820px;
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.drive-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.drive-icon-wrap {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  border-radius: 12px;
+}
+
+.drive-card-heading h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.drive-card-heading p,
+.drive-muted {
+  margin: 5px 0 0;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.drive-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-text-muted);
+}
+
+.drive-status.is-connected {
+  color: #059669;
+}
+
+.drive-status-dot {
+  width: 9px;
+  height: 9px;
+  background: #94a3b8;
+  border-radius: 50%;
+}
+
+.is-connected .drive-status-dot {
+  background: #10b981;
+}
+
+.drive-redirect {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.drive-redirect span {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.drive-redirect code {
+  overflow-wrap: anywhere;
+  padding: 12px 14px;
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.drive-not-configured {
+  margin: 0;
+  padding: 12px 14px;
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.12);
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .drive-card {
+    padding: 18px;
+  }
+
+  .drive-card-heading {
+    align-items: flex-start;
+  }
+}

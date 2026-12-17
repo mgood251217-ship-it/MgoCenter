@@ -4,6 +4,7 @@ import useAuth from './auth/useAuth'
 import AppLayout from './components/AppLayout/AppLayout'
 import { centerModules } from './config/modules'
 import Dashboard from './pages/Dashboard'
+import Drive from './pages/Drive'
 import GlobalProducts from './pages/GlobalProducts'
 import Login from './pages/Login'
 import LaserConversions from './pages/LaserConversions'
@@ -34,6 +35,7 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/drive" element={<Drive />} />
           <Route path="/products" element={<Products />} />
           <Route path="/global-products" element={<GlobalProducts />} />
           <Route path="/product-variants" element={<ProductVariants />} />
@@ -58,7 +60,8 @@ function AppRoutes() {
                 module.path !== 'promotions' &&
                 module.path !== 'stores' &&
                 module.path !== 'transactions' &&
-                module.path !== 'users'
+                module.path !== 'users' &&
+                module.path !== 'drive'
             )
             .map((module) => (
             <Route
