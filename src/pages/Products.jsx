@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
+import Icon from '../components/Icon/Icon'
 import Modal from '../components/Modal/Modal'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './Products.css'
@@ -541,12 +542,12 @@ export default function Products() {
             {allAccess ? (
               <>
                 <Button variant="secondary" onClick={refreshCache}>
-                  <i className="fas fa-sync-alt" aria-hidden="true" />{' '}
+                  <Icon name="sync-alt" />{' '}
                   Update Cache Semua Cabang
                 </Button>
                 {storeId ? (
                   <Button variant="secondary" onClick={refreshStoreCache}>
-                    <i className="fas fa-sync-alt" aria-hidden="true" />{' '}
+                    <Icon name="sync-alt" />{' '}
                     Update Cache
                   </Button>
                 ) : null}
@@ -558,47 +559,47 @@ export default function Products() {
                   className="button button-secondary"
                   to={`/price-tiers?store_id=${storeId}&category_id=${filters.category_id}`}
                 >
-                  <i className="fas fa-layer-group" aria-hidden="true" />{' '}
+                  <Icon name="layer-group" />{' '}
                   Harga Bertingkat
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/promotions?store_id=${storeId}&category_id=${filters.category_id}`}
                 >
-                  <i className="fas fa-gift" aria-hidden="true" />{' '}
+                  <Icon name="gift" />{' '}
                   Promo Beli Gratis
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/product-variants?store_id=${storeId}&category_id=${filters.category_id}`}
                 >
-                  <i className="fas fa-list" aria-hidden="true" />{' '}
+                  <Icon name="list" />{' '}
                   Varian Produk
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/package-prices?store_id=${storeId}`}
                 >
-                  <i className="fas fa-boxes-stacked" aria-hidden="true" />{' '}
+                  <Icon name="boxes-stacked" />{' '}
                   Harga Paket
                 </Link>
                 <Link
                   className="button button-secondary"
                   to={`/laser-conversions?store_id=${storeId}`}
                 >
-                  <i className="fas fa-print" aria-hidden="true" />{' '}
+                  <Icon name="print" />{' '}
                   Konversi Print Laser
                 </Link>
                 <Button onClick={() => { setError(''); setCategoryFormVisible(true) }}>
-                  <i className="fas fa-tags" aria-hidden="true" />{' '}
+                  <Icon name="tags" />{' '}
                   Tambah Kategori
                 </Button>
                 <Button onClick={() => openProduct()}>
-                  <i className="fas fa-box" aria-hidden="true" />{' '}
+                  <Icon name="box" />{' '}
                   Tambah Produk
                 </Button>
                 <Button variant="success" onClick={() => openFinishing()}>
-                  <i className="fas fa-layer-group" aria-hidden="true" />{' '}
+                  <Icon name="layer-group" />{' '}
                   Tambah Finishing
                 </Button>
               </>
@@ -646,7 +647,7 @@ export default function Products() {
               <option value="100">100</option>
             </select>
           </div>
-          <Button type="submit"><i className="fas fa-search" aria-hidden="true" /> Cari</Button>
+          <Button type="submit"><Icon name="search" /> Cari</Button>
         </form>
       </section>
 
@@ -876,7 +877,7 @@ export default function Products() {
         <>
           <section className="product-table-card" id="daftar-produk">
             <header>
-              <h2><i className="fas fa-box" aria-hidden="true" /> Daftar Produk</h2>
+              <h2><Icon name="box" /> Daftar Produk</h2>
               <span>
                 {currentStore?.name || 'Toko'} · {data.total_items} produk
               </span>
@@ -1003,13 +1004,13 @@ export default function Products() {
                               variant="secondary"
                               onClick={() => openProduct(row)}
                             >
-                                <i className="fas fa-pen" aria-hidden="true" /> Edit
+                                <Icon name="pen" /> Edit
                             </Button>
                             <Button
                               variant="danger"
                               onClick={() => deleteItem('product', row.product_id)}
                             >
-                                <i className="fas fa-trash" aria-hidden="true" /> Hapus
+                                <Icon name="trash" /> Hapus
                             </Button>
                             <Link
                               className="button button-secondary"
@@ -1018,7 +1019,7 @@ export default function Products() {
                               Edit Varian
                             </Link>
                             <Button variant="secondary" onClick={() => openCopy('product', [row.product_id])}>
-                              <i className="fas fa-copy" aria-hidden="true" /> Salin
+                              <Icon name="copy" /> Salin
                             </Button>
                             {allAccess && data.global_products_ready ? (
                               <Link
@@ -1034,11 +1035,11 @@ export default function Products() {
                               onClick={() => openProductMigration(row)}
                               title={!Number(row.order_item_count) ? 'Tidak ada item order untuk dimigrasikan' : 'Pindahkan item order ke produk lain'}
                             >
-                              <i className="fas fa-exchange-alt" aria-hidden="true" /> Migrasi
+                              <Icon name="exchange-alt" /> Migrasi
                             </Button>
                             {data.finishing_settings_ready ? (
                               <Button variant="secondary" onClick={() => openProductFinishings(row)}>
-                                <i className="fas fa-layer-group" aria-hidden="true" /> Atur Finishing
+                                <Icon name="layer-group" /> Atur Finishing
                               </Button>
                             ) : null}
                           </div>
@@ -1117,7 +1118,7 @@ export default function Products() {
 
           <section className="product-table-card">
             <header>
-              <h2><i className="fas fa-layer-group" aria-hidden="true" /> Daftar Finishing</h2>
+              <h2><Icon name="layer-group" /> Daftar Finishing</h2>
               <span>{data.finishings.length} finishing</span>
             </header>
             <div className="product-table-scroll">
@@ -1185,7 +1186,7 @@ export default function Products() {
                               variant="secondary"
                               onClick={() => openFinishing(row)}
                             >
-                              <i className="fas fa-pen" aria-hidden="true" /> Edit
+                              <Icon name="pen" /> Edit
                             </Button>
                             <Button
                               variant="danger"
@@ -1193,10 +1194,10 @@ export default function Products() {
                                 deleteItem('finishing', row.finishing_id)
                               }
                             >
-                              <i className="fas fa-trash" aria-hidden="true" /> Hapus
+                              <Icon name="trash" /> Hapus
                             </Button>
                             <Button variant="secondary" onClick={() => openCopy('finishing', [row.finishing_id])}>
-                              <i className="fas fa-copy" aria-hidden="true" /> Salin
+                              <Icon name="copy" /> Salin
                             </Button>
                             <Button
                               variant="secondary"
@@ -1206,7 +1207,7 @@ export default function Products() {
                                 setTargetFinishingId('')
                               }}
                             >
-                              <i className="fas fa-exchange-alt" aria-hidden="true" /> Migrasi
+                              <Icon name="exchange-alt" /> Migrasi
                             </Button>
                           </div>
                         </td>
@@ -1226,7 +1227,7 @@ export default function Products() {
 
           <section className="product-table-card">
             <header>
-              <h2><i className="fas fa-tags" aria-hidden="true" /> Daftar Kategori</h2>
+              <h2><Icon name="tags" /> Daftar Kategori</h2>
               <span>{data.categories.length} kategori</span>
             </header>
             <div className="product-table-scroll">

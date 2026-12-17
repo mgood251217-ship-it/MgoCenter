@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
+import Icon from '../components/Icon/Icon'
 import Modal from '../components/Modal/Modal'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './ProductVariants.css'
@@ -330,11 +331,11 @@ export default function ProductVariants() {
           <>
             {product && hasVariants ? (
               <Button variant="secondary" onClick={openGroups}>
-                <i className="fas fa-sliders-h" aria-hidden="true" /> Atur Jenis Varian
+                <Icon name="sliders-h" /> Atur Jenis Varian
               </Button>
             ) : null}
             <Link className="button button-secondary" to={backLink}>
-              <i className="fas fa-arrow-left" aria-hidden="true" /> Kembali ke Produk
+              <Icon name="arrow-left" /> Kembali ke Produk
             </Link>
           </>
         )}
@@ -395,7 +396,7 @@ export default function ProductVariants() {
               <p>{product.category || 'Tanpa Kategori'} · Satuan {product.unit_type || 'PCS'}</p>
             </div>
             <Button onClick={() => openVariant()}>
-              <i className="fas fa-plus" aria-hidden="true" /> Tambah Varian
+              <Icon name="plus" /> Tambah Varian
             </Button>
           </section>
           <section className="variant-table-card">
@@ -422,7 +423,7 @@ export default function ProductVariants() {
                       <td>
                         <div className="variant-row-actions">
                           <Button variant="secondary" onClick={() => openVariant(variant)}>
-                            <i className="fas fa-pen" aria-hidden="true" /> Ubah
+                            <Icon name="pen" /> Ubah
                           </Button>
                           <Button
                             variant="secondary"
@@ -430,13 +431,13 @@ export default function ProductVariants() {
                             onClick={() => openMigration(variant)}
                             title={!Number(variant.order_item_count) ? 'Varian ini belum dipakai pada item order' : 'Migrasikan item order ke varian lain'}
                           >
-                            <i className="fas fa-exchange-alt" aria-hidden="true" /> Migrasi
+                            <Icon name="exchange-alt" /> Migrasi
                           </Button>
                           <Link className="button button-secondary" to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}>
                             Harga Bertingkat
                           </Link>
                           <Button variant="danger" onClick={() => setDeleteVariant(variant)}>
-                            <i className="fas fa-trash" aria-hidden="true" /> Hapus
+                            <Icon name="trash" /> Hapus
                           </Button>
                         </div>
                       </td>
@@ -499,7 +500,7 @@ export default function ProductVariants() {
                   </div>
                 )
               })}
-              {!hasVariants && optionRows.length < 8 ? <Button variant="secondary" onClick={addOption}><i className="fas fa-plus" aria-hidden="true" /> Tambah Pilihan</Button> : null}
+              {!hasVariants && optionRows.length < 8 ? <Button variant="secondary" onClick={addOption}><Icon name="plus" /> Tambah Pilihan</Button> : null}
             </div>
 
             <label htmlFor="variant-price">Harga Dasar Varian (Rp / {product.unit_type || 'PCS'})</label>
@@ -532,7 +533,7 @@ export default function ProductVariants() {
                   <Button variant="danger" onClick={() => setComponentRows((rows) => rows.filter((_, rowIndex) => rowIndex !== index))}>Hapus</Button>
                 </div>
               ))}
-              <Button variant="secondary" onClick={addComponent}><i className="fas fa-plus" aria-hidden="true" /> Tambah Komponen</Button>
+              <Button variant="secondary" onClick={addComponent}><Icon name="plus" /> Tambah Komponen</Button>
             </div>
             <div className="variant-form-actions">
               <Button type="submit" loading={saving}>{editingVariant ? 'Simpan Perubahan' : 'Simpan Varian'}</Button>
@@ -572,7 +573,7 @@ export default function ProductVariants() {
             </div>
             <datalist id="variant-group-names">{availableOptionNames.map((name) => <option key={name} value={name} />)}</datalist>
             <Button variant="secondary" onClick={() => setGroupRows((rows) => rows.length < 8 ? [...rows, { original: '', name: '', defaultValue: '' }] : rows)} disabled={groupRows.length >= 8}>
-              <i className="fas fa-plus" aria-hidden="true" /> Tambah Jenis Varian
+              <Icon name="plus" /> Tambah Jenis Varian
             </Button>
             <div className="variant-form-actions">
               <Button type="submit" loading={saving}>Simpan Jenis Varian</Button>

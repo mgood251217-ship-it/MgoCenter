@@ -1,4 +1,5 @@
 import './StatCard.css'
+import Icon from '../Icon/Icon'
 
 export default function StatCard({ label, value, tone = 'blue', icon = 'fa-chart-line' }) {
   return (
@@ -8,7 +9,7 @@ export default function StatCard({ label, value, tone = 'blue', icon = 'fa-chart
         <strong>{value}</strong>
       </div>
       <span className={`stat-card-icon tone-${tone}`} aria-hidden="true">
-        <i className={`fas ${icon}`} />
+        <Icon name={icon} size="large" />
       </span>
     </article>
   )

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
+import Icon from '../components/Icon/Icon'
 import Modal from '../components/Modal/Modal'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './LaserConversions.css'
@@ -191,7 +192,7 @@ export default function LaserConversions() {
       <PageHeader
         className="laser-conversions-header"
         title="Konversi Print Laser"
-        actions={<Link className="button button-secondary" to={backLink}><i className="fas fa-arrow-left" aria-hidden="true" /> Kembali ke Produk</Link>}
+        actions={<Link className="button button-secondary" to={backLink}><Icon name="arrow-left" /> Kembali ke Produk</Link>}
       />
       {message ? <p className="page-success" role="status">{message}</p> : null}
       {error && !editorOpen && !deleteRule ? <p className="page-error" role="alert">{error}</p> : null}
@@ -215,7 +216,7 @@ export default function LaserConversions() {
             <div className="laser-notice" role="status">Dukungan kombinasi bahan belum tersedia. Jalankan SQL <code>center/utils/product_laser_materials.sql</code> sebelum mengatur beberapa bahan untuk satu konfigurasi.</div>
           ) : null}
           <div className="laser-page-actions">
-            <Button onClick={() => openEditor()}><i className="fas fa-plus" aria-hidden="true" /> Tambah Konversi</Button>
+            <Button onClick={() => openEditor()}><Icon name="plus" /> Tambah Konversi</Button>
           </div>
           <section className="laser-table-card">
             <div className="laser-table-scroll">
@@ -235,8 +236,8 @@ export default function LaserConversions() {
                       <td>{rule.laser_name || `Bahan tidak tersedia (#${rule.laser_product_id})`}</td>
                       <td>
                         <div className="laser-row-actions">
-                          <Button variant="secondary" onClick={() => openEditor(rule)}><i className="fas fa-pen" aria-hidden="true" /> Ubah</Button>
-                          <Button variant="danger" onClick={() => { setError(''); setDeleteRule(rule) }}><i className="fas fa-trash" aria-hidden="true" /> Hapus</Button>
+                          <Button variant="secondary" onClick={() => openEditor(rule)}><Icon name="pen" /> Ubah</Button>
+                          <Button variant="danger" onClick={() => { setError(''); setDeleteRule(rule) }}><Icon name="trash" /> Hapus</Button>
                         </div>
                       </td>
                     </tr>

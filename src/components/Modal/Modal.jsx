@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import Icon from '../Icon/Icon'
 import './Modal.css'
 
 export default function Modal({ title, children, onClose, size = 'medium', closeDisabled = false }) {
@@ -63,7 +64,7 @@ export default function Modal({ title, children, onClose, size = 'medium', close
             disabled={closeDisabled}
             aria-label="Tutup dialog"
           >
-            <i className="fas fa-times" aria-hidden="true" />
+            <Icon name="times" />
           </button>
         </header>
         <div className="modal-body">{children}</div>

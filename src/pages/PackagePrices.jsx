@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
+import Icon from '../components/Icon/Icon'
 import Modal from '../components/Modal/Modal'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './PackagePrices.css'
@@ -297,7 +298,7 @@ export default function PackagePrices() {
       <PageHeader
         className="package-prices-header"
         title="Harga Paket"
-        actions={<Link className="button button-secondary" to={backLink}><i className="fas fa-arrow-left" aria-hidden="true" /> Kembali ke Produk</Link>}
+        actions={<Link className="button button-secondary" to={backLink}><Icon name="arrow-left" /> Kembali ke Produk</Link>}
       />
       <nav className="package-tabs" aria-label="Jenis harga paket">
         <button type="button" className={tab === 'packages' ? 'active' : ''} onClick={() => switchTab('packages')}>Produk + Finishing</button>
@@ -333,7 +334,7 @@ export default function PackagePrices() {
 
       {!loading && data?.ready && tab === 'packages' ? (
         <>
-          <div className="package-page-actions"><Button onClick={() => openPackage()}><i className="fas fa-plus" aria-hidden="true" /> Tambah Paket</Button></div>
+          <div className="package-page-actions"><Button onClick={() => openPackage()}><Icon name="plus" /> Tambah Paket</Button></div>
           <section className="package-table-card">
             <div className="package-table-scroll">
               <table>
@@ -347,8 +348,8 @@ export default function PackagePrices() {
                       <td>{formatRupiah(rule.price)}</td>
                       <td>{Number(rule.order_item_count || 0).toLocaleString('id-ID')}</td>
                       <td><div className="package-row-actions">
-                        <Button variant="secondary" onClick={() => openPackage(rule)}><i className="fas fa-pen" aria-hidden="true" /> Ubah</Button>
-                        <Button variant="danger" onClick={() => { setError(''); setDeletePackage(rule) }}><i className="fas fa-trash" aria-hidden="true" /> Hapus</Button>
+                        <Button variant="secondary" onClick={() => openPackage(rule)}><Icon name="pen" /> Ubah</Button>
+                        <Button variant="danger" onClick={() => { setError(''); setDeletePackage(rule) }}><Icon name="trash" /> Hapus</Button>
                       </div></td>
                     </tr>
                   )) : <tr><td colSpan="6" className="package-empty">Belum ada paket{categoryId ? ' pada kategori ini' : ' untuk toko ini'}.</td></tr>}
@@ -362,7 +363,7 @@ export default function PackagePrices() {
       {!loading && data?.ready && tab === 'bundles' ? (
         <>
           {(data.warnings || []).map((warning, index) => <div className="package-notice" key={`warning-${index}`}>{warning}</div>)}
-          <div className="package-page-actions"><Button onClick={() => openBundle()}><i className="fas fa-plus" aria-hidden="true" /> Tambah Paket Gabungan</Button></div>
+          <div className="package-page-actions"><Button onClick={() => openBundle()}><Icon name="plus" /> Tambah Paket Gabungan</Button></div>
           <section className="package-table-card">
             <div className="package-table-scroll">
               <table className="bundle-list-table">
@@ -374,8 +375,8 @@ export default function PackagePrices() {
                       <td>{formatRupiah(bundle.price)}</td>
                       <td>{(bundle.display_items || bundle.contents || []).map((item, index) => <div key={`${bundle.id}-${index}`}>{Number(item.quantity)} × {item.label}</div>)}</td>
                       <td><div className="package-row-actions">
-                        <Button variant="secondary" onClick={() => openBundle(bundle)}><i className="fas fa-pen" aria-hidden="true" /> Ubah</Button>
-                        <Button variant="danger" onClick={() => { setError(''); setDeleteBundle(bundle) }}><i className="fas fa-trash" aria-hidden="true" /> Hapus</Button>
+                        <Button variant="secondary" onClick={() => openBundle(bundle)}><Icon name="pen" /> Ubah</Button>
+                        <Button variant="danger" onClick={() => { setError(''); setDeleteBundle(bundle) }}><Icon name="trash" /> Hapus</Button>
                       </div></td>
                     </tr>
                   )) : <tr><td colSpan="4" className="package-empty">Belum ada paket gabungan.</td></tr>}
@@ -490,7 +491,7 @@ export default function PackagePrices() {
               </table>
             </div>
             <div className="bundle-editor-controls">
-              <Button variant="secondary" onClick={() => setBundleRows((rows) => rows.length < 30 ? [...rows, newBundleRow()] : rows)} disabled={bundleRows.length >= 30}><i className="fas fa-plus" aria-hidden="true" /> Tambah Isi</Button>
+              <Button variant="secondary" onClick={() => setBundleRows((rows) => rows.length < 30 ? [...rows, newBundleRow()] : rows)} disabled={bundleRows.length >= 30}><Icon name="plus" /> Tambah Isi</Button>
               <span>{bundleRows.length} baris isi · minimal 2, maksimal 30</span>
             </div>
             <div className="package-form-actions"><Button type="submit" loading={saving}>Simpan Paket</Button><Button variant="secondary" onClick={() => setBundleModalOpen(false)}>Batal</Button></div>

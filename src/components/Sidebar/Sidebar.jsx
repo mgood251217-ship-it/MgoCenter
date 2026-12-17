@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import useAuth from '../../auth/useAuth'
+import Icon from '../Icon/Icon'
 import './Sidebar.css'
 
 const sidebarGroups = [
@@ -95,9 +96,9 @@ export default function Sidebar() {
 
   return (
     <nav ref={sidebarRef} className="sidebar" aria-label="Menu utama Center">
-      <div className="sidebar-brand"><i className="fas fa-layer-group sidebar-brand-icon" aria-hidden="true" /><span>App Center</span></div>
+      <div className="sidebar-brand"><Icon name="layer-group" className="sidebar-brand-icon" size={20} /><span>App Center</span></div>
       <ul className="sidebar-menu">
-        <li><NavLink to="/dashboard" title="Dashboard" className={({ isActive }) => isActive ? 'active' : undefined} aria-current={route === 'dashboard' ? 'page' : undefined}><i className="fas fa-home sidebar-icon" aria-hidden="true" /><span>Dashboard</span></NavLink></li>
+        <li><NavLink to="/dashboard" title="Dashboard" className={({ isActive }) => isActive ? 'active' : undefined} aria-current={route === 'dashboard' ? 'page' : undefined}><Icon name="home" className="sidebar-icon" /><span>Dashboard</span></NavLink></li>
         {sidebarGroups.map((group) => {
           const items = group.items.filter((item) => !item.all || allAccess)
           const active = items.some((item) => itemActive(item, route))
@@ -105,11 +106,11 @@ export default function Sidebar() {
           return (
             <li key={group.label}>
               <details className={`sidebar-group${active ? ' has-active' : ''}`} name="center-menu" open={active}>
-                <summary title={group.label}><i className={`fas ${group.icon} sidebar-icon`} aria-hidden="true" /><span>{group.label}</span><i className="fas fa-chevron-down sidebar-chevron" aria-hidden="true" /></summary>
+                <summary title={group.label}><Icon name={group.icon} className="sidebar-icon" /><span>{group.label}</span><Icon name="chevron-down" className="sidebar-chevron" /></summary>
                 <ul className="sidebar-submenu">
                   {items.map((item) => {
                     const selected = itemActive(item, route)
-                    return <li key={item.path}><NavLink to={`/${item.path}`} className={selected ? 'active' : undefined} aria-current={selected ? 'page' : undefined}><i className={`fas ${item.icon} sidebar-icon`} aria-hidden="true" /><span>{item.label}</span></NavLink></li>
+                    return <li key={item.path}><NavLink to={`/${item.path}`} className={selected ? 'active' : undefined} aria-current={selected ? 'page' : undefined}><Icon name={item.icon} className="sidebar-icon" /><span>{item.label}</span></NavLink></li>
                   })}
                 </ul>
               </details>
