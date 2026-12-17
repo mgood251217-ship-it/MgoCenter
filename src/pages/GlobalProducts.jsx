@@ -316,11 +316,7 @@ export default function GlobalProducts() {
           </div>
           <p>{data.linkedCount} dari {data.productCount} produk toko ini sudah terhubung ke master global.</p><p>{data.productCount - data.linkedCount} produk masih perlu dihubungkan.</p>
           {local ? <div className="global-local-status"><p>Status: <strong>{connectionLabels[local.global_status]}</strong>{local.global_name ? <> · Master Produk: <strong>{local.global_name}</strong></> : null}</p>
-            {global ? <form className="global-editor-form" onSubmit={(event) => saveLink(event)}>
-              <p>Hubungkan ke <strong>{global.name}</strong> ({global.unit_type}).</p>
-              {localVariants.length ? <div className="global-table-scroll"><table><thead><tr><th>Varian Lokal</th><th>Varian Global</th></tr></thead><tbody>{localVariants.map((variant) => <tr key={variant.id}><td>{labelVariant(variant.options_json)}</td><td><select name={`variant_links[${variant.id}]`} defaultValue={variant.global_variant_id || ''}><option value="">Ikuti harga master produk</option>{variants.map((target) => <option key={target.id} value={target.id}>{labelVariant(target.options_json)}</option>)}</select></td></tr>)}</tbody></table></div> : null}
-              <div className="global-form-actions"><Button type="submit"><Icon name="check" /> Simpan Hubungan</Button></div>
-            </form> : <p>Pilih master produk tujuan di atas.</p>}
+            {global ? <div className="global-form-actions"><Button onClick={() => setActiveModal('link')}><Icon name="link" /> Atur Hubungan</Button></div> : <p>Pilih master produk tujuan di atas.</p>}
             {localLinked ? <div className="global-form-actions"><Button variant="danger" onClick={() => setActiveModal('unlink')}><Icon name="exchange-alt" /> Lepaskan Hubungan</Button></div> : null}
           </div> : null}
           <div className="global-form-actions"><Button variant="secondary" onClick={() => setActiveModal('match')}><Icon name="link" /> Hubungkan Nama yang Sama</Button></div>
@@ -360,6 +356,15 @@ export default function GlobalProducts() {
           {!data.failureReady ? <p className="global-help">Siapkan tabel harga kegagalan global untuk mengelola biaya kegagalan.</p> : !data.variantFailureReady && variants.length ? <p className="global-help">Harga kegagalan khusus varian belum tersedia.</p> : null}
           {variants.length ? <><p>Harga varian yang kosong mengikuti harga produk masing-masing.</p><div className="global-table-scroll"><table><thead><tr><th>Varian</th><th>Harga Maklun</th><th>Harga Kegagalan</th></tr></thead><tbody>{variants.map((variant) => <tr key={variant.id}><td>{labelVariant(variant.options_json)}</td><td><input type="number" min="0" step="0.01" placeholder="Ikuti produk" value={pricesForm.variant_prices[variant.id] ?? ''} onChange={(event) => setPricesForm((current) => ({ ...current, variant_prices: { ...current.variant_prices, [variant.id]: event.target.value } }))} /></td><td>{data.variantFailureReady ? <input type="number" min="0" step="0.01" placeholder="Ikuti produk" value={pricesForm.variant_failure_prices[variant.id] ?? ''} onChange={(event) => setPricesForm((current) => ({ ...current, variant_failure_prices: { ...current.variant_failure_prices, [variant.id]: event.target.value } }))} /> : 'Belum tersedia'}</td></tr>)}</tbody></table></div></> : null}
           <div className="global-form-actions"><Button type="submit" loading={saving}>Simpan Harga</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div>
+        </form>
+      </Modal> : null}
+
+      {activeModal === 'link' && local && global ? <Modal title="Atur Hubungan Master Produk" onClose={() => setActiveModal('')} closeDisabled={saving} size="large">
+        {error ? <p className="page-error" role="alert">{error}</p> : null}
+        <form className="global-editor-form" onSubmit={saveLink}>
+          <p>Hubungkan <strong>{local.name}</strong> ke <strong>{global.name}</strong> ({global.unit_type}).</p>
+          {localVariants.length ? <div className="global-table-scroll"><table><thead><tr><th>Varian Lokal</th><th>Varian Global</th></tr></thead><tbody>{localVariants.map((variant) => <tr key={variant.id}><td>{labelVariant(variant.options_json)}</td><td><select name={`variant_links[${variant.id}]`} defaultValue={variant.global_variant_id || ''}><option value="">Ikuti harga master produk</option>{variants.map((target) => <option key={target.id} value={target.id}>{labelVariant(target.options_json)}</option>)}</select></td></tr>)}</tbody></table></div> : <p>Produk ini tidak memiliki varian; hanya hubungan produknya yang akan disimpan.</p>}
+          <div className="global-form-actions"><Button type="submit" loading={saving}><Icon name="check" /> Simpan Hubungan</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div>
         </form>
       </Modal> : null}
 

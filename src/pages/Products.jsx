@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
 import useAuth from '../auth/useAuth'
@@ -27,6 +27,22 @@ const emptyFinishing = {
 }
 
 const emptyCategory = { name: '' }
+
+function globalVariantLabel(options) {
+  try {
+    const value = typeof options === 'string' ? JSON.parse(options) : options
+    return Object.values(value || {}).join(' / ') || 'Varian'
+  } catch { return 'Varian tidak tersedia' }
+}
+
+function variantOptionsKey(options) {
+  try {
+    const value = typeof options === 'string' ? JSON.parse(options) : options
+    return JSON.stringify(Object.entries(value || {})
+      .map(([key, item]) => [key.trim().replace(/\s+/g, ' ').toUpperCase(), String(item).trim().replace(/\s+/g, ' ').toUpperCase()])
+      .sort(([left], [right]) => left.localeCompare(right)))
+  } catch { return '' }
+}
 
 function formatRupiah(value) {
   return new Intl.NumberFormat('id-ID', {
@@ -118,6 +134,15 @@ export default function Products() {
   const [variantMapping, setVariantMapping] = useState({})
   const [deleteMigrationSource, setDeleteMigrationSource] = useState(false)
   const [migrationLoading, setMigrationLoading] = useState(false)
+  const [globalLinkProduct, setGlobalLinkProduct] = useState(null)
+  const [globalLinkData, setGlobalLinkData] = useState(null)
+  const [globalLinkLoading, setGlobalLinkLoading] = useState(false)
+  const [globalLinkSaving, setGlobalLinkSaving] = useState(false)
+  const [globalLinkError, setGlobalLinkError] = useState('')
+  const [globalLinkCategory, setGlobalLinkCategory] = useState('')
+  const [globalLinkId, setGlobalLinkId] = useState('')
+  const [globalVariantLinks, setGlobalVariantLinks] = useState({})
+  const globalLinkRequest = useRef(0)
   const allAccess = administrator?.access === 'ALL'
 
   const loadProducts = useCallback(async () => {
@@ -431,6 +456,81 @@ export default function Products() {
       setError(cause.message)
     } finally {
       setMigrationLoading(false)
+    }
+  }
+
+  async function loadGlobalLinkOptions(row, targetGlobalId = '', preferredCategory = '') {
+    const requestId = ++globalLinkRequest.current
+    setGlobalLinkLoading(true)
+    setGlobalLinkError('')
+    try {
+      const query = new URLSearchParams({ store_id: String(storeId), product_id: String(row.product_id) })
+      if (targetGlobalId !== '') query.set('global_id', targetGlobalId)
+      const result = await api.get(`/global-products/link-options?${query}`)
+      if (requestId !== globalLinkRequest.current) return
+      setGlobalLinkData(result)
+      const compatible = (result.globals || []).filter((item) => normalizeUnit(item.unit_type) === normalizeUnit(result.local.unit_type))
+      const categories = [...new Set(compatible.map((item) => item.category || ''))]
+      const selectedId = String(result.global_id || targetGlobalId || '')
+      const selected = compatible.find((item) => String(item.id) === selectedId)
+      const categoryValue = preferredCategory && categories.includes(preferredCategory)
+        ? preferredCategory
+        : selected ? (selected.category || '') : (categories.includes(result.local.category || '') ? (result.local.category || '') : (categories[0] || ''))
+      setGlobalLinkCategory(categoryValue)
+      setGlobalLinkId(selected ? String(selected.id) : selectedId === '0' ? '0' : '')
+      const targets = result.variants || []
+      const mapped = Object.fromEntries((result.local_variants || []).map((localVariant) => {
+        const direct = selected && String(result.local.global_product_id) === String(selected.id)
+          ? targets.find((item) => String(item.id) === String(localVariant.global_variant_id))
+          : null
+        const matches = targets.filter((item) => variantOptionsKey(item.options_json) === variantOptionsKey(localVariant.options_json))
+        return [localVariant.id, direct ? String(direct.id) : (matches.length === 1 ? String(matches[0].id) : '')]
+      }))
+      setGlobalVariantLinks(mapped)
+    } catch (cause) {
+      if (requestId === globalLinkRequest.current) setGlobalLinkError(cause.message)
+    } finally {
+      if (requestId === globalLinkRequest.current) setGlobalLinkLoading(false)
+    }
+  }
+
+  function openGlobalLink(row) {
+    setGlobalLinkProduct(row)
+    setGlobalLinkData(null)
+    setGlobalLinkCategory('')
+    setGlobalLinkId('')
+    setGlobalVariantLinks({})
+    setGlobalLinkError('')
+    void loadGlobalLinkOptions(row)
+  }
+
+  function changeGlobalLinkTarget(targetId) {
+    setGlobalLinkId(targetId)
+    setGlobalVariantLinks({})
+    if (targetId === '0' || !targetId || !globalLinkProduct) return
+    void loadGlobalLinkOptions(globalLinkProduct, targetId, globalLinkCategory)
+  }
+
+  async function submitGlobalLink(event) {
+    event.preventDefault()
+    if (!globalLinkProduct || globalLinkId === '' || globalLinkLoading) return
+    setGlobalLinkSaving(true)
+    setGlobalLinkError('')
+    try {
+      await api.post('/global-products', {
+        command: 'link',
+        global_id: globalLinkId,
+        store_id: storeId,
+        product_id: globalLinkProduct.product_id,
+        variant_links: Object.fromEntries((globalLinkData?.local_variants || []).map((variant) => [variant.id, globalLinkId === '0' ? '' : (globalVariantLinks[variant.id] || '')])),
+      })
+      setGlobalLinkProduct(null)
+      setMessage('Hubungan produk ke Master Produk berhasil diperbarui.')
+      await loadProducts()
+    } catch (cause) {
+      setGlobalLinkError(cause.message)
+    } finally {
+      setGlobalLinkSaving(false)
     }
   }
 
@@ -1022,12 +1122,9 @@ export default function Products() {
                               <Icon name="copy" /> Salin
                             </Button>
                             {allAccess && data.global_products_ready ? (
-                              <Link
-                                className="button button-secondary"
-                                to={`/global-products?tab=links&store_id=${storeId}&product_id=${row.product_id}`}
-                              >
-                                {row.global_product ? 'Ubah Hubungan' : 'Hubungkan Master'}
-                              </Link>
+                              <Button variant="secondary" onClick={() => openGlobalLink(row)}>
+                                <Icon name="link" /> {row.global_product ? 'Ubah Hubungan' : 'Hubungkan Master'}
+                              </Button>
                             ) : null}
                             <Button
                               variant="secondary"
@@ -1394,6 +1491,60 @@ export default function Products() {
             <div className="product-form-actions">
               <Button type="submit" loading={saving}>Migrasikan</Button>
               <Button variant="secondary" onClick={() => setFinishingMigrationId(null)}>Batal</Button>
+            </div>
+          </form>
+        </Modal>
+      ) : null}
+      {globalLinkProduct ? (
+        <Modal
+          title="Hubungkan Master Produk"
+          onClose={() => { globalLinkRequest.current += 1; setGlobalLinkProduct(null) }}
+          closeDisabled={globalLinkSaving}
+          size="large"
+        >
+          {globalLinkError ? <p className="page-error" role="alert">{globalLinkError}</p> : null}
+          <form className="global-product-link-form" onSubmit={submitGlobalLink}>
+            <p id="global-link-product-name"><strong>{globalLinkProduct.name}</strong> ({globalLinkProduct.unit_type})</p>
+            {globalLinkLoading && !globalLinkData ? <p className="modal-help-text">Memuat pilihan Master Produk...</p> : null}
+            {globalLinkData ? <>
+              <div className="global-product-link-fields">
+                <div className="product-form-field">
+                  <label htmlFor="global-link-category">Kategori Master</label>
+                  <select id="global-link-category" value={globalLinkCategory} onChange={(event) => { setGlobalLinkCategory(event.target.value); setGlobalLinkId(''); setGlobalVariantLinks({}) }} disabled={globalLinkLoading}>
+                    {[...new Set((globalLinkData.globals || []).filter((item) => normalizeUnit(item.unit_type) === normalizeUnit(globalLinkData.local.unit_type)).map((item) => item.category || ''))].map((value) => <option key={value || '__empty'} value={value}>{value || 'Tanpa Kategori'}</option>)}
+                  </select>
+                </div>
+                <div className="product-form-field">
+                  <label htmlFor="global-link-target">Master Produk</label>
+                  <select id="global-link-target" value={globalLinkId} onChange={(event) => changeGlobalLinkTarget(event.target.value)} disabled={globalLinkLoading} required>
+                    <option value="">Pilih Master Produk</option>
+                    {Number(globalLinkData.local.global_product_id) > 0 ? <option value="0">Lepaskan hubungan</option> : null}
+                    {(globalLinkData.globals || []).filter((item) => item.category === globalLinkCategory && normalizeUnit(item.unit_type) === normalizeUnit(globalLinkData.local.unit_type)).map((item) => <option key={item.id} value={item.id}>{item.name} ({item.unit_type})</option>)}
+                  </select>
+                </div>
+              </div>
+              {globalLinkLoading ? <p className="modal-help-text">Memuat varian Master Produk...</p> : null}
+              {globalLinkId && globalLinkId !== '0' && globalLinkData.local_variants?.length ? (
+                <div className="global-product-link-variants">
+                  <div className="global-product-link-scroll"><table>
+                    <thead><tr><th>Varian Lokal</th><th>Varian Global</th></tr></thead>
+                    <tbody>{globalLinkData.local_variants.map((variant) => (
+                      <tr key={variant.id}>
+                        <td>{globalVariantLabel(variant.options_json)}</td>
+                        <td><select aria-label={`Varian global untuk ${globalVariantLabel(variant.options_json)}`} value={globalVariantLinks[variant.id] || ''} onChange={(event) => setGlobalVariantLinks((current) => ({ ...current, [variant.id]: event.target.value }))} disabled={globalLinkLoading}>
+                          <option value="">Ikuti harga dasar master produk</option>
+                          {(globalLinkData.variants || []).map((variantOption) => <option key={variantOption.id} value={variantOption.id}>{globalVariantLabel(variantOption.options_json)}</option>)}
+                        </select></td>
+                      </tr>
+                    ))}</tbody>
+                  </table></div>
+                </div>
+              ) : null}
+              {globalLinkId && globalLinkId !== '0' && !globalLinkData.local_variants?.length ? <p className="modal-help-text">Produk lokal ini tidak memiliki varian; hanya hubungan produknya yang akan disimpan.</p> : null}
+            </> : null}
+            <div className="product-form-actions">
+              <Button type="submit" loading={globalLinkSaving} disabled={!globalLinkData || globalLinkLoading || globalLinkId === ''}>Simpan Hubungan</Button>
+              <Button variant="secondary" onClick={() => setGlobalLinkProduct(null)}>Batal</Button>
             </div>
           </form>
         </Modal>
