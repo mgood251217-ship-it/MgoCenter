@@ -8,6 +8,7 @@ import Login from './pages/Login'
 import Module from './pages/Module'
 import Order from './pages/Order'
 import Products from './pages/Products'
+import ProductVariants from './pages/ProductVariants'
 import Stores from './pages/Stores'
 import Transactions from './pages/Transactions'
 import Users from './pages/Users'
@@ -29,6 +30,7 @@ function AppRoutes() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/product-variants" element={<ProductVariants />} />
           <Route path="/order" element={<Order />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
@@ -38,6 +40,7 @@ function AppRoutes() {
               (module) =>
                 module.path !== 'order' &&
                 module.path !== 'products' &&
+                module.path !== 'product-variants' &&
                 module.path !== 'stores' &&
                 module.path !== 'transactions' &&
                 module.path !== 'users'
