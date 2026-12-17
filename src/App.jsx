@@ -9,6 +9,7 @@ import GlobalProducts from './pages/GlobalProducts'
 import Login from './pages/Login'
 import LaserConversions from './pages/LaserConversions'
 import Module from './pages/Module'
+import Orders from './pages/Orders'
 import Order from './pages/Order'
 import PackagePrices from './pages/PackagePrices'
 import PriceTiers from './pages/PriceTiers'
@@ -36,6 +37,7 @@ function AppRoutes() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/drive" element={<Drive />} />
+          <Route path="/orders" element={<Orders />} />
           <Route path="/products" element={<Products />} />
           <Route path="/global-products" element={<GlobalProducts />} />
           <Route path="/product-variants" element={<ProductVariants />} />
@@ -61,7 +63,8 @@ function AppRoutes() {
                 module.path !== 'stores' &&
                 module.path !== 'transactions' &&
                 module.path !== 'users' &&
-                module.path !== 'drive'
+                module.path !== 'drive' &&
+                module.path !== 'orders'
             )
             .map((module) => (
             <Route

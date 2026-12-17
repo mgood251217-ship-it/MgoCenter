@@ -1,5 +1,6 @@
 const icons = {
   'arrow-left': 'fa-arrow-left',
+  'arrow-right': 'fa-arrow-right',
   'boxes-stacked': 'fa-boxes-stacked',
   box: 'fa-box',
   'chart-line': 'fa-chart-line',
@@ -10,8 +11,10 @@ const icons = {
   cog: 'fa-cog',
   copy: 'fa-copy',
   database: 'fa-database',
+  eraser: 'fa-eraser',
   'exchange-alt': 'fa-exchange-alt',
   'file-invoice-dollar': 'fa-file-invoice-dollar',
+  'folder-open': 'fa-folder-open',
   globe: 'fa-globe',
   gift: 'fa-gift',
   handshake: 'fa-handshake',

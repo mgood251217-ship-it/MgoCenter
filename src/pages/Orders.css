@@ -1,0 +1,145 @@
+.orders-filter-card,
+.orders-table-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.orders-filter-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 18px;
+}
+
+.orders-filter-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.orders-filter-field:has(#orders-store) { flex: 1.2 1 190px; }
+.orders-filter-field:has(#orders-start),
+.orders-filter-field:has(#orders-end) { flex: 1 1 155px; }
+.orders-filter-field:has(#orders-search) { flex: 1.5 1 220px; }
+.orders-filter-field:has(#orders-limit) { flex: 0.55 1 105px; }
+
+.orders-filter-field label,
+.orders-confirm-content label {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.orders-filter-card input,
+.orders-filter-card select,
+.orders-confirm-content input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.orders-filter-card > button { flex: 0 0 auto; }
+
+.orders-table-card { overflow: hidden; }
+.orders-table-scroll { width: 100%; overflow-x: auto; }
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.orders-table th {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.orders-table td strong { display: block; font-size: 0.875rem; }
+.orders-muted { display: block; margin-top: 4px; color: var(--color-text-muted); font-size: 0.75rem; }
+.orders-empty { padding: 32px 16px !important; color: var(--color-text-muted); text-align: center; }
+
+.orders-item-badge,
+.orders-payment-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.orders-item-badge { color: #1d4ed8; background: rgba(59, 130, 246, 0.13); }
+.orders-payment-badge.is-paid { color: #047857; background: rgba(16, 185, 129, 0.14); }
+.orders-payment-badge.has-downpayment { color: #b45309; background: rgba(245, 158, 11, 0.16); }
+.orders-payment-badge.not-paid { color: #b91c1c; background: rgba(239, 68, 68, 0.13); }
+
+.orders-actions { display: flex; align-items: center; gap: 7px; }
+.orders-icon-button {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.orders-icon-button:hover { background: var(--color-surface-muted); }
+.orders-icon-button.open-order { color: #2563eb; }
+.orders-icon-button.clear-order { color: #d97706; }
+.orders-icon-button.delete-order { color: #dc2626; }
+
+.orders-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+.orders-pagination-controls { display: flex; align-items: center; gap: 12px; }
+.orders-pagination-controls .button { min-height: 36px; padding: 0 11px; }
+
+.orders-confirm-content { display: grid; gap: 12px; }
+.orders-confirm-content > p { margin: 0; color: var(--color-text-muted); line-height: 1.6; }
+.orders-confirm-content > p strong { color: var(--color-text); }
+.orders-confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .orders-filter-card { flex-wrap: wrap; }
+  .orders-filter-field:has(#orders-store),
+  .orders-filter-field:has(#orders-search) { flex-basis: 220px; }
+}
+
+@media (max-width: 600px) {
+  .orders-filter-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orders-filter-field:has(#orders-store),
+  .orders-filter-field:has(#orders-search) { grid-column: 1 / -1; }
+  .orders-filter-card > button { grid-column: 1 / -1; justify-self: start; }
+  .orders-pagination { align-items: flex-start; flex-direction: column; }
+  .orders-pagination-controls { width: 100%; justify-content: space-between; gap: 6px; }
+  .orders-pagination-controls > span { font-size: 0.75rem; }
+}
