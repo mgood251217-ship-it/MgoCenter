@@ -352,7 +352,9 @@ export default function GlobalStocks() {
             permissions.delete_global_stock;
         return (
             <div className="global-stocks-scroll">
-                <table className="global-stock-daily-table">
+                <table
+                    className={`global-stock-daily-table${days.length <= 7 ? " global-stock-week-table" : ""}`}
+                >
                     <colgroup>
                         <col className="gs-col-number" />
                         <col className="gs-col-name" />
