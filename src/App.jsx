@@ -9,6 +9,7 @@ import Dashboard from './pages/Dashboard'
 import Drive from './pages/Drive'
 import Finance from './pages/Finance'
 import GlobalProducts from './pages/GlobalProducts'
+import GlobalStocks from './pages/GlobalStocks'
 import GlobalFinishings from './pages/GlobalFinishings'
 import GlobalStockMasters from './pages/GlobalStockMasters'
 import Login from './pages/Login'
@@ -49,6 +50,7 @@ function AppRoutes() {
           <Route path="/orders" element={<Orders />} />
           <Route path="/products" element={<Products />} />
           <Route path="/global-products" element={<GlobalProducts />} />
+          <Route path="/global-stocks" element={<GlobalStocks />} />
           <Route path="/global-finishings" element={<GlobalFinishings />} />
           <Route path="/global-stock-masters" element={<GlobalStockMasters />} />
           <Route path="/product-variants" element={<ProductVariants />} />
@@ -70,6 +72,7 @@ function AppRoutes() {
                 module.path !== 'order' &&
                 module.path !== 'products' &&
                 module.path !== 'global-products' &&
+                module.path !== 'global-stocks' &&
                 module.path !== 'global-finishings' &&
                 module.path !== 'global-stock-masters' &&
                 module.path !== 'product-variants' &&

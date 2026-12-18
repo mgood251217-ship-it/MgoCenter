@@ -87,6 +87,24 @@ export const api = {
   postForm(path, formData) {
     return request(path, { method: 'POST', body: formData })
   },
+  async download(path) {
+    const headers = new Headers()
+    const token = getToken()
+    if (token) headers.set('Authorization', `Bearer ${token}`)
+    let response
+    try {
+      response = await fetch(`${API_URL}${path}`, { headers })
+    } catch {
+      throw new ApiError('API Center tidak dapat dihubungi.')
+    }
+    if (!response.ok) {
+      let payload
+      try { payload = await response.json() } catch { payload = null }
+      if (response.status === 401) clearToken()
+      throw new ApiError(payload?.message || 'File tidak dapat diunduh.', response.status)
+    }
+    return response.blob()
+  },
   delete(path, body = {}) {
     return request(path, { method: 'DELETE', body })
   },
