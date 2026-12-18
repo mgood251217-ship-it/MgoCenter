@@ -18,6 +18,7 @@ import Maklun from './pages/Maklun'
 import Analysis from './pages/Analysis'
 import Activities from './pages/Activities'
 import LoginActivity from './pages/LoginActivity'
+import ProductHistory from './pages/ProductHistory'
 import Module from './pages/Module'
 import Orders from './pages/Orders'
 import Order from './pages/Order'
@@ -67,6 +68,7 @@ function AppRoutes() {
           <Route path="/analysis" element={<Analysis />} />
           <Route path="/activities" element={<Activities />} />
           <Route path="/login-activity" element={<LoginActivity />} />
+          <Route path="/product-history" element={<ProductHistory />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/finance" element={<Finance />} />
@@ -101,7 +103,8 @@ function AppRoutes() {
                 module.path !== 'maklun' &&
                 module.path !== 'analysis' &&
                 module.path !== 'activities' &&
-                module.path !== 'login-activity'
+                module.path !== 'login-activity' &&
+                module.path !== 'product-history'
             )
             .map((module) => (
             <Route
