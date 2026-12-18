@@ -3,6 +3,8 @@ import { AuthProvider } from './auth/AuthContext'
 import useAuth from './auth/useAuth'
 import AppLayout from './components/AppLayout/AppLayout'
 import { centerModules } from './config/modules'
+import BranchCheck from './pages/BranchCheck'
+import ChecklistMaster from './pages/ChecklistMaster'
 import Dashboard from './pages/Dashboard'
 import Drive from './pages/Drive'
 import Finance from './pages/Finance'
@@ -40,6 +42,8 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/branch_check" element={<BranchCheck />} />
+          <Route path="/checklist_master" element={<ChecklistMaster />} />
           <Route path="/drive" element={<Drive />} />
           <Route path="/orders" element={<Orders />} />
           <Route path="/products" element={<Products />} />
@@ -74,6 +78,8 @@ function AppRoutes() {
                 module.path !== 'transactions' &&
                 module.path !== 'finance' &&
                 module.path !== 'piutang' &&
+                module.path !== 'branch_check' &&
+                module.path !== 'checklist_master' &&
                 module.path !== 'users' &&
                 module.path !== 'drive' &&
                 module.path !== 'orders'

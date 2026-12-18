@@ -1,0 +1,50 @@
+.checklist-master-page { min-width: 0; }
+.checklist-master-table,
+.checklist-master-empty {
+  margin-top: 18px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+.checklist-master-empty { color: var(--color-text-muted); }
+.checklist-master-table > header,
+.checklist-master-category > header,
+.checklist-master-group > header,
+.checklist-master-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.checklist-master-table > header { padding-bottom: 14px; border-bottom: 1px solid var(--color-border); }
+.checklist-master-table h2,
+.checklist-master-category h3,
+.checklist-master-group h4 { margin: 0; font-size: 0.98rem; }
+.checklist-master-category { margin: 14px 0 0 8px; padding: 14px; background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: 10px; }
+.checklist-master-category h3 { font-size: 0.9rem; }
+.checklist-master-group { margin: 12px 0 0 8px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 9px; }
+.checklist-master-group h4 { font-size: 0.86rem; font-weight: 600; }
+.checklist-master-item { margin: 8px 0 0 12px; padding: 8px 10px; border-top: 1px solid var(--color-border); font-size: 0.84rem; }
+.checklist-master-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+.checklist-master-actions .button { width: 34px; min-width: 34px; min-height: 34px; height: 34px; padding: 0; }
+.checklist-master-actions .button-danger { color: #fff; background: #dc2626; border-color: #dc2626; }
+.checklist-master-empty-child { margin: 12px 0 0; color: var(--color-text-muted); font-size: 0.82rem; }
+.checklist-master-modal-form { display: flex !important; flex-direction: column; gap: 9px !important; }
+.checklist-master-modal-form > label { color: var(--color-text-muted); font-size: 0.78rem; font-weight: 600; }
+.checklist-master-modal-form > input { width: 100%; min-height: 42px; padding: 9px 11px; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: 8px; font: inherit; }
+.checklist-master-modal-form > p { margin: 0; color: var(--color-text-muted); line-height: 1.55; }
+.checklist-visibility-options { display: grid; max-height: 45vh; overflow: auto; gap: 8px; padding: 10px; background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: 8px; }
+.checklist-visibility-options label { display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: 0.86rem; }
+.checklist-visibility-options input { width: 17px; height: 17px; margin: 0; accent-color: var(--color-primary); }
+.checklist-visibility-options > span { color: var(--color-text-muted); font-size: 0.84rem; }
+.checklist-master-modal-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 6px; }
+.checklist-master-modal-actions > * { flex: 1 1 auto; }
+
+@media (max-width: 620px) {
+  .checklist-master-table { padding: 13px; }
+  .checklist-master-category { margin-left: 0; padding: 11px; }
+  .checklist-master-group { margin-left: 0; padding: 10px; }
+  .checklist-master-item { margin-left: 0; }
+}

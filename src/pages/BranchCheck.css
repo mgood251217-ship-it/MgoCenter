@@ -1,0 +1,122 @@
+.branch-check-page { min-width: 0; }
+.branch-check-filter,
+.branch-check-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+.branch-check-filter { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 18px; padding: 16px; }
+.branch-check-filter-field { display: grid; flex: 1 1 210px; max-width: 360px; min-width: 0; gap: 7px; }
+.branch-check-filter-field label,
+.branch-summary-label { color: var(--color-text-muted); font-size: 0.78rem; font-weight: 600; }
+.branch-check-filter-field input,
+.branch-check-filter-field select,
+.branch-summary-card textarea,
+.branch-check-note {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font: inherit;
+}
+.branch-check-card { overflow: hidden; margin-top: 18px; }
+.branch-history-card > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--color-border); }
+.branch-history-card h2,
+.branch-check-table-card > h2,
+.branch-summary-card > h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: 1rem; }
+.branch-history-card > header span { padding: 4px 9px; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, transparent); border-radius: 999px; font-size: 0.75rem; }
+.branch-check-table-card > h2 { padding: 15px 18px; border-bottom: 1px solid var(--color-border); }
+.branch-check-table-card > h2 .fas { color: var(--color-primary); }
+.branch-check-scroll { width: 100%; overflow-x: auto; }
+.branch-check-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.82rem; }
+.branch-check-table th,
+.branch-check-table td { padding: 10px 12px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.branch-check-table th { color: var(--color-text-muted); background: var(--color-surface-muted); font-size: 0.74rem; font-weight: 600; }
+.branch-check-table tbody tr:last-child td { border-bottom: 0; }
+.branch-check-table small { display: block; margin-top: 4px; font-size: 0.68rem; font-weight: 400; }
+.branch-check-table .is-current { background: color-mix(in srgb, var(--color-primary) 7%, transparent); }
+.branch-checklist-table { min-width: 940px; table-layout: fixed; }
+.branch-col-number { width: 50px; }
+.branch-col-name { width: 25%; }
+.branch-col-check { width: 105px; }
+.branch-col-notes { width: 24%; }
+.branch-col-photos { width: 170px; }
+.branch-check-choice { text-align: center; }
+.branch-check-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
+.branch-category-row td { padding-top: 13px; padding-bottom: 13px; background: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface)); }
+.branch-category-row strong { color: var(--color-text); }
+.branch-group-row td { background: var(--color-surface-muted); font-weight: 600; }
+.branch-check-empty-cell { padding: 18px !important; color: var(--color-text-muted); text-align: center; }
+.branch-check-note { min-height: 36px; padding: 7px 9px; font-size: 0.8rem; }
+.branch-photo-cell { min-width: 100px; }
+.branch-photo-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+.branch-photo-thumb { position: relative; width: 46px; height: 46px; }
+.branch-photo-thumb > a:first-child,
+.branch-photo-thumb img { display: block; width: 100%; height: 100%; }
+.branch-photo-thumb img { object-fit: cover; border: 1px solid var(--color-border); border-radius: 6px; }
+.branch-photo-download,
+.branch-photo-remove { position: absolute; display: grid; width: 18px; height: 18px; place-items: center; padding: 0; color: #fff; border: 0; border-radius: 50%; text-decoration: none; cursor: pointer; }
+.branch-photo-download { right: -5px; bottom: -5px; background: #2563eb; font-size: 0.62rem; }
+.branch-photo-remove { top: -5px; right: -5px; background: #dc2626; font-size: 0.62rem; }
+.branch-photo-upload { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; color: var(--color-text-muted); border: 1px dashed var(--color-border-strong); border-radius: 7px; cursor: pointer; }
+.branch-photo-upload:hover { color: var(--color-primary); border-color: var(--color-primary); }
+.branch-photo-upload.is-uploading { opacity: 0.55; }
+.branch-photo-upload input,
+.branch-global-upload input { display: none; }
+.branch-check-empty { padding: 20px; color: var(--color-text-muted); }
+.branch-check-empty a { color: var(--color-primary); }
+.branch-summary-card { padding: 18px; }
+.branch-summary-card > h2 { margin-bottom: 15px; }
+.branch-summary-card > h2 .fas { color: #dc2626; }
+.branch-check-empty-note { margin: 0; color: var(--color-text-muted); }
+.branch-summary-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 15px; }
+.branch-summary-stats article { display: grid; gap: 7px; min-width: 0; padding: 13px; background: var(--color-surface-muted); border: 1px solid var(--color-border); border-radius: 9px; }
+.branch-summary-stats article span { color: var(--color-text-muted); font-size: 0.76rem; }
+.branch-summary-stats article strong { font-size: 1rem; }
+.branch-summary-status { width: fit-content; padding: 4px 9px; color: #b45309; background: rgba(245, 158, 11, 0.15); border-radius: 999px; font-size: 0.78rem !important; }
+.branch-summary-status.is-good { color: #047857; background: rgba(16, 185, 129, 0.15); }
+.branch-summary-status.has-problems { color: #b91c1c; background: rgba(239, 68, 68, 0.13); }
+.branch-progress { height: 8px; overflow: hidden; margin-bottom: 6px; background: var(--color-surface-muted); border-radius: 999px; }
+.branch-progress span { display: block; height: 100%; background: var(--color-primary); border-radius: inherit; transition: width 0.2s ease; }
+.branch-progress-label { display: block; margin-bottom: 17px; color: var(--color-text-muted); font-size: 0.74rem; }
+.branch-summary-label { display: block; margin: 0 0 7px; }
+.branch-summary-card textarea { min-height: 82px; margin-bottom: 12px; resize: vertical; }
+.branch-summary-card > .button { margin-top: 2px; }
+.branch-global-photo-grid { margin-bottom: 12px; }
+.branch-global-photo-thumb { width: 80px; height: 80px; }
+.branch-global-upload { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: 8px; cursor: pointer; font-size: 0.84rem; }
+.branch-global-upload:hover { border-color: var(--color-primary); }
+.branch-global-upload.is-uploading { opacity: 0.6; }
+.branch-pdf-photo-option { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--color-text-muted); font-size: 0.82rem; cursor: pointer; }
+.branch-pdf-photo-option input { accent-color: var(--color-primary); }
+
+@media (max-width: 720px) {
+  .branch-check-filter { flex-wrap: wrap; }
+  .branch-check-filter-field { flex: 1 1 180px; }
+  .branch-summary-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branch-history-card > header { align-items: flex-start; flex-direction: column; }
+}
+@media print {
+  .branch-check-page { color: #111; }
+  .branch-check-page > :not(.branch-check-card) { display: none !important; }
+  .branch-check-filter,
+  .branch-history-card,
+  .branch-summary-card > button,
+  .branch-photo-upload,
+  .branch-photo-remove,
+  .branch-photo-download,
+  .branch-pdf-photo-option { display: none !important; }
+  .branch-check-card { break-inside: avoid; margin: 0 0 12px; box-shadow: none; border: 1px solid #bbb; }
+  .branch-check-table { min-width: 0; font-size: 9px; }
+  .branch-check-table th,
+  .branch-check-table td { padding: 5px; border-color: #ccc; }
+  .branch-check-note { min-height: 0; padding: 0; border: 0; background: transparent; }
+  .branch-summary-card textarea { border: 0; padding: 0; resize: none; }
+  .branch-check-page.omit-photos .branch-photo-cell,
+  .branch-check-page.omit-photos .branch-global-photos { display: none !important; }
+}
