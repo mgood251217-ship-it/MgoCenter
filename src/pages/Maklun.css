@@ -1,0 +1,83 @@
+.maklun-page { min-width: 0; }
+.maklun-filter-card,
+.maklun-table-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+.maklun-filter-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 16px;
+}
+.maklun-filter-field { display: grid; flex: 1 1 180px; min-width: 0; gap: 7px; }
+.maklun-filter-field label,
+.maklun-modal-form label { color: var(--color-text-muted); font-size: .78rem; font-weight: 600; }
+.maklun-filter-field input,
+.maklun-filter-field select,
+.maklun-modal-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 10px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font: inherit;
+}
+.maklun-filter-card > button { flex: 0 0 auto; }
+.maklun-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.maklun-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 13px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.maklun-tabs button.active { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+.maklun-tabs span { opacity: .78; font-size: .8rem; }
+.maklun-total { margin: 14px 2px 10px; color: var(--color-text-muted); font-size: .86rem; }
+.maklun-total strong { color: var(--color-text); }
+.maklun-table-card { overflow: hidden; }
+.maklun-table-scroll { width: 100%; overflow: auto; }
+.maklun-table { width: 100%; min-width: 1050px; border-collapse: collapse; text-align: left; font-size: .8rem; }
+.maklun-table th,
+.maklun-table td { padding: 11px 13px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.maklun-table th { color: var(--color-text-muted); background: var(--color-surface-muted); font-size: .74rem; white-space: nowrap; }
+.maklun-table td { white-space: nowrap; }
+.maklun-table td a { color: var(--color-primary); text-decoration: none; }
+.maklun-table td a:hover { text-decoration: none; }
+.maklun-item-cell { min-width: 200px; max-width: 320px; white-space: normal !important; overflow-wrap: anywhere; }
+.maklun-item-cell strong,
+.maklun-item-cell small { display: block; }
+.maklun-item-cell small { margin-top: 3px; color: var(--color-text-muted); font-size: .74rem; }
+.maklun-status { display: inline-block; max-width: 220px; color: var(--color-text-muted); white-space: normal; }
+.maklun-status.is-progress { color: #d97706; }
+.maklun-status.is-complete { color: #059669; }
+.maklun-empty { padding: 24px !important; color: var(--color-text-muted); text-align: center; }
+.maklun-pagination { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.maklun-pagination span { color: var(--color-text-muted); font-size: .84rem; }
+.maklun-modal-form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.maklun-modal-form > p { margin: 0 0 4px; color: var(--color-text-muted); font-size: .86rem; }
+.maklun-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+@media (max-width: 760px) {
+  .maklun-filter-card { flex-wrap: wrap; }
+  .maklun-filter-field { flex: 1 1 200px; }
+  .maklun-filter-card > button { margin-left: auto; }
+}
+@media (max-width: 520px) {
+  .maklun-filter-card { display: grid; grid-template-columns: 1fr; padding: 14px; }
+  .maklun-filter-card > button { width: 100%; }
+  .maklun-modal-actions { flex-direction: column-reverse; }
+  .maklun-modal-actions .button { width: 100%; }
+}

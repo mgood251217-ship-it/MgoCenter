@@ -14,6 +14,7 @@ import GlobalFinishings from './pages/GlobalFinishings'
 import GlobalStockMasters from './pages/GlobalStockMasters'
 import Login from './pages/Login'
 import LaserConversions from './pages/LaserConversions'
+import Maklun from './pages/Maklun'
 import Module from './pages/Module'
 import Orders from './pages/Orders'
 import Order from './pages/Order'
@@ -59,6 +60,7 @@ function AppRoutes() {
           <Route path="/price-tiers" element={<PriceTiers />} />
           <Route path="/promotions" element={<Promotions />} />
           <Route path="/order" element={<Order />} />
+          <Route path="/maklun" element={<Maklun />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/finance" element={<Finance />} />
@@ -89,7 +91,8 @@ function AppRoutes() {
                 module.path !== 'checklist_master' &&
                 module.path !== 'users' &&
                 module.path !== 'drive' &&
-                module.path !== 'orders'
+                module.path !== 'orders' &&
+                module.path !== 'maklun'
             )
             .map((module) => (
             <Route
