@@ -17,6 +17,7 @@ import Order from './pages/Order'
 import PackagePrices from './pages/PackagePrices'
 import PriceTiers from './pages/PriceTiers'
 import Promotions from './pages/Promotions'
+import Receivables from './pages/Receivables'
 import Products from './pages/Products'
 import ProductVariants from './pages/ProductVariants'
 import Stores from './pages/Stores'
@@ -54,6 +55,7 @@ function AppRoutes() {
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/finance" element={<Finance />} />
+          <Route path="/piutang" element={<Receivables />} />
           <Route path="/users" element={<Users />} />
           {centerModules
             .filter(
@@ -71,6 +73,7 @@ function AppRoutes() {
                 module.path !== 'stores' &&
                 module.path !== 'transactions' &&
                 module.path !== 'finance' &&
+                module.path !== 'piutang' &&
                 module.path !== 'users' &&
                 module.path !== 'drive' &&
                 module.path !== 'orders'
