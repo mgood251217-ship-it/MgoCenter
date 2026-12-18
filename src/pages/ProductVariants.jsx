@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -42,14 +43,17 @@ export default function ProductVariants() {
   const [editingVariant, setEditingVariant] = useState(null)
   const [optionRows, setOptionRows] = useState([])
   const [componentRows, setComponentRows] = useState([])
-  const [variantPrice, setVariantPrice] = useState('')
+  const variantForm = useForm({ defaultValues: { price: '' } })
+  const groupsForm = useForm({ defaultValues: { rows: [] } })
   const [groupsModal, setGroupsModal] = useState(false)
   const [groupRows, setGroupRows] = useState([])
   const [deleteVariant, setDeleteVariant] = useState(null)
   const [migrationVariant, setMigrationVariant] = useState(null)
   const [migrationTargetProductId, setMigrationTargetProductId] = useState('')
   const [migrationTargetVariants, setMigrationTargetVariants] = useState([])
-  const [migrationTargetVariantId, setMigrationTargetVariantId] = useState('')
+  const migrationForm = useForm({ defaultValues: { target_product_id: '', target_variant_id: '' } })
+  const variantPrice = variantForm.watch('price') || ''
+  const migrationTargetVariantId = migrationForm.watch('target_variant_id') || ''
   const [migrationLoading, setMigrationLoading] = useState(false)
 
   const query = searchParams.toString()
@@ -118,7 +122,7 @@ export default function ProductVariants() {
     setEditingVariant(variant)
     const options = initialOptions(data, variant)
     setOptionRows(options)
-    setVariantPrice(variant?.price ?? '')
+    variantForm.reset({ price: variant?.price ?? '' })
     setComponentRows(variant?.components?.length
       ? variant.components.map((component) => ({
           rowId: component.recipe_id || 0,
@@ -162,8 +166,7 @@ export default function ProductVariants() {
     }])
   }
 
-  async function submitVariant(event) {
-    event.preventDefault()
+  async function submitVariant(values) {
     const names = optionNameList(optionRows)
     if (!names.length || names.length !== optionRows.length || new Set(names).size !== names.length) {
       setError('Nama pilihan varian wajib diisi dan tidak boleh sama.')
@@ -179,7 +182,7 @@ export default function ProductVariants() {
         command: 'save',
         option_name: names,
         option_value: optionRows.map((row) => row.value.trim().toUpperCase()),
-        price: variantPrice,
+        price: values.price,
         component_row_id: componentRows.map((row) => row.rowId || 0),
         component_name: componentRows.map((row) => row.name.trim().toUpperCase()),
         component_quantity: componentRows.map((row) => row.quantity),
@@ -196,29 +199,31 @@ export default function ProductVariants() {
 
   function openGroups() {
     const names = Object.keys(data.variants[0]?.options || {})
-    setGroupRows(names.map((name) => ({ original: name, name, defaultValue: '' })))
+    const rows = names.map((name) => ({ original: name, name, defaultValue: '' }))
+    setGroupRows(rows)
+    groupsForm.reset({ rows })
     setGroupsModal(true)
     setError('')
   }
 
   function moveGroup(index, direction) {
-    setGroupRows((rows) => {
+    const rows = groupsForm.getValues('rows') || groupRows
       const target = index + direction
-      if (target < 0 || target >= rows.length) return rows
+      if (target < 0 || target >= rows.length) return
       const next = [...rows]
       ;[next[index], next[target]] = [next[target], next[index]]
-      return next
-    })
+      setGroupRows(next)
+      groupsForm.reset({ rows: next })
   }
 
-  async function submitGroups(event) {
-    event.preventDefault()
-    const names = optionNameList(groupRows)
-    if (!names.length || names.length !== groupRows.length || new Set(names).size !== names.length) {
+  async function submitGroups(values) {
+    const rows = values.rows || []
+    const names = optionNameList(rows)
+    if (!names.length || names.length !== rows.length || new Set(names).size !== names.length) {
       setError('Nama jenis varian wajib diisi dan tidak boleh sama.')
       return
     }
-    if (groupRows.some((row) => !row.original && !row.defaultValue.trim())) {
+    if (rows.some((row) => !row.original && !row.defaultValue.trim())) {
       setError('Isi nilai awal untuk setiap jenis varian baru.')
       return
     }
@@ -229,9 +234,9 @@ export default function ProductVariants() {
         product_id: productId,
         command: 'configure_options',
         options_version: data.optionsVersion,
-        group_original: groupRows.map((row) => row.original),
+        group_original: rows.map((row) => row.original),
         option_name: names,
-        option_value: groupRows.map((row) => row.defaultValue.trim().toUpperCase()),
+        option_value: rows.map((row) => row.defaultValue.trim().toUpperCase()),
       })
       setGroupsModal(false)
       setMessage('Jenis varian berhasil diperbarui.')
@@ -266,7 +271,7 @@ export default function ProductVariants() {
   async function openMigration(variant) {
     setMigrationVariant(variant)
     setMigrationTargetProductId(String(productId))
-    setMigrationTargetVariantId('')
+    migrationForm.reset({ target_product_id: String(productId), target_variant_id: '' })
     setMigrationTargetVariants([])
     setMigrationLoading(true)
     setError('')
@@ -283,7 +288,8 @@ export default function ProductVariants() {
   async function changeMigrationProduct(event) {
     const id = event.target.value
     setMigrationTargetProductId(id)
-    setMigrationTargetVariantId('')
+    migrationForm.setValue('target_product_id', id)
+    migrationForm.setValue('target_variant_id', '')
     setMigrationTargetVariants([])
     setMigrationLoading(true)
     setError('')
@@ -297,9 +303,8 @@ export default function ProductVariants() {
     }
   }
 
-  async function submitMigration(event) {
-    event.preventDefault()
-    const targetVariant = event.currentTarget.elements.target_variant_id.value
+  async function submitMigration(values) {
+    const targetVariant = values.target_variant_id
     if (!migrationVariant || !migrationTargetProductId || targetVariant === '') return
     setSaving(true)
     setError('')
@@ -460,7 +465,7 @@ export default function ProductVariants() {
           size="extra-large"
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form className="variant-editor-form" onSubmit={submitVariant}>
+          <form className="variant-editor-form" onSubmit={variantForm.handleSubmit(submitVariant)}>
             <div className="variant-editor-section">
               <div className="variant-editor-heading"><h3>Jenis dan Nilai Varian</h3><p>Pilih atau ketik nama pilihan dan nilainya. Kombinasi yang sama tidak bisa disimpan.</p></div>
               <div className="variant-editor-grid variant-editor-labels"><span>Nama Pilihan</span><span>Nilai Varian Ini</span><span /></div>
@@ -504,7 +509,7 @@ export default function ProductVariants() {
             </div>
 
             <label htmlFor="variant-price">Harga Dasar Varian (Rp / {product.unit_type || 'PCS'})</label>
-            <input id="variant-price" type="number" min="0.01" max="9999999999999.99" step="0.01" value={variantPrice} onChange={(event) => setVariantPrice(event.target.value)} required />
+            <input id="variant-price" type="number" min="0.01" max="9999999999999.99" step="0.01" {...variantForm.register('price', { required: true })} />
             <p className="variant-help-text">Harga varian menggantikan harga dasar produk. Tambahan ukuran dan finishing tetap mengikuti perhitungan order. Harga bertingkat dapat diatur <Link to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}${editingVariant ? `&product_variant_id=${editingVariant.id}` : ''}`}>di halaman Harga Bertingkat</Link>. Produk dengan harga paket atau konversi laser dikelola melalui pengaturannya sendiri.</p>
 
             <div className="variant-editor-section variant-components-section">
@@ -546,7 +551,7 @@ export default function ProductVariants() {
       {groupsModal ? (
         <Modal title="Atur Jenis Varian" onClose={() => setGroupsModal(false)} closeDisabled={saving} size="extra-large">
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form className="groups-form" onSubmit={submitGroups}>
+          <form className="groups-form" onSubmit={groupsForm.handleSubmit(submitGroups)}>
             <p>Harga dan komponen produksi tetap. Jenis yang membuat kombinasi varian menjadi duplikat tidak dapat disimpan.</p>
             <div className="groups-table-scroll">
               <table>
@@ -555,15 +560,15 @@ export default function ProductVariants() {
                   {groupRows.map((row, index) => (
                     <tr key={`group-${index}`}>
                       <td>
-                        <input value={row.name} list="variant-group-names" onChange={(event) => setGroupRows((rows) => rows.map((item, rowIndex) => rowIndex === index ? { ...item, name: event.target.value.toUpperCase() } : item))} required />
-                        <input type="hidden" value={row.original} readOnly />
+                        <input {...groupsForm.register(`rows.${index}.name`, { required: true })} value={row.name} list="variant-group-names" onChange={(event) => { groupsForm.setValue(`rows.${index}.name`, event.target.value.toUpperCase()); setGroupRows((rows) => rows.map((item, rowIndex) => rowIndex === index ? { ...item, name: event.target.value.toUpperCase() } : item)) }} required />
+                        <input type="hidden" {...groupsForm.register(`rows.${index}.original`)} value={row.original} readOnly />
                       </td>
-                      <td>{row.original ? <small>Nilai tiap varian tetap</small> : <input value={row.defaultValue} onChange={(event) => setGroupRows((rows) => rows.map((item, rowIndex) => rowIndex === index ? { ...item, defaultValue: event.target.value.toUpperCase() } : item))} required />}</td>
+                      <td>{row.original ? <small>Nilai tiap varian tetap</small> : <input {...groupsForm.register(`rows.${index}.defaultValue`, { required: true })} value={row.defaultValue} onChange={(event) => { groupsForm.setValue(`rows.${index}.defaultValue`, event.target.value.toUpperCase()); setGroupRows((rows) => rows.map((item, rowIndex) => rowIndex === index ? { ...item, defaultValue: event.target.value.toUpperCase() } : item)) }} required />}</td>
                       <td>
                         <div className="group-row-actions">
                           <Button variant="secondary" onClick={() => moveGroup(index, -1)} disabled={index === 0} aria-label="Naikkan urutan">↑</Button>
                           <Button variant="secondary" onClick={() => moveGroup(index, 1)} disabled={index === groupRows.length - 1} aria-label="Turunkan urutan">↓</Button>
-                          <Button variant="danger" onClick={() => setGroupRows((rows) => rows.length > 1 ? rows.filter((_, rowIndex) => rowIndex !== index) : rows)} disabled={groupRows.length <= 1}>Hapus</Button>
+                          <Button variant="danger" onClick={() => { const rows = groupsForm.getValues('rows') || groupRows; if (rows.length > 1) { const next = rows.filter((_, rowIndex) => rowIndex !== index); setGroupRows(next); groupsForm.reset({ rows: next }) } }} disabled={groupRows.length <= 1}>Hapus</Button>
                         </div>
                       </td>
                     </tr>
@@ -572,7 +577,7 @@ export default function ProductVariants() {
               </table>
             </div>
             <datalist id="variant-group-names">{availableOptionNames.map((name) => <option key={name} value={name} />)}</datalist>
-            <Button variant="secondary" onClick={() => setGroupRows((rows) => rows.length < 8 ? [...rows, { original: '', name: '', defaultValue: '' }] : rows)} disabled={groupRows.length >= 8}>
+            <Button variant="secondary" onClick={() => { const rows = groupsForm.getValues('rows') || groupRows; if (rows.length < 8) { const next = [...rows, { original: '', name: '', defaultValue: '' }]; setGroupRows(next); groupsForm.reset({ rows: next }) } }} disabled={groupRows.length >= 8}>
               <Icon name="plus" /> Tambah Jenis Varian
             </Button>
             <div className="variant-form-actions">
@@ -599,13 +604,13 @@ export default function ProductVariants() {
           {error ? <p className="page-error" role="alert">{error}</p> : null}
           <p><strong>{product?.name}</strong><br />{variantLabel(migrationVariant)} · {formatRupiah(migrationVariant.price)} · {Number(migrationVariant.order_item_count).toLocaleString('id-ID')} item order</p>
           <p className="variant-help-text">Harga, diskon, jumlah, dan stok pada nota tidak dihitung ulang. Nama dan komponen meteran mengikuti produk atau varian tujuan.</p>
-          <form className="migration-form" onSubmit={submitMigration}>
+          <form className="migration-form" onSubmit={migrationForm.handleSubmit(submitMigration)}>
             <label htmlFor="migration-product">Produk tujuan</label>
-            <select id="migration-product" value={migrationTargetProductId} onChange={changeMigrationProduct} required>
+            <select id="migration-product" {...migrationForm.register('target_product_id', { required: true })} onChange={changeMigrationProduct}>
               {(data.migrationProducts || []).map((item) => <option key={item.product_id} value={item.product_id}>{item.category} / {item.name} (#{item.product_id})</option>)}
             </select>
             <label htmlFor="migration-variant">Varian tujuan</label>
-            <select id="migration-variant" name="target_variant_id" value={migrationTargetVariantId} onChange={(event) => setMigrationTargetVariantId(event.target.value)} required disabled={migrationLoading}>
+            <select id="migration-variant" {...migrationForm.register('target_variant_id', { required: true })} onChange={(event) => migrationForm.setValue('target_variant_id', event.target.value)} disabled={migrationLoading}>
               <option value="">{migrationLoading ? 'Memuat varian...' : 'Pilih varian tujuan'}</option>
               {migrationTargetVariants.length === 0 && !migrationLoading ? <option value="0">Tanpa varian</option> : null}
               {migrationTargetVariants

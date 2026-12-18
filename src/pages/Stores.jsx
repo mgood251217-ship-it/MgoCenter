@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Modal from '../components/Modal/Modal'
@@ -16,13 +17,13 @@ const emptyForm = {
 
 export default function Stores() {
   const [data, setData] = useState({ stores: [], all_users: [] })
-  const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)
   const [logo, setLogo] = useState(null)
   const [showForm, setShowForm] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const form = useForm({ defaultValues: emptyForm })
 
   const loadStores = useCallback(async () => {
     setLoading(true)
@@ -57,14 +58,14 @@ export default function Stores() {
 
   function openCreate() {
     setEditingId(null)
-    setForm(emptyForm)
+    form.reset(emptyForm)
     setLogo(null)
     setShowForm(true)
   }
 
   function openEdit(store) {
     setEditingId(store.store_id)
-    setForm({
+    form.reset({
       name: store.name || '',
       branch: store.branch || '',
       address: store.address || '',
@@ -76,15 +77,14 @@ export default function Stores() {
     setShowForm(true)
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault()
+  async function handleSubmit(values) {
     setMessage('')
     setError('')
     setLoading(true)
 
     try {
       const formData = new FormData()
-      Object.entries(form).forEach(([key, value]) => formData.append(key, value))
+      Object.entries(values).forEach(([key, value]) => formData.append(key, value))
       if (logo) formData.append('logo', logo)
       const path = editingId
         ? `/stores/${editingId}/update`
@@ -93,7 +93,7 @@ export default function Stores() {
       setMessage(editingId ? 'Toko berhasil diperbarui.' : 'Toko berhasil ditambahkan.')
       setShowForm(false)
       setEditingId(null)
-      setForm(emptyForm)
+      form.reset(emptyForm)
       await loadStores()
     } catch (cause) {
       setError(cause.message)
@@ -128,46 +128,40 @@ export default function Stores() {
           onClose={() => setShowForm(false)}
           closeDisabled={loading}
         >
-          <form className="store-modal-form" onSubmit={handleSubmit}>
+          <form className="store-modal-form" onSubmit={form.handleSubmit(handleSubmit)}>
             <label htmlFor="store-name">Nama Toko</label>
             <input
               id="store-name"
-              value={form.name}
-              onChange={(event) => setForm({ ...form, name: event.target.value })}
+              {...form.register('name', { required: true })}
               required
             />
             <label htmlFor="store-branch">Cabang</label>
             <input
               id="store-branch"
-              value={form.branch}
-              onChange={(event) => setForm({ ...form, branch: event.target.value })}
+              {...form.register('branch', { required: true })}
               required
             />
             <label htmlFor="store-address">Alamat</label>
             <textarea
               id="store-address"
               rows="4"
-              value={form.address}
-              onChange={(event) => setForm({ ...form, address: event.target.value })}
+              {...form.register('address')}
             />
             <label htmlFor="store-number">Nomor</label>
             <input
               id="store-number"
-              value={form.nomor}
-              onChange={(event) => setForm({ ...form, nomor: event.target.value })}
+              {...form.register('nomor')}
             />
             <label htmlFor="store-email">Email</label>
             <input
               id="store-email"
               type="email"
-              value={form.email}
-              onChange={(event) => setForm({ ...form, email: event.target.value })}
+              {...form.register('email')}
             />
             <label htmlFor="store-owner">Manager</label>
             <select
               id="store-owner"
-              value={form.owner_id}
-              onChange={(event) => setForm({ ...form, owner_id: event.target.value })}
+              {...form.register('owner_id')}
             >
               <option value="">-- Pilih Manager --</option>
               {data.all_users.map((user) => (

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
@@ -9,11 +10,11 @@ import './AdministratorAccess.css'
 export default function AdministratorAccess() {
   const [params, setParams] = useSearchParams()
   const [data, setData] = useState({ ready: false, administrators: [], selectedId: 0, selected: null, permissions: {}, definitions: {} })
-  const [checked, setChecked] = useState([])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const { register, handleSubmit, reset } = useForm({ defaultValues: { permissions: [] } })
   const administratorId = params.get('administrator_id') || ''
   const query = params.toString()
 
@@ -23,7 +24,7 @@ export default function AdministratorAccess() {
     try {
       const result = await api.get(`/administrator-access${nextQuery ? `?${nextQuery}` : ''}`)
       setData(result)
-      setChecked(Object.entries(result.definitions || {}).flatMap(([, entries]) => Object.keys(entries)).filter((key) => !Object.hasOwn(result.permissions || {}, key) || Number(result.permissions[key]) === 1))
+      reset({ permissions: Object.entries(result.definitions || {}).flatMap(([, entries]) => Object.keys(entries)).filter((key) => !Object.hasOwn(result.permissions || {}, key) || Number(result.permissions[key]) === 1) })
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -33,14 +34,13 @@ export default function AdministratorAccess() {
 
   useEffect(() => { load(query) }, [query])
 
-  async function save(event) {
-    event.preventDefault()
+  async function save({ permissions }) {
     if (!data.selectedId || saving) return
     setSaving(true)
     setError('')
     setMessage('')
     try {
-      await api.post('/administrator-access', { administrator_id: data.selectedId, permissions: checked })
+      await api.post('/administrator-access', { administrator_id: data.selectedId, permissions })
       setMessage('Akses administrator disimpan. Perubahan berlaku pada request berikutnya tanpa login ulang.')
       await load(query)
     } catch (cause) {
@@ -48,10 +48,6 @@ export default function AdministratorAccess() {
     } finally {
       setSaving(false)
     }
-  }
-
-  function toggle(key) {
-    setChecked((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key])
   }
 
   return <div className="administrator-access-page">
@@ -71,11 +67,11 @@ export default function AdministratorAccess() {
     {data.selected?.access === 'ALL' ? <div className="administrator-access-info"><Icon name="info-circle" />Akun ini memiliki akses ALL. Seluruh tindakan diizinkan.</div> : null}
     {data.selected && data.selected.access !== 'ALL' && data.ready ? <>
       <p className="administrator-access-help">Centang untuk mengizinkan. Izin yang belum pernah diatur mengikuti akses lama. Salin produk memerlukan izin tambah produk dan kategori. Impor katalog toko memerlukan izin terkait katalog. Menghapus produk asal setelah migrasi memerlukan izin hapus produk.</p>
-      <form className="administrator-access-form" onSubmit={save}>
+      <form className="administrator-access-form" onSubmit={handleSubmit(save)}>
         {Object.entries(data.definitions).map(([group, permissions]) => <fieldset className="administrator-access-group" key={group}>
           <legend>{group}</legend>
           <div className="administrator-access-options">{Object.entries(permissions).map(([key, label]) => <label className="administrator-access-option" key={key}>
-            <input type="checkbox" checked={checked.includes(key)} onChange={() => toggle(key)} disabled={saving} />
+            <input type="checkbox" value={key} {...register('permissions')} disabled={saving} />
             <span>{label}</span>
           </label>)}</div>
         </fieldset>)}

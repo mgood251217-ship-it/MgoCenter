@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -21,8 +22,7 @@ export default function Analysis() {
   const [data, setData] = useState({ storesData: [], startDate: '', endDate: '' })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const startDate = params.get('start_date') || data.startDate || localToday()
-  const endDate = params.get('end_date') || data.endDate || localToday()
+  const { register, handleSubmit, reset } = useForm({ defaultValues: { start_date: params.get('start_date') || localToday(), end_date: params.get('end_date') || localToday() } })
   const query = params.toString()
 
   async function load(nextQuery = query) {
@@ -31,6 +31,7 @@ export default function Analysis() {
     try {
       const result = await api.get(`/analysis${nextQuery ? `?${nextQuery}` : ''}`)
       setData(result)
+      reset({ start_date: result.startDate || localToday(), end_date: result.endDate || localToday() })
       const next = new URLSearchParams(nextQuery)
       if (!next.get('start_date') && result.startDate) next.set('start_date', result.startDate)
       if (!next.get('end_date') && result.endDate) next.set('end_date', result.endDate)
@@ -44,19 +45,17 @@ export default function Analysis() {
 
   useEffect(() => { load(query) }, [query])
 
-  function submit(event) {
-    event.preventDefault()
-    const form = event.currentTarget
-    setParams({ start_date: form.elements.start_date.value, end_date: form.elements.end_date.value })
+  function submit(values) {
+    setParams(values)
   }
 
   return <div className="analysis-page">
     <PageHeader title="Manajemen Pesanan" description="Ringkasan jumlah dan nilai pesanan berdasarkan toko." />
     {error ? <p className="page-error" role="alert">{error}</p> : null}
 
-    <form className="analysis-filter-card" onSubmit={submit}>
-      <div className="analysis-filter-field"><label htmlFor="analysis-start">Dari Tanggal</label><input id="analysis-start" name="start_date" type="date" value={startDate} onChange={(event) => setParams({ start_date: event.target.value, end_date: endDate })} required /></div>
-      <div className="analysis-filter-field"><label htmlFor="analysis-end">Sampai Tanggal</label><input id="analysis-end" name="end_date" type="date" value={endDate} onChange={(event) => setParams({ start_date: startDate, end_date: event.target.value })} required /></div>
+    <form className="analysis-filter-card" onSubmit={handleSubmit(submit)}>
+      <div className="analysis-filter-field"><label htmlFor="analysis-start">Dari Tanggal</label><input id="analysis-start" type="date" {...register('start_date', { required: true })} /></div>
+      <div className="analysis-filter-field"><label htmlFor="analysis-end">Sampai Tanggal</label><input id="analysis-end" type="date" {...register('end_date', { required: true })} /></div>
       <Button type="submit" loading={loading}><Icon name="search" />Tampilkan</Button>
     </form>
 

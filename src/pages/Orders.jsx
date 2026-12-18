@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -44,7 +45,7 @@ function dateLabel(value) {
 export default function Orders() {
   const [data, setData] = useState({ stores: [], orders: [], current_page: 1, total_pages: 1, total_items: 0 })
   const [filters, setFilters] = useState(initialFilters)
-  const [draft, setDraft] = useState(initialFilters)
+  const { register, handleSubmit, reset } = useForm({ defaultValues: initialFilters })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -68,7 +69,7 @@ export default function Orders() {
         page: result.current_page || 1,
       }
       setFilters(nextFilters)
-      setDraft(nextFilters)
+      reset(nextFilters)
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -82,14 +83,9 @@ export default function Orders() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  function updateDraft(key, value) {
-    setDraft((current) => ({ ...current, [key]: value }))
-  }
-
-  function submitFilters(event) {
-    event.preventDefault()
+  function submitFilters(values) {
     setNotice('')
-    loadOrders({ ...draft, page: 1 })
+    loadOrders({ ...values, limit: Number(values.limit), page: 1 })
   }
 
   async function confirmAction() {
@@ -118,33 +114,33 @@ export default function Orders() {
       {notice ? <p className="page-success" role="status">{notice}</p> : null}
       {error ? <p className="page-error" role="alert">{error}</p> : null}
 
-      <form className="orders-filter-card" onSubmit={submitFilters}>
+      <form className="orders-filter-card" onSubmit={handleSubmit(submitFilters)}>
         <div className="orders-filter-field">
           <label htmlFor="orders-store">Pilih Toko</label>
-          <select id="orders-store" value={draft.store_id} onChange={(event) => updateDraft('store_id', event.target.value)}>
+          <select id="orders-store" {...register('store_id')}>
             {!data.stores.length ? <option value="">Tidak ada toko tersedia</option> : null}
             {data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}
           </select>
         </div>
         <div className="orders-filter-field">
           <label htmlFor="orders-start">Dari Tanggal</label>
-          <input id="orders-start" type="date" value={draft.start_date} onChange={(event) => updateDraft('start_date', event.target.value)} />
+          <input id="orders-start" type="date" {...register('start_date')} />
         </div>
         <div className="orders-filter-field">
           <label htmlFor="orders-end">Sampai Tanggal</label>
-          <input id="orders-end" type="date" value={draft.end_date} onChange={(event) => updateDraft('end_date', event.target.value)} />
+          <input id="orders-end" type="date" {...register('end_date')} />
         </div>
         <div className="orders-filter-field">
           <label htmlFor="orders-search">Cari Nomorator / Customer</label>
-          <input id="orders-search" type="search" value={draft.search} placeholder="Ketik pencarian..." onChange={(event) => updateDraft('search', event.target.value)} />
+          <input id="orders-search" type="search" {...register('search')} placeholder="Ketik pencarian..." />
         </div>
         <div className="orders-filter-field">
           <label htmlFor="orders-limit">Tampilkan</label>
-          <select id="orders-limit" value={draft.limit} onChange={(event) => updateDraft('limit', event.target.value)}>
+          <select id="orders-limit" {...register('limit')}>
             {[25, 50, 100].map((limit) => <option key={limit} value={limit}>{limit}</option>)}
           </select>
         </div>
-        <Button type="submit" disabled={!draft.store_id}><Icon name="search" size={14} />Cari</Button>
+        <Button type="submit" disabled={!data.current_store_id}><Icon name="search" size={14} />Cari</Button>
       </form>
 
       <section className="orders-table-card">

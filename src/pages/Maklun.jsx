@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -36,14 +37,13 @@ export default function Maklun() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [targetItem, setTargetItem] = useState(null)
-  const [targetStore, setTargetStore] = useState('0')
+  const filters = useForm({ defaultValues: { store_id: params.get('store_id') || '', start_date: params.get('start_date') || dateToday(), end_date: params.get('end_date') || dateToday() } })
+  const assignment = useForm({ defaultValues: { store_id: '0' } })
 
   const query = params.toString()
   const tab = params.get('tab') === 'keluar' ? 'keluar' : 'masuk'
   const incoming = tab === 'masuk'
   const selectedStore = params.get('store_id') || String(data.store || '')
-  const startDate = params.get('start_date') || data.start || dateToday()
-  const endDate = params.get('end_date') || data.end || dateToday()
   const page = Number(params.get('page') || data.page || 1)
 
   async function load(nextQuery = query) {
@@ -58,6 +58,7 @@ export default function Maklun() {
       if (!next.get('end_date') && result.end) next.set('end_date', result.end)
       if (!next.get('tab')) next.set('tab', result.tab || 'masuk')
       if (next.toString() !== nextQuery) setParams(next, { replace: true })
+      filters.reset({ store_id: String(result.store || ''), start_date: result.start || dateToday(), end_date: result.end || dateToday() })
     } catch (cause) { setError(cause.message) }
     finally { setLoading(false) }
   }
@@ -76,17 +77,16 @@ export default function Maklun() {
   function openAssign(row) {
     setError('')
     setTargetItem(row)
-    setTargetStore(String(row.maklun || selectedStore || '0'))
+    assignment.reset({ store_id: String(row.maklun || selectedStore || '0') })
   }
 
-  async function saveAssignment(event) {
-    event.preventDefault()
+  async function saveAssignment({ store_id }) {
     if (!targetItem) return
     setSaving(true)
     setError('')
     try {
       await api.post(`/stores/${selectedStore}/maklun`, {
-        store_id: targetStore,
+        store_id,
         order_id: targetItem.order_id,
         order_item_id: targetItem.order_item_id,
       })
@@ -105,10 +105,10 @@ export default function Maklun() {
     {message ? <p className="page-success" role="status">{message}</p> : null}
     {error && !targetItem ? <p className="page-error" role="alert">{error}</p> : null}
 
-    <form className="maklun-filter-card" onSubmit={(event) => { event.preventDefault(); updateQuery({ store_id: event.currentTarget.elements.store_id.value, start_date: event.currentTarget.elements.start_date.value, end_date: event.currentTarget.elements.end_date.value, page: '1' }) }}>
-      <div className="maklun-filter-field"><label htmlFor="maklun-store">Toko</label><select id="maklun-store" name="store_id" value={selectedStore} onChange={(event) => updateQuery({ store_id: event.target.value, page: '1' })}>{data.stores.length ? data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>) : <option value="">Tidak ada toko</option>}</select></div>
-      <div className="maklun-filter-field"><label htmlFor="maklun-start">Dari tanggal order</label><input id="maklun-start" name="start_date" type="date" value={startDate} onChange={(event) => updateQuery({ start_date: event.target.value, page: '1' })} required /></div>
-      <div className="maklun-filter-field"><label htmlFor="maklun-end">Sampai tanggal order</label><input id="maklun-end" name="end_date" type="date" value={endDate} onChange={(event) => updateQuery({ end_date: event.target.value, page: '1' })} required /></div>
+    <form className="maklun-filter-card" onSubmit={filters.handleSubmit((values) => updateQuery({ ...values, page: '1' }))}>
+      <div className="maklun-filter-field"><label htmlFor="maklun-store">Toko</label><select id="maklun-store" {...filters.register('store_id')}>{data.stores.length ? data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>) : <option value="">Tidak ada toko</option>}</select></div>
+      <div className="maklun-filter-field"><label htmlFor="maklun-start">Dari tanggal order</label><input id="maklun-start" type="date" {...filters.register('start_date', { required: true })} /></div>
+      <div className="maklun-filter-field"><label htmlFor="maklun-end">Sampai tanggal order</label><input id="maklun-end" type="date" {...filters.register('end_date', { required: true })} /></div>
       <Button type="submit" loading={loading}><Icon name="search" />Tampilkan</Button>
     </form>
 
@@ -139,11 +139,11 @@ export default function Maklun() {
     </nav> : null}
 
     {targetItem ? <Modal title="Toko Tujuan Maklun" size="small" onClose={() => setTargetItem(null)} closeDisabled={saving}>
-      <form className="maklun-modal-form" onSubmit={saveAssignment}>
+      <form className="maklun-modal-form" onSubmit={assignment.handleSubmit(saveAssignment)}>
         {error ? <p className="page-error" role="alert">{error}</p> : null}
         <p>{targetItem.judul}{targetItem.variant ? ` · Varian: ${targetItem.variant.label}` : ''} · Order #{targetItem.order_id}</p>
         <label htmlFor="maklun-target-store">Pilih toko tujuan</label>
-        <select id="maklun-target-store" value={targetStore} onChange={(event) => setTargetStore(event.target.value)} required>
+        <select id="maklun-target-store" {...assignment.register('store_id', { required: true })}>
           <option value="0">Batalkan Maklun</option>
           {data.destinations.filter((store) => String(store.store_id) !== String(selectedStore)).map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}
         </select>

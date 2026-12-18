@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -20,8 +21,12 @@ export default function GlobalFinishings() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [modal, setModal] = useState('')
-  const [masterForm, setMasterForm] = useState({ id: '0', name: '', category: '', unit_type: 'PCS', track_stock: '1', save_scope: 'global', linked_fields: [], linked_price: '' })
-  const [pricesForm, setPricesForm] = useState({ maklun_price: '0', failed_price: '0' })
+  const masterForm = useForm({ defaultValues: { id: '0', name: '', category: '', unit_type: 'PCS', track_stock: '1', save_scope: 'global', linked_fields: [], linked_price: '' } })
+  const pricesForm = useForm({ defaultValues: { maklun_price: '0', failed_price: '0' } })
+  const linkForm = useForm({ defaultValues: {} })
+  const masterId = useWatch({ control: masterForm.control, name: 'id' })
+  const saveScope = useWatch({ control: masterForm.control, name: 'save_scope' })
+  const linkedFields = useWatch({ control: masterForm.control, name: 'linked_fields' }) || []
   const [allStores, setAllStores] = useState(false)
 
   const query = params.toString()
@@ -72,7 +77,7 @@ export default function GlobalFinishings() {
 
   function openMaster(item = null) {
     setError('')
-    setMasterForm({
+    masterForm.reset({
       id: String(item?.id || 0), name: item?.name || '', category: item?.category || data?.category || '',
       unit_type: unitLabel(item?.unit_type || 'PCS'), track_stock: String(item?.track_stock ?? 1),
       save_scope: 'global', linked_fields: [], linked_price: '',
@@ -82,7 +87,7 @@ export default function GlobalFinishings() {
 
   function openPrices(item) {
     updateQuery({ global_id: String(item.id), tab: 'prices' })
-    setPricesForm({ maklun_price: String(item.maklun_price ?? 0), failed_price: String(item.failed_price ?? 0) })
+    pricesForm.reset({ maklun_price: String(item.maklun_price ?? 0), failed_price: String(item.failed_price ?? 0) })
     setModal('prices')
   }
 
@@ -100,25 +105,23 @@ export default function GlobalFinishings() {
     finally { setSaving(false) }
   }
 
-  function saveMaster(event) {
-    event.preventDefault()
-    const body = { ...masterForm, global_id: masterForm.id }
-    if (masterForm.save_scope === 'linked' && masterForm.linked_fields.includes('price')) body.linked_price = masterForm.linked_price
+  function saveMaster(values) {
+    const body = { ...values, global_id: values.id }
+    if (values.save_scope === 'linked' && values.linked_fields.includes('price')) body.linked_price = values.linked_price
     submit('save', body, 'Master finishing berhasil disimpan.')
   }
 
-  function savePrices(event) {
-    event.preventDefault()
-    submit('prices', { global_id: globalId, store_id: storeId, ...pricesForm }, 'Tarif finishing berhasil disimpan.')
+  function savePrices(values) {
+    submit('prices', { global_id: globalId, store_id: storeId, ...values }, 'Tarif finishing berhasil disimpan.')
   }
 
-  function saveLink(event) {
-    event.preventDefault()
+  function saveLink() {
     submit('link', { global_id: globalId, store_id: storeId, finishing_id: localId }, 'Hubungan finishing berhasil disimpan.')
   }
 
   function toggleLinkedField(field) {
-    setMasterForm((current) => ({ ...current, linked_fields: current.linked_fields.includes(field) ? current.linked_fields.filter((item) => item !== field) : [...current.linked_fields, field] }))
+    const current = masterForm.getValues('linked_fields') || []
+    masterForm.setValue('linked_fields', current.includes(field) ? current.filter((item) => item !== field) : [...current, field])
   }
 
   const connectionLabel = { linked: 'Terhubung', unlinked: 'Belum terhubung', missing: 'Master tidak tersedia' }
@@ -171,22 +174,22 @@ export default function GlobalFinishings() {
         </>}
       </> : null}
 
-      {modal === 'master' ? <Modal title={masterForm.id === '0' ? 'Tambah Master Finishing' : 'Edit Master Finishing'} onClose={() => setModal('')} closeDisabled={saving} size="small">
-        <form className="gf-form" onSubmit={saveMaster}>
+      {modal === 'master' ? <Modal title={masterId === '0' ? 'Tambah Master Finishing' : 'Edit Master Finishing'} onClose={() => setModal('')} closeDisabled={saving} size="small">
+        <form className="gf-form" onSubmit={masterForm.handleSubmit(saveMaster)}>
           <div className="gf-form-grid">
-            <div className="gf-field gf-field-grow"><label htmlFor="gf-name">Nama finishing</label><input id="gf-name" value={masterForm.name} maxLength="255" onChange={(event) => setMasterForm({ ...masterForm, name: event.target.value })} required /></div>
-            <div className="gf-field"><label htmlFor="gf-master-category">Kategori</label><input id="gf-master-category" value={masterForm.category} maxLength="255" onChange={(event) => setMasterForm({ ...masterForm, category: event.target.value })} /></div>
-            <div className="gf-field"><label htmlFor="gf-unit">Satuan</label><select id="gf-unit" value={masterForm.unit_type} onChange={(event) => setMasterForm({ ...masterForm, unit_type: event.target.value })}>{units.map((unit) => <option key={unit}>{unit}</option>)}</select></div>
-            <div className="gf-field"><label htmlFor="gf-track">Kelola stok</label><select id="gf-track" value={masterForm.track_stock} onChange={(event) => setMasterForm({ ...masterForm, track_stock: event.target.value })}><option value="1">Stok terbatas</option><option value="0">Tanpa batas</option></select></div>
+            <div className="gf-field gf-field-grow"><label htmlFor="gf-name">Nama finishing</label><input id="gf-name" maxLength="255" {...masterForm.register('name', { required: true })} /></div>
+            <div className="gf-field"><label htmlFor="gf-master-category">Kategori</label><input id="gf-master-category" maxLength="255" {...masterForm.register('category')} /></div>
+            <div className="gf-field"><label htmlFor="gf-unit">Satuan</label><select id="gf-unit" {...masterForm.register('unit_type')}>{units.map((unit) => <option key={unit}>{unit}</option>)}</select></div>
+            <div className="gf-field"><label htmlFor="gf-track">Kelola stok</label><select id="gf-track" {...masterForm.register('track_stock')}><option value="1">Stok terbatas</option><option value="0">Tanpa batas</option></select></div>
           </div>
-          {masterForm.id !== '0' ? <fieldset className="gf-scope-fieldset"><legend>Terapkan perubahan</legend>
-            <label><input type="radio" name="gf-save-scope" checked={masterForm.save_scope === 'global'} onChange={() => setMasterForm({ ...masterForm, save_scope: 'global' })} /> Ubah master finishing saja</label>
-            <label><input type="radio" name="gf-save-scope" checked={masterForm.save_scope === 'linked'} onChange={() => setMasterForm({ ...masterForm, save_scope: 'linked' })} /> Ubah juga finishing yang terhubung</label>
-            {masterForm.save_scope === 'linked' ? <div className="gf-linked-fields"><p>{data.catalogSummary?.[masterForm.id]?.finishings || 0} finishing di {data.catalogSummary?.[masterForm.id]?.stores || 0} cabang terhubung. Pilih data yang akan disalin:</p>
-              <div>{[['name', 'Nama'], ['category', 'Kategori'], ['unit_type', 'Satuan'], ['track_stock', 'Kelola stok']].map(([field, label]) => <label key={field}><input type="checkbox" checked={masterForm.linked_fields.includes(field)} onChange={() => toggleLinkedField(field)} /> {label}</label>)}</div>
+          {masterId !== '0' ? <fieldset className="gf-scope-fieldset"><legend>Terapkan perubahan</legend>
+            <label><input type="radio" value="global" {...masterForm.register('save_scope')} /> Ubah master finishing saja</label>
+            <label><input type="radio" value="linked" {...masterForm.register('save_scope')} /> Ubah juga finishing yang terhubung</label>
+            {saveScope === 'linked' ? <div className="gf-linked-fields"><p>{data.catalogSummary?.[masterId]?.finishings || 0} finishing di {data.catalogSummary?.[masterId]?.stores || 0} cabang terhubung. Pilih data yang akan disalin:</p>
+              <div>{[['name', 'Nama'], ['category', 'Kategori'], ['unit_type', 'Satuan'], ['track_stock', 'Kelola stok']].map(([field, label]) => <label key={field}><input type="checkbox" checked={linkedFields.includes(field)} onChange={() => toggleLinkedField(field)} /> {label}</label>)}</div>
               <p className="gf-help">Kategori cabang yang belum ada akan dibuat. Jumlah stok tiap cabang tetap.</p>
-              <label><input type="checkbox" checked={masterForm.linked_fields.includes('price')} onChange={() => toggleLinkedField('price')} /> Harga jual</label>
-              {masterForm.linked_fields.includes('price') ? <input type="number" min="0" step="0.01" value={masterForm.linked_price} placeholder="Harga jual semua finishing terhubung" onChange={(event) => setMasterForm({ ...masterForm, linked_price: event.target.value })} required /> : null}
+              <label><input type="checkbox" checked={linkedFields.includes('price')} onChange={() => toggleLinkedField('price')} /> Harga jual</label>
+              {linkedFields.includes('price') ? <input type="number" min="0" step="0.01" {...masterForm.register('linked_price', { required: true })} placeholder="Harga jual semua finishing terhubung" /> : null}
             </div> : null}
           </fieldset> : null}
           <div className="gf-form-actions"><Button variant="secondary" disabled={saving} onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}><Icon name="save" size={14} />Simpan Data Finishing</Button></div>
@@ -194,15 +197,15 @@ export default function GlobalFinishings() {
       </Modal> : null}
 
       {modal === 'prices' && selected ? <Modal title="Tarif Maklun & Kegagalan" onClose={() => setModal('')} closeDisabled={saving} size="small">
-        <form className="gf-form" onSubmit={savePrices}><p><strong>{selected.name}</strong><span className="gf-muted">{Number(data.catalogSummary?.[selected.id]?.finishings || 0)} finishing · {Number(data.catalogSummary?.[selected.id]?.stores || 0)} cabang terhubung</span></p>
-          <div className="gf-field"><label htmlFor="gf-maklun">Maklun per {unitLabel(selected.unit_type)}</label><input id="gf-maklun" type="number" min="0" step="0.01" value={pricesForm.maklun_price} onChange={(event) => setPricesForm({ ...pricesForm, maklun_price: event.target.value })} required /></div>
-          <div className="gf-field"><label htmlFor="gf-failed">Kegagalan per {unitLabel(selected.unit_type)}</label><input id="gf-failed" type="number" min="0" step="0.01" value={pricesForm.failed_price} onChange={(event) => setPricesForm({ ...pricesForm, failed_price: event.target.value })} required /></div>
+        <form className="gf-form" onSubmit={pricesForm.handleSubmit(savePrices)}><p><strong>{selected.name}</strong><span className="gf-muted">{Number(data.catalogSummary?.[selected.id]?.finishings || 0)} finishing · {Number(data.catalogSummary?.[selected.id]?.stores || 0)} cabang terhubung</span></p>
+          <div className="gf-field"><label htmlFor="gf-maklun">Maklun per {unitLabel(selected.unit_type)}</label><input id="gf-maklun" type="number" min="0" step="0.01" {...pricesForm.register('maklun_price', { required: true })} /></div>
+          <div className="gf-field"><label htmlFor="gf-failed">Kegagalan per {unitLabel(selected.unit_type)}</label><input id="gf-failed" type="number" min="0" step="0.01" {...pricesForm.register('failed_price', { required: true })} /></div>
           <div className="gf-form-actions"><Button variant="secondary" disabled={saving} onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Simpan Harga</Button></div>
         </form>
       </Modal> : null}
 
       {modal === 'link' && selected && local ? <Modal title="Atur Hubungan Finishing" onClose={() => setModal('')} closeDisabled={saving} size="small">
-        <form className="gf-form" onSubmit={saveLink}><p>Hubungkan <strong>{local.name}</strong> ke <strong>{selected.name}</strong> ({unitLabel(selected.unit_type)}).</p><p className="gf-muted">Satuan lokal dan master harus sama.</p><div className="gf-form-actions"><Button variant="secondary" disabled={saving} onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Simpan Hubungan</Button></div></form>
+      <form className="gf-form" onSubmit={linkForm.handleSubmit(saveLink)}><p>Hubungkan <strong>{local.name}</strong> ke <strong>{selected.name}</strong> ({unitLabel(selected.unit_type)}).</p><p className="gf-muted">Satuan lokal dan master harus sama.</p><div className="gf-form-actions"><Button type="button" variant="secondary" disabled={saving} onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Simpan Hubungan</Button></div></form>
       </Modal> : null}
 
       {modal === 'unlink' && local ? <Modal title="Lepaskan Hubungan Finishing" onClose={() => setModal('')} closeDisabled={saving} size="small">

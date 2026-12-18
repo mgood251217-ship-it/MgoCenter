@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -56,7 +57,13 @@ export default function PriceTiers() {
   const [editorCategory, setEditorCategory] = useState('')
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [returnToEditor, setReturnToEditor] = useState(false)
-  const [form, setForm] = useState({ product_id: '', product_variant_id: '0', tiers: [] })
+  const tierForm = useForm({ defaultValues: { product_id: '', product_variant_id: '0', tiers: [] } })
+  const { fields: tierFields, append: appendTier, remove: removeTierField } = useFieldArray({ control: tierForm.control, name: 'tiers' })
+  const form = {
+    product_id: useWatch({ control: tierForm.control, name: 'product_id' }) || '',
+    product_variant_id: useWatch({ control: tierForm.control, name: 'product_variant_id' }) || '0',
+    tiers: useWatch({ control: tierForm.control, name: 'tiers' }) || [],
+  }
 
   const query = searchParams.toString()
   const categoryId = searchParams.get('category_id') || ''
@@ -122,7 +129,7 @@ export default function PriceTiers() {
     setEditorCategory(product ? String(product.category_id) : categoryId)
     const saved = product ? rulesFor(productId, targetVariant) : []
     setEditing(Boolean(saved.length) || fromDeepLink)
-    setForm({
+    tierForm.reset({
       product_id: productId,
       product_variant_id: String(targetVariant),
       tiers: saved.length ? saved.map((tier) => ({ quantity_above: String(tier.quantity_above), price: String(tier.price) })) : [emptyTier()],
@@ -136,7 +143,7 @@ export default function PriceTiers() {
     const targetVariant = productVariants[0]?.id || 0
     const saved = product ? rulesFor(productId, targetVariant) : []
     setEditing(false)
-    setForm({
+    tierForm.reset({
       product_id: String(productId),
       product_variant_id: String(targetVariant),
       tiers: saved.length ? saved.map((tier) => ({ quantity_above: String(tier.quantity_above), price: String(tier.price) })) : [emptyTier()],
@@ -146,30 +153,25 @@ export default function PriceTiers() {
   function setVariant(variantId) {
     const saved = rulesFor(form.product_id, variantId)
     setEditing(Boolean(saved.length))
-    setForm((current) => ({
-      ...current,
+    tierForm.reset({
       product_variant_id: String(variantId),
+      product_id: form.product_id,
       tiers: saved.length ? saved.map((tier) => ({ quantity_above: String(tier.quantity_above), price: String(tier.price) })) : [emptyTier()],
-    }))
-  }
-
-  function updateTier(index, key, value) {
-    setForm((current) => ({ ...current, tiers: current.tiers.map((tier, rowIndex) => rowIndex === index ? { ...tier, [key]: value } : tier) }))
+    })
   }
 
   function addTier() {
-    setForm((current) => ({ ...current, tiers: [...current.tiers, emptyTier()] }))
+    appendTier(emptyTier())
   }
 
   function removeTier(index) {
-    setForm((current) => ({ ...current, tiers: current.tiers.filter((_, rowIndex) => rowIndex !== index) }))
+    removeTierField(index)
   }
 
-  async function submitTiers(event) {
-    event.preventDefault()
+  async function submitTiers(values) {
     if (!selectedProduct || editorWarning) return
     const seen = new Set()
-    for (const tier of form.tiers) {
+    for (const tier of values.tiers) {
       const quantity = Number(tier.quantity_above)
       if (measure === 'pcs' && !Number.isInteger(quantity)) {
         setError('Batas jumlah untuk produk PCS harus bilangan bulat.')
@@ -188,10 +190,10 @@ export default function PriceTiers() {
     try {
       await api.post(`/stores/${storeId}/price-tiers`, {
         command: 'save',
-        product_id: form.product_id,
-        product_variant_id: form.product_variant_id,
-        quantity_above: form.tiers.map((tier) => tier.quantity_above),
-        price: form.tiers.map((tier) => tier.price),
+        product_id: values.product_id,
+        product_variant_id: values.product_variant_id,
+        quantity_above: values.tiers.map((tier) => tier.quantity_above),
+        price: values.tiers.map((tier) => tier.price),
       })
       setEditorOpen(false)
       setMessage('Harga bertingkat berhasil disimpan.')
@@ -289,13 +291,13 @@ export default function PriceTiers() {
 
       {editorOpen ? <Modal title={editing ? 'Ubah Harga Bertingkat' : 'Tambah Harga Bertingkat'} onClose={() => setEditorOpen(false)} closeDisabled={saving} size="extra-large">
         {error ? <p className="page-error" role="alert">{error}</p> : null}
-        <form className="tier-editor-form" onSubmit={submitTiers}>
+        <form className="tier-editor-form" onSubmit={tierForm.handleSubmit(submitTiers)}>
           {!editing ? <div className="tier-picker">
-            <div className="tier-field"><label htmlFor="tier-modal-category">Kategori</label><select id="tier-modal-category" value={editorCategory} onChange={(event) => { setEditorCategory(event.target.value); setForm({ product_id: '', product_variant_id: '0', tiers: [] }); setEditing(false) }}><option value="">Pilih kategori</option>{(data?.categories || []).map((category) => <option key={category.category_id} value={category.category_id}>{category.name}</option>)}</select></div>
-            <div className="tier-field"><label htmlFor="tier-modal-product">Produk</label><select id="tier-modal-product" value={form.product_id} onChange={(event) => setProduct(event.target.value)} required><option value="">Pilih produk</option>{products.filter((product) => !editorCategory || String(product.category_id) === String(editorCategory)).map((product) => <option key={product.product_id} value={product.product_id}>{product.category} / {product.name} (#{product.product_id})</option>)}</select></div>
+            <div className="tier-field"><label htmlFor="tier-modal-category">Kategori</label><select id="tier-modal-category" value={editorCategory} onChange={(event) => { setEditorCategory(event.target.value); tierForm.reset({ product_id: '', product_variant_id: '0', tiers: [] }); setEditing(false) }}><option value="">Pilih kategori</option>{(data?.categories || []).map((category) => <option key={category.category_id} value={category.category_id}>{category.name}</option>)}</select></div>
+            <div className="tier-field"><label htmlFor="tier-modal-product">Produk</label><select id="tier-modal-product" {...tierForm.register('product_id', { required: true })} onChange={(event) => setProduct(event.target.value)}><option value="">Pilih produk</option>{products.filter((product) => !editorCategory || String(product.category_id) === String(editorCategory)).map((product) => <option key={product.product_id} value={product.product_id}>{product.category} / {product.name} (#{product.product_id})</option>)}</select></div>
           </div> : <p className="tier-summary">{selectedProduct?.category || 'Tanpa kategori'} / {selectedProduct?.name || `Produk #${form.product_id}`}</p>}
           {selectedProduct ? <>
-            {variants.length || Number(form.product_variant_id) ? <div className="tier-field"><label htmlFor="tier-modal-variant">Varian</label><select id="tier-modal-variant" value={form.product_variant_id} onChange={(event) => setVariant(event.target.value)}><option value="0">Tanpa varian (harga produk)</option>{variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.label.toUpperCase()}</option>)}{Number(form.product_variant_id) && !selectedVariant ? <option value={form.product_variant_id}>Varian tidak tersedia</option> : null}</select></div> : null}
+            {variants.length || Number(form.product_variant_id) ? <div className="tier-field"><label htmlFor="tier-modal-variant">Varian</label><select id="tier-modal-variant" {...tierForm.register('product_variant_id')} onChange={(event) => setVariant(event.target.value)}><option value="0">Tanpa varian (harga produk)</option>{variants.map((variant) => <option key={variant.id} value={variant.id}>{variant.label.toUpperCase()}</option>)}{Number(form.product_variant_id) && !selectedVariant ? <option value={form.product_variant_id}>Varian tidak tersedia</option> : null}</select></div> : null}
             {editorWarning ? <div className="tier-notice" role="status">{editorWarning}</div> : <>
               <div className="tier-base-price">Harga dasar normal: <strong>{formatRupiah(basePrice)}/{selectedUnit}</strong></div>
               {data?.promotions?.[form.product_id] && measure === 'pcs' ? <div className="tier-promotion-notice">Promo beli gratis sedang berlaku. Harga bertingkat digunakan setelah promo dihapus.</div> : null}
@@ -304,9 +306,9 @@ export default function PriceTiers() {
               {isMinimumPrintUv ? <p className="tier-help">Minimum tagihan item PRINT UV tetap Rp7.500.</p> : null}
               <div className="tier-table-scroll tier-editor-table"><table>
                 <thead><tr><th>Jumlah lebih dari ({selectedUnit})</th><th>Harga dasar / {selectedUnit} (Rp)</th><th>Aksi</th></tr></thead>
-                <tbody>{form.tiers.map((tier, index) => <tr key={`tier-${index}`}>
-                  <td><input aria-label="Jumlah lebih dari" type="number" min="0" max="999999999999.9999" step={measure === 'pcs' ? '1' : '0.0001'} value={tier.quantity_above} onChange={(event) => updateTier(index, 'quantity_above', event.target.value)} required /></td>
-                  <td><input aria-label="Harga tingkat" type="number" min="0.01" max="9999999999999.99" step="0.01" value={tier.price} onChange={(event) => updateTier(index, 'price', event.target.value)} required /></td>
+                <tbody>{tierFields.map((field, index) => <tr key={field.id}>
+                  <td><input aria-label="Jumlah lebih dari" type="number" min="0" max="999999999999.9999" step={measure === 'pcs' ? '1' : '0.0001'} {...tierForm.register(`tiers.${index}.quantity_above`, { required: true })} /></td>
+                  <td><input aria-label="Harga tingkat" type="number" min="0.01" max="9999999999999.99" step="0.01" {...tierForm.register(`tiers.${index}.price`, { required: true })} /></td>
                   <td><Button variant="danger" onClick={() => removeTier(index)} disabled={form.tiers.length <= 1}><Icon name="trash" /> Hapus baris</Button></td>
                 </tr>)}</tbody>
               </table></div>

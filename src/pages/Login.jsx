@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
 import ThemeToggle from '../components/ThemeToggle/ThemeToggle'
@@ -26,10 +27,9 @@ async function waitForRecaptcha() {
 export default function Login() {
   const { authenticated, login } = useAuth()
   const navigate = useNavigate()
-  const [usernames, setUsernames] = useState('')
-  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const { register, handleSubmit } = useForm({ defaultValues: { usernames: '', password: '' } })
 
   useEffect(() => {
     if (!recaptchaSiteKey || document.querySelector('#mgo-center-recaptcha')) return
@@ -40,8 +40,7 @@ export default function Login() {
     document.head.appendChild(script)
   }, [])
 
-  async function handleSubmit(event) {
-    event.preventDefault()
+  async function submit({ usernames, password }) {
     setError('')
     setLoading(true)
 
@@ -72,24 +71,20 @@ export default function Login() {
           <h1>App Center</h1>
           <p>Masuk untuk mengelola MGO Center.</p>
         </header>
-        <form className="login-form" onSubmit={handleSubmit}>
+        <form className="login-form" onSubmit={handleSubmit(submit)}>
           <label htmlFor="username">Username</label>
           <input
             id="username"
-            name="username"
             autoComplete="username"
-            value={usernames}
-            onChange={(event) => setUsernames(event.target.value)}
+            {...register('usernames', { required: true })}
             required
           />
           <label htmlFor="password">Password</label>
           <input
             id="password"
-            name="password"
             type="password"
             autoComplete="current-password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            {...register('password', { required: true })}
             required
           />
           {error ? <p className="login-error" role="alert">{error}</p> : null}

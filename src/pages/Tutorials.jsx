@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -92,8 +93,7 @@ export default function Tutorials() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
-  const [formKey, setFormKey] = useState(0)
-  const [form, setForm] = useState(blankForm)
+  const { register, handleSubmit, reset } = useForm({ defaultValues: blankForm })
   const mountedRef = useRef(true)
 
   const loadTutorials = useCallback(async () => {
@@ -117,34 +117,31 @@ export default function Tutorials() {
   function openCreate() {
     setError('')
     setEditor({ mode: 'create', tutorial: null })
-    setForm(blankForm)
+    reset(blankForm)
     setVideoFile(null)
     setThumbnailFile(null)
     setProgress(null)
-    setFormKey((key) => key + 1)
   }
 
   function openEdit(tutorial) {
     setError('')
     setEditor({ mode: 'edit', tutorial })
-    setForm({ title: tutorial.title || '', category: tutorial.category || '', content: tutorial.content || '' })
+    reset({ title: tutorial.title || '', category: tutorial.category || '', content: tutorial.content || '' })
     setVideoFile(null)
     setThumbnailFile(null)
     setProgress(null)
-    setFormKey((key) => key + 1)
   }
 
-  async function submit(event) {
-    event.preventDefault()
+  async function submit(values) {
     if (!editor || busy) return
     setBusy(true)
     setError('')
     setMessage('')
     try {
       const payload = new FormData()
-      payload.set('title', form.title)
-      payload.set('category', form.category)
-      payload.set('content', form.content)
+      payload.set('title', values.title)
+      payload.set('category', values.category)
+      payload.set('content', values.content)
       if (videoFile && !['video/mp4', 'video/webm', 'video/ogg'].includes(videoFile.type)) throw new Error('Video harus MP4, WebM, atau OGV.')
       if (videoFile && videoFile.size > 100 * 1024 * 1024) throw new Error('Ukuran video maksimal 100 MB.')
       if (thumbnailFile) {
@@ -210,12 +207,12 @@ export default function Tutorials() {
     </section>
 
     {editor ? <Modal title={editor.mode === 'edit' ? 'Edit Tutorial' : 'Tambah Tutorial'} size="large" onClose={closeEditor} closeDisabled={busy}>
-      <form className="tutorial-form" key={formKey} onSubmit={submit}>
+      <form className="tutorial-form" onSubmit={handleSubmit(submit)}>
         {error ? <p className="page-error" role="alert">{error}</p> : null}
         {editor.mode === 'edit' && editor.tutorial.video_filename ? <p className="tutorial-current-media">Video saat ini: <strong>{editor.tutorial.video_filename}</strong>. Kosongkan upload video untuk mempertahankannya.</p> : null}
-        <div className="tutorial-field"><label htmlFor="tutorial-title">Judul</label><input id="tutorial-title" maxLength="200" value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} required /></div>
-        <div className="tutorial-field"><label htmlFor="tutorial-category">Kategori (opsional)</label><input id="tutorial-category" maxLength="100" value={form.category} onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))} /></div>
-        <div className="tutorial-field tutorial-content-field"><label htmlFor="tutorial-content">Isi tutorial</label><textarea id="tutorial-content" rows="7" value={form.content} onChange={(event) => setForm((current) => ({ ...current, content: event.target.value }))} required /></div>
+        <div className="tutorial-field"><label htmlFor="tutorial-title">Judul</label><input id="tutorial-title" maxLength="200" {...register('title', { required: true, maxLength: 200 })} /></div>
+        <div className="tutorial-field"><label htmlFor="tutorial-category">Kategori (opsional)</label><input id="tutorial-category" maxLength="100" {...register('category', { maxLength: 100 })} /></div>
+        <div className="tutorial-field tutorial-content-field"><label htmlFor="tutorial-content">Isi tutorial</label><textarea id="tutorial-content" rows="7" {...register('content', { required: true })} /></div>
         <div className="tutorial-field"><label htmlFor="tutorial-video">Video (opsional)</label><input id="tutorial-video" type="file" accept=".mp4,.webm,.ogv,video/mp4,video/webm,video/ogg" onChange={(event) => setVideoFile(event.target.files?.[0] || null)} /><small>MP4, WebM, OGV. Maksimal 100 MB. Jika diganti, thumbnail otomatis diambil dari video kecuali memilih thumbnail sendiri.</small></div>
         <div className="tutorial-field"><label htmlFor="tutorial-thumbnail">Thumbnail (opsional)</label><input id="tutorial-thumbnail" type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => setThumbnailFile(event.target.files?.[0] || null)} /><small>JPG, PNG, WebP, maksimal 5 MB. Saat edit tanpa unggah media baru, thumbnail lama dipertahankan.</small></div>
         {progress ? <div className="tutorial-progress" role="status" aria-live="polite"><div className="tutorial-progress-track"><span style={{ width: `${progress.percent}%` }} /></div><p>{progress.label}</p></div> : null}

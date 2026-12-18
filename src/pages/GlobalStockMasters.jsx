@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -20,11 +21,17 @@ export default function GlobalStockMasters() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [modal, setModal] = useState('')
-  const [masterForm, setMasterForm] = useState({ id: '0', category_id: '', name: '', variant: '', unit_type: 'PCS', price: '0', save_scope: 'global', linked_fields: [] })
-  const [categoryForm, setCategoryForm] = useState({ id: '0', name: '' })
-  const [selectedLocalId, setSelectedLocalId] = useState('')
-  const [linkTarget, setLinkTarget] = useState('')
-  const [provideMasterId, setProvideMasterId] = useState('')
+  const masterForm = useForm({ defaultValues: { id: '0', category_id: '', name: '', variant: '', unit_type: 'PCS', price: '0', save_scope: 'global', linked_fields: [] } })
+  const categoryForm = useForm({ defaultValues: { id: '0', name: '' } })
+  const linkForm = useForm({ defaultValues: { local_id: '', master_id: '' } })
+  const provideForm = useForm({ defaultValues: { master_id: '' } })
+  const searchForm = useForm({ defaultValues: { search: params.get('search') || '' } })
+  const masterId = useWatch({ control: masterForm.control, name: 'id' })
+  const saveScope = useWatch({ control: masterForm.control, name: 'save_scope' })
+  const linkedFields = useWatch({ control: masterForm.control, name: 'linked_fields' }) || []
+  const selectedLocalId = linkForm.watch('local_id')
+  const linkTarget = linkForm.watch('master_id')
+  const provideMasterId = provideForm.watch('master_id')
   const [action, setAction] = useState({ command: '', id: '', master_id: '', provide_scope: 'variant', title: '', item: null })
   const [targetScope, setTargetScope] = useState('all')
   const [targetStoreIds, setTargetStoreIds] = useState([])
@@ -90,18 +97,17 @@ export default function GlobalStockMasters() {
   }
 
   function toggleLinkedField(field) {
-    setMasterForm((current) => ({ ...current, linked_fields: current.linked_fields.includes(field) ? current.linked_fields.filter((item) => item !== field) : [...current.linked_fields, field] }))
+    masterForm.setValue('linked_fields', linkedFields.includes(field) ? linkedFields.filter((item) => item !== field) : [...linkedFields, field])
   }
 
   function openMaster(item = null) {
-    setMasterForm({ id: String(item?.id || 0), category_id: String(item?.category_id || categoryId || ''), name: item?.name || '', variant: item?.variant || '', unit_type: item?.unit_type || 'PCS', price: String(item?.price ?? 0), save_scope: 'global', linked_fields: [] })
+    masterForm.reset({ id: String(item?.id || 0), category_id: String(item?.category_id || categoryId || ''), name: item?.name || '', variant: item?.variant || '', unit_type: item?.unit_type || 'PCS', price: String(item?.price ?? 0), save_scope: 'global', linked_fields: [] })
     setModal('master')
   }
 
   function openLink(local = null) {
     const row = local || data?.local
-    setSelectedLocalId(String(row?.id || ''))
-    setLinkTarget(String(row?.global_stock_master_id || 0))
+    linkForm.reset({ local_id: String(row?.id || ''), master_id: String(row?.global_stock_master_id || 0) })
     setModal('link')
   }
 
@@ -132,25 +138,22 @@ export default function GlobalStockMasters() {
     finally { setSaving(false) }
   }
 
-  function saveMaster(event) {
-    event.preventDefault()
-    submit('item', masterForm, 'Barang master berhasil disimpan.')
+  function saveMaster(values) {
+    submit('item', values, 'Barang master berhasil disimpan.')
   }
 
-  function saveCategory(event) {
-    event.preventDefault()
-    submit('category', categoryForm, 'Kategori master berhasil disimpan.')
+  function saveCategory(values) {
+    submit('category', values, 'Kategori master berhasil disimpan.')
   }
 
   function deleteCategory(category) {
-    setCategoryForm({ id: String(category.id), name: category.name })
+    categoryForm.reset({ id: String(category.id), name: category.name })
     setModal('delete-category')
   }
 
-  function saveLink(event) {
-    event.preventDefault()
+  function saveLink(values) {
     const local = (data?.localItems || []).find((item) => String(item.id) === selectedLocalId)
-    submit('link', { store_id: storeId, local_id: selectedLocalId, master_id: linkTarget, expected_master_id: local?.global_stock_master_id || 0 }, 'Hubungan barang cabang berhasil disimpan.')
+    submit('link', { store_id: storeId, local_id: values.local_id, master_id: values.master_id, expected_master_id: local?.global_stock_master_id || 0 }, 'Hubungan barang cabang berhasil disimpan.')
   }
 
   function runAction() {
@@ -185,13 +188,13 @@ export default function GlobalStockMasters() {
       {data && !data.ready ? <section className="gsm-card gsm-warning">Skema Master Stok Opname belum tersedia. Periksa konfigurasi database.</section> : null}
       {data?.ready ? <>
         <div className="gsm-tabs"><Button variant={tab === 'master' ? 'primary' : 'secondary'} onClick={() => switchTab('master')}>Daftar Barang</Button><Button variant={tab === 'links' ? 'primary' : 'secondary'} onClick={() => switchTab('links')}>Hubungkan Barang Cabang</Button></div>
-        <form className="gsm-filter" onSubmit={(event) => { event.preventDefault(); updateQuery({ search: event.currentTarget.elements.search.value }) }}>
+        <form className="gsm-filter" onSubmit={searchForm.handleSubmit(({ search: value }) => updateQuery({ search: value }))}>
           {tab === 'links' ? <div className="gsm-field"><label htmlFor="gsm-store">Toko</label><select id="gsm-store" value={storeId} onChange={(event) => updateQuery({ store_id: event.target.value, local_id: '0' })}>{(data.stores || []).map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}</select></div> : null}
-          <div className="gsm-field"><label htmlFor="gsm-search">Cari Barang</label><input id="gsm-search" name="search" value={search} onChange={(event) => updateQuery({ search: event.target.value })} placeholder="Cari nama, varian, satuan..." /></div>
+          <div className="gsm-field"><label htmlFor="gsm-search">Cari Barang</label><input id="gsm-search" {...searchForm.register('search')} defaultValue={search} onChange={(event) => { searchForm.setValue('search', event.target.value); updateQuery({ search: event.target.value }) }} placeholder="Cari nama, varian, satuan..." /></div>
           <Button type="submit"><Icon name="search" size={14} />Tampilkan</Button>
         </form>
         <div className="gsm-toolbar">
-          {tab === 'master' ? <><Button onClick={() => openMaster()}><Icon name="plus" size={14} />Tambah Barang</Button><Button variant="secondary" onClick={() => setModal('categories')}>Kelola Kategori</Button></> : <><Button onClick={() => openLink()}><Icon name="link" size={14} />Atur Hubungan</Button><Button variant="secondary" onClick={() => { setProvideMasterId(''); setModal('provide') }}>Tambah Barang ke Toko Ini</Button></>}
+          {tab === 'master' ? <><Button onClick={() => openMaster()}><Icon name="plus" size={14} />Tambah Barang</Button><Button variant="secondary" onClick={() => setModal('categories')}>Kelola Kategori</Button></> : <><Button onClick={() => openLink()}><Icon name="link" size={14} />Atur Hubungan</Button><Button variant="secondary" onClick={() => { provideForm.reset({ master_id: '' }); setModal('provide') }}>Tambah Barang ke Toko Ini</Button></>}
           <Button variant="secondary" onClick={() => openAction('auto_link')}><Icon name="link" size={14} />Hubungkan Nama Sama Semua Cabang</Button>
         </div>
 
@@ -229,40 +232,40 @@ export default function GlobalStockMasters() {
         </>}
       </> : null}
 
-      {modal === 'master' ? <Modal title={masterForm.id === '0' ? 'Tambah Barang Master' : 'Edit Barang Master'} onClose={() => setModal('')} closeDisabled={saving} size="small">
-        <form className="gsm-form" onSubmit={saveMaster}>
-          <div className="gsm-field"><label htmlFor="gsm-master-category">Kategori</label><select id="gsm-master-category" value={masterForm.category_id} onChange={(event) => setMasterForm({ ...masterForm, category_id: event.target.value })} required><option value="">Pilih kategori</option>{(data.categories || []).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></div>
-          <div className="gsm-field"><label htmlFor="gsm-master-name">Nama</label><input id="gsm-master-name" value={masterForm.name} maxLength="255" onChange={(event) => setMasterForm({ ...masterForm, name: event.target.value })} required /></div>
-          <div className="gsm-field"><label htmlFor="gsm-master-variant">Varian</label><input id="gsm-master-variant" value={masterForm.variant} maxLength="255" onChange={(event) => setMasterForm({ ...masterForm, variant: event.target.value })} /></div>
-          <div className="gsm-field"><label htmlFor="gsm-master-unit">Satuan</label><select id="gsm-master-unit" value={masterForm.unit_type} onChange={(event) => setMasterForm({ ...masterForm, unit_type: event.target.value })}>{allUnits.map((unit) => <option key={unit}>{unit}</option>)}</select></div>
-          <div className="gsm-field"><label htmlFor="gsm-master-price">Harga Acuan</label><input id="gsm-master-price" type="number" min="0" step="0.01" value={masterForm.price} onChange={(event) => setMasterForm({ ...masterForm, price: event.target.value })} required /></div>
-          {masterForm.id !== '0' ? <fieldset className="gsm-scope"><legend>Penerapan perubahan</legend>
-            <label><input type="radio" name="gsm-scope" checked={masterForm.save_scope === 'global'} onChange={() => setMasterForm({ ...masterForm, save_scope: 'global' })} /> Ubah barang master ini saja</label>
-            <label><input type="radio" name="gsm-scope" checked={masterForm.save_scope === 'linked'} onChange={() => setMasterForm({ ...masterForm, save_scope: 'linked' })} /> Ubah juga barang cabang yang terhubung</label>
-            {masterForm.save_scope === 'linked' ? <div className="gsm-linked-fields"><p>Pilih kolom yang diterapkan ke barang atau varian cabang terhubung.</p>{[['name', 'Nama'], ['variant', 'Varian'], ['category', 'Kategori'], ['unit_type', 'Satuan'], ['price', 'Harga acuan']].map(([field, title]) => <label key={field}><input type="checkbox" checked={masterForm.linked_fields.includes(field)} onChange={() => toggleLinkedField(field)} /> {title}</label>)}</div> : null}
+      {modal === 'master' ? <Modal title={masterId === '0' ? 'Tambah Barang Master' : 'Edit Barang Master'} onClose={() => setModal('')} closeDisabled={saving} size="small">
+        <form className="gsm-form" onSubmit={masterForm.handleSubmit(saveMaster)}>
+          <div className="gsm-field"><label htmlFor="gsm-master-category">Kategori</label><select id="gsm-master-category" {...masterForm.register('category_id', { required: true })}><option value="">Pilih kategori</option>{(data.categories || []).map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select></div>
+          <div className="gsm-field"><label htmlFor="gsm-master-name">Nama</label><input id="gsm-master-name" maxLength="255" {...masterForm.register('name', { required: true })} /></div>
+          <div className="gsm-field"><label htmlFor="gsm-master-variant">Varian</label><input id="gsm-master-variant" maxLength="255" {...masterForm.register('variant')} /></div>
+          <div className="gsm-field"><label htmlFor="gsm-master-unit">Satuan</label><select id="gsm-master-unit" {...masterForm.register('unit_type')}>{allUnits.map((unit) => <option key={unit}>{unit}</option>)}</select></div>
+          <div className="gsm-field"><label htmlFor="gsm-master-price">Harga Acuan</label><input id="gsm-master-price" type="number" min="0" step="0.01" {...masterForm.register('price', { required: true })} /></div>
+          {masterId !== '0' ? <fieldset className="gsm-scope"><legend>Penerapan perubahan</legend>
+            <label><input type="radio" value="global" {...masterForm.register('save_scope')} /> Ubah barang master ini saja</label>
+            <label><input type="radio" value="linked" {...masterForm.register('save_scope')} /> Ubah juga barang cabang yang terhubung</label>
+            {saveScope === 'linked' ? <div className="gsm-linked-fields"><p>Pilih kolom yang diterapkan ke barang atau varian cabang terhubung.</p>{[['name', 'Nama'], ['variant', 'Varian'], ['category', 'Kategori'], ['unit_type', 'Satuan'], ['price', 'Harga acuan']].map(([field, title]) => <label key={field}><input type="checkbox" checked={linkedFields.includes(field)} onChange={() => toggleLinkedField(field)} /> {title}</label>)}</div> : null}
           </fieldset> : null}
           <div className="gsm-form-actions"><Button variant="secondary" disabled={saving} onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}><Icon name="save" size={14} />Simpan Barang Master</Button></div>
         </form>
       </Modal> : null}
 
       {modal === 'categories' ? <Modal title="Kelola Kategori Master" onClose={() => setModal('')} closeDisabled={saving} size="small">
-        <div className="gsm-form"><form className="gsm-category-create" onSubmit={(event) => { event.preventDefault(); submit('category', { id: '0', name: categoryForm.name }, 'Kategori master berhasil ditambahkan.') }}><div className="gsm-field"><label htmlFor="gsm-new-category">Nama Kategori Baru</label><input id="gsm-new-category" value={categoryForm.id === '0' ? categoryForm.name : ''} onChange={(event) => setCategoryForm({ id: '0', name: event.target.value })} required /></div><Button type="submit" loading={saving}>Tambah Kategori</Button></form>
-          <div className="gsm-category-list">{(data.categories || []).map((category) => <div key={category.id}><span>{category.name}</span><div><Button variant="secondary" onClick={() => { setCategoryForm({ id: String(category.id), name: category.name }); setModal('edit-category') }}>Edit</Button><Button variant="danger" onClick={() => deleteCategory(category)}>Hapus</Button></div></div>)}</div>
+        <div className="gsm-form"><form className="gsm-category-create" onSubmit={categoryForm.handleSubmit((values) => submit('category', { id: '0', name: values.name }, 'Kategori master berhasil ditambahkan.'))}><div className="gsm-field"><label htmlFor="gsm-new-category">Nama Kategori Baru</label><input id="gsm-new-category" {...categoryForm.register('name', { required: true })} /></div><Button type="submit" loading={saving}>Tambah Kategori</Button></form>
+          <div className="gsm-category-list">{(data.categories || []).map((category) => <div key={category.id}><span>{category.name}</span><div><Button variant="secondary" onClick={() => { categoryForm.reset({ id: String(category.id), name: category.name }); setModal('edit-category') }}>Edit</Button><Button variant="danger" onClick={() => deleteCategory(category)}>Hapus</Button></div></div>)}</div>
         </div>
       </Modal> : null}
 
-      {modal === 'edit-category' ? <Modal title="Edit Kategori Master" onClose={() => setModal('categories')} closeDisabled={saving} size="small"><form className="gsm-form" onSubmit={saveCategory}><div className="gsm-field"><label htmlFor="gsm-edit-category">Nama Kategori</label><input id="gsm-edit-category" value={categoryForm.name} onChange={(event) => setCategoryForm({ ...categoryForm, name: event.target.value })} required /></div><div className="gsm-form-actions"><Button variant="secondary" onClick={() => setModal('categories')}>Batal</Button><Button type="submit" loading={saving}>Simpan</Button></div></form></Modal> : null}
+      {modal === 'edit-category' ? <Modal title="Edit Kategori Master" onClose={() => setModal('categories')} closeDisabled={saving} size="small"><form className="gsm-form" onSubmit={categoryForm.handleSubmit(saveCategory)}><div className="gsm-field"><label htmlFor="gsm-edit-category">Nama Kategori</label><input id="gsm-edit-category" {...categoryForm.register('name', { required: true })} /></div><div className="gsm-form-actions"><Button variant="secondary" onClick={() => setModal('categories')}>Batal</Button><Button type="submit" loading={saving}>Simpan</Button></div></form></Modal> : null}
 
-      {modal === 'delete-category' ? <Modal title="Hapus Kategori Master" onClose={() => setModal('categories')} closeDisabled={saving} size="small"><div className="gsm-form"><p>Hapus kategori “{categoryForm.name}” beserta barang master di dalamnya? Hubungan barang cabang akan dilepas.</p><div className="gsm-form-actions"><Button variant="secondary" onClick={() => setModal('categories')}>Batal</Button><Button variant="danger" loading={saving} onClick={() => submit('category', { id: categoryForm.id, delete: '1' }, 'Kategori master berhasil dihapus.')}>Hapus Kategori</Button></div></div></Modal> : null}
+      {modal === 'delete-category' ? <Modal title="Hapus Kategori Master" onClose={() => setModal('categories')} closeDisabled={saving} size="small"><div className="gsm-form"><p>Hapus kategori “{categoryForm.getValues('name')}” beserta barang master di dalamnya? Hubungan barang cabang akan dilepas.</p><div className="gsm-form-actions"><Button variant="secondary" onClick={() => setModal('categories')}>Batal</Button><Button variant="danger" loading={saving} onClick={() => submit('category', { id: categoryForm.getValues('id'), delete: '1' }, 'Kategori master berhasil dihapus.')}>Hapus Kategori</Button></div></div></Modal> : null}
 
-      {modal === 'link' ? <Modal title="Atur Hubungan Barang Cabang" onClose={() => setModal('')} closeDisabled={saving} size="small"><form className="gsm-form" onSubmit={saveLink}>
-        <div className="gsm-field"><label htmlFor="gsm-local-item">Barang Cabang</label><select id="gsm-local-item" value={selectedLocalId} onChange={(event) => { const row = (data.localItems || []).find((item) => String(item.id) === event.target.value); setSelectedLocalId(event.target.value); setLinkTarget(String(row?.global_stock_master_id || 0)) }}><option value="">Pilih barang cabang</option>{(data.localItems || []).map((item) => <option key={item.id} value={item.id}>{item.category_name} / {labelItem(item)} (#{item.id})</option>)}</select></div>
-        <div className="gsm-field"><label htmlFor="gsm-link-target">Barang Master</label><select id="gsm-link-target" value={linkTarget} onChange={(event) => setLinkTarget(event.target.value)} disabled={!local}><option value="">Pilih barang master</option><option value="0">Belum terhubung / lepaskan hubungan</option>{(data.items || []).map((item) => { const conflict = occupiedInStore.has(String(item.id)); const unitConflict = fold(item.unit_type) !== fold(local?.unit_type); return <option key={item.id} value={item.id} disabled={conflict || unitConflict}>{item.category_name} / {labelItem(item)}{conflict ? ' (sudah dipakai di cabang ini)' : unitConflict ? ' (satuan berbeda)' : ''}</option> })}</select></div>
+      {modal === 'link' ? <Modal title="Atur Hubungan Barang Cabang" onClose={() => setModal('')} closeDisabled={saving} size="small"><form className="gsm-form" onSubmit={linkForm.handleSubmit(saveLink)}>
+        <div className="gsm-field"><label htmlFor="gsm-local-item">Barang Cabang</label><select id="gsm-local-item" {...linkForm.register('local_id', { required: true })} onChange={(event) => { const row = (data.localItems || []).find((item) => String(item.id) === event.target.value); linkForm.setValue('local_id', event.target.value); linkForm.setValue('master_id', String(row?.global_stock_master_id || 0)) }}><option value="">Pilih barang cabang</option>{(data.localItems || []).map((item) => <option key={item.id} value={item.id}>{item.category_name} / {labelItem(item)} (#{item.id})</option>)}</select></div>
+        <div className="gsm-field"><label htmlFor="gsm-link-target">Barang Master</label><select id="gsm-link-target" {...linkForm.register('master_id', { required: true })} disabled={!local}><option value="">Pilih barang master</option><option value="0">Belum terhubung / lepaskan hubungan</option>{(data.items || []).map((item) => { const conflict = occupiedInStore.has(String(item.id)); const unitConflict = fold(item.unit_type) !== fold(local?.unit_type); return <option key={item.id} value={item.id} disabled={conflict || unitConflict}>{item.category_name} / {labelItem(item)}{conflict ? ' (sudah dipakai di cabang ini)' : unitConflict ? ' (satuan berbeda)' : ''}</option> })}</select></div>
         <p className="gsm-help">{local ? 'Pilih barang master dengan satuan yang sama. Jika master sudah dipakai barang lain, gabungkan barang melalui Migrasi di Stok Opname.' : 'Pilih barang cabang terlebih dahulu.'}</p>
         <div className="gsm-form-actions"><Button variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving} disabled={!local || !linkTarget}>Simpan Hubungan</Button></div>
       </form></Modal> : null}
 
-      {modal === 'provide' ? <Modal title="Tambah Barang ke Toko Ini" onClose={() => setModal('')} closeDisabled={saving} size="small"><form className="gsm-form" onSubmit={(event) => { event.preventDefault(); submit('provide', { store_id: storeId, master_id: provideMasterId }, 'Barang berhasil ditambahkan ke toko.') }}><p>Barang ditambahkan dengan stok awal 0 dan otomatis terhubung ke master.</p><div className="gsm-field"><label htmlFor="gsm-provide-master">Barang Master</label><select id="gsm-provide-master" value={provideMasterId} onChange={(event) => setProvideMasterId(event.target.value)} required><option value="">Pilih barang</option>{(data.items || []).filter((item) => !occupiedMasters.has(String(item.id))).map((item) => <option key={item.id} value={item.id}>{item.category_name} / {labelItem(item)}</option>)}</select></div><div className="gsm-form-actions"><Button variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Tambahkan ke Toko</Button></div></form></Modal> : null}
+      {modal === 'provide' ? <Modal title="Tambah Barang ke Toko Ini" onClose={() => setModal('')} closeDisabled={saving} size="small"><form className="gsm-form" onSubmit={provideForm.handleSubmit(({ master_id }) => submit('provide', { store_id: storeId, master_id }, 'Barang berhasil ditambahkan ke toko.'))}><p>Barang ditambahkan dengan stok awal 0 dan otomatis terhubung ke master.</p><div className="gsm-field"><label htmlFor="gsm-provide-master">Barang Master</label><select id="gsm-provide-master" {...provideForm.register('master_id', { required: true })}><option value="">Pilih barang</option>{(data.items || []).filter((item) => !occupiedMasters.has(String(item.id))).map((item) => <option key={item.id} value={item.id}>{item.category_name} / {labelItem(item)}</option>)}</select></div><div className="gsm-form-actions"><Button variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Tambahkan ke Toko</Button></div></form></Modal> : null}
 
       {modal === 'action' ? <Modal title={action.title} onClose={() => setModal('')} closeDisabled={saving} size="small"><div className="gsm-form"><p><strong>{action.item ? labelItem(action.item) : ''}</strong></p><p>{action.command === 'delete' ? 'Hapus barang ini dari master stok opname?' : action.command === 'auto_link' ? 'Hubungkan barang cabang yang cocok berdasarkan kategori, nama, varian, dan satuan. Barang duplikat dilewati.' : 'Cabang yang sudah terhubung dilewati. Barang lama yang cocok dihubungkan; barang baru dibuat dengan stok awal 0.'}</p>
         {action.command === 'provide_all' ? <fieldset className="gsm-scope"><legend>Cabang tujuan</legend><label><input type="radio" name="gsm-target-scope" checked={targetScope === 'all'} onChange={() => setTargetScope('all')} /> Semua cabang</label><label><input type="radio" name="gsm-target-scope" checked={targetScope === 'selected'} onChange={() => setTargetScope('selected')} /> Cabang tertentu</label>{targetScope === 'selected' ? <div className="gsm-store-list">{(data.stores || []).map((store) => <label key={store.store_id}><input type="checkbox" checked={targetStoreIds.includes(String(store.store_id))} onChange={(event) => setTargetStoreIds((current) => event.target.checked ? [...current, String(store.store_id)] : current.filter((id) => id !== String(store.store_id)))} />{store.name}</label>)}</div> : null}</fieldset> : null}

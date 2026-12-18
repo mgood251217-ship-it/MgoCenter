@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -32,7 +33,7 @@ export default function Activities() {
   const [data, setData] = useState({ stores: [], rows: [], total: 0, page: 1, totalPages: 1, selectedArchive: null })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-  const [filters, setFilters] = useState({ store_id: params.get('store_id') || '', start_date: params.get('start_date') || localToday(), end_date: params.get('end_date') || localToday() })
+  const { register, handleSubmit, reset } = useForm({ defaultValues: { store_id: params.get('store_id') || '', start_date: params.get('start_date') || localToday(), end_date: params.get('end_date') || localToday() } })
   const query = params.toString()
 
   async function load(nextQuery = query) {
@@ -46,7 +47,7 @@ export default function Activities() {
       if (!next.get('start_date') && result.start) next.set('start_date', result.start)
       if (!next.get('end_date') && result.end) next.set('end_date', result.end)
       if (next.toString() !== nextQuery) setParams(next, { replace: true })
-      setFilters({ store_id: String(result.store || ''), start_date: result.start || localToday(), end_date: result.end || localToday() })
+      reset({ store_id: String(result.store || ''), start_date: result.start || localToday(), end_date: result.end || localToday() })
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -56,9 +57,8 @@ export default function Activities() {
 
   useEffect(() => { load(query) }, [query])
 
-  function submitFilters(event) {
-    event.preventDefault()
-    setParams({ ...filters, page: '1' })
+  function submitFilters(values) {
+    setParams({ ...values, page: '1' })
   }
 
   function pageUrl(page) {
@@ -78,10 +78,10 @@ export default function Activities() {
     <PageHeader title="Aktivitas" description="Riwayat perubahan dan order yang dihapus pada toko." />
     {error ? <p className="page-error" role="alert">{error}</p> : null}
 
-    <form className="activities-filter-card" onSubmit={submitFilters}>
-      <div className="activities-filter-field activities-store-field"><label htmlFor="activity-store">Toko</label><select id="activity-store" value={filters.store_id} onChange={(event) => setFilters((current) => ({ ...current, store_id: event.target.value }))} disabled={!data.stores.length}>{data.stores.length ? data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}{store.branch ? ` - ${store.branch}` : ''}</option>) : <option value="">Tidak ada toko</option>}</select></div>
-      <div className="activities-filter-field"><label htmlFor="activity-start">Dari tanggal</label><input id="activity-start" type="date" value={filters.start_date} onChange={(event) => setFilters((current) => ({ ...current, start_date: event.target.value }))} required /></div>
-      <div className="activities-filter-field"><label htmlFor="activity-end">Sampai tanggal</label><input id="activity-end" type="date" value={filters.end_date} onChange={(event) => setFilters((current) => ({ ...current, end_date: event.target.value }))} required /></div>
+    <form className="activities-filter-card" onSubmit={handleSubmit(submitFilters)}>
+      <div className="activities-filter-field activities-store-field"><label htmlFor="activity-store">Toko</label><select id="activity-store" {...register('store_id')} disabled={!data.stores.length}>{data.stores.length ? data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}{store.branch ? ` - ${store.branch}` : ''}</option>) : <option value="">Tidak ada toko</option>}</select></div>
+      <div className="activities-filter-field"><label htmlFor="activity-start">Dari tanggal</label><input id="activity-start" type="date" {...register('start_date', { required: true })} /></div>
+      <div className="activities-filter-field"><label htmlFor="activity-end">Sampai tanggal</label><input id="activity-end" type="date" {...register('end_date', { required: true })} /></div>
       <Button type="submit" loading={loading}><Icon name="search" />Tampilkan</Button>
     </form>
 

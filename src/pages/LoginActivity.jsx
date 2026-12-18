@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -24,7 +25,7 @@ const sources = { WEB: 'Web', DESKTOP: 'Desktop', MOBILE: 'Mobile' }
 export default function LoginActivity() {
   const [params, setParams] = useSearchParams()
   const [data, setData] = useState({ stores: [], rows: [], store: 0, source: '', start: '', end: '', page: 1, total: 0, totalPages: 1 })
-  const [filters, setFilters] = useState({ store_id: params.get('store_id') || '0', source: params.get('source') || '', start_date: params.get('start_date') || localToday(), end_date: params.get('end_date') || localToday() })
+  const { register, handleSubmit, reset } = useForm({ defaultValues: { store_id: params.get('store_id') || '0', source: params.get('source') || '', start_date: params.get('start_date') || localToday(), end_date: params.get('end_date') || localToday() } })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const query = params.toString()
@@ -41,7 +42,7 @@ export default function LoginActivity() {
       if (!next.get('start_date') && result.start) next.set('start_date', result.start)
       if (!next.get('end_date') && result.end) next.set('end_date', result.end)
       if (next.toString() !== nextQuery) setParams(next, { replace: true })
-      setFilters({ store_id: String(result.store || 0), source: result.source || '', start_date: result.start || localToday(), end_date: result.end || localToday() })
+      reset({ store_id: String(result.store || 0), source: result.source || '', start_date: result.start || localToday(), end_date: result.end || localToday() })
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -51,9 +52,8 @@ export default function LoginActivity() {
 
   useEffect(() => { load(query) }, [query])
 
-  function submitFilters(event) {
-    event.preventDefault()
-    setParams({ ...filters, page: '1' })
+  function submitFilters(values) {
+    setParams({ ...values, page: '1' })
   }
 
   function changePage(page) {
@@ -68,11 +68,11 @@ export default function LoginActivity() {
     <PageHeader title="Aktivitas Login" description="Pantau riwayat login pengguna dan administrator." />
     {error ? <p className="page-error" role="alert">{error}</p> : null}
 
-    <form className="login-activity-filter" onSubmit={submitFilters}>
-      <div className="login-activity-field login-activity-store"><label htmlFor="login-activity-store">Toko</label><select id="login-activity-store" value={filters.store_id} onChange={(event) => setFilters((current) => ({ ...current, store_id: event.target.value }))}><option value="0">Semua toko</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}{store.branch ? ` - ${store.branch}` : ''}</option>)}</select></div>
-      <div className="login-activity-field"><label htmlFor="login-activity-start">Dari tanggal</label><input id="login-activity-start" type="date" value={filters.start_date} onChange={(event) => setFilters((current) => ({ ...current, start_date: event.target.value }))} required /></div>
-      <div className="login-activity-field"><label htmlFor="login-activity-end">Sampai tanggal</label><input id="login-activity-end" type="date" value={filters.end_date} onChange={(event) => setFilters((current) => ({ ...current, end_date: event.target.value }))} required /></div>
-      <div className="login-activity-field login-activity-source"><label htmlFor="login-activity-source">Sumber login</label><select id="login-activity-source" value={filters.source} onChange={(event) => setFilters((current) => ({ ...current, source: event.target.value }))}><option value="">Semua sumber</option>{Object.entries(sources).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
+    <form className="login-activity-filter" onSubmit={handleSubmit(submitFilters)}>
+      <div className="login-activity-field login-activity-store"><label htmlFor="login-activity-store">Toko</label><select id="login-activity-store" {...register('store_id')}><option value="0">Semua toko</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}{store.branch ? ` - ${store.branch}` : ''}</option>)}</select></div>
+      <div className="login-activity-field"><label htmlFor="login-activity-start">Dari tanggal</label><input id="login-activity-start" type="date" {...register('start_date', { required: true })} /></div>
+      <div className="login-activity-field"><label htmlFor="login-activity-end">Sampai tanggal</label><input id="login-activity-end" type="date" {...register('end_date', { required: true })} /></div>
+      <div className="login-activity-field login-activity-source"><label htmlFor="login-activity-source">Sumber login</label><select id="login-activity-source" {...register('source')}><option value="">Semua sumber</option>{Object.entries(sources).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
       <Button type="submit" loading={loading}><Icon name="search" />Tampilkan</Button>
     </form>
 

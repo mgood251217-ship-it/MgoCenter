@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Icon from '../components/Icon/Icon'
 import PageHeader from '../components/PageHeader/PageHeader'
@@ -22,12 +23,12 @@ function titleCase(value) {
 
 export default function Receivables() {
   const [stores, setStores] = useState([])
-  const [storeId, setStoreId] = useState('')
+  const { register, handleSubmit, reset } = useForm({ defaultValues: { store_id: '' } })
   const [data, setData] = useState({ data: [], total: 0 })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const loadReceivables = useCallback(async (selectedStore = storeId) => {
+  const loadReceivables = useCallback(async (selectedStore = '') => {
     setLoading(true)
     setError('')
     try {
@@ -38,7 +39,7 @@ export default function Receivables() {
     } finally {
       setLoading(false)
     }
-  }, [storeId])
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -49,7 +50,7 @@ export default function Receivables() {
         if (!active) return
         setStores(visibleStores)
         const firstStoreId = visibleStores[0]?.store_id ? String(visibleStores[0].store_id) : ''
-        setStoreId(firstStoreId)
+        reset({ store_id: firstStoreId })
         const query = firstStoreId ? `?store_id=${encodeURIComponent(firstStoreId)}` : ''
         setData(await api.get(`/analysis/receivables${query}`))
       } catch (cause) {
@@ -62,10 +63,8 @@ export default function Receivables() {
     return () => { active = false }
   }, [])
 
-  function handleStoreChange(event) {
-    const selected = event.target.value
-    setStoreId(selected)
-    loadReceivables(selected)
+  function submitFilters(values) {
+    loadReceivables(values.store_id)
   }
 
   return (
@@ -73,10 +72,10 @@ export default function Receivables() {
       <PageHeader title="Daftar Piutang Customer" description="Pantau tagihan order yang belum lunas." />
       {error ? <p className="page-error" role="alert">{error}</p> : null}
 
-      <form className="receivables-filter-card" onSubmit={(event) => { event.preventDefault(); loadReceivables(storeId) }}>
+      <form className="receivables-filter-card" onSubmit={handleSubmit(submitFilters)}>
         <div className="receivables-filter-field">
           <label htmlFor="receivables-store">Pilih Toko</label>
-          <select id="receivables-store" value={storeId} onChange={handleStoreChange} disabled={!stores.length || loading}>
+          <select id="receivables-store" {...register('store_id', { onChange: (event) => loadReceivables(event.target.value) })} disabled={!stores.length || loading}>
             {stores.length ? stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>) : <option value="">Tidak ada toko tersedia</option>}
           </select>
         </div>

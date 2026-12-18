@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -50,7 +51,6 @@ export default function PackagePrices() {
   const [packageModalOpen, setPackageModalOpen] = useState(false)
   const [editingPackage, setEditingPackage] = useState(null)
   const [packageCategoryId, setPackageCategoryId] = useState('')
-  const [packageForm, setPackageForm] = useState(emptyPackageForm)
   const [deletePackage, setDeletePackage] = useState(null)
   const [bundleModalOpen, setBundleModalOpen] = useState(false)
   const [editingBundle, setEditingBundle] = useState(null)
@@ -58,6 +58,10 @@ export default function PackagePrices() {
   const [bundlePrice, setBundlePrice] = useState('')
   const [bundleRows, setBundleRows] = useState([newBundleRow(), newBundleRow()])
   const [deleteBundle, setDeleteBundle] = useState(null)
+  const packageForm = useForm({ defaultValues: emptyPackageForm })
+  const bundleForm = useForm({ defaultValues: { product_id: '', price: '' } })
+  const packageProductId = useWatch({ control: packageForm.control, name: 'product_id' })
+  const packageFinishingId = useWatch({ control: packageForm.control, name: 'finishing_id' })
 
   const query = searchParams.toString()
   const tab = searchParams.get('tab') === 'bundles' ? 'bundles' : 'packages'
@@ -114,7 +118,7 @@ export default function PackagePrices() {
 
   const categoryId = searchParams.get('category_id') || ''
   const visibleRules = (data?.rules || []).filter((rule) => !categoryId || categoryId === '0' || String(rule.category_id) === categoryId)
-  const formProduct = (data?.products || []).find((item) => String(item.product_id) === String(packageForm.product_id))
+  const formProduct = (data?.products || []).find((item) => String(item.product_id) === String(packageProductId))
   const packageSupportsSize = Boolean(editingPackage?.requires_size || formProduct?.supports_size)
   const packageRequiresSize = Boolean(editingPackage?.requires_size || formProduct?.requires_size)
 
@@ -141,7 +145,9 @@ export default function PackagePrices() {
   function updatePackageProduct(productId) {
     const product = data?.products?.find((item) => String(item.product_id) === String(productId))
     setPackageCategoryId(product ? String(product.category_id) : '')
-    setPackageForm((current) => ({ ...current, product_id: productId, panjang: '', lebar: '' }))
+    packageForm.setValue('product_id', productId)
+    packageForm.setValue('panjang', '')
+    packageForm.setValue('lebar', '')
   }
 
   function openPackage(rule = null) {
@@ -149,7 +155,7 @@ export default function PackagePrices() {
     setMessage('')
     setEditingPackage(rule)
     setPackageCategoryId(rule ? String(rule.category_id || '') : '')
-    setPackageForm(rule ? {
+    packageForm.reset(rule ? {
       id: rule.id,
       product_id: String(rule.product_id),
       finishing_id: String(rule.finishing_id),
@@ -160,20 +166,19 @@ export default function PackagePrices() {
     setPackageModalOpen(true)
   }
 
-  async function submitPackage(event) {
-    event.preventDefault()
+  async function submitPackage(values) {
     setSaving(true)
     setError('')
     setMessage('')
     try {
       await api.post(`/stores/${storeId}/package-prices`, {
         command: editingPackage ? 'update' : 'add',
-        id: packageForm.id,
-        product_id: packageForm.product_id,
-        finishing_id: packageForm.finishing_id,
-        panjang: packageSupportsSize ? packageForm.panjang : '',
-        lebar: packageSupportsSize ? packageForm.lebar : '',
-        price: packageForm.price,
+        id: values.id,
+        product_id: values.product_id,
+        finishing_id: values.finishing_id,
+        panjang: packageSupportsSize ? values.panjang : '',
+        lebar: packageSupportsSize ? values.lebar : '',
+        price: values.price,
       })
       setPackageModalOpen(false)
       setMessage(editingPackage ? 'Paket berhasil diperbarui.' : 'Paket berhasil ditambahkan.')
@@ -207,6 +212,7 @@ export default function PackagePrices() {
     setBundleProductId(String(bundle?.product_id || ''))
     setBundlePrice(bundle?.price == null ? '' : String(bundle.price))
     setBundleRows(bundle?.items?.length ? bundle.items.map(newBundleRow) : [newBundleRow(), newBundleRow()])
+    bundleForm.reset({ product_id: String(bundle?.product_id || ''), price: bundle?.price == null ? '' : String(bundle.price) })
   }
 
   function openBundle(bundle = null) {
@@ -234,6 +240,7 @@ export default function PackagePrices() {
 
   function handleBundleParentChange(productId) {
     setBundleProductId(productId)
+    bundleForm.setValue('product_id', productId)
     const existing = (data?.bundles || []).find((bundle) => String(bundle.product_id) === String(productId))
     if (existing) resetBundleEditor(existing)
     else {
@@ -243,8 +250,7 @@ export default function PackagePrices() {
     }
   }
 
-  async function submitBundle(event) {
-    event.preventDefault()
+  async function submitBundle(values) {
     if (bundleRows.length < 2) {
       setError('Isi paket harus minimal dua baris produk.')
       return
@@ -254,8 +260,8 @@ export default function PackagePrices() {
     setMessage('')
     try {
       await api.post(`/stores/${storeId}/product-bundles`, {
-        product_id: bundleProductId,
-        price: bundlePrice,
+        product_id: values.product_id || bundleProductId,
+        price: values.price || bundlePrice,
         items: bundleRows.map((row) => ({
           product_id: row.product_id,
           product_variant_id: row.product_variant_id || 0,
@@ -390,7 +396,7 @@ export default function PackagePrices() {
       {packageModalOpen ? (
         <Modal title={editingPackage ? 'Ubah Paket' : 'Tambah Paket'} onClose={() => setPackageModalOpen(false)} closeDisabled={saving} size="large">
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form className="package-editor-form" onSubmit={submitPackage}>
+          <form className="package-editor-form" onSubmit={packageForm.handleSubmit(submitPackage)}>
             {editingPackage ? (
               <p className="package-edit-summary">{editingPackage.category || 'Tanpa Kategori'} / {editingPackage.product_name || `Bahan #${editingPackage.product_id}`} / {editingPackage.finishing_name || `Finishing #${editingPackage.finishing_id}`}{editingPackage.requires_size ? ` / ${Number(editingPackage.panjang)} × ${Number(editingPackage.lebar)} m` : ' / Tanpa Ukuran'}</p>
             ) : (
@@ -400,7 +406,9 @@ export default function PackagePrices() {
                   <select id="package-modal-category" value={packageCategoryId} onChange={(event) => {
                     const first = data.products.find((item) => String(item.category_id) === event.target.value)
                     setPackageCategoryId(event.target.value)
-                    setPackageForm((current) => ({ ...current, product_id: first ? String(first.product_id) : '', panjang: '', lebar: '' }))
+                    packageForm.setValue('product_id', first ? String(first.product_id) : '')
+                    packageForm.setValue('panjang', '')
+                    packageForm.setValue('lebar', '')
                   }} required>
                     <option value="">Pilih Kategori</option>
                     {categories.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
@@ -408,7 +416,7 @@ export default function PackagePrices() {
                 </div>
                 <div className="package-field">
                   <label htmlFor="package-target-product">Bahan yang Digunakan</label>
-                  <select id="package-target-product" value={packageForm.product_id} onChange={(event) => updatePackageProduct(event.target.value)} required>
+                  <select id="package-target-product" {...packageForm.register('product_id', { required: true })} onChange={(event) => updatePackageProduct(event.target.value)}>
                     <option value="">Pilih Bahan</option>
                     {data.products.filter((item) => !packageCategoryId || String(item.category_id) === packageCategoryId).map((item) => <option key={item.product_id} value={item.product_id}>{item.category} / {item.name} (#{item.product_id})</option>)}
                   </select>
@@ -417,23 +425,23 @@ export default function PackagePrices() {
             )}
             <div className="package-field">
               <label htmlFor="package-finishing">Finishing Paket</label>
-              <select id="package-finishing" value={packageForm.finishing_id} onChange={(event) => setPackageForm((current) => ({ ...current, finishing_id: event.target.value }))} required>
+              <select id="package-finishing" {...packageForm.register('finishing_id', { required: true })}>
                 <option value="">Pilih Finishing</option>
                 {(data.finishings || []).map((item) => <option key={item.finishing_id} value={item.finishing_id}>{item.name} (#{item.finishing_id})</option>)}
-                {editingPackage && !(data.finishings || []).some((item) => String(item.finishing_id) === String(packageForm.finishing_id)) ? <option value={packageForm.finishing_id}>Finishing tidak tersedia (#{packageForm.finishing_id})</option> : null}
+                {editingPackage && !(data.finishings || []).some((item) => String(item.finishing_id) === String(packageFinishingId)) ? <option value={packageFinishingId}>Finishing tidak tersedia (#{packageFinishingId})</option> : null}
               </select>
               <small>Finishing boleh berbeda kategori; otomatis ditambahkan ke produk saat disimpan.</small>
             </div>
             {packageSupportsSize ? (
               <fieldset className="package-dimensions">
-                <div className="package-field"><label htmlFor="package-length">Panjang (m)</label><input id="package-length" type="number" min="0.0001" max="999999.9999" step="0.0001" value={packageForm.panjang} onChange={(event) => setPackageForm((current) => ({ ...current, panjang: event.target.value }))} required={packageRequiresSize} /></div>
-                <div className="package-field"><label htmlFor="package-width">Lebar (m)</label><input id="package-width" type="number" min="0.0001" max="999999.9999" step="0.0001" value={packageForm.lebar} onChange={(event) => setPackageForm((current) => ({ ...current, lebar: event.target.value }))} required={packageRequiresSize} /></div>
+                <div className="package-field"><label htmlFor="package-length">Panjang (m)</label><input id="package-length" type="number" min="0.0001" max="999999.9999" step="0.0001" {...packageForm.register('panjang', { required: packageRequiresSize })} /></div>
+                <div className="package-field"><label htmlFor="package-width">Lebar (m)</label><input id="package-width" type="number" min="0.0001" max="999999.9999" step="0.0001" {...packageForm.register('lebar', { required: packageRequiresSize })} /></div>
                 {!packageRequiresSize ? <p>Ukuran opsional. Meteran dan stok LASER A3 tetap dihitung per pcs.</p> : <p>Ukuran wajib untuk produk kategori INDOOR / OUTDOOR.</p>}
               </fieldset>
             ) : null}
             <div className="package-field">
               <label htmlFor="package-price">Harga Final / Set (Rp)</label>
-              <input id="package-price" type="number" min="0.01" max="9999999999999.99" step="0.01" value={packageForm.price} onChange={(event) => setPackageForm((current) => ({ ...current, price: event.target.value }))} required />
+              <input id="package-price" type="number" min="0.01" max="9999999999999.99" step="0.01" {...packageForm.register('price', { required: true })} />
             </div>
             <p className="package-help-text">Perubahan pengaturan tidak mengubah item dan harga pada nota lama.</p>
             <div className="package-form-actions"><Button type="submit" loading={saving}>{editingPackage ? 'Simpan Perubahan' : 'Simpan Paket'}</Button><Button variant="secondary" onClick={() => setPackageModalOpen(false)}>Batal</Button></div>
@@ -453,18 +461,18 @@ export default function PackagePrices() {
       {bundleModalOpen ? (
         <Modal title={editingBundle ? 'Ubah Paket Gabungan' : 'Tambah Paket Gabungan'} onClose={() => setBundleModalOpen(false)} closeDisabled={saving} size="extra-large">
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form className="bundle-editor-form" onSubmit={submitBundle}>
+          <form className="bundle-editor-form" onSubmit={bundleForm.handleSubmit(submitBundle)}>
             <div className="bundle-editor-top">
               <div className="package-field">
                 <label htmlFor="bundle-parent">Produk Paket</label>
-                <select id="bundle-parent" value={bundleProductId} onChange={(event) => handleBundleParentChange(event.target.value)} required>
+                <select id="bundle-parent" {...bundleForm.register('product_id', { required: true })} value={bundleProductId} onChange={(event) => handleBundleParentChange(event.target.value)} required>
                   <option value="">Pilih Produk Paket</option>
                   {parentProducts.map((item) => <option key={item.product_id} value={item.product_id}>#{item.product_id} {item.name}</option>)}
                 </select>
               </div>
               <div className="package-field">
                 <label htmlFor="bundle-price">Harga Paket (Rp)</label>
-                <input id="bundle-price" type="number" min="0.01" max="9999999999999.99" step="0.01" value={bundlePrice} onChange={(event) => setBundlePrice(event.target.value)} required />
+                <input id="bundle-price" type="number" min="0.01" max="9999999999999.99" step="0.01" {...bundleForm.register('price', { required: true })} value={bundlePrice} onChange={(event) => { bundleForm.setValue('price', event.target.value); setBundlePrice(event.target.value) }} required />
               </div>
             </div>
             <div className="bundle-table-scroll">

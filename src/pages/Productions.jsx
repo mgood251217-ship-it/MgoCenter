@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -26,12 +27,11 @@ function quantity(value) {
 
 export default function Productions() {
   const [data, setData] = useState({ stores: [], productions: [], current_store_id: '', start_date: '', end_date: '' })
-  const [filters, setFilters] = useState(initialFilters)
-  const [draft, setDraft] = useState(initialFilters)
+  const { register, handleSubmit, reset } = useForm({ defaultValues: initialFilters })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const loadReport = useCallback(async (nextFilters = filters) => {
+  const loadReport = useCallback(async (nextFilters = initialFilters) => {
     setLoading(true)
     setError('')
     try {
@@ -43,11 +43,10 @@ export default function Productions() {
         start_date: result.start_date || '',
         end_date: result.end_date || '',
       }
-      setFilters(next)
-      setDraft(next)
+      reset(next)
     } catch (cause) { setError(cause.message) }
     finally { setLoading(false) }
-  }, [filters])
+  }, [reset])
 
   useEffect(() => {
     loadReport(initialFilters)
@@ -60,16 +59,16 @@ export default function Productions() {
   return <div className="production-page">
     <PageHeader title="Laporan Produksi / Omset Item" description="Rekap jumlah barang terjual dan omset berdasarkan rentang tanggal." />
     {error ? <p className="page-error" role="alert">{error}</p> : null}
-    <form className="production-filter-card" onSubmit={(event) => { event.preventDefault(); loadReport(draft) }}>
+    <form className="production-filter-card" onSubmit={handleSubmit(loadReport)}>
       <div className="production-filter-field production-store-field">
         <label htmlFor="production-store">Pilih Toko</label>
-        <select id="production-store" value={draft.store_id} onChange={(event) => setDraft({ ...draft, store_id: event.target.value })}>
+        <select id="production-store" {...register('store_id')}>
           <option value="">-- Semua Toko (Global) --</option>
           {data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}
         </select>
       </div>
-      <div className="production-filter-field"><label htmlFor="production-start">Dari Tanggal</label><input id="production-start" type="date" value={draft.start_date} onChange={(event) => setDraft({ ...draft, start_date: event.target.value })} /></div>
-      <div className="production-filter-field"><label htmlFor="production-end">Sampai Tanggal</label><input id="production-end" type="date" value={draft.end_date} onChange={(event) => setDraft({ ...draft, end_date: event.target.value })} /></div>
+      <div className="production-filter-field"><label htmlFor="production-start">Dari Tanggal</label><input id="production-start" type="date" {...register('start_date')} /></div>
+      <div className="production-filter-field"><label htmlFor="production-end">Sampai Tanggal</label><input id="production-end" type="date" {...register('end_date')} /></div>
       <Button type="submit" loading={loading}><Icon name="search" />Terapkan</Button>
     </form>
 

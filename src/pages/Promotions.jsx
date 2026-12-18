@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -25,15 +26,19 @@ export default function Promotions() {
   const [editorOpen, setEditorOpen] = useState(false)
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [editingProduct, setEditingProduct] = useState(null)
-  const [form, setForm] = useState(emptyForm)
+  const form = useForm({ defaultValues: emptyForm })
+  const categoryFormId = useWatch({ control: form.control, name: 'category_id' })
+  const productFormId = useWatch({ control: form.control, name: 'product_id' })
+  const buyQuantity = useWatch({ control: form.control, name: 'buy_quantity' })
+  const freeQuantity = useWatch({ control: form.control, name: 'free_quantity' })
 
   const query = searchParams.toString()
   const categoryId = searchParams.get('category_id') || ''
   const storeId = searchParams.get('store_id') || data?.store || ''
   const products = data?.products || []
   const ruleByProduct = useMemo(() => new Map((data?.rules || []).map((rule) => [String(rule.product_id), rule])), [data?.rules])
-  const selectedCategoryProducts = products.filter((product) => String(product.category_id) === String(form.category_id))
-  const selectedProduct = products.find((product) => String(product.product_id) === String(form.product_id))
+  const selectedCategoryProducts = products.filter((product) => String(product.category_id) === String(categoryFormId))
+  const selectedProduct = products.find((product) => String(product.product_id) === String(productFormId))
   const eligible = selectedProduct ? isEligible(selectedProduct) : false
 
   useEffect(() => {
@@ -78,7 +83,7 @@ export default function Promotions() {
     setMessage('')
     setEditingProduct(product)
     const rule = product ? ruleByProduct.get(String(product.product_id)) : null
-    setForm(product ? {
+    form.reset(product ? {
       category_id: String(product.category_id),
       product_id: String(product.product_id),
       buy_quantity: String(rule?.buy_quantity ?? 10),
@@ -88,21 +93,18 @@ export default function Promotions() {
   }
 
   function changeCategory(value) {
-    setForm((current) => ({ ...current, category_id: value, product_id: '' }))
+    form.setValue('category_id', value)
+    form.setValue('product_id', '')
   }
 
   function changeProduct(value) {
     const rule = ruleByProduct.get(String(value))
-    setForm((current) => ({
-      ...current,
-      product_id: value,
-      buy_quantity: String(rule?.buy_quantity ?? 10),
-      free_quantity: String(rule?.free_quantity ?? 1),
-    }))
+    form.setValue('product_id', value)
+    form.setValue('buy_quantity', String(rule?.buy_quantity ?? 10))
+    form.setValue('free_quantity', String(rule?.free_quantity ?? 1))
   }
 
-  async function submitPromotion(event) {
-    event.preventDefault()
+  async function submitPromotion(values) {
     if (!eligible) return
     setSaving(true)
     setError('')
@@ -110,9 +112,9 @@ export default function Promotions() {
     try {
       await api.post(`/stores/${storeId}/promotions`, {
         command: 'save',
-        product_id: form.product_id,
-        buy_quantity: form.buy_quantity,
-        free_quantity: form.free_quantity,
+        product_id: values.product_id,
+        buy_quantity: values.buy_quantity,
+        free_quantity: values.free_quantity,
       })
       setEditorOpen(false)
       setMessage('Promo berhasil disimpan.')
@@ -143,8 +145,8 @@ export default function Promotions() {
 
   const backLink = `/products?${new URLSearchParams({ store_id: String(storeId), category_id: categoryId })}`
   const visibleRules = (data?.rules || []).filter((rule) => !categoryId || String(rule.category_id) === categoryId)
-  const previewBuy = Number(form.buy_quantity)
-  const previewFree = Number(form.free_quantity)
+  const previewBuy = Number(buyQuantity)
+  const previewFree = Number(freeQuantity)
   const previewValid = Number.isInteger(previewBuy) && previewBuy > 0 && Number.isInteger(previewFree) && previewFree > 0
 
   return (
@@ -200,17 +202,17 @@ export default function Promotions() {
 
       {editorOpen ? <Modal title={editingProduct ? 'Ubah Promo' : 'Tambah Promo'} onClose={() => setEditorOpen(false)} closeDisabled={saving} size="large">
         {error ? <p className="page-error" role="alert">{error}</p> : null}
-        <form className="promotion-editor-form" onSubmit={submitPromotion}>
+        <form className="promotion-editor-form" onSubmit={form.handleSubmit(submitPromotion)}>
           {!editingProduct ? <div className="promotion-picker">
-            <div className="promotion-field"><label htmlFor="promotion-modal-category">Kategori</label><select id="promotion-modal-category" value={form.category_id} onChange={(event) => changeCategory(event.target.value)} required><option value="">Pilih kategori</option>{(data?.categories || []).map((category) => <option key={category.category_id} value={category.category_id}>{category.name}</option>)}</select></div>
-            <div className="promotion-field"><label htmlFor="promotion-modal-product">Produk</label><select id="promotion-modal-product" value={form.product_id} onChange={(event) => changeProduct(event.target.value)} required disabled={!selectedCategoryProducts.length}><option value="">{selectedCategoryProducts.length ? 'Pilih produk' : 'Pilih kategori dahulu'}</option>{selectedCategoryProducts.map((product) => <option key={product.product_id} value={product.product_id}>{product.name} (#{product.product_id})</option>)}</select></div>
+            <div className="promotion-field"><label htmlFor="promotion-modal-category">Kategori</label><select id="promotion-modal-category" {...form.register('category_id', { required: true })} onChange={(event) => changeCategory(event.target.value)}><option value="">Pilih kategori</option>{(data?.categories || []).map((category) => <option key={category.category_id} value={category.category_id}>{category.name}</option>)}</select></div>
+            <div className="promotion-field"><label htmlFor="promotion-modal-product">Produk</label><select id="promotion-modal-product" {...form.register('product_id', { required: true })} onChange={(event) => changeProduct(event.target.value)} disabled={!selectedCategoryProducts.length}><option value="">{selectedCategoryProducts.length ? 'Pilih produk' : 'Pilih kategori dahulu'}</option>{selectedCategoryProducts.map((product) => <option key={product.product_id} value={product.product_id}>{product.name} (#{product.product_id})</option>)}</select></div>
           </div> : <p className="promotion-summary">{editingProduct.category} / {editingProduct.name}</p>}
           {selectedProduct && !eligible ? <div className="promotion-notice">Promo tersedia untuk produk satuan PCS dan ~ yang dihitung per pcs. Produk dengan perhitungan waktu, berat, atau luas mengikuti harga biasanya.</div> : null}
           {eligible ? <>
             {ruleByProduct.has(String(selectedProduct.product_id)) && !editingProduct ? <p className="promotion-help">Produk ini sudah memiliki promo. Penyimpanan akan memperbarui promo tersebut.</p> : null}
             <div className="promotion-quantities">
-              <div className="promotion-field"><label htmlFor="promotion-buy">Beli (pcs)</label><input id="promotion-buy" type="number" min="1" max="1000000" step="1" value={form.buy_quantity} onChange={(event) => setForm((current) => ({ ...current, buy_quantity: event.target.value }))} required /></div>
-              <div className="promotion-field"><label htmlFor="promotion-free">Gratis (pcs)</label><input id="promotion-free" type="number" min="1" max="1000000" step="1" value={form.free_quantity} onChange={(event) => setForm((current) => ({ ...current, free_quantity: event.target.value }))} required /></div>
+              <div className="promotion-field"><label htmlFor="promotion-buy">Beli (pcs)</label><input id="promotion-buy" type="number" min="1" max="1000000" step="1" {...form.register('buy_quantity', { required: true, min: 1, max: 1000000 })} /></div>
+              <div className="promotion-field"><label htmlFor="promotion-free">Gratis (pcs)</label><input id="promotion-free" type="number" min="1" max="1000000" step="1" {...form.register('free_quantity', { required: true, min: 1, max: 1000000 })} /></div>
             </div>
             <p className="promotion-preview" aria-live="polite">{previewValid ? `Input ${previewBuy + previewFree} pcs: bayar ${previewBuy}, gratis ${previewFree}. Input ${(previewBuy + previewFree) * 2} pcs: bayar ${previewBuy * 2}, gratis ${previewFree * 2}.` : ''}</p>
           </> : null}

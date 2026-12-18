@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
@@ -38,19 +39,21 @@ export default function GlobalProducts() {
   const [message, setMessage] = useState('')
   const [activeModal, setActiveModal] = useState('')
   const [pendingModal, setPendingModal] = useState('')
-  const [masterForm, setMasterForm] = useState({ id: '0', name: '', category: '', unit_type: 'PCS', track_stock: '1', save_scope: 'global', linked_fields: [], linked_price: '' })
+  const masterForm = useForm({ defaultValues: { id: '0', name: '', category: '', unit_type: 'PCS', track_stock: '1', save_scope: 'global', linked_fields: [], linked_price: '' } })
   const [provideMode, setProvideMode] = useState('existing')
-  const [providePrice, setProvidePrice] = useState('0')
   const [selectedVariantIds, setSelectedVariantIds] = useState([])
   const [variantPrices, setVariantPrices] = useState({})
   const [variantRecipes, setVariantRecipes] = useState({})
   const [variantOptions, setVariantOptions] = useState([{ name: '', value: '' }])
-  const [newVariantPrice, setNewVariantPrice] = useState('')
   const [newVariantRecipes, setNewVariantRecipes] = useState([newRecipe()])
   const [editVariantId, setEditVariantId] = useState('')
   const [variantSaveScope, setVariantSaveScope] = useState('global')
   const [addToStores, setAddToStores] = useState(true)
-  const [pricesForm, setPricesForm] = useState({ maklun_price: '', failed_price: '', variant_prices: {}, variant_failure_prices: {} })
+  const pricesForm = useForm({ defaultValues: { maklun_price: '', failed_price: '', variant_prices: {}, variant_failure_prices: {} } })
+  const provisionForm = useForm({ defaultValues: { provide_price: '0', new_variant_price: '' } })
+  const linkForm = useForm({ defaultValues: { variant_links: {} } })
+  const saleForm = useForm({ defaultValues: { sale_variant_ids: [], variant_sale_prices: {} } })
+  const masterValues = useWatch({ control: masterForm.control }) || masterForm.getValues()
   const [variantSalePrices, setVariantSalePrices] = useState({})
   const [matchAllStores, setMatchAllStores] = useState(false)
   const [linkedPrice, setLinkedPrice] = useState('')
@@ -124,36 +127,39 @@ export default function GlobalProducts() {
 
   function prepareGlobalModal(which, product = global) {
     if (!product) return
-    if (which === 'master') setMasterForm({
+    if (which === 'master') masterForm.reset({
       id: String(product.id || 0), name: product.name || '', category: product.category || globalCategory,
       unit_type: product.unit_type || 'PCS', track_stock: String(product.track_stock ?? 1),
       save_scope: 'global', linked_fields: [], linked_price: '',
     })
-    if (which === 'prices') setPricesForm({
+    if (which === 'prices') pricesForm.reset({
       maklun_price: String(product.maklun_price ?? 0), failed_price: String(product.failed_price ?? 0),
       variant_prices: Object.fromEntries(variants.map((variant) => [variant.id, variant.maklun_price ?? ''])),
       variant_failure_prices: Object.fromEntries(variants.map((variant) => [variant.id, variant.failed_price ?? ''])),
     })
     if (which === 'provision') {
+      provisionForm.reset({ provide_price: variants.length ? '0' : '', new_variant_price: '' })
       setProvideMode('existing')
-      setProvidePrice(variants.length ? '0' : '')
       setSelectedVariantIds(variants.map((variant) => String(variant.id)))
       setVariantPrices(Object.fromEntries(variants.map((variant) => [variant.id, ''])))
       setVariantRecipes(Object.fromEntries(variants.map((variant) => [variant.id, data?.provisionRecipes?.[variant.id]?.map((row) => newRecipe(row.name, String(row.quantity))) || [newRecipe(`${product.name} ${labelVariant(variant.options_json)}`.slice(0, 150))]])))
       setVariantOptions([{ name: '', value: '' }])
-      setNewVariantPrice('')
       setNewVariantRecipes([newRecipe()])
       setEditVariantId('')
       setVariantSaveScope('global')
       setAddToStores(true)
     }
-    if (which === 'variant-sale') setVariantSalePrices(Object.fromEntries(variants.map((variant) => [variant.id, data?.variantSales?.[variant.id]?.min_price ?? ''])))
+    if (which === 'variant-sale') {
+      const initial = Object.fromEntries(variants.map((variant) => [variant.id, data?.variantSales?.[variant.id]?.min_price ?? '']))
+      setVariantSalePrices(initial)
+      saleForm.reset({ sale_variant_ids: Object.entries(initial).filter(([, price]) => price !== '').map(([id]) => String(id)), variant_sale_prices: initial })
+    }
     if (which === 'prices') setLinkedPrice('')
   }
 
   function openMaster(product = null) {
     setError('')
-    setMasterForm({ id: String(product?.id || 0), name: product?.name || '', category: product?.category || globalCategory, unit_type: product?.unit_type || 'PCS', track_stock: String(product?.track_stock ?? 1), save_scope: 'global', linked_fields: [], linked_price: '' })
+    masterForm.reset({ id: String(product?.id || 0), name: product?.name || '', category: product?.category || globalCategory, unit_type: product?.unit_type || 'PCS', track_stock: String(product?.track_stock ?? 1), save_scope: 'global', linked_fields: [], linked_price: '' })
     setActiveModal('master')
   }
 
@@ -186,23 +192,22 @@ export default function GlobalProducts() {
     finally { setSaving(false) }
   }
 
-  function saveMaster(event) {
-    event.preventDefault()
-    const body = { ...masterForm, global_id: masterForm.id, store_id: storeId, maklun_price: masterForm.id === '0' ? 0 : (global?.maklun_price ?? 0) }
+  function saveMaster(values) {
+    const body = { ...values, global_id: values.id, store_id: storeId, maklun_price: values.id === '0' ? 0 : (global?.maklun_price ?? 0) }
     if (!data?.globalStockTrackingReady) delete body.track_stock
-    if (masterForm.save_scope === 'linked' && masterForm.linked_fields.includes('price')) body.linked_price = masterForm.linked_price
+    if (values.save_scope === 'linked' && values.linked_fields.includes('price')) body.linked_price = values.linked_price
     submitGlobal('save', body)
   }
 
   function toggleMasterField(value) {
-    setMasterForm((current) => ({ ...current, linked_fields: current.linked_fields.includes(value) ? current.linked_fields.filter((field) => field !== value) : [...current.linked_fields, value] }))
+    const current = masterForm.getValues('linked_fields') || []
+    masterForm.setValue('linked_fields', current.includes(value) ? current.filter((field) => field !== value) : [...current, value])
   }
 
-  function savePrices(event) {
-    event.preventDefault()
-    const body = { global_id: globalId, store_id: storeId, maklun_price: pricesForm.maklun_price, variant_prices: pricesForm.variant_prices }
-    if (data?.failureReady) body.failed_price = pricesForm.failed_price
-    if (data?.variantFailureReady) body.variant_failure_prices = pricesForm.variant_failure_prices
+  function savePrices(values) {
+    const body = { global_id: globalId, store_id: storeId, maklun_price: values.maklun_price, variant_prices: values.variant_prices }
+    if (data?.failureReady) body.failed_price = values.failed_price
+    if (data?.variantFailureReady) body.variant_failure_prices = values.variant_failure_prices
     submitGlobal('prices', body)
   }
 
@@ -210,12 +215,11 @@ export default function GlobalProducts() {
   function changeOption(index, key, value) { setVariantOptions((rows) => rows.map((row, i) => i === index ? { ...row, [key]: value.toUpperCase() } : row)) }
   function optionPairs() { return variantOptions.filter((row) => row.name.trim() || row.value.trim()) }
 
-  function saveProvision(event) {
-    event.preventDefault()
+  function saveProvision(values) {
     if (provideMode === 'existing') {
       const recipes = Object.fromEntries(selectedVariantIds.map((id) => [id, variantRecipes[id] || []]))
       submitGlobal('provide_all', {
-        global_id: globalId, store_id: storeId, provide_price: providePrice,
+        global_id: globalId, store_id: storeId, provide_price: values.provide_price,
         provide_variant_ids: selectedVariantIds, provide_variant_prices: variantPrices, provide_recipes: recipes,
       })
     } else if (provideMode === 'new') {
@@ -223,7 +227,7 @@ export default function GlobalProducts() {
         global_id: globalId, store_id: storeId,
         variant_option_names: optionPairs().map((row) => row.name),
         variant_option_values: optionPairs().map((row) => row.value),
-        add_to_stores: addToStores ? '1' : '0', provide_new_price: newVariantPrice,
+        add_to_stores: addToStores ? '1' : '0', provide_new_price: values.new_variant_price,
         provide_new_recipes: newVariantRecipes,
       })
     } else {
@@ -236,20 +240,17 @@ export default function GlobalProducts() {
     }
   }
 
-  function saveVariantSales(event) {
-    event.preventDefault()
+  function saveVariantSales(values) {
     const ids = Object.entries(variantSalePrices).filter(([, value]) => value !== '').map(([id]) => id)
-    submitGlobal('variant_sale_prices', { global_id: globalId, sale_variant_ids: ids, variant_sale_prices: variantSalePrices })
+    submitGlobal('variant_sale_prices', { global_id: globalId, sale_variant_ids: ids, variant_sale_prices: values.variant_sale_prices })
   }
 
-  function saveLink(event) {
-    event.preventDefault()
-    const formData = new FormData(event.currentTarget)
+  function saveLink(values) {
     submitGlobal('link', {
       global_id: globalId,
       store_id: storeId,
       product_id: productId,
-      variant_links: Object.fromEntries(localVariants.map((variant) => [variant.id, formData.get(`variant_links[${variant.id}]`) || ''])),
+      variant_links: values.variant_links || {},
     })
   }
 
@@ -335,55 +336,57 @@ export default function GlobalProducts() {
         </> : null}
       </> : null}
 
-      {activeModal === 'master' ? <Modal title={masterForm.id === '0' ? 'Tambah Master Produk' : 'Edit Master Produk'} onClose={() => setActiveModal('')} closeDisabled={saving} size="large">
+      {activeModal === 'master' ? <Modal title={masterValues.id === '0' ? 'Tambah Master Produk' : 'Edit Master Produk'} onClose={() => setActiveModal('')} closeDisabled={saving} size="large">
         {error ? <p className="page-error" role="alert">{error}</p> : null}
-        <form className="global-editor-form" onSubmit={saveMaster}>
-          <div className="global-field"><label htmlFor="master-name">Nama Produk</label><input id="master-name" value={masterForm.name} onChange={(event) => setMasterForm((current) => ({ ...current, name: event.target.value }))} maxLength="255" required /></div>
-          <div className="global-grid-three"><div className="global-field"><label htmlFor="master-category">Kategori</label><input id="master-category" value={masterForm.category} onChange={(event) => setMasterForm((current) => ({ ...current, category: event.target.value }))} maxLength="255" /></div><div className="global-field"><label htmlFor="master-unit">Satuan</label><input id="master-unit" list="master-units" value={masterForm.unit_type} onChange={(event) => setMasterForm((current) => ({ ...current, unit_type: event.target.value.toUpperCase() }))} maxLength="10" required /><datalist id="master-units"><option value="PCS" /><option value="M" /><option value="CM" /><option value="KG" /><option value="MENIT" /></datalist></div><div className="global-field"><label htmlFor="master-stock">Kelola Stok</label><select id="master-stock" value={masterForm.track_stock} onChange={(event) => setMasterForm((current) => ({ ...current, track_stock: event.target.value }))} disabled={!data?.globalStockTrackingReady}><option value="1">Stok terbatas</option><option value="0">Tanpa batas</option></select></div></div>
+        <form className="global-editor-form" onSubmit={masterForm.handleSubmit(saveMaster)}>
+          <div className="global-field"><label htmlFor="master-name">Nama Produk</label><input id="master-name" maxLength="255" {...masterForm.register('name', { required: true })} /></div>
+          <div className="global-grid-three"><div className="global-field"><label htmlFor="master-category">Kategori</label><input id="master-category" maxLength="255" {...masterForm.register('category')} /></div><div className="global-field"><label htmlFor="master-unit">Satuan</label><input id="master-unit" list="master-units" maxLength="10" {...masterForm.register('unit_type', { required: true, setValueAs: (value) => value.toUpperCase() })} /><datalist id="master-units"><option value="PCS" /><option value="M" /><option value="CM" /><option value="KG" /><option value="MENIT" /></datalist></div><div className="global-field"><label htmlFor="master-stock">Kelola Stok</label><select id="master-stock" {...masterForm.register('track_stock')} disabled={!data?.globalStockTrackingReady}><option value="1">Stok terbatas</option><option value="0">Tanpa batas</option></select></div></div>
           {!data?.globalStockTrackingReady ? <p className="global-help">Pengaturan kelola stok global belum tersedia di skema database.</p> : null}
-          {masterForm.id !== '0' ? <>
-            <fieldset className="global-scope-fieldset"><legend>Penerapan perubahan</legend><label><input type="radio" name="save_scope" checked={masterForm.save_scope === 'global'} onChange={() => setMasterForm((current) => ({ ...current, save_scope: 'global' }))} /> Ubah master produk saja</label><label><input type="radio" name="save_scope" checked={masterForm.save_scope === 'linked'} onChange={() => setMasterForm((current) => ({ ...current, save_scope: 'linked' }))} /> Ubah juga produk yang terhubung</label></fieldset>
-            {masterForm.save_scope === 'linked' ? <fieldset className="global-scope-fieldset"><legend>Kolom yang diterapkan ke produk terhubung</legend>{[['name', 'Nama Produk'], ['category', 'Kategori'], ['unit_type', 'Satuan'], ['track_stock', 'Kelola Stok'], ['price', 'Harga Jual']].map(([field, title]) => <label key={field}><input type="checkbox" checked={masterForm.linked_fields.includes(field)} onChange={() => toggleMasterField(field)} disabled={field === 'track_stock' && (!data?.stockTrackingReady || !data?.globalStockTrackingReady)} /> {title}</label>)}{masterForm.linked_fields.includes('price') ? <div className="global-field"><label htmlFor="linked-price">Harga jual untuk produk terhubung</label><input id="linked-price" type="number" min="0" step="0.01" value={masterForm.linked_price} onChange={(event) => setMasterForm((current) => ({ ...current, linked_price: event.target.value }))} required /></div> : null}<p className="global-help">Kategori yang belum ada di cabang akan dibuat. Produk yang terhubung: {data.linkedSummary.products} di {data.linkedSummary.stores} cabang.</p></fieldset> : null}
+          {masterValues.id !== '0' ? <>
+            <fieldset className="global-scope-fieldset"><legend>Penerapan perubahan</legend><label><input type="radio" value="global" {...masterForm.register('save_scope')} /> Ubah master produk saja</label><label><input type="radio" value="linked" {...masterForm.register('save_scope')} /> Ubah juga produk yang terhubung</label></fieldset>
+            {masterValues.save_scope === 'linked' ? <fieldset className="global-scope-fieldset"><legend>Kolom yang diterapkan ke produk terhubung</legend>{[['name', 'Nama Produk'], ['category', 'Kategori'], ['unit_type', 'Satuan'], ['track_stock', 'Kelola Stok'], ['price', 'Harga Jual']].map(([field, title]) => <label key={field}><input type="checkbox" checked={masterValues.linked_fields.includes(field)} onChange={() => toggleMasterField(field)} disabled={field === 'track_stock' && (!data?.stockTrackingReady || !data?.globalStockTrackingReady)} /> {title}</label>)}{masterValues.linked_fields.includes('price') ? <div className="global-field"><label htmlFor="linked-price">Harga jual untuk produk terhubung</label><input id="linked-price" type="number" min="0" step="0.01" {...masterForm.register('linked_price', { required: true })} /></div> : null}<p className="global-help">Kategori yang belum ada di cabang akan dibuat. Produk yang terhubung: {data.linkedSummary.products} di {data.linkedSummary.stores} cabang.</p></fieldset> : null}
           </> : null}
-          <div className="global-form-actions"><Button type="submit" loading={saving} disabled={masterForm.save_scope === 'linked' && masterForm.linked_fields.length === 0}>Simpan Data Produk</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div>
+          <div className="global-form-actions"><Button type="submit" loading={saving} disabled={masterValues.save_scope === 'linked' && masterValues.linked_fields.length === 0}>Simpan Data Produk</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div>
         </form>
       </Modal> : null}
 
       {activeModal === 'prices' && global ? <Modal title={`Tarif Maklun & Kegagalan / ${global.name}`} onClose={() => setActiveModal('')} closeDisabled={saving} size="extra-large">
         {error ? <p className="page-error" role="alert">{error}</p> : null}
-        <form className="global-editor-form" onSubmit={savePrices}>
-          <div className="global-grid-two"><div className="global-field"><label htmlFor="global-maklun">Harga Maklun per {global.unit_type}</label><input id="global-maklun" type="number" min="0" max="9999999999999.99" step="0.01" value={pricesForm.maklun_price} onChange={(event) => setPricesForm((current) => ({ ...current, maklun_price: event.target.value }))} required /></div>{data.failureReady ? <div className="global-field"><label htmlFor="global-failure">Harga Kegagalan per {global.unit_type}</label><input id="global-failure" type="number" min="0" max="9999999999999.99" step="0.01" value={pricesForm.failed_price} onChange={(event) => setPricesForm((current) => ({ ...current, failed_price: event.target.value }))} required /></div> : null}</div>
+        <form className="global-editor-form" onSubmit={pricesForm.handleSubmit(savePrices)}>
+          <div className="global-grid-two"><div className="global-field"><label htmlFor="global-maklun">Harga Maklun per {global.unit_type}</label><input id="global-maklun" type="number" min="0" max="9999999999999.99" step="0.01" {...pricesForm.register('maklun_price', { required: true })} /></div>{data.failureReady ? <div className="global-field"><label htmlFor="global-failure">Harga Kegagalan per {global.unit_type}</label><input id="global-failure" type="number" min="0" max="9999999999999.99" step="0.01" {...pricesForm.register('failed_price', { required: true })} /></div> : null}</div>
           {!data.failureReady ? <p className="global-help">Siapkan tabel harga kegagalan global untuk mengelola biaya kegagalan.</p> : !data.variantFailureReady && variants.length ? <p className="global-help">Harga kegagalan khusus varian belum tersedia.</p> : null}
-          {variants.length ? <><p>Harga varian yang kosong mengikuti harga produk masing-masing.</p><div className="global-table-scroll"><table><thead><tr><th>Varian</th><th>Harga Maklun</th><th>Harga Kegagalan</th></tr></thead><tbody>{variants.map((variant) => <tr key={variant.id}><td>{labelVariant(variant.options_json)}</td><td><input type="number" min="0" step="0.01" placeholder="Ikuti produk" value={pricesForm.variant_prices[variant.id] ?? ''} onChange={(event) => setPricesForm((current) => ({ ...current, variant_prices: { ...current.variant_prices, [variant.id]: event.target.value } }))} /></td><td>{data.variantFailureReady ? <input type="number" min="0" step="0.01" placeholder="Ikuti produk" value={pricesForm.variant_failure_prices[variant.id] ?? ''} onChange={(event) => setPricesForm((current) => ({ ...current, variant_failure_prices: { ...current.variant_failure_prices, [variant.id]: event.target.value } }))} /> : 'Belum tersedia'}</td></tr>)}</tbody></table></div></> : null}
+          {variants.length ? <><p>Harga varian yang kosong mengikuti harga produk masing-masing.</p><div className="global-table-scroll"><table><thead><tr><th>Varian</th><th>Harga Maklun</th><th>Harga Kegagalan</th></tr></thead><tbody>{variants.map((variant) => <tr key={variant.id}><td>{labelVariant(variant.options_json)}</td><td><input type="number" min="0" step="0.01" placeholder="Ikuti produk" {...pricesForm.register(`variant_prices.${variant.id}`)} /></td><td>{data.variantFailureReady ? <input type="number" min="0" step="0.01" placeholder="Ikuti produk" {...pricesForm.register(`variant_failure_prices.${variant.id}`)} /> : 'Belum tersedia'}</td></tr>)}</tbody></table></div></> : null}
           <div className="global-form-actions"><Button type="submit" loading={saving}>Simpan Harga</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div>
         </form>
       </Modal> : null}
 
       {activeModal === 'link' && local && global ? <Modal title="Atur Hubungan Master Produk" onClose={() => setActiveModal('')} closeDisabled={saving} size="large">
         {error ? <p className="page-error" role="alert">{error}</p> : null}
-        <form className="global-editor-form" onSubmit={saveLink}>
+        <form className="global-editor-form" onSubmit={linkForm.handleSubmit(saveLink)}>
           <p>Hubungkan <strong>{local.name}</strong> ke <strong>{global.name}</strong> ({global.unit_type}).</p>
-          {localVariants.length ? <div className="global-table-scroll"><table><thead><tr><th>Varian Lokal</th><th>Varian Global</th></tr></thead><tbody>{localVariants.map((variant) => <tr key={variant.id}><td>{labelVariant(variant.options_json)}</td><td><select name={`variant_links[${variant.id}]`} defaultValue={variant.global_variant_id || ''}><option value="">Ikuti harga master produk</option>{variants.map((target) => <option key={target.id} value={target.id}>{labelVariant(target.options_json)}</option>)}</select></td></tr>)}</tbody></table></div> : <p>Produk ini tidak memiliki varian; hanya hubungan produknya yang akan disimpan.</p>}
+          {localVariants.length ? <div className="global-table-scroll"><table><thead><tr><th>Varian Lokal</th><th>Varian Global</th></tr></thead><tbody>{localVariants.map((variant) => <tr key={variant.id}><td>{labelVariant(variant.options_json)}</td><td><select defaultValue={variant.global_variant_id || ''} {...linkForm.register(`variant_links.${variant.id}`)}><option value="">Ikuti harga master produk</option>{variants.map((target) => <option key={target.id} value={target.id}>{labelVariant(target.options_json)}</option>)}</select></td></tr>)}</tbody></table></div> : <p>Produk ini tidak memiliki varian; hanya hubungan produknya yang akan disimpan.</p>}
           <div className="global-form-actions"><Button type="submit" loading={saving}><Icon name="check" /> Simpan Hubungan</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div>
         </form>
       </Modal> : null}
 
       {activeModal === 'provision' && global ? <Modal title={`Kelola Produk / Varian / ${global.name}`} onClose={() => setActiveModal('')} closeDisabled={saving} size="extra-large">
         {error ? <p className="page-error" role="alert">{error}</p> : null}
-        <form className="global-editor-form" onSubmit={saveProvision}>
+        <form className="global-editor-form" onSubmit={provisionForm.handleSubmit(saveProvision)}>
           <div className="global-mode-tabs"><label><input type="radio" checked={provideMode === 'existing'} onChange={() => setProvideMode('existing')} /> Produk / varian yang sudah ada</label><label><input type="radio" checked={provideMode === 'new'} onChange={() => setProvideMode('new')} /> Varian baru</label>{variants.length ? <label><input type="radio" checked={provideMode === 'edit'} onChange={() => { setProvideMode('edit'); setEditVariantId(String(variants[0]?.id || '')); setVariantOptions(variants[0] ? Object.entries(toOptions(variants[0].options_json)).map(([name, value]) => ({ name, value: String(value) })) : [{ name: '', value: '' }]) }} /> Edit varian</label> : null}</div>
           {provideMode === 'existing' ? <>
-            <div className="global-field"><label htmlFor="provide-price">Harga Jual Produk Baru</label><input id="provide-price" type="number" min="0" max="9999999999999.99" step="0.01" value={providePrice} onChange={(event) => setProvidePrice(event.target.value)} required /><small>Produk yang memakai varian menggunakan harga jual tiap varian di bawah.</small></div>
+            <div className="global-field"><label htmlFor="provide-price">Harga Jual Produk Baru</label><input id="provide-price" type="number" min="0" max="9999999999999.99" step="0.01" {...provisionForm.register('provide_price', { required: variants.length === 0 })} /><small>Produk yang memakai varian menggunakan harga jual tiap varian di bawah.</small></div>
             {variants.length ? <div className="global-table-scroll"><table><thead><tr><th>Pilih</th><th>Varian</th><th>Terhubung</th><th>Harga Jual Varian Baru</th><th>Nama Meteran / Jumlah</th></tr></thead><tbody>{variants.map((variant) => {
               const id = String(variant.id); const selected = selectedVariantIds.includes(id); const recipes = variantRecipes[id] || [newRecipe()]
               return <tr key={id}><td><input type="checkbox" checked={selected} onChange={(event) => setSelectedVariantIds((current) => event.target.checked ? [...current, id] : current.filter((value) => value !== id))} /></td><td>{labelVariant(variant.options_json)} <Button variant="secondary" onClick={() => { setProvideMode('edit'); setEditVariantId(id); setVariantOptions(Object.entries(toOptions(variant.options_json)).map(([name, value]) => ({ name, value: String(value) }))) }}>Edit</Button></td><td>{data.variantSales?.[id] ? `${data.variantSales[id].variant_count} varian / ${data.variantSales[id].store_count} cabang` : 'Belum terhubung'}</td><td><input type="number" min="0.01" step="0.01" value={variantPrices[id] || ''} onChange={(event) => setVariantPrices((current) => ({ ...current, [id]: event.target.value }))} required={selected} disabled={!selected} /></td><td><div className="global-recipe-list">{recipes.map((recipe, index) => <div className="global-recipe-row" key={`${id}-${index}`}><input aria-label="Nama meteran" value={recipe.name} maxLength="150" onChange={(event) => setVariantRecipes((current) => ({ ...current, [id]: recipes.map((row, i) => i === index ? { ...row, name: event.target.value.toUpperCase() } : row) }))} required={selected} disabled={!selected} /><input aria-label="Jumlah per produk" type="number" min="0.0001" step="0.0001" value={recipe.quantity} onChange={(event) => setVariantRecipes((current) => ({ ...current, [id]: recipes.map((row, i) => i === index ? { ...row, quantity: event.target.value } : row) }))} required={selected} disabled={!selected} /><Button variant="danger" disabled={!selected || recipes.length <= 1} onClick={() => setVariantRecipes((current) => ({ ...current, [id]: recipes.filter((_, i) => i !== index) }))}>Hapus</Button></div>)}<Button variant="secondary" disabled={!selected} onClick={() => setVariantRecipes((current) => ({ ...current, [id]: [...recipes, newRecipe()] }))}>Tambah Nama Meteran</Button></div></td></tr>
             })}</tbody></table></div> : null}
           </> : null}
-          {provideMode === 'new' ? <>
+          {provideMode === 'new' && (
+            <div>
             <div className="global-option-list"><h3>Pilihan Varian Baru</h3>{variantOptions.map((row, index) => <div className="global-option-row" key={`new-${index}`}><div className="global-field"><label>Nama Pilihan</label><input value={row.name} maxLength="120" onChange={(event) => changeOption(index, 'name', event.target.value)} placeholder="Contoh: Warna" /></div><div className="global-field"><label>Nilai</label><input value={row.value} maxLength="240" onChange={(event) => changeOption(index, 'value', event.target.value)} placeholder="Contoh: Merah" /></div><Button variant="danger" disabled={variantOptions.length <= 1} onClick={() => setVariantOptions((current) => current.filter((_, i) => i !== index))}>Hapus</Button></div>)}<Button variant="secondary" onClick={addOptionRow} disabled={variantOptions.length >= 8}><Icon name="plus" /> Tambah Baris Pilihan</Button></div>
             <label className="global-checkbox"><input type="checkbox" checked={addToStores} onChange={(event) => setAddToStores(event.target.checked)} /> Tambahkan juga ke semua cabang yang belum terhubung</label>
-            {addToStores ? <><div className="global-field"><label htmlFor="new-variant-price">Harga Jual Varian Baru</label><input id="new-variant-price" type="number" min="0.01" step="0.01" value={newVariantPrice} onChange={(event) => setNewVariantPrice(event.target.value)} required /></div><RecipeEditor rows={newVariantRecipes} setRows={setNewVariantRecipes} title="Nama meteran dan jumlah per produk" /></> : null}
-          </> : null}
+            {addToStores && <div><div className="global-field"><label htmlFor="new-variant-price">Harga Jual Varian Baru</label><input id="new-variant-price" type="number" min="0.01" step="0.01" {...provisionForm.register('new_variant_price', { required: true })} /><RecipeEditor rows={newVariantRecipes} setRows={setNewVariantRecipes} title="Nama meteran dan jumlah per produk" /></div></div>}
+            </div>
+          )}
           {provideMode === 'edit' ? <>
             <div className="global-field"><label htmlFor="edit-variant">Varian yang Diubah</label><select id="edit-variant" value={editVariantId} onChange={(event) => { const variant = variants.find((row) => String(row.id) === event.target.value); setEditVariantId(event.target.value); setVariantOptions(variant ? Object.entries(toOptions(variant.options_json)).map(([name, value]) => ({ name, value: String(value) })) : [{ name: '', value: '' }]) }}><option value="">Pilih varian</option>{variants.map((variant) => <option key={variant.id} value={variant.id}>{labelVariant(variant.options_json)}</option>)}</select></div>
             <div className="global-option-list">{variantOptions.map((row, index) => <div className="global-option-row" key={`edit-${index}`}><div className="global-field"><label>Nama Pilihan (tetap)</label><input value={row.name} readOnly /></div><div className="global-field"><label>Nilai Pilihan</label><input value={row.value} onChange={(event) => changeOption(index, 'value', event.target.value)} /></div></div>)}</div>
@@ -394,7 +397,7 @@ export default function GlobalProducts() {
       </Modal> : null}
 
       {activeModal === 'variant-sale' && global ? <Modal title={`Harga Jual Varian Semua Cabang / ${global.name}`} onClose={() => setActiveModal('')} closeDisabled={saving} size="large">
-        {error ? <p className="page-error" role="alert">{error}</p> : null}<form className="global-editor-form" onSubmit={saveVariantSales}><p>Pilih varian yang harganya ingin diterapkan ke seluruh cabang yang terhubung.</p><div className="global-table-scroll"><table><thead><tr><th>Ubah</th><th>Varian</th><th>Harga Saat Ini</th><th>Terhubung</th><th>Harga Baru</th></tr></thead><tbody>{variants.map((variant) => { const sales = data.variantSales?.[variant.id]; return <tr key={variant.id}><td><input type="checkbox" checked={variantSalePrices[variant.id] !== ''} disabled={!sales} onChange={(event) => setVariantSalePrices((current) => ({ ...current, [variant.id]: event.target.checked ? String(sales?.min_price ?? '') : '' }))} /></td><td>{labelVariant(variant.options_json)}</td><td>{sales ? formatCurrency(sales.min_price) + (Number(sales.min_price) === Number(sales.max_price) ? '' : ` - ${formatCurrency(sales.max_price)}`) : '-'}</td><td>{sales ? `${sales.variant_count} varian / ${sales.store_count} cabang` : 'Belum terhubung'}</td><td><input type="number" min="0.01" step="0.01" value={variantSalePrices[variant.id] ?? ''} disabled={!sales || variantSalePrices[variant.id] === ''} onChange={(event) => setVariantSalePrices((current) => ({ ...current, [variant.id]: event.target.value }))} /></td></tr> })}</tbody></table></div><div className="global-form-actions"><Button type="submit" loading={saving}>Terapkan Harga ke Semua Cabang</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div></form>
+        {error ? <p className="page-error" role="alert">{error}</p> : null}<form className="global-editor-form" onSubmit={saleForm.handleSubmit(saveVariantSales)}><p>Pilih varian yang harganya ingin diterapkan ke seluruh cabang yang terhubung.</p><div className="global-table-scroll"><table><thead><tr><th>Ubah</th><th>Varian</th><th>Harga Saat Ini</th><th>Terhubung</th><th>Harga Baru</th></tr></thead><tbody>{variants.map((variant) => { const sales = data.variantSales?.[variant.id]; return <tr key={variant.id}><td><input type="checkbox" checked={variantSalePrices[variant.id] !== ''} disabled={!sales} onChange={(event) => { const value = event.target.checked ? String(sales?.min_price ?? '') : ''; setVariantSalePrices((current) => ({ ...current, [variant.id]: value })); saleForm.setValue(`variant_sale_prices.${variant.id}`, value); saleForm.setValue('sale_variant_ids', Object.entries({ ...variantSalePrices, [variant.id]: value }).filter(([, price]) => price !== '').map(([id]) => String(id))) }} /></td><td>{labelVariant(variant.options_json)}</td><td>{sales ? formatCurrency(sales.min_price) + (Number(sales.min_price) === Number(sales.max_price) ? '' : ` - ${formatCurrency(sales.max_price)}`) : '-'}</td><td>{sales ? `${sales.variant_count} varian / ${sales.store_count} cabang` : 'Belum terhubung'}</td><td><input type="number" min="0.01" step="0.01" {...saleForm.register(`variant_sale_prices.${variant.id}`)} onChange={(event) => { setVariantSalePrices((current) => ({ ...current, [variant.id]: event.target.value })); saleForm.setValue(`variant_sale_prices.${variant.id}`, event.target.value) }} disabled={!sales || variantSalePrices[variant.id] === ''} /></td></tr> })}</tbody></table></div><div className="global-form-actions"><Button type="submit" loading={saving}>Terapkan Harga ke Semua Cabang</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div></form>
       </Modal> : null}
 
       {activeModal === 'unlink' ? <Modal title="Lepaskan Hubungan Produk" onClose={() => setActiveModal('')} closeDisabled={saving} size="small">{error ? <p className="page-error" role="alert">{error}</p> : null}<p>Lepaskan hubungan produk <strong>{local?.name}</strong> dari master global?</p><div className="global-form-actions"><Button variant="danger" loading={saving} onClick={unlinkProduct}>Lepaskan Hubungan</Button><Button variant="secondary" onClick={() => setActiveModal('')}>Batal</Button></div></Modal> : null}

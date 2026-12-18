@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -40,7 +41,17 @@ export default function LaserConversions() {
   const [message, setMessage] = useState('')
   const [editorOpen, setEditorOpen] = useState(false)
   const [deleteRule, setDeleteRule] = useState(null)
-  const [form, setForm] = useState(emptyForm)
+  const formApi = useForm({ defaultValues: emptyForm })
+  const form = {
+    id: useWatch({ control: formApi.control, name: 'id' }) ?? 0,
+    product_id: useWatch({ control: formApi.control, name: 'product_id' }) || '',
+    size: useWatch({ control: formApi.control, name: 'size' }) || '',
+    finishing_ids: useWatch({ control: formApi.control, name: 'finishing_ids' }) || [],
+    price: useWatch({ control: formApi.control, name: 'price' }) || '',
+    product_quantity: useWatch({ control: formApi.control, name: 'product_quantity' }) || '40',
+    laser_product_id: useWatch({ control: formApi.control, name: 'laser_product_id' }) || '',
+    print_quantity: useWatch({ control: formApi.control, name: 'print_quantity' }) || '1',
+  }
 
   const query = searchParams.toString()
   const storeId = searchParams.get('store_id') || data?.store_id || ''
@@ -102,7 +113,7 @@ export default function LaserConversions() {
   function openEditor(rule = null) {
     setError('')
     setMessage('')
-    setForm(rule ? {
+    formApi.reset(rule ? {
       id: rule.id,
       product_id: String(rule.product_id),
       size: rule.size || '',
@@ -116,47 +127,36 @@ export default function LaserConversions() {
   }
 
   function changeProduct(productId) {
-    setForm((current) => {
-      const allowed = (data?.productFinishings?.[productId] || []).map(Number)
-      return {
-        ...current,
-        product_id: productId,
-        price: current.id ? current.price : (data?.products?.find((item) => String(item.product_id) === String(productId))?.price ?? ''),
-        finishing_ids: current.id
-          ? current.finishing_ids.filter((id) => allowed.includes(Number(id)))
-          : [],
-      }
-    })
+    const current = formApi.getValues()
+    const allowed = (data?.productFinishings?.[productId] || []).map(Number)
+    formApi.setValue('product_id', productId)
+    formApi.setValue('price', current.id ? current.price : (data?.products?.find((item) => String(item.product_id) === String(productId))?.price ?? ''))
+    formApi.setValue('finishing_ids', current.id ? current.finishing_ids.filter((id) => allowed.includes(Number(id))) : [])
   }
 
   function toggleFinishing(id, checked) {
-    setForm((current) => ({
-      ...current,
-      finishing_ids: checked
-        ? [...new Set([...current.finishing_ids, Number(id)])]
-        : current.finishing_ids.filter((item) => Number(item) !== Number(id)),
-    }))
+    const current = formApi.getValues('finishing_ids') || []
+    formApi.setValue('finishing_ids', checked ? [...new Set([...current, Number(id)])] : current.filter((item) => Number(item) !== Number(id)))
   }
 
-  async function submitForm(event) {
-    event.preventDefault()
+  async function submitForm(values) {
     setSaving(true)
     setError('')
     setMessage('')
     try {
       await api.post(`/stores/${storeId}/laser-conversions`, {
         command: 'save',
-        id: form.id,
-        product_id: form.product_id,
-        size: form.size,
-        finishing_ids: form.finishing_ids,
-        price: form.price,
-        product_quantity: form.product_quantity,
-        laser_product_id: form.laser_product_id,
-        print_quantity: form.print_quantity,
+        id: values.id,
+        product_id: values.product_id,
+        size: values.size,
+        finishing_ids: values.finishing_ids,
+        price: values.price,
+        product_quantity: values.product_quantity,
+        laser_product_id: values.laser_product_id,
+        print_quantity: values.print_quantity,
       })
       setEditorOpen(false)
-      setMessage(form.id ? 'Konversi print laser berhasil diperbarui.' : 'Konversi print laser berhasil ditambahkan.')
+      setMessage(values.id ? 'Konversi print laser berhasil diperbarui.' : 'Konversi print laser berhasil ditambahkan.')
       await loadData()
     } catch (cause) {
       setError(cause.message)
@@ -257,10 +257,10 @@ export default function LaserConversions() {
           size="extra-large"
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form className="laser-editor-form" onSubmit={submitForm}>
+          <form className="laser-editor-form" onSubmit={formApi.handleSubmit(submitForm)}>
             <div className="laser-field">
               <label htmlFor="laser-product">Produk ANEKA CETAK</label>
-              <select id="laser-product" value={form.product_id} onChange={(event) => changeProduct(event.target.value)} required>
+              <select id="laser-product" {...formApi.register('product_id', { required: true })} onChange={(event) => changeProduct(event.target.value)}>
                 <option value="">Pilih produk ANEKA CETAK</option>
                 {form.product_id && !(data?.products || []).some((item) => String(item.product_id) === String(form.product_id)) ? <option value={form.product_id}>Produk tidak tersedia (#{form.product_id})</option> : null}
                 {(data?.products || []).map((product) => <option key={product.product_id} value={product.product_id}>{product.category} / {product.name} (#{product.product_id})</option>)}
@@ -268,7 +268,7 @@ export default function LaserConversions() {
             </div>
             <div className="laser-field">
               <label htmlFor="laser-size">Ukuran (Opsional)</label>
-              <input id="laser-size" value={form.size} onChange={(event) => setForm((current) => ({ ...current, size: event.target.value }))} maxLength={64} placeholder="Contoh: 44 mm / A4" />
+              <input id="laser-size" maxLength={64} {...formApi.register('size')} placeholder="Contoh: 44 mm / A4" />
             </div>
             <fieldset className="laser-finishing-field">
               <legend>Finishing (Boleh Lebih dari Satu)</legend>
@@ -294,15 +294,15 @@ export default function LaserConversions() {
             </fieldset>
             <div className="laser-field">
               <label htmlFor="laser-price">Harga Final / pcs (Rp)</label>
-              <input id="laser-price" type="number" min="0.01" max="9999999999999.99" step="0.01" value={form.price} onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))} required />
+              <input id="laser-price" type="number" min="0.01" max="9999999999999.99" step="0.01" {...formApi.register('price', { required: true })} />
             </div>
             <div className="laser-field">
               <label htmlFor="laser-product-quantity">Jumlah Produk</label>
-              <input id="laser-product-quantity" type="number" min="1" max="1000000" step="1" value={form.product_quantity} onChange={(event) => setForm((current) => ({ ...current, product_quantity: event.target.value }))} required />
+              <input id="laser-product-quantity" type="number" min="1" max="1000000" step="1" {...formApi.register('product_quantity', { required: true, min: 1, max: 1000000 })} />
             </div>
             <div className="laser-field">
               <label htmlFor="laser-material">Bahan Print Laser</label>
-              <select id="laser-material" value={form.laser_product_id} onChange={(event) => setForm((current) => ({ ...current, laser_product_id: event.target.value }))} required>
+              <select id="laser-material" {...formApi.register('laser_product_id', { required: true })}>
                 <option value="">Pilih bahan print</option>
                 {form.laser_product_id && !(data?.laserProducts || []).some((item) => String(item.product_id) === String(form.laser_product_id)) ? <option value={form.laser_product_id}>Bahan tidak tersedia (#{form.laser_product_id})</option> : null}
                 {(data?.laserProducts || []).map((item) => <option key={item.product_id} value={item.product_id}>{item.name} (#{item.product_id})</option>)}
@@ -310,7 +310,7 @@ export default function LaserConversions() {
             </div>
             <div className="laser-field">
               <label htmlFor="laser-print-quantity">Jumlah Print (pcs)</label>
-              <input id="laser-print-quantity" type="number" min="1" max="1000000" step="1" value={form.print_quantity} onChange={(event) => setForm((current) => ({ ...current, print_quantity: event.target.value }))} required />
+              <input id="laser-print-quantity" type="number" min="1" max="1000000" step="1" {...formApi.register('print_quantity', { required: true, min: 1, max: 1000000 })} />
             </div>
             <p className="laser-preview" aria-live="polite">{preview}</p>
             <details className="laser-calculation-help">

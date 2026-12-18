@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -20,7 +21,7 @@ function dateLabel(value) {
 export default function ProductHistory() {
   const [params, setParams] = useSearchParams()
   const [data, setData] = useState({ ready: true, stores: [], rows: [], total: 0, totalPages: 1, store: 0, search: '', page: 1 })
-  const [filters, setFilters] = useState({ store_id: params.get('store_id') || '0', search: params.get('search') || '' })
+  const { register, handleSubmit, reset } = useForm({ defaultValues: { store_id: params.get('store_id') || '0', search: params.get('search') || '' } })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const query = params.toString()
@@ -34,7 +35,7 @@ export default function ProductHistory() {
       const next = new URLSearchParams(nextQuery)
       if (!next.get('store_id')) next.set('store_id', String(result.store || 0))
       if (next.toString() !== nextQuery) setParams(next, { replace: true })
-      setFilters({ store_id: String(result.store || 0), search: result.search || '' })
+      reset({ store_id: String(result.store || 0), search: result.search || '' })
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -44,8 +45,7 @@ export default function ProductHistory() {
 
   useEffect(() => { load(query) }, [query])
 
-  function submitFilters(event) {
-    event.preventDefault()
+  function submitFilters(filters) {
     const next = new URLSearchParams()
     next.set('store_id', filters.store_id || '0')
     if (filters.search.trim()) next.set('search', filters.search.trim())
@@ -66,9 +66,9 @@ export default function ProductHistory() {
     {error ? <p className="page-error" role="alert">{error}</p> : null}
 
     {!data.ready ? <div className="product-history-not-ready" role="status">Jalankan <code>center/utils/product_creation_logs.sql</code> sekali untuk menyiapkan pencatatan penambahan produk.</div> : <>
-      <form className="product-history-filter" onSubmit={submitFilters}>
-        <div className="product-history-field product-history-store"><label htmlFor="product-history-store">Toko</label><select id="product-history-store" value={filters.store_id} onChange={(event) => setFilters((current) => ({ ...current, store_id: event.target.value }))}><option value="0">Semua toko</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}</select></div>
-        <div className="product-history-field product-history-search"><label htmlFor="product-history-search">Cari produk atau pembuat</label><input id="product-history-search" type="search" maxLength="200" value={filters.search} onChange={(event) => setFilters((current) => ({ ...current, search: event.target.value }))} placeholder="Nama / ID produk, nama pembuat, atau username" /></div>
+    <form className="product-history-filter" onSubmit={handleSubmit(submitFilters)}>
+        <div className="product-history-field product-history-store"><label htmlFor="product-history-store">Toko</label><select id="product-history-store" {...register('store_id')}><option value="0">Semua toko</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}</select></div>
+        <div className="product-history-field product-history-search"><label htmlFor="product-history-search">Cari produk atau pembuat</label><input id="product-history-search" type="search" maxLength="200" {...register('search')} placeholder="Nama / ID produk, nama pembuat, atau username" /></div>
         <Button type="submit" loading={loading}><Icon name="search" />Tampilkan</Button>
       </form>
 

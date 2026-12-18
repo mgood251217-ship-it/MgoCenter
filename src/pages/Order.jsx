@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -39,15 +40,21 @@ export default function Order() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
-  const [note, setNote] = useState('')
-  const [payment, setPayment] = useState({ nominal: '', payment_method: 'TF' })
+  const noteForm = useForm({ defaultValues: { note: '' } })
+  const paymentForm = useForm({ defaultValues: { nominal: '', payment_method: 'TF' } })
+  const itemFormApi = useForm({ defaultValues: { product_id: '', product_variant_id: '', laser_product_id: '', quantity: '1', size: '-', panjang: '', lebar: '', panjangSublim: '', lebarSublim: '', waktu: '', kiloan: '', diskon: '', finishing: [] } })
+  const maklunForm = useForm({ defaultValues: { store_id: '0' } })
+  const paymentEditForm = useForm({ defaultValues: { nominal: '', payment_method: 'TF', tanggal: '', keterangan: '' } })
+  const paymentDeleteForm = useForm({ defaultValues: { keterangan_hapus: '' } })
+  const itemForm = useWatch({ control: itemFormApi.control }) || itemFormApi.getValues()
+  const payment = useWatch({ control: paymentForm.control }) || { nominal: '', payment_method: 'TF' }
+  const note = useWatch({ control: noteForm.control, name: 'note' }) || ''
   const [showPaymentForm, setShowPaymentForm] = useState(false)
   const [deletingItem, setDeletingItem] = useState(null)
   const [editingMaklun, setEditingMaklun] = useState(null)
-  const [maklunTarget, setMaklunTarget] = useState('0')
+  const maklunTarget = useWatch({ control: maklunForm.control, name: 'store_id' }) || '0'
   const [editingPayment, setEditingPayment] = useState(null)
   const [deletingPayment, setDeletingPayment] = useState(null)
-  const [paymentReason, setPaymentReason] = useState('')
 
   const [categoryId, setCategoryId] = useState('')
   const [products, setProducts] = useState([])
@@ -57,7 +64,11 @@ export default function Order() {
   const [packageRules, setPackageRules] = useState([])
   const [discountEnabled, setDiscountEnabled] = useState(false)
   const [pricePreview, setPricePreview] = useState(null)
-  const [itemForm, setItemForm] = useState({ product_id: '', product_variant_id: '', laser_product_id: '', quantity: '1', size: '-', panjang: '', lebar: '', panjangSublim: '', lebarSublim: '', waktu: '', kiloan: '', diskon: '', finishing: [] })
+  const setItemForm = (updater) => {
+    const current = itemFormApi.getValues()
+    const next = typeof updater === 'function' ? updater(current) : updater
+    Object.entries(next).forEach(([key, value]) => itemFormApi.setValue(key, value, { shouldDirty: true }))
+  }
 
   const selectedProduct = products.find((product) => String(product.product_id) === String(itemForm.product_id))
   const selectedCategory = (overview?.categories || []).find((category) => String(category.category_id) === String(categoryId))
@@ -91,7 +102,7 @@ export default function Order() {
       ])
       setOverview(summary)
       setDetail(items)
-      setNote(items.note || '')
+      noteForm.reset({ note: items.note || '' })
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -175,13 +186,12 @@ export default function Order() {
     return () => { active = false; window.clearTimeout(timer) }
   }, [storeId, orderId, itemForm, products, categoryName, discountEnabled])
 
-  async function saveNote(event) {
-    event.preventDefault()
+  async function saveNote(values) {
     setSaving(true)
     setError('')
     setNotice('')
     try {
-      await api.post(`/stores/${storeId}/orders/${orderId}/note`, { note })
+      await api.post(`/stores/${storeId}/orders/${orderId}/note`, values)
       setNotice('Catatan berhasil disimpan.')
       await loadOrder()
     } catch (cause) {
@@ -191,28 +201,27 @@ export default function Order() {
     }
   }
 
-  async function addItem(event) {
-    event.preventDefault()
-    const product = products.find((row) => String(row.product_id) === String(itemForm.product_id))
+  async function addItem(values) {
+    const product = products.find((row) => String(row.product_id) === String(values.product_id))
     if (!product) return
     setSaving(true)
     setError('')
     setNotice('')
     try {
       await api.post(`/stores/${storeId}/orders/${orderId}/items`, {
-        ...itemForm,
+        ...values,
         order_id: orderId,
-        product_id: itemForm.product_id,
+        product_id: values.product_id,
         judul: product.name,
-        panjang: sublimTransfer ? itemForm.panjangSublim : itemForm.panjang,
-        lebar: sublimTransfer ? itemForm.lebarSublim : ['DTF', 'DTF UV'].includes(categoryName) ? '0.58' : itemForm.lebar,
-        laser_product_id: itemForm.laser_product_id || 0,
-        diskon: discountEnabled ? (itemForm.diskon || 0) : 0,
-        product_variant_id: itemForm.product_variant_id || 0,
-        finishing: itemForm.finishing.join(',') || '-',
+        panjang: sublimTransfer ? values.panjangSublim : values.panjang,
+        lebar: sublimTransfer ? values.lebarSublim : ['DTF', 'DTF UV'].includes(categoryName) ? '0.58' : values.lebar,
+        laser_product_id: values.laser_product_id || 0,
+        diskon: discountEnabled ? (values.diskon || 0) : 0,
+        product_variant_id: values.product_variant_id || 0,
+        finishing: values.finishing.join(',') || '-',
       })
       setNotice('Item berhasil ditambahkan.')
-      setItemForm({ product_id: '', product_variant_id: '', laser_product_id: '', quantity: '1', size: '-', panjang: '', lebar: '', panjangSublim: '', lebarSublim: '', waktu: '', kiloan: '', diskon: '', finishing: [] })
+      itemFormApi.reset()
       await loadOrder()
     } catch (cause) {
       setError(cause.message)
@@ -221,18 +230,17 @@ export default function Order() {
     }
   }
 
-  async function addPayment(event) {
-    event.preventDefault()
+  async function addPayment(values) {
     setSaving(true)
     setError('')
     setNotice('')
     try {
       await api.post(`/stores/${storeId}/payments`, {
         order_id: orderId,
-        nominal: payment.nominal,
-        payment_method: payment.payment_method,
+        nominal: values.nominal,
+        payment_method: values.payment_method,
       })
-      setPayment({ nominal: '', payment_method: 'TF' })
+      paymentForm.reset({ nominal: '', payment_method: 'TF' })
       setShowPaymentForm(false)
       setNotice('Pembayaran berhasil ditambahkan.')
       await loadOrder()
@@ -259,8 +267,7 @@ export default function Order() {
     }
   }
 
-  async function saveMaklun(event) {
-    event.preventDefault()
+  async function saveMaklun(values) {
     if (!editingMaklun) return
     setSaving(true)
     setError('')
@@ -268,7 +275,7 @@ export default function Order() {
       const result = await api.post(`/stores/${storeId}/orders/${orderId}/maklun`, {
         order_id: orderId,
         order_item_id: editingMaklun.order_item_id,
-        store_id: maklunTarget,
+        store_id: values.store_id,
       })
       setEditingMaklun(null)
       setNotice(result?.message || 'Maklun berhasil diperbarui.')
@@ -280,21 +287,17 @@ export default function Order() {
     }
   }
 
-  async function updatePayment(event) {
-    event.preventDefault()
-    if (!editingPayment || !paymentReason.trim()) return
+  async function updatePayment(values) {
+    if (!editingPayment || !values.keterangan.trim()) return
     setSaving(true)
     setError('')
     try {
       await api.post(`/stores/${storeId}/payments/${editingPayment.payment_id}/update`, {
         order_id: orderId,
-        nominal: editingPayment.nominal,
-        payment_method: editingPayment.payment_method,
-        tanggal: editingPayment.date,
-        keterangan: paymentReason.trim(),
+        ...values,
       })
       setEditingPayment(null)
-      setPaymentReason('')
+      paymentEditForm.reset({ nominal: '', payment_method: 'TF', tanggal: '', keterangan: '' })
       setNotice('Pembayaran berhasil diubah.')
       await loadOrder()
     } catch (cause) {
@@ -305,16 +308,17 @@ export default function Order() {
   }
 
   async function removePayment() {
-    if (!deletingPayment || !paymentReason.trim()) return
+    const values = paymentDeleteForm.getValues()
+    if (!deletingPayment || !values.keterangan_hapus.trim()) return
     setSaving(true)
     setError('')
     try {
       await api.post(`/stores/${storeId}/payments/${deletingPayment.payment_id}/delete`, {
         order_id: orderId,
-        keterangan_hapus: paymentReason.trim(),
+        keterangan_hapus: values.keterangan_hapus.trim(),
       })
       setDeletingPayment(null)
-      setPaymentReason('')
+      paymentDeleteForm.reset({ keterangan_hapus: '' })
       setNotice('Pembayaran berhasil dihapus.')
       await loadOrder()
     } catch (cause) {
@@ -356,7 +360,7 @@ export default function Order() {
         <div className="order-main-grid">
         <section className="order-panel order-add-item-panel">
           <header className="order-section-heading"><h2><Icon name="plus" size={16} />Tambah Item</h2></header>
-          <form className="order-add-item-form" onSubmit={addItem}>
+          <form className="order-add-item-form" onSubmit={itemFormApi.handleSubmit(addItem)}>
             <label htmlFor="order-item-category">Kategori</label>
             <select id="order-item-category" value={categoryId} onChange={(event) => { setCategoryId(event.target.value); setItemForm((current) => ({ ...current, product_id: '', product_variant_id: '', laser_product_id: '', finishing: [] })) }} required>
               <option value="">Pilih kategori</option>
@@ -417,7 +421,7 @@ export default function Order() {
                   <td>{item.quantity ?? '-'}</td>
                   <td>{Number(item.unit || 0).toLocaleString('id-ID')}</td>
                   <td>{rupiah(item.amount)}</td>
-                  <td><div className="order-item-actions"><button type="button" className="order-maklun-item" title="Atur Maklun" onClick={() => { setMaklunTarget(String(item.maklun || '0')); setEditingMaklun(item) }}><Icon name="handshake" size={14} />{item.maklun_store || 'Maklun'}</button><button type="button" className="order-delete-item" title="Hapus Item" aria-label={`Hapus item ${item.judul || item.product_name || ''}`} onClick={() => setDeletingItem(item)}><Icon name="trash" /></button></div></td>
+                  <td><div className="order-item-actions"><button type="button" className="order-maklun-item" title="Atur Maklun" onClick={() => { maklunForm.reset({ store_id: String(item.maklun || '0') }); setEditingMaklun(item) }}><Icon name="handshake" size={14} />{item.maklun_store || 'Maklun'}</button><button type="button" className="order-delete-item" title="Hapus Item" aria-label={`Hapus item ${item.judul || item.product_name || ''}`} onClick={() => setDeletingItem(item)}><Icon name="trash" /></button></div></td>
                 </tr>)}
                 {!items.length ? <tr><td className="order-empty" colSpan="7">Belum ada item pada order ini.</td></tr> : null}
               </tbody>
@@ -428,8 +432,8 @@ export default function Order() {
         <div className="order-bottom-grid">
           <section className="order-panel">
             <header className="order-section-heading"><h2><Icon name="sticky-note" size={16} />Catatan Internal</h2></header>
-            <form className="order-note-form" onSubmit={saveNote}>
-              <textarea value={note} onChange={(event) => setNote(event.target.value)} rows="4" placeholder="Ketik catatan khusus untuk order ini..." />
+            <form className="order-note-form" onSubmit={noteForm.handleSubmit(saveNote)}>
+              <textarea {...noteForm.register('note')} rows="4" placeholder="Ketik catatan khusus untuk order ini..." />
               <Button type="submit" loading={saving}><Icon name="save" size={14} />Simpan Catatan</Button>
             </form>
           </section>
@@ -448,8 +452,8 @@ export default function Order() {
                 <strong>{row.payment_method || '-'}</strong>
                 <span className={row.status === 'LUNAS' ? 'order-paid' : ''}>{row.status || 'DP'}</span>
                 <div className="order-payment-actions">
-                  <button type="button" className="order-edit-payment" title="Edit Pembayaran" aria-label="Edit pembayaran" onClick={() => { setPaymentReason(''); setEditingPayment({ ...row, nominal: String(row.nominal), date: String(row.date || '').replace(' ', 'T').slice(0, 16) }) }}><Icon name="pen" /></button>
-                  <button type="button" className="order-delete-item" title="Hapus Pembayaran" aria-label="Hapus pembayaran" onClick={() => { setPaymentReason(''); setDeletingPayment(row) }}><Icon name="trash" /></button>
+                  <button type="button" className="order-edit-payment" title="Edit Pembayaran" aria-label="Edit pembayaran" onClick={() => { const date = String(row.date || '').replace(' ', 'T').slice(0, 16); setEditingPayment(row); paymentEditForm.reset({ nominal: String(row.nominal), payment_method: row.payment_method || 'TF', tanggal: date, keterangan: '' }) }}><Icon name="pen" /></button>
+                  <button type="button" className="order-delete-item" title="Hapus Pembayaran" aria-label="Hapus pembayaran" onClick={() => { paymentDeleteForm.reset({ keterangan_hapus: '' }); setDeletingPayment(row) }}><Icon name="trash" /></button>
                 </div>
               </div>)}
               {!payments.length ? <p className="order-muted">Belum ada pembayaran.</p> : null}
@@ -461,11 +465,11 @@ export default function Order() {
         </div>
       </> : null}
       {showPaymentForm ? <Modal title="Tambah Pembayaran" onClose={() => { if (!saving) setShowPaymentForm(false) }} closeDisabled={saving} size="small">
-        <form className="order-payment-form" onSubmit={addPayment}>
+        <form className="order-payment-form" onSubmit={paymentForm.handleSubmit(addPayment)}>
           <label htmlFor="order-payment-amount">Nominal pembayaran</label>
-          <input id="order-payment-amount" type="number" min="1" step="1" value={payment.nominal} onChange={(event) => setPayment({ ...payment, nominal: event.target.value })} required />
+          <input id="order-payment-amount" type="number" min="1" step="1" {...paymentForm.register('nominal', { required: true })} />
           <label htmlFor="order-payment-method">Metode pembayaran</label>
-          <select id="order-payment-method" value={payment.payment_method} onChange={(event) => setPayment({ ...payment, payment_method: event.target.value })}>
+          <select id="order-payment-method" {...paymentForm.register('payment_method')}>
             {[['TF', 'Transfer'], ['CASH', 'Tunai']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
           <div className="order-payment-modal-actions"><Button variant="secondary" disabled={saving} onClick={() => setShowPaymentForm(false)}>Batal</Button><Button type="submit" loading={saving}><Icon name="plus" size={14} />Simpan Pembayaran</Button></div>
@@ -475,10 +479,10 @@ export default function Order() {
         <div className="order-delete-confirm"><p>Hapus <strong>{deletingItem.judul || deletingItem.product_name}</strong> dari order ini?</p><div><Button variant="secondary" disabled={saving} onClick={() => setDeletingItem(null)}>Batal</Button><Button variant="danger" loading={saving} onClick={deleteItem}><Icon name="trash" size={14} />Hapus Item</Button></div></div>
       </Modal> : null}
       {editingMaklun ? <Modal title="Toko Tujuan Maklun" onClose={() => { if (!saving) setEditingMaklun(null) }} closeDisabled={saving} size="small">
-        <form className="order-maklun-form" onSubmit={saveMaklun}>
+        <form className="order-maklun-form" onSubmit={maklunForm.handleSubmit(saveMaklun)}>
           <p>{editingMaklun.judul || editingMaklun.product_name}</p>
           <label htmlFor="order-maklun-target">Pilih toko tujuan</label>
-          <select id="order-maklun-target" value={maklunTarget} onChange={(event) => setMaklunTarget(event.target.value)}>
+          <select id="order-maklun-target" {...maklunForm.register('store_id')}>
             <option value="0">Batalkan Maklun</option>
             {(overview?.maklunStores || []).filter((store) => Number(store.store_id) !== Number(storeId)).map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}
           </select>
@@ -486,17 +490,17 @@ export default function Order() {
         </form>
       </Modal> : null}
       {editingPayment ? <Modal title="Ubah Data Pembayaran" onClose={() => { if (!saving) setEditingPayment(null) }} closeDisabled={saving} size="small">
-        <form className="order-payment-form" onSubmit={updatePayment}>
+        <form className="order-payment-form" onSubmit={paymentEditForm.handleSubmit(updatePayment)}>
           <label htmlFor="edit-payment-nominal">Nominal Pembayaran</label>
-          <input id="edit-payment-nominal" type="number" min="1" step="0.01" value={editingPayment.nominal} onChange={(event) => setEditingPayment({ ...editingPayment, nominal: event.target.value })} required />
+          <input id="edit-payment-nominal" type="number" min="1" step="0.01" {...paymentEditForm.register('nominal', { required: true })} />
           <label htmlFor="edit-payment-method">Metode Pembayaran</label>
-          <select id="edit-payment-method" value={editingPayment.payment_method} onChange={(event) => setEditingPayment({ ...editingPayment, payment_method: event.target.value })}>
+          <select id="edit-payment-method" {...paymentEditForm.register('payment_method')}>
             {[['CASH', 'Tunai'], ['TF', 'Transfer']].map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
           <label htmlFor="edit-payment-date">Tanggal Pembayaran</label>
-          <input id="edit-payment-date" type="datetime-local" value={editingPayment.date} onChange={(event) => setEditingPayment({ ...editingPayment, date: event.target.value })} required />
+          <input id="edit-payment-date" type="datetime-local" {...paymentEditForm.register('tanggal', { required: true })} />
           <label htmlFor="edit-payment-reason">Keterangan / Alasan Ubah</label>
-          <input id="edit-payment-reason" value={paymentReason} onChange={(event) => setPaymentReason(event.target.value)} placeholder="Contoh: Koreksi metode pembayaran" required />
+          <input id="edit-payment-reason" {...paymentEditForm.register('keterangan', { required: true })} placeholder="Contoh: Koreksi metode pembayaran" />
           <div className="order-payment-modal-actions"><Button variant="secondary" disabled={saving} onClick={() => setEditingPayment(null)}>Batal</Button><Button type="submit" loading={saving}>Simpan Perubahan</Button></div>
         </form>
       </Modal> : null}
@@ -504,8 +508,8 @@ export default function Order() {
         <div className="order-delete-confirm">
           <p>Hapus pembayaran <strong>{rupiah(deletingPayment.nominal)}</strong>? Masukkan alasan penghapusan.</p>
           <label htmlFor="delete-payment-reason">Keterangan / alasan</label>
-          <input id="delete-payment-reason" value={paymentReason} onChange={(event) => setPaymentReason(event.target.value)} placeholder="Contoh: Salah input nominal" />
-          <div><Button variant="secondary" disabled={saving} onClick={() => setDeletingPayment(null)}>Batal</Button><Button variant="danger" loading={saving} disabled={!paymentReason.trim()} onClick={removePayment}><Icon name="trash" size={14} />Hapus Pembayaran</Button></div>
+          <input id="delete-payment-reason" {...paymentDeleteForm.register('keterangan_hapus', { required: true })} placeholder="Contoh: Salah input nominal" />
+          <div><Button variant="secondary" disabled={saving} onClick={() => setDeletingPayment(null)}>Batal</Button><Button variant="danger" loading={saving} onClick={removePayment}><Icon name="trash" size={14} />Hapus Pembayaran</Button></div>
         </div>
       </Modal> : null}
     </div>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Modal from '../components/Modal/Modal'
@@ -22,7 +23,6 @@ function countLabel(value) {
 export default function Users() {
   const [data, setData] = useState({ groupedUsers: {}, deletedUsers: [], stores: [], productionSectionsAvailable: false })
   const [permissions, setPermissions] = useState({ all: false, permissions: {} })
-  const [form, setForm] = useState(emptyForm)
   const [editingUser, setEditingUser] = useState(null)
   const [picture, setPicture] = useState(null)
   const [showForm, setShowForm] = useState(false)
@@ -32,6 +32,8 @@ export default function Users() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const form = useForm({ defaultValues: emptyForm })
+  const role = form.watch('role')
 
   const loadUsers = useCallback(async (showLoader = true) => {
     if (showLoader) setLoading(true)
@@ -51,14 +53,14 @@ export default function Users() {
 
   function openCreate() {
     setEditingUser(null)
-    setForm(emptyForm)
+    form.reset(emptyForm)
     setPicture(null)
     setShowForm(true)
   }
 
   function openEdit(user) {
     setEditingUser(user)
-    setForm({
+    form.reset({
       name: user.name || '', username: user.username || '', password: '',
       initial: user.initial || '', role: user.role || '', store_id: String(user.store_id || ''),
       production_sections: user.production_sections?.[0] || 'OUTDOOR',
@@ -67,17 +69,16 @@ export default function Users() {
     setShowForm(true)
   }
 
-  async function handleSubmit(event) {
-    event.preventDefault()
+  async function handleSubmit(values) {
     setBusy(true)
     setMessage('')
     setError('')
     try {
       const formData = new FormData()
-      Object.entries(form).forEach(([key, value]) => {
+      Object.entries(values).forEach(([key, value]) => {
         if (key !== 'password' || value) formData.append(key, value)
       })
-      if (form.role === 'PRODUKSI' && data.productionSectionsAvailable) {
+      if (values.role === 'PRODUKSI' && data.productionSectionsAvailable) {
         formData.append('production_sections_present', '1')
       }
       if (picture) formData.append('picture', picture)
@@ -212,18 +213,18 @@ export default function Users() {
       </section> : null}
 
       {showForm ? <Modal title={editingUser ? 'Edit User' : 'Tambah User Baru'} size="small" onClose={() => setShowForm(false)} closeDisabled={busy}>
-        <form className="user-modal-form" onSubmit={handleSubmit}>
+        <form className="user-modal-form" onSubmit={form.handleSubmit(handleSubmit)}>
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <label htmlFor="user-name">Nama Lengkap</label><input id="user-name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required />
-          <label htmlFor="user-username">Username</label><input id="user-username" value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} required />
-          <label htmlFor="user-password">{editingUser ? 'Password (kosongkan jika tidak diubah)' : 'Password'}</label><input id="user-password" type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} required={!editingUser} />
-          <label htmlFor="user-initial">Initial (Singkatan Nama)</label><input id="user-initial" value={form.initial} onChange={(event) => setForm({ ...form, initial: event.target.value })} required />
-          <label htmlFor="user-role">Peran</label><select id="user-role" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })} required>
+          <label htmlFor="user-name">Nama Lengkap</label><input id="user-name" {...form.register('name', { required: true })} />
+          <label htmlFor="user-username">Username</label><input id="user-username" {...form.register('username', { required: true })} />
+          <label htmlFor="user-password">{editingUser ? 'Password (kosongkan jika tidak diubah)' : 'Password'}</label><input id="user-password" type="password" {...form.register('password', { required: !editingUser })} />
+          <label htmlFor="user-initial">Initial (Singkatan Nama)</label><input id="user-initial" {...form.register('initial', { required: true })} />
+          <label htmlFor="user-role">Peran</label><select id="user-role" {...form.register('role', { required: true })}>
             <option value="">-- Pilih Peran --</option>{['ADMIN', 'SETTING', 'ONLINE', 'PRODUKSI'].map((role) => <option key={role}>{role}</option>)}
           </select>
-          {form.role === 'PRODUKSI' && data.productionSectionsAvailable ? <><label htmlFor="user-production-section">Bagian Produksi</label><select id="user-production-section" value={form.production_sections} onChange={(event) => setForm({ ...form, production_sections: event.target.value })} required>{productionSections.map((section) => <option key={section}>{section}</option>)}</select></> : null}
-          {form.role === 'PRODUKSI' && !data.productionSectionsAvailable ? <small>Pengaturan bagian produksi belum tersedia.</small> : null}
-          <label htmlFor="user-store">Toko</label><select id="user-store" value={form.store_id} onChange={(event) => setForm({ ...form, store_id: event.target.value })} required>
+          {role === 'PRODUKSI' && data.productionSectionsAvailable ? <><label htmlFor="user-production-section">Bagian Produksi</label><select id="user-production-section" {...form.register('production_sections', { required: true })}>{productionSections.map((section) => <option key={section}>{section}</option>)}</select></> : null}
+          {role === 'PRODUKSI' && !data.productionSectionsAvailable ? <small>Pengaturan bagian produksi belum tersedia.</small> : null}
+          <label htmlFor="user-store">Toko</label><select id="user-store" {...form.register('store_id', { required: true })}>
             <option value="">-- Pilih Toko --</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}
           </select>
           <label htmlFor="user-picture">Foto {editingUser ? '(kosongkan jika tidak diubah)' : '(otomatis dikompres)'}</label><input id="user-picture" type="file" accept="image/*" onChange={(event) => setPicture(event.target.files?.[0] || null)} />

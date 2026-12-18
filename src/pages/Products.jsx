@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
@@ -116,9 +117,16 @@ export default function Products() {
   const [categoryFormVisible, setCategoryFormVisible] = useState(false)
   const [editingProductId, setEditingProductId] = useState(null)
   const [editingFinishingId, setEditingFinishingId] = useState(null)
-  const [product, setProduct] = useState(emptyProduct)
-  const [finishing, setFinishing] = useState(emptyFinishing)
-  const [category, setCategory] = useState(emptyCategory)
+  const productEditor = useForm({ defaultValues: emptyProduct })
+  const finishingEditor = useForm({ defaultValues: emptyFinishing })
+  const categoryEditor = useForm({ defaultValues: emptyCategory })
+  const filterEditor = useForm({ defaultValues: { search: '', category_id: '0', limit: '25' } })
+  const bulkEditor = useForm({ defaultValues: { category_id: '' } })
+  const copyEditor = useForm({ defaultValues: { store_ids: [] } })
+  const productFinishingsEditor = useForm({ defaultValues: { finishing_ids: [] } })
+  const finishingMigrationEditor = useForm({ defaultValues: { target_finishing_id: '' } })
+  const globalLinkEditor = useForm({ defaultValues: { global_id: '', variant_links: {} } })
+  const productMigrationEditor = useForm({ defaultValues: { target_product_id: '', variant_mapping: {}, delete_source_products: false } })
   const [selectedProductIds, setSelectedProductIds] = useState([])
   const [bulkCategoryId, setBulkCategoryId] = useState('')
   const [copyRequest, setCopyRequest] = useState(null)
@@ -209,11 +217,11 @@ export default function Products() {
     }))
   }
 
-  function submitSearch(event) {
-    event.preventDefault()
+  function submitSearch(values = filterEditor.getValues()) {
     updateFilters((current) => ({
       ...current,
-      search: search.trim(),
+      search: String(values.search ?? search).trim(),
+      limit: values.limit || filters.limit,
       page: '1',
     }))
   }
@@ -221,19 +229,18 @@ export default function Products() {
   function openProduct(row = null) {
     setError('')
     setEditingProductId(row?.product_id || null)
-    setProduct(row ? productForm(row) : emptyProduct)
+    productEditor.reset(row ? productForm(row) : emptyProduct)
     setProductFormVisible(true)
   }
 
   function openFinishing(row = null) {
     setError('')
     setEditingFinishingId(row?.finishing_id || null)
-    setFinishing(row ? productForm(row) : emptyFinishing)
+    finishingEditor.reset(row ? productForm(row) : emptyFinishing)
     setFinishingFormVisible(true)
   }
 
-  async function submitProductForm(event) {
-    event.preventDefault()
+  async function submitProductForm(values) {
     setSaving(true)
     setError('')
     setMessage('')
@@ -242,9 +249,9 @@ export default function Products() {
         ? `/stores/${storeId}/products/${editingProductId}/update`
         : `/stores/${storeId}/products`
       await api.post(path, {
-        ...product,
-        category_id: product.category_id || null,
-        track_stock: product.track_stock ? 1 : 0,
+        ...values,
+        category_id: values.category_id || null,
+        track_stock: values.track_stock ? 1 : 0,
       })
       setMessage(editingProductId ? 'Produk berhasil diperbarui.' : 'Produk berhasil ditambahkan.')
       setProductFormVisible(false)
@@ -256,8 +263,7 @@ export default function Products() {
     }
   }
 
-  async function submitFinishingForm(event) {
-    event.preventDefault()
+  async function submitFinishingForm(values) {
     setSaving(true)
     setError('')
     setMessage('')
@@ -266,9 +272,9 @@ export default function Products() {
         ? `/stores/${storeId}/finishings/${editingFinishingId}/update`
         : `/stores/${storeId}/finishings`
       await api.post(path, {
-        ...finishing,
-        category_id: finishing.category_id || null,
-        track_stock: finishing.track_stock ? 1 : 0,
+        ...values,
+        category_id: values.category_id || null,
+        track_stock: values.track_stock ? 1 : 0,
       })
       setMessage(
         editingFinishingId
@@ -284,16 +290,15 @@ export default function Products() {
     }
   }
 
-  async function submitCategoryForm(event) {
-    event.preventDefault()
+  async function submitCategoryForm(values) {
     setSaving(true)
     setError('')
     setMessage('')
     try {
-      await api.post(`/stores/${storeId}/categories`, category)
+      await api.post(`/stores/${storeId}/categories`, values)
       setMessage('Kategori berhasil ditambahkan.')
       setCategoryFormVisible(false)
-      setCategory(emptyCategory)
+      categoryEditor.reset(emptyCategory)
       await loadProducts()
     } catch (cause) {
       setError(cause.message)
@@ -349,8 +354,7 @@ export default function Products() {
     setCopyTargets([])
   }
 
-  async function submitCopy(event) {
-    event.preventDefault()
+  async function submitCopy() {
     if (!copyRequest || !copyTargets.length) return
     setSaving(true)
     setError('')
@@ -382,8 +386,7 @@ export default function Products() {
     )
   }
 
-  async function submitProductFinishings(event) {
-    event.preventDefault()
+  async function submitProductFinishings() {
     setSaving(true)
     setError('')
     setMessage('')
@@ -401,16 +404,17 @@ export default function Products() {
     }
   }
 
-  async function submitFinishingMigration(event) {
-    event.preventDefault()
-    if (!finishingMigrationId || !targetFinishingId) return
+  async function submitFinishingMigration(values = finishingMigrationEditor.getValues()) {
+    setTargetFinishingId(values.target_finishing_id || targetFinishingId)
+    const target = values.target_finishing_id || targetFinishingId
+    if (!finishingMigrationId || !target) return
     setSaving(true)
     setError('')
     setMessage('')
     try {
       await api.post(`/stores/${storeId}/finishings/migrate`, {
         source_finishing_id: finishingMigrationId,
-        target_finishing_id: targetFinishingId,
+        target_finishing_id: target,
       })
       setFinishingMigrationId(null)
       setMessage('Referensi finishing berhasil dimigrasikan.')
@@ -511,8 +515,7 @@ export default function Products() {
     void loadGlobalLinkOptions(globalLinkProduct, targetId, globalLinkCategory)
   }
 
-  async function submitGlobalLink(event) {
-    event.preventDefault()
+  async function submitGlobalLink() {
     if (!globalLinkProduct || globalLinkId === '' || globalLinkLoading) return
     setGlobalLinkSaving(true)
     setGlobalLinkError('')
@@ -534,8 +537,7 @@ export default function Products() {
     }
   }
 
-  async function submitProductMigration(event) {
-    event.preventDefault()
+  async function submitProductMigration() {
     if (!migrationSource || !targetProductId) return
     setSaving(true)
     setError('')
@@ -564,16 +566,16 @@ export default function Products() {
     }
   }
 
-  async function updateSelectedCategory(event) {
-    event.preventDefault()
-    if (!selectedProductIds.length || !bulkCategoryId) return
+  async function updateSelectedCategory(values = bulkEditor.getValues()) {
+    const category = values.category_id || bulkCategoryId
+    if (!selectedProductIds.length || !category) return
     setSaving(true)
     setError('')
     setMessage('')
     try {
       await api.post(`/stores/${storeId}/products/bulk-category`, {
         product_ids: selectedProductIds,
-        category_id: bulkCategoryId,
+        category_id: category,
       })
       setSelectedProductIds([])
       setBulkCategoryId('')
@@ -711,7 +713,7 @@ export default function Products() {
       {error ? <p className="page-error" role="alert">{error}</p> : null}
 
       <section className="product-filter-card">
-        <form onSubmit={submitSearch}>
+        <form onSubmit={filterEditor.handleSubmit(submitSearch)}>
           <div className="product-filter-field">
             <label htmlFor="product-store">Pilih Toko</label>
             <select id="product-store" value={storeId} onChange={changeStore}>
@@ -721,7 +723,7 @@ export default function Products() {
           </div>
           <div className="product-filter-field">
             <label htmlFor="product-category">Kategori</label>
-            <select id="product-category" value={filters.category_id} onChange={changeCategory}>
+            <select id="product-category" {...filterEditor.register('category_id')} value={filters.category_id} onChange={(event) => { filterEditor.setValue('category_id', event.target.value); changeCategory(event) }}>
               <option value="0">Semua Kategori</option>
               {data.categories.map((item) => <option key={item.category_id} value={item.category_id}>{item.name}</option>)}
             </select>
@@ -730,8 +732,9 @@ export default function Products() {
             <label htmlFor="product-search">Cari Data</label>
             <input
               id="product-search"
+              {...filterEditor.register('search')}
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={(event) => { setSearch(event.target.value); filterEditor.setValue('search', event.target.value) }}
               placeholder="Ketik nama produk, varian, atau finishing..."
             />
           </div>
@@ -739,8 +742,9 @@ export default function Products() {
             <label htmlFor="product-limit">Tampilkan (Produk)</label>
             <select
               id="product-limit"
+              {...filterEditor.register('limit')}
               value={filters.limit}
-              onChange={(event) => updateFilters((current) => ({ ...current, limit: event.target.value, page: '1' }))}
+              onChange={(event) => { filterEditor.setValue('limit', event.target.value); updateFilters((current) => ({ ...current, limit: event.target.value, page: '1' })) }}
             >
               <option value="25">25</option>
               <option value="50">50</option>
@@ -758,23 +762,17 @@ export default function Products() {
           closeDisabled={saving}
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form onSubmit={submitProductForm}>
+        <form onSubmit={productEditor.handleSubmit(submitProductForm)}>
             <label htmlFor="product-name">Nama Produk</label>
             <input
               id="product-name"
-              value={product.name}
-              onChange={(event) =>
-                setProduct({ ...product, name: event.target.value })
-              }
+              {...productEditor.register('name', { required: true })}
               required
             />
             <label htmlFor="product-form-category">Kategori</label>
             <select
               id="product-form-category"
-              value={product.category_id}
-              onChange={(event) =>
-                setProduct({ ...product, category_id: event.target.value })
-              }
+              {...productEditor.register('category_id')}
             >
               <option value="">-- Tanpa Kategori --</option>
               {data.categories.map((item) => (
@@ -786,10 +784,7 @@ export default function Products() {
             <label htmlFor="product-unit">Satuan</label>
             <select
               id="product-unit"
-              value={product.unit_type}
-              onChange={(event) =>
-                setProduct({ ...product, unit_type: event.target.value })
-              }
+              {...productEditor.register('unit_type')}
             >
               <option value="PCS">PCS</option>
               <option value="MENIT">MENIT</option>
@@ -803,10 +798,7 @@ export default function Products() {
               type="number"
               min="0"
               step="0.01"
-              value={product.price}
-              onChange={(event) =>
-                setProduct({ ...product, price: event.target.value })
-              }
+              {...productEditor.register('price', { required: true })}
               required
             />
             <label htmlFor="product-stock">Stok</label>
@@ -814,19 +806,13 @@ export default function Products() {
               id="product-stock"
               type="number"
               step="0.0001"
-              value={product.stock}
-              onChange={(event) =>
-                setProduct({ ...product, stock: event.target.value })
-              }
+              {...productEditor.register('stock', { required: true })}
               required
             />
             <label className="product-checkbox">
               <input
                 type="checkbox"
-                checked={product.track_stock}
-                onChange={(event) =>
-                  setProduct({ ...product, track_stock: event.target.checked })
-                }
+                {...productEditor.register('track_stock')}
               />
               Kelola stok
             </label>
@@ -852,23 +838,17 @@ export default function Products() {
           closeDisabled={saving}
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form onSubmit={submitFinishingForm}>
+          <form onSubmit={finishingEditor.handleSubmit(submitFinishingForm)}>
             <label htmlFor="finishing-name">Nama Finishing</label>
             <input
               id="finishing-name"
-              value={finishing.name}
-              onChange={(event) =>
-                setFinishing({ ...finishing, name: event.target.value })
-              }
+              {...finishingEditor.register('name', { required: true })}
               required
             />
             <label htmlFor="finishing-category">Kategori</label>
             <select
               id="finishing-category"
-              value={finishing.category_id}
-              onChange={(event) =>
-                setFinishing({ ...finishing, category_id: event.target.value })
-              }
+              {...finishingEditor.register('category_id')}
             >
               <option value="">-- Tanpa Kategori --</option>
               {data.categories.map((item) => (
@@ -880,10 +860,7 @@ export default function Products() {
             <label htmlFor="finishing-unit">Satuan</label>
             <select
               id="finishing-unit"
-              value={finishing.unit_type}
-              onChange={(event) =>
-                setFinishing({ ...finishing, unit_type: event.target.value })
-              }
+              {...finishingEditor.register('unit_type')}
             >
               <option value="PCS">PCS</option>
               <option value="MENIT">MENIT</option>
@@ -897,10 +874,7 @@ export default function Products() {
               type="number"
               min="0"
               step="0.01"
-              value={finishing.price}
-              onChange={(event) =>
-                setFinishing({ ...finishing, price: event.target.value })
-              }
+              {...finishingEditor.register('price', { required: true })}
               required
             />
             <label htmlFor="finishing-stock">Stok</label>
@@ -908,22 +882,13 @@ export default function Products() {
               id="finishing-stock"
               type="number"
               step="0.0001"
-              value={finishing.stock}
-              onChange={(event) =>
-                setFinishing({ ...finishing, stock: event.target.value })
-              }
+              {...finishingEditor.register('stock', { required: true })}
               required
             />
             <label className="product-checkbox">
               <input
                 type="checkbox"
-                checked={finishing.track_stock}
-                onChange={(event) =>
-                  setFinishing({
-                    ...finishing,
-                    track_stock: event.target.checked,
-                  })
-                }
+                {...finishingEditor.register('track_stock')}
               />
               Kelola stok
             </label>
@@ -949,12 +914,11 @@ export default function Products() {
           closeDisabled={saving}
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form onSubmit={submitCategoryForm}>
+          <form onSubmit={categoryEditor.handleSubmit(submitCategoryForm)}>
             <label htmlFor="category-name">Nama Kategori</label>
             <input
               id="category-name"
-              value={category.name}
-              onChange={(event) => setCategory({ name: event.target.value })}
+              {...categoryEditor.register('name', { required: true })}
               required
             />
             <div className="product-form-actions">
@@ -983,12 +947,13 @@ export default function Products() {
               </span>
             </header>
             {data.products.length ? (
-              <form className="product-bulk-actions" onSubmit={updateSelectedCategory}>
+              <form className="product-bulk-actions" onSubmit={bulkEditor.handleSubmit(updateSelectedCategory)}>
                 <label htmlFor="bulk-product-category">Kategori tujuan</label>
                 <select
                   id="bulk-product-category"
+                  {...bulkEditor.register('category_id')}
                   value={bulkCategoryId}
-                  onChange={(event) => setBulkCategoryId(event.target.value)}
+                  onChange={(event) => { bulkEditor.setValue('category_id', event.target.value); setBulkCategoryId(event.target.value) }}
                 >
                   <option value="">Pilih kategori</option>
                   {data.categories.map((item) => (
@@ -1397,7 +1362,7 @@ export default function Products() {
           size="small"
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form onSubmit={submitCopy}>
+          <form onSubmit={copyEditor.handleSubmit(submitCopy)}>
             <fieldset className="copy-store-list">
               <legend>Pilih cabang tujuan</legend>
               {data.stores
@@ -1406,6 +1371,7 @@ export default function Products() {
                   <label key={store.store_id}>
                     <input
                       type="checkbox"
+                      {...copyEditor.register('store_ids')}
                       checked={copyTargets.includes(String(store.store_id))}
                       onChange={(event) => setCopyTargets((current) =>
                         event.target.checked
@@ -1435,13 +1401,14 @@ export default function Products() {
           size="small"
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form onSubmit={submitProductFinishings}>
+          <form onSubmit={productFinishingsEditor.handleSubmit(submitProductFinishings)}>
             <fieldset className="copy-store-list">
               <legend>Pilih finishing yang tersedia untuk produk ini</legend>
               {(data.migration_finishings || data.finishings).map((item) => (
                 <label key={item.finishing_id}>
                   <input
                     type="checkbox"
+                    {...productFinishingsEditor.register('finishing_ids')}
                     checked={selectedFinishingIds.includes(String(item.finishing_id))}
                     onChange={(event) => setSelectedFinishingIds((current) =>
                       event.target.checked
@@ -1469,12 +1436,13 @@ export default function Products() {
           size="small"
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form onSubmit={submitFinishingMigration}>
+          <form onSubmit={finishingMigrationEditor.handleSubmit(submitFinishingMigration)}>
             <label htmlFor="target-finishing">Gabungkan referensi ke finishing</label>
             <select
               id="target-finishing"
+              {...finishingMigrationEditor.register('target_finishing_id', { required: true })}
               value={targetFinishingId}
-              onChange={(event) => setTargetFinishingId(event.target.value)}
+              onChange={(event) => { finishingMigrationEditor.setValue('target_finishing_id', event.target.value); setTargetFinishingId(event.target.value) }}
               required
             >
               <option value="">Pilih finishing tujuan</option>
@@ -1503,7 +1471,7 @@ export default function Products() {
           size="large"
         >
           {globalLinkError ? <p className="page-error" role="alert">{globalLinkError}</p> : null}
-          <form className="global-product-link-form" onSubmit={submitGlobalLink}>
+          <form className="global-product-link-form" onSubmit={globalLinkEditor.handleSubmit(submitGlobalLink)}>
             <p id="global-link-product-name"><strong>{globalLinkProduct.name}</strong> ({globalLinkProduct.unit_type})</p>
             {globalLinkLoading && !globalLinkData ? <p className="modal-help-text">Memuat pilihan Master Produk...</p> : null}
             {globalLinkData ? <>
@@ -1516,7 +1484,7 @@ export default function Products() {
                 </div>
                 <div className="product-form-field">
                   <label htmlFor="global-link-target">Master Produk</label>
-                  <select id="global-link-target" value={globalLinkId} onChange={(event) => changeGlobalLinkTarget(event.target.value)} disabled={globalLinkLoading} required>
+                  <select id="global-link-target" {...globalLinkEditor.register('global_id', { required: true })} value={globalLinkId} onChange={(event) => { globalLinkEditor.setValue('global_id', event.target.value); changeGlobalLinkTarget(event.target.value) }} disabled={globalLinkLoading} required>
                     <option value="">Pilih Master Produk</option>
                     {Number(globalLinkData.local.global_product_id) > 0 ? <option value="0">Lepaskan hubungan</option> : null}
                     {(globalLinkData.globals || []).filter((item) => item.category === globalLinkCategory && normalizeUnit(item.unit_type) === normalizeUnit(globalLinkData.local.unit_type)).map((item) => <option key={item.id} value={item.id}>{item.name} ({item.unit_type})</option>)}
@@ -1531,7 +1499,7 @@ export default function Products() {
                     <tbody>{globalLinkData.local_variants.map((variant) => (
                       <tr key={variant.id}>
                         <td>{globalVariantLabel(variant.options_json)}</td>
-                        <td><select aria-label={`Varian global untuk ${globalVariantLabel(variant.options_json)}`} value={globalVariantLinks[variant.id] || ''} onChange={(event) => setGlobalVariantLinks((current) => ({ ...current, [variant.id]: event.target.value }))} disabled={globalLinkLoading}>
+                        <td><select aria-label={`Varian global untuk ${globalVariantLabel(variant.options_json)}`} {...globalLinkEditor.register(`variant_links.${variant.id}`)} value={globalVariantLinks[variant.id] || ''} onChange={(event) => { globalLinkEditor.setValue(`variant_links.${variant.id}`, event.target.value); setGlobalVariantLinks((current) => ({ ...current, [variant.id]: event.target.value })) }} disabled={globalLinkLoading}>
                           <option value="">Ikuti harga dasar master produk</option>
                           {(globalLinkData.variants || []).map((variantOption) => <option key={variantOption.id} value={variantOption.id}>{globalVariantLabel(variantOption.options_json)}</option>)}
                         </select></td>
@@ -1557,9 +1525,9 @@ export default function Products() {
           size="large"
         >
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <form onSubmit={submitProductMigration}>
+          <form onSubmit={productMigrationEditor.handleSubmit(submitProductMigration)}>
             <label htmlFor="migration-target-product">Produk tujuan</label>
-            <select id="migration-target-product" value={targetProductId} onChange={changeMigrationTarget} required>
+            <select id="migration-target-product" {...productMigrationEditor.register('target_product_id', { required: true })} value={targetProductId} onChange={(event) => { productMigrationEditor.setValue('target_product_id', event.target.value); changeMigrationTarget(event) }} required>
               <option value="">Pilih produk dalam kategori yang sama</option>
               {(data.migration_products || data.products)
                 .filter((item) => Number(item.product_id) !== Number(migrationSource.product_id))

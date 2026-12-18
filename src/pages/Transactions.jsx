@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -36,17 +37,17 @@ function localDateTime(value) {
 export default function Transactions() {
   const [data, setData] = useState({ stores: [], current_store_id: '', payments: [], current_page: 1, total_pages: 1, total_items: 0 })
   const [filters, setFilters] = useState(initialFilters)
-  const [draft, setDraft] = useState(initialFilters)
-  const [payment, setPayment] = useState(emptyPayment)
   const [editing, setEditing] = useState(null)
   const [deleting, setDeleting] = useState(null)
-  const [editForm, setEditForm] = useState({ nominal: '', payment_method: 'TF', tanggal: '', keterangan: '' })
-  const [deleteReason, setDeleteReason] = useState('')
   const [showForm, setShowForm] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
+  const filterForm = useForm({ defaultValues: initialFilters })
+  const createForm = useForm({ defaultValues: emptyPayment })
+  const editForm = useForm({ defaultValues: { nominal: '', payment_method: 'TF', tanggal: '', keterangan: '' } })
+  const deleteForm = useForm({ defaultValues: { keterangan_hapus: '' } })
 
   const loadPayments = useCallback(async (queryFilters = filters) => {
     setLoading(true)
@@ -64,7 +65,7 @@ export default function Transactions() {
         page: Number(result.current_page) || 1,
       }
       setFilters(nextFilters)
-      setDraft(nextFilters)
+      filterForm.reset(nextFilters)
     } catch (cause) {
       setError(cause.message)
     } finally {
@@ -78,29 +79,23 @@ export default function Transactions() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  function updateDraft(key, value) {
-    setDraft((current) => ({ ...current, [key]: value }))
-  }
-
-  function submitFilters(event) {
-    event.preventDefault()
+  function submitFilters(values) {
     setMessage('')
-    loadPayments({ ...draft, page: 1 })
+    loadPayments({ ...values, limit: Number(values.limit), page: 1 })
   }
 
-  async function handleCreate(event) {
-    event.preventDefault()
+  async function handleCreate(values) {
     setBusy(true)
     setError('')
     setMessage('')
     try {
       await api.post(`/stores/${filters.store_id}/payments`, {
-        ...payment,
-        lunas_method: payment.lunas_method || undefined,
+        ...values,
+        lunas_method: values.lunas_method || undefined,
       })
       setMessage('Pembayaran berhasil ditambahkan.')
       setShowForm(false)
-      setPayment(emptyPayment)
+      createForm.reset(emptyPayment)
       await loadPayments(filters)
     } catch (cause) {
       setError(cause.message)
@@ -112,7 +107,7 @@ export default function Transactions() {
   function openEdit(row) {
     setError('')
     setEditing(row)
-    setEditForm({
+    editForm.reset({
       nominal: row.nominal,
       payment_method: row.payment_method === 'CASH' ? 'CASH' : 'TF',
       tanggal: localDateTime(row.date),
@@ -120,18 +115,14 @@ export default function Transactions() {
     })
   }
 
-  async function handleEdit(event) {
-    event.preventDefault()
+  async function handleEdit(values) {
     if (!editing) return
     setBusy(true)
     setError('')
     try {
       await api.post(`/stores/${editing.store_id}/payments/${editing.payment_id}/update`, {
         order_id: editing.order_id,
-        nominal: editForm.nominal,
-        payment_method: editForm.payment_method,
-        tanggal: editForm.tanggal,
-        keterangan: editForm.keterangan,
+        ...values,
       })
       setEditing(null)
       setMessage('Pembayaran berhasil diperbarui.')
@@ -143,18 +134,17 @@ export default function Transactions() {
     }
   }
 
-  async function handleDelete(event) {
-    event.preventDefault()
-    if (!deleting || !deleteReason.trim()) return
+  async function handleDelete(values) {
+    if (!deleting || !values.keterangan_hapus.trim()) return
     setBusy(true)
     setError('')
     try {
       await api.post(`/stores/${deleting.store_id}/payments/${deleting.payment_id}/delete`, {
         order_id: deleting.order_id,
-        keterangan_hapus: deleteReason.trim(),
+        keterangan_hapus: values.keterangan_hapus.trim(),
       })
       setDeleting(null)
-      setDeleteReason('')
+      deleteForm.reset({ keterangan_hapus: '' })
       setMessage('Pembayaran berhasil dihapus.')
       await loadPayments(filters)
     } catch (cause) {
@@ -169,22 +159,22 @@ export default function Transactions() {
       <PageHeader
         title="Data Transaksi / Pembayaran"
         description="Tinjau dan kelola pembayaran dari toko yang dipilih."
-        actions={<Button onClick={() => { setError(''); setShowForm(true) }} disabled={!filters.store_id}><Icon name="plus" />Tambah Pembayaran</Button>}
+        actions={<Button onClick={() => { setError(''); createForm.reset(emptyPayment); setShowForm(true) }} disabled={!filters.store_id}><Icon name="plus" />Tambah Pembayaran</Button>}
       />
       {message ? <p className="page-success" role="status">{message}</p> : null}
       {error && !showForm && !editing && !deleting ? <p className="page-error" role="alert">{error}</p> : null}
 
-      <form className="transactions-filter-card" onSubmit={submitFilters}>
+      <form className="transactions-filter-card" onSubmit={filterForm.handleSubmit(submitFilters)}>
         <div className="transactions-filter-field transactions-store-field">
           <label htmlFor="payment-store">Pilih Toko</label>
-          <select id="payment-store" value={draft.store_id} onChange={(event) => updateDraft('store_id', event.target.value)}>
+          <select id="payment-store" {...filterForm.register('store_id')}>
             {data.stores.length ? data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>) : <option value="">Tidak ada toko tersedia</option>}
           </select>
         </div>
-        <div className="transactions-filter-field"><label htmlFor="payment-start">Dari Tanggal</label><input id="payment-start" type="date" value={draft.start_date} onChange={(event) => updateDraft('start_date', event.target.value)} /></div>
-        <div className="transactions-filter-field"><label htmlFor="payment-end">Sampai Tanggal</label><input id="payment-end" type="date" value={draft.end_date} onChange={(event) => updateDraft('end_date', event.target.value)} /></div>
-        <div className="transactions-filter-field transactions-search-field"><label htmlFor="payment-search">Cari Nomorator / Customer</label><input id="payment-search" value={draft.search} onChange={(event) => updateDraft('search', event.target.value)} placeholder="Ketik pencarian..." /></div>
-        <div className="transactions-filter-field transactions-limit-field"><label htmlFor="payment-limit">Tampilkan</label><select id="payment-limit" value={draft.limit} onChange={(event) => updateDraft('limit', Number(event.target.value))}><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div>
+        <div className="transactions-filter-field"><label htmlFor="payment-start">Dari Tanggal</label><input id="payment-start" type="date" {...filterForm.register('start_date')} /></div>
+        <div className="transactions-filter-field"><label htmlFor="payment-end">Sampai Tanggal</label><input id="payment-end" type="date" {...filterForm.register('end_date')} /></div>
+        <div className="transactions-filter-field transactions-search-field"><label htmlFor="payment-search">Cari Nomorator / Customer</label><input id="payment-search" {...filterForm.register('search')} placeholder="Ketik pencarian..." /></div>
+        <div className="transactions-filter-field transactions-limit-field"><label htmlFor="payment-limit">Tampilkan</label><select id="payment-limit" {...filterForm.register('limit', { valueAsNumber: true })}><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></div>
         <Button type="submit" loading={loading}><Icon name="search" />Cari</Button>
       </form>
 
@@ -202,7 +192,7 @@ export default function Transactions() {
             <td><div className="transactions-actions">
               <Link className="transactions-icon-button" to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`} title="Buka Order" aria-label="Buka Order"><Icon name="folder-open" /></Link>
               <Button variant="secondary" className="transactions-icon-button" onClick={() => openEdit(row)} title="Edit Pembayaran" aria-label="Edit Pembayaran"><Icon name="pen" /></Button>
-              <Button variant="danger" className="transactions-icon-button" onClick={() => { setDeleting(row); setDeleteReason(''); setError('') }} title="Hapus Pembayaran" aria-label="Hapus Pembayaran"><Icon name="trash" /></Button>
+              <Button variant="danger" className="transactions-icon-button" onClick={() => { setDeleting(row); deleteForm.reset({ keterangan_hapus: '' }); setError('') }} title="Hapus Pembayaran" aria-label="Hapus Pembayaran"><Icon name="trash" /></Button>
             </div></td>
           </tr>) : <tr><td className="transactions-empty" colSpan="8">{loading ? 'Memuat pembayaran...' : 'Tidak ada pembayaran ditemukan.'}</td></tr>}</tbody>
         </table></div>
@@ -217,32 +207,32 @@ export default function Transactions() {
       </section>
 
       {showForm ? <Modal title="Tambah Pembayaran" size="small" onClose={() => setShowForm(false)} closeDisabled={busy}>
-        <form className="transaction-modal-form" onSubmit={handleCreate}>
+        <form className="transaction-modal-form" onSubmit={createForm.handleSubmit(handleCreate)}>
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <label htmlFor="payment-order">Order ID</label><input id="payment-order" value={payment.order_id} onChange={(event) => setPayment({ ...payment, order_id: event.target.value })} required />
-          <label htmlFor="payment-nominal">Nominal</label><input id="payment-nominal" type="number" min="0.01" step="0.01" value={payment.nominal} onChange={(event) => setPayment({ ...payment, nominal: event.target.value })} required />
-          <label htmlFor="payment-method">Metode</label><select id="payment-method" value={payment.payment_method} onChange={(event) => setPayment({ ...payment, payment_method: event.target.value })}><option value="TF">TRANSFER</option><option value="CASH">CASH</option></select>
-          <label htmlFor="payment-settlement">Metode Pelunasan (opsional)</label><select id="payment-settlement" value={payment.lunas_method} onChange={(event) => setPayment({ ...payment, lunas_method: event.target.value })}><option value="">Pembayaran biasa</option><option value="TF">Pelunasan TRANSFER</option><option value="CASH">Pelunasan CASH</option></select>
+          <label htmlFor="payment-order">Order ID</label><input id="payment-order" {...createForm.register('order_id', { required: true })} />
+          <label htmlFor="payment-nominal">Nominal</label><input id="payment-nominal" type="number" min="0.01" step="0.01" {...createForm.register('nominal', { required: true })} />
+          <label htmlFor="payment-method">Metode</label><select id="payment-method" {...createForm.register('payment_method')}><option value="TF">TRANSFER</option><option value="CASH">CASH</option></select>
+          <label htmlFor="payment-settlement">Metode Pelunasan (opsional)</label><select id="payment-settlement" {...createForm.register('lunas_method')}><option value="">Pembayaran biasa</option><option value="TF">Pelunasan TRANSFER</option><option value="CASH">Pelunasan CASH</option></select>
           <div className="transaction-modal-actions"><Button type="submit" loading={busy}>Simpan Pembayaran</Button><Button type="button" variant="secondary" disabled={busy} onClick={() => setShowForm(false)}>Batal</Button></div>
         </form>
       </Modal> : null}
 
       {editing ? <Modal title={`Edit Pembayaran #${editing.payment_id}`} size="small" onClose={() => setEditing(null)} closeDisabled={busy}>
-        <form className="transaction-modal-form" onSubmit={handleEdit}>
+        <form className="transaction-modal-form" onSubmit={editForm.handleSubmit(handleEdit)}>
           {error ? <p className="page-error" role="alert">{error}</p> : null}
-          <label htmlFor="edit-payment-nominal">Nominal Pembayaran (Rp)</label><input id="edit-payment-nominal" type="number" min="0.01" step="0.01" value={editForm.nominal} onChange={(event) => setEditForm({ ...editForm, nominal: event.target.value })} required />
-          <label htmlFor="edit-payment-method">Metode Pembayaran</label><select id="edit-payment-method" value={editForm.payment_method} onChange={(event) => setEditForm({ ...editForm, payment_method: event.target.value })} required><option value="CASH">CASH</option><option value="TF">TRANSFER</option></select>
-          <label htmlFor="edit-payment-date">Tanggal & Waktu</label><input id="edit-payment-date" type="datetime-local" value={editForm.tanggal} onChange={(event) => setEditForm({ ...editForm, tanggal: event.target.value })} required />
-          <label htmlFor="edit-payment-note">Keterangan Perubahan</label><textarea id="edit-payment-note" rows="2" value={editForm.keterangan} onChange={(event) => setEditForm({ ...editForm, keterangan: event.target.value })} placeholder="Catatan perubahan..." />
+          <label htmlFor="edit-payment-nominal">Nominal Pembayaran (Rp)</label><input id="edit-payment-nominal" type="number" min="0.01" step="0.01" {...editForm.register('nominal', { required: true })} />
+          <label htmlFor="edit-payment-method">Metode Pembayaran</label><select id="edit-payment-method" {...editForm.register('payment_method', { required: true })}><option value="CASH">CASH</option><option value="TF">TRANSFER</option></select>
+          <label htmlFor="edit-payment-date">Tanggal & Waktu</label><input id="edit-payment-date" type="datetime-local" {...editForm.register('tanggal', { required: true })} />
+          <label htmlFor="edit-payment-note">Keterangan Perubahan</label><textarea id="edit-payment-note" rows="2" {...editForm.register('keterangan')} placeholder="Catatan perubahan..." />
           <div className="transaction-modal-actions"><Button type="submit" loading={busy}>Simpan Perubahan</Button><Button type="button" variant="secondary" disabled={busy} onClick={() => setEditing(null)}>Batal</Button></div>
         </form>
       </Modal> : null}
 
       {deleting ? <Modal title={`Hapus Pembayaran #${deleting.payment_id}`} size="small" onClose={() => setDeleting(null)} closeDisabled={busy}>
-        <form className="transaction-modal-form" onSubmit={handleDelete}>
+        <form className="transaction-modal-form" onSubmit={deleteForm.handleSubmit(handleDelete)}>
           {error ? <p className="page-error" role="alert">{error}</p> : null}
           <p>Pembayaran {rupiah(deleting.nominal)} untuk order #{deleting.order_id} akan dihapus.</p>
-          <label htmlFor="delete-payment-reason">Alasan / Keterangan Hapus</label><textarea id="delete-payment-reason" rows="3" value={deleteReason} onChange={(event) => setDeleteReason(event.target.value)} placeholder="Masukkan keterangan..." required />
+          <label htmlFor="delete-payment-reason">Alasan / Keterangan Hapus</label><textarea id="delete-payment-reason" rows="3" {...deleteForm.register('keterangan_hapus', { required: true })} placeholder="Masukkan keterangan..." />
           <div className="transaction-modal-actions"><Button type="submit" variant="danger" loading={busy}>Hapus Pembayaran</Button><Button type="button" variant="secondary" disabled={busy} onClick={() => setDeleting(null)}>Batal</Button></div>
         </form>
       </Modal> : null}

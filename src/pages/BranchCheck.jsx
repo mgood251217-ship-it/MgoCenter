@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useForm } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -39,6 +40,7 @@ export default function BranchCheck() {
   const [includePhotos, setIncludePhotos] = useState(true)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const filterForm = useForm({ defaultValues: { store_id: '', check_date: '' } })
 
   async function loadCheck(store = storeId, date = checkDate) {
     setLoading(true)
@@ -51,6 +53,7 @@ export default function BranchCheck() {
       setData(result)
       setStoreId(String(result.current_store_id || ''))
       setCheckDate(result.check_date || '')
+      filterForm.reset({ store_id: String(result.current_store_id || ''), check_date: result.check_date || '' })
       setChecks(collectChecks(result.tables))
       setSummaryNote(result.branch_check?.summary || '')
     } catch (cause) { setError(cause.message) }
@@ -186,9 +189,9 @@ export default function BranchCheck() {
     {message ? <p className="page-success" role="status">{message}</p> : null}
     {error ? <p className="page-error" role="alert">{error}</p> : null}
 
-    <form className="branch-check-filter" onSubmit={(event) => { event.preventDefault(); loadCheck(storeId, checkDate) }}>
-      <div className="branch-check-filter-field"><label htmlFor="branch-check-store">Pilih Cabang</label><select id="branch-check-store" value={storeId} onChange={(event) => { setStoreId(event.target.value); loadCheck(event.target.value, checkDate) }} disabled={!data.stores.length}>{data.stores.length ? data.stores.map((store) => <option value={store.store_id} key={store.store_id}>{store.name}</option>) : <option value="">Tidak ada cabang tersedia</option>}</select></div>
-      <div className="branch-check-filter-field"><label htmlFor="branch-check-date">Tanggal Pengecekan</label><input id="branch-check-date" type="date" value={checkDate} onChange={(event) => setCheckDate(event.target.value)} /></div>
+    <form className="branch-check-filter" onSubmit={filterForm.handleSubmit(({ store_id, check_date }) => loadCheck(store_id, check_date))}>
+      <div className="branch-check-filter-field"><label htmlFor="branch-check-store">Pilih Cabang</label><select id="branch-check-store" {...filterForm.register('store_id')} onChange={(event) => { filterForm.setValue('store_id', event.target.value); setStoreId(event.target.value); loadCheck(event.target.value, checkDate) }} disabled={!data.stores.length}>{data.stores.length ? data.stores.map((store) => <option value={store.store_id} key={store.store_id}>{store.name}</option>) : <option value="">Tidak ada cabang tersedia</option>}</select></div>
+      <div className="branch-check-filter-field"><label htmlFor="branch-check-date">Tanggal Pengecekan</label><input id="branch-check-date" type="date" {...filterForm.register('check_date')} onChange={(event) => { filterForm.setValue('check_date', event.target.value); setCheckDate(event.target.value) }} /></div>
       <Button type="submit" loading={loading}><Icon name="search" />Tampilkan</Button>
     </form>
 

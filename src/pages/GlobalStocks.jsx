@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { useForm, useWatch } from 'react-hook-form'
 import { api } from '../api/axios'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'
@@ -24,16 +25,20 @@ export default function GlobalStocks() {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [modal, setModal] = useState('')
-  const [itemForm, setItemForm] = useState({ id: '', name: '', category_id: '', variant: '', unit_type: 'PCS', price: '0' })
-  const [categoryForm, setCategoryForm] = useState({ id: '', name: '' })
   const [deleteTarget, setDeleteTarget] = useState(null)
-  const [csvFile, setCsvFile] = useState(null)
-  const [searchDraft, setSearchDraft] = useState(params.get('search') || '')
   const [selectedIds, setSelectedIds] = useState([])
   const [migrationSources, setMigrationSources] = useState([])
-  const [migrationTarget, setMigrationTarget] = useState('')
+  const itemForm = useForm({ defaultValues: { id: '', name: '', category_id: '', variant: '', unit_type: 'PCS', price: '0' } })
+  const categoryForm = useForm({ defaultValues: { id: '', name: '' } })
+  const filterForm = useForm({ defaultValues: { store_id: params.get('store_id') || '', month: params.get('month') || monthNow(), search: params.get('search') || '' } })
+  const migrationForm = useForm({ defaultValues: { target_id: '' } })
+  const linkForm = useForm({ defaultValues: { master_id: '0' } })
+  const importForm = useForm({ defaultValues: { file: null } })
+  const itemId = useWatch({ control: itemForm.control, name: 'id' })
+  const itemUnit = useWatch({ control: itemForm.control, name: 'unit_type' })
+  const migrationTarget = useWatch({ control: migrationForm.control, name: 'target_id' })
+  const linkTarget = useWatch({ control: linkForm.control, name: 'master_id' })
   const [linkItem, setLinkItem] = useState(null)
-  const [linkTarget, setLinkTarget] = useState('')
 
   const query = buildQuery(params)
   const tab = params.get('tab') === 'pengiriman' ? 'pengiriman' : 'stok'
@@ -50,7 +55,7 @@ export default function GlobalStocks() {
     try {
       const result = await api.get(`/global-stocks${currentQuery ? `?${currentQuery}` : ''}`)
       setData(result)
-      setSearchDraft(result.search || '')
+      filterForm.reset({ store_id: String(result.store || storeId), month: result.month || month, search: result.search || '' })
       setSelectedIds([])
       if (!params.get('store_id') || !params.get('month')) {
         const next = new URLSearchParams(params)
@@ -88,27 +93,25 @@ export default function GlobalStocks() {
   }
 
   function openItem(row = null) {
-    setItemForm({ id: String(row?.id || ''), name: row?.name || '', category_id: String(row?.global_stock_category_id || selectedCategory || data?.categories?.[0]?.id || ''), variant: row?.variant || '', unit_type: row?.unit_type || 'PCS', price: String(row?.price ?? 0) })
+    itemForm.reset({ id: String(row?.id || ''), name: row?.name || '', category_id: String(row?.global_stock_category_id || selectedCategory || data?.categories?.[0]?.id || ''), variant: row?.variant || '', unit_type: row?.unit_type || 'PCS', price: String(row?.price ?? 0) })
     setModal('item')
   }
 
-  function saveItem(event) {
-    event.preventDefault()
-    const path = itemForm.id ? `/stores/${storeId}/global-stocks/items/${itemForm.id}/update` : `/stores/${storeId}/global-stocks/items`
-    submit('item', path, itemForm, itemForm.id ? 'Barang berhasil diperbarui.' : 'Barang berhasil ditambahkan.')
+  function saveItem(values) {
+    const path = values.id ? `/stores/${storeId}/global-stocks/items/${values.id}/update` : `/stores/${storeId}/global-stocks/items`
+    submit('item', path, values, values.id ? 'Barang berhasil diperbarui.' : 'Barang berhasil ditambahkan.')
   }
 
   function openCategory(category = null) {
-    setCategoryForm({ id: String(category?.id || ''), name: category?.name || '' })
+    categoryForm.reset({ id: String(category?.id || ''), name: category?.name || '' })
     setModal(category ? 'edit-category' : 'categories')
   }
 
-  async function saveCategory(event) {
-    event.preventDefault()
+  async function saveCategory(values) {
     if (modal === 'edit-category') {
-      await submit('category', `/stores/${storeId}/global-stocks/categories/${categoryForm.id}/update`, { name: categoryForm.name }, 'Kategori berhasil diperbarui.')
+      await submit('category', `/stores/${storeId}/global-stocks/categories/${values.id}/update`, { name: values.name }, 'Kategori berhasil diperbarui.')
     } else {
-      await submit('category', `/stores/${storeId}/global-stocks/categories`, { name: categoryForm.name }, 'Kategori berhasil ditambahkan.')
+      await submit('category', `/stores/${storeId}/global-stocks/categories`, { name: values.name }, 'Kategori berhasil ditambahkan.')
     }
   }
 
@@ -126,13 +129,13 @@ export default function GlobalStocks() {
     await submit('delete', path, {}, `${type === 'category' ? 'Kategori' : 'Barang'} berhasil dihapus.`)
   }
 
-  async function importCsv(event) {
-    event.preventDefault()
+  async function importCsv() {
+    const csvFile = importForm.getValues('file')?.[0]
     if (!csvFile) return
     const body = new FormData()
     body.append('csv_file', csvFile)
     await submit('import', `/stores/${storeId}/global-stocks/import`, body, 'CSV berhasil diimpor.', true)
-    setCsvFile(null)
+    importForm.reset({ file: null })
   }
 
   async function exportCsv() {
@@ -151,27 +154,25 @@ export default function GlobalStocks() {
   function openMigration(sourceIds = selectedIds) {
     const ids = [...new Set(sourceIds.map(String))]
     setMigrationSources(ids)
-    setMigrationTarget('')
+    migrationForm.reset({ target_id: '' })
     setModal('migration')
   }
 
-  async function migrate(event) {
-    event.preventDefault()
-    await submit('migrate', `/stores/${storeId}/global-stocks/migrate`, { target_id: migrationTarget, source_ids: migrationSources }, 'Barang dan riwayat stok berhasil digabungkan.')
+  async function migrate(values) {
+    await submit('migrate', `/stores/${storeId}/global-stocks/migrate`, { target_id: values.target_id, source_ids: migrationSources }, 'Barang dan riwayat stok berhasil digabungkan.')
     setSelectedIds([])
   }
 
   function openLink(row) {
     setLinkItem(row)
-    setLinkTarget(String(data?.masterLinks?.[row.id]?.reference_id || 0))
+    linkForm.reset({ master_id: String(data?.masterLinks?.[row.id]?.reference_id || 0) })
     setModal('link')
   }
 
-  async function saveLink(event) {
-    event.preventDefault()
+  async function saveLink(values) {
     await submit('link', '/global-stock-masters', {
       command: 'link', store_id: storeId, local_id: linkItem.id,
-      master_id: linkTarget, expected_master_id: data?.masterLinks?.[linkItem.id]?.reference_id || 0,
+      master_id: values.master_id, expected_master_id: data?.masterLinks?.[linkItem.id]?.reference_id || 0,
     }, 'Hubungan master stok berhasil diperbarui.')
   }
 
@@ -220,15 +221,15 @@ export default function GlobalStocks() {
       {storeId && permissions.add_global_stock ? <Button disabled={!data?.categories?.length} onClick={() => openItem()}><Icon name="plus" />Tambah Barang</Button> : null}
       {storeId && (permissions.add_global_stock_category || permissions.edit_global_stock_category || permissions.delete_global_stock_category) ? <Button variant="secondary" onClick={() => openCategory()}>Kelola Kategori</Button> : null}
       {storeId && permissions.export_global_stock ? <Button variant="secondary" onClick={exportCsv}>Ekspor CSV</Button> : null}
-      {storeId && permissions.import_global_stock ? <Button variant="secondary" onClick={() => setModal('import')}>Impor CSV</Button> : null}
+      {storeId && permissions.import_global_stock ? <Button variant="secondary" onClick={() => { importForm.reset({ file: null }); setModal('import') }}>Impor CSV</Button> : null}
       <Button variant="secondary" onClick={() => reload(query)}><Icon name="sync-alt" />Refresh</Button>
     </div>} />
     {message ? <p className="page-success" role="status">{message}</p> : null}
     {error ? <p className="page-error" role="alert">{error}</p> : null}
-    <form className="global-stocks-filter" onSubmit={(event) => { event.preventDefault(); updateQuery({ store_id: event.currentTarget.elements.store_id.value, month: event.currentTarget.elements.month.value, search: searchDraft, category_id: '0' }) }}>
-      <div className="gs-filter-field"><label htmlFor="gs-store">Toko</label><select id="gs-store" name="store_id" value={storeId} onChange={(event) => updateQuery({ store_id: event.target.value, category_id: '0' })}>{data?.stores?.length ? data.stores.map((store) => <option value={store.store_id} key={store.store_id}>{store.name}</option>) : <option value="">Tidak ada toko</option>}</select></div>
-      <div className="gs-filter-field"><label htmlFor="gs-month">Bulan</label><input id="gs-month" name="month" type="month" value={month} min="1000-01" max="9999-12" required onChange={(event) => updateQuery({ month: event.target.value })} /></div>
-      <div className="gs-filter-field gs-search-field"><label htmlFor="gs-search">Cari</label><input id="gs-search" value={searchDraft} maxLength="200" onChange={(event) => setSearchDraft(event.target.value)} placeholder={isStock ? 'Nama, varian atau satuan' : 'Barang atau nama cabang'} /></div>
+    <form className="global-stocks-filter" onSubmit={filterForm.handleSubmit((values) => updateQuery({ ...values, category_id: '0' }))}>
+      <div className="gs-filter-field"><label htmlFor="gs-store">Toko</label><select id="gs-store" {...filterForm.register('store_id')} onChange={(event) => { filterForm.setValue('store_id', event.target.value); updateQuery({ store_id: event.target.value, category_id: '0' }) }}>{data?.stores?.length ? data.stores.map((store) => <option value={store.store_id} key={store.store_id}>{store.name}</option>) : <option value="">Tidak ada toko</option>}</select></div>
+      <div className="gs-filter-field"><label htmlFor="gs-month">Bulan</label><input id="gs-month" type="month" min="1000-01" max="9999-12" {...filterForm.register('month', { required: true })} onChange={(event) => { filterForm.setValue('month', event.target.value); updateQuery({ month: event.target.value }) }} /></div>
+      <div className="gs-filter-field gs-search-field"><label htmlFor="gs-search">Cari</label><input id="gs-search" maxLength="200" {...filterForm.register('search')} placeholder={isStock ? 'Nama, varian atau satuan' : 'Barang atau nama cabang'} /></div>
       <Button type="submit" loading={loading} disabled={!data?.stores?.length}>Tampilkan</Button>
     </form>
 
@@ -257,32 +258,32 @@ export default function GlobalStocks() {
       })}
     </> : <section className="global-stock-deliveries-card"><div className="global-stocks-scroll"><table className="global-stock-deliveries"><thead><tr><th>No.</th><th>Tanggal</th><th>Jenis</th><th>Barang / Varian</th><th>Dari Cabang</th><th>Ke Cabang</th><th>Jumlah</th></tr></thead><tbody>{visibleRows.map((row, index) => { const outgoing = Number(row.sender_id) === Number(data.store); return <tr key={row.id || `${row.date}-${index}`}><td>{index + 1}</td><td>{new Date(String(row.date).replace(' ', 'T')).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })}</td><td><span className={outgoing ? 'stock-out' : 'stock-in'}>{outgoing ? 'Keluar' : 'Masuk'}</span></td><td><strong>{row.item_name}</strong><small>{row.item_variant ? `${row.item_variant} / ` : ''}{row.item_unit_type}</small></td><td>{row.from_store}</td><td>{row.to_store}</td><td>{stockNumber(row.qty)}</td></tr> })}</tbody></table></div></section>}
 
-    {modal === 'item' ? <Modal title={itemForm.id ? 'Edit Barang' : 'Tambah Barang'} size="small" onClose={() => setModal('')} closeDisabled={saving}>
-      <form className="gs-modal-form" onSubmit={saveItem}>{error ? <p className="page-error">{error}</p> : null}
-        <label htmlFor="gs-item-name">Nama Barang</label><input id="gs-item-name" maxLength="255" value={itemForm.name} onChange={(event) => setItemForm({ ...itemForm, name: event.target.value })} required />
-        <label htmlFor="gs-item-category">Kategori</label><select id="gs-item-category" value={itemForm.category_id} onChange={(event) => setItemForm({ ...itemForm, category_id: event.target.value })} required>{data?.categories?.map((category) => <option key={category.id} value={category.id}>{category.name}{categoryCounts.get(category.name) > 1 ? ` (#${category.id})` : ''}</option>)}</select>
-        <label htmlFor="gs-item-variant">Varian (opsional)</label><input id="gs-item-variant" maxLength="255" value={itemForm.variant} onChange={(event) => setItemForm({ ...itemForm, variant: event.target.value })} placeholder="Contoh: Y, CMYK, lebar 1,6 m" />
-        <label htmlFor="gs-item-unit">Satuan Stok</label><select id="gs-item-unit" value={itemForm.unit_type} onChange={(event) => setItemForm({ ...itemForm, unit_type: event.target.value })}>{[...new Set([...units, itemForm.unit_type])].map((unit) => <option key={unit}>{unit}</option>)}</select>
-        <label htmlFor="gs-item-price">Harga per Satuan</label><input id="gs-item-price" type="number" min="0" step="0.01" value={itemForm.price} onChange={(event) => setItemForm({ ...itemForm, price: event.target.value })} required />
+    {modal === 'item' ? <Modal title={itemId ? 'Edit Barang' : 'Tambah Barang'} size="small" onClose={() => setModal('')} closeDisabled={saving}>
+      <form className="gs-modal-form" onSubmit={itemForm.handleSubmit(saveItem)}>{error ? <p className="page-error">{error}</p> : null}
+        <label htmlFor="gs-item-name">Nama Barang</label><input id="gs-item-name" maxLength="255" {...itemForm.register('name', { required: true })} />
+        <label htmlFor="gs-item-category">Kategori</label><select id="gs-item-category" {...itemForm.register('category_id', { required: true })}>{data?.categories?.map((category) => <option key={category.id} value={category.id}>{category.name}{categoryCounts.get(category.name) > 1 ? ` (#${category.id})` : ''}</option>)}</select>
+        <label htmlFor="gs-item-variant">Varian (opsional)</label><input id="gs-item-variant" maxLength="255" {...itemForm.register('variant')} placeholder="Contoh: Y, CMYK, lebar 1,6 m" />
+        <label htmlFor="gs-item-unit">Satuan Stok</label><select id="gs-item-unit" {...itemForm.register('unit_type')}>{[...new Set([...units, itemUnit])].map((unit) => <option key={unit}>{unit}</option>)}</select>
+        <label htmlFor="gs-item-price">Harga per Satuan</label><input id="gs-item-price" type="number" min="0" step="0.01" {...itemForm.register('price', { required: true })} />
         <div className="gs-modal-actions"><Button type="submit" loading={saving}>Simpan</Button><Button type="button" variant="secondary" onClick={() => setModal('')}>Batal</Button></div>
       </form>
     </Modal> : null}
 
     {modal === 'categories' ? <Modal title="Kelola Kategori" size="small" onClose={() => setModal('')} closeDisabled={saving}>
-      <div className="gs-category-manager">{error ? <p className="page-error" role="alert">{error}</p> : null}<form className="gs-category-create" onSubmit={saveCategory}><label htmlFor="gs-new-category">Kategori Baru</label><input id="gs-new-category" value={categoryForm.name} onChange={(event) => setCategoryForm({ id: '', name: event.target.value })} required /><Button type="submit" loading={saving}>Tambah</Button></form>
+      <div className="gs-category-manager">{error ? <p className="page-error" role="alert">{error}</p> : null}<form className="gs-category-create" onSubmit={categoryForm.handleSubmit(saveCategory)}><label htmlFor="gs-new-category">Kategori Baru</label><input id="gs-new-category" {...categoryForm.register('name', { required: true })} /><Button type="submit" loading={saving}>Tambah</Button></form>
         {data?.categories?.map((category) => <div className="gs-category-row" key={category.id}><span>{category.name}</span><div>{permissions.edit_global_stock_category ? <Button variant="secondary" onClick={() => openCategory(category)}>Edit</Button> : null}{permissions.delete_global_stock_category ? <Button variant="danger" onClick={() => askDelete('category', category)}>Hapus</Button> : null}</div></div>)}
         <Button variant="secondary" onClick={() => setModal('')}>Tutup</Button>
       </div>
     </Modal> : null}
 
-    {modal === 'edit-category' ? <Modal title="Edit Kategori" size="small" onClose={() => setModal('categories')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={saveCategory}>{error ? <p className="page-error" role="alert">{error}</p> : null}<label htmlFor="gs-category-name">Nama Kategori</label><input id="gs-category-name" value={categoryForm.name} onChange={(event) => setCategoryForm({ ...categoryForm, name: event.target.value })} required /><div className="gs-modal-actions"><Button type="submit" loading={saving}>Simpan</Button><Button type="button" variant="secondary" onClick={() => setModal('categories')}>Batal</Button></div></form></Modal> : null}
+    {modal === 'edit-category' ? <Modal title="Edit Kategori" size="small" onClose={() => setModal('categories')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={categoryForm.handleSubmit(saveCategory)}>{error ? <p className="page-error" role="alert">{error}</p> : null}<label htmlFor="gs-category-name">Nama Kategori</label><input id="gs-category-name" {...categoryForm.register('name', { required: true })} /><div className="gs-modal-actions"><Button type="submit" loading={saving}>Simpan</Button><Button type="button" variant="secondary" onClick={() => setModal('categories')}>Batal</Button></div></form></Modal> : null}
 
     {modal === 'delete' ? <Modal title={deleteTarget?.type === 'category' ? 'Hapus Kategori' : 'Hapus Barang'} size="small" onClose={() => setModal('')} closeDisabled={saving}><div className="gs-modal-form">{error ? <p className="page-error" role="alert">{error}</p> : null}<p>{deleteTarget?.type === 'category' ? `Hapus kategori “${deleteTarget.row.name}” beserta seluruh barang di dalamnya?` : `Hapus barang “${deleteTarget?.row.name}”? Barang yang memiliki riwayat stok atau pengiriman tidak dapat dihapus.`}</p><div className="gs-modal-actions"><Button variant="secondary" onClick={() => setModal('')}>Batal</Button><Button variant="danger" loading={saving} onClick={confirmDelete}>Hapus</Button></div></div></Modal> : null}
 
-    {modal === 'import' ? <Modal title="Impor CSV Barang" size="small" onClose={() => setModal('')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={importCsv}>{error ? <p className="page-error">{error}</p> : null}<p>Toko: <strong>{data?.storeName}</strong></p><p>Format: Nama Kategori, Nama Barang, Varian, Satuan, Harga Dasar. Barang baru ditambahkan; harga barang yang sudah ada diperbarui jika harga CSV lebih dari 0. Stok dan riwayat tetap.</p><label htmlFor="gs-csv-file">File CSV (UTF-8)</label><input id="gs-csv-file" type="file" accept=".csv,text/csv" onChange={(event) => setCsvFile(event.target.files?.[0] || null)} required /><div className="gs-modal-actions"><Button type="button" variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Impor</Button></div></form></Modal> : null}
+    {modal === 'import' ? <Modal title="Impor CSV Barang" size="small" onClose={() => setModal('')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={importForm.handleSubmit(importCsv)}>{error ? <p className="page-error">{error}</p> : null}<p>Toko: <strong>{data?.storeName}</strong></p><p>Format: Nama Kategori, Nama Barang, Varian, Satuan, Harga Dasar. Barang baru ditambahkan; harga barang yang sudah ada diperbarui jika harga CSV lebih dari 0. Stok dan riwayat tetap.</p><label htmlFor="gs-csv-file">File CSV (UTF-8)</label><input id="gs-csv-file" type="file" accept=".csv,text/csv" {...importForm.register('file', { required: true })} /><div className="gs-modal-actions"><Button type="button" variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Impor</Button></div></form></Modal> : null}
 
-    {modal === 'migration' ? <Modal title="Migrasi Barang Stok" size="medium" onClose={() => setModal('')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={migrate}>{error ? <p className="page-error">{error}</p> : null}<p>Seluruh stok dan riwayat semua tanggal digabung ke barang tujuan. Barang sumber dihapus setelah berhasil.</p>{!data?.migrationReady ? <p className="gs-warning">Migrasi belum siap. Skema penyesuaian pembukaan stok belum tersedia.</p> : null}<label>Barang Sumber</label><ul className="gs-migration-list">{selectedItems.map((item) => <li key={item.id}>{itemLabel(item)} (#{item.id}), stok {stockNumber(item.stock)}</li>)}</ul>{migrationUnits.size > 1 ? <p className="gs-warning">Pilih barang sumber dengan satuan yang sama.</p> : null}<label htmlFor="gs-migration-target">Gabungkan ke Barang</label><select id="gs-migration-target" value={migrationTarget} onChange={(event) => setMigrationTarget(event.target.value)} required><option value="">Pilih barang tujuan</option>{migrationTargets.map((item) => <option key={item.id} value={item.id}>{itemLabel(item)} (#{item.id}), stok {stockNumber(item.stock)}</option>)}</select>{migrationTarget ? (() => { const target = migrationItems.find((item) => String(item.id) === migrationTarget); const sourceTotal = selectedItems.reduce((sum, item) => sum + Number(item.stock), 0); return <p>Stok tercatat: sumber {stockNumber(sourceTotal)} + tujuan {stockNumber(target?.stock)} = {stockNumber(sourceTotal + Number(target?.stock))} {target?.unit_type}. Saldo bulanan dihitung ulang dari riwayat.</p> })() : null}<div className="gs-modal-actions"><Button type="button" variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving} disabled={!data?.migrationReady || !selectedItems.length || selectedItems.length > 200 || migrationUnits.size !== 1 || !migrationTarget}>Gabungkan dan Hapus Sumber</Button></div></form></Modal> : null}
+    {modal === 'migration' ? <Modal title="Migrasi Barang Stok" size="medium" onClose={() => setModal('')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={migrationForm.handleSubmit(migrate)}>{error ? <p className="page-error">{error}</p> : null}<p>Seluruh stok dan riwayat semua tanggal digabung ke barang tujuan. Barang sumber dihapus setelah berhasil.</p>{!data?.migrationReady ? <p className="gs-warning">Migrasi belum siap. Skema penyesuaian pembukaan stok belum tersedia.</p> : null}<label>Barang Sumber</label><ul className="gs-migration-list">{selectedItems.map((item) => <li key={item.id}>{itemLabel(item)} (#{item.id}), stok {stockNumber(item.stock)}</li>)}</ul>{migrationUnits.size > 1 ? <p className="gs-warning">Pilih barang sumber dengan satuan yang sama.</p> : null}<label htmlFor="gs-migration-target">Gabungkan ke Barang</label><select id="gs-migration-target" {...migrationForm.register('target_id', { required: true })}><option value="">Pilih barang tujuan</option>{migrationTargets.map((item) => <option key={item.id} value={item.id}>{itemLabel(item)} (#{item.id}), stok {stockNumber(item.stock)}</option>)}</select>{migrationTarget ? (() => { const target = migrationItems.find((item) => String(item.id) === migrationTarget); const sourceTotal = selectedItems.reduce((sum, item) => sum + Number(item.stock), 0); return <p>Stok tercatat: sumber {stockNumber(sourceTotal)} + tujuan {stockNumber(target?.stock)} = {stockNumber(sourceTotal + Number(target?.stock))} {target?.unit_type}. Saldo bulanan dihitung ulang dari riwayat.</p> })() : null}<div className="gs-modal-actions"><Button type="button" variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving} disabled={!data?.migrationReady || !selectedItems.length || selectedItems.length > 200 || migrationUnits.size !== 1 || !migrationTarget}>Gabungkan dan Hapus Sumber</Button></div></form></Modal> : null}
 
-    {modal === 'link' ? <Modal title="Hubungkan Master Stok Opname" size="small" onClose={() => setModal('')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={saveLink}>{error ? <p className="page-error">{error}</p> : null}<p>{data?.storeName} — <strong>{linkItem ? itemLabel(linkItem) : ''}</strong></p><label htmlFor="gs-link-target">Master Stok Opname</label><select id="gs-link-target" value={linkTarget} onChange={(event) => setLinkTarget(event.target.value)}><option value="0">Belum terhubung / lepaskan hubungan</option>{(currentLink?.master_id ? data?.masterOptions || [] : linkOptions).map((item) => <option key={item.id} value={item.id} disabled={occupiedMasters.has(String(item.id)) && String(item.id) !== String(currentLink?.reference_id) || item.unit_type !== linkItem?.unit_type}>{item.category_name} / {itemLabel(item)}</option>)}</select><p>Pilih master dengan satuan yang sama. Master yang sudah dipakai barang lain di cabang ini tidak dapat dipilih.</p><div className="gs-modal-actions"><Button type="button" variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Simpan Hubungan</Button></div></form></Modal> : null}
+    {modal === 'link' ? <Modal title="Hubungkan Master Stok Opname" size="small" onClose={() => setModal('')} closeDisabled={saving}><form className="gs-modal-form" onSubmit={linkForm.handleSubmit(saveLink)}>{error ? <p className="page-error">{error}</p> : null}<p>{data?.storeName} — <strong>{linkItem ? itemLabel(linkItem) : ''}</strong></p><label htmlFor="gs-link-target">Master Stok Opname</label><select id="gs-link-target" {...linkForm.register('master_id')}><option value="0">Belum terhubung / lepaskan hubungan</option>{(currentLink?.master_id ? data?.masterOptions || [] : linkOptions).map((item) => <option key={item.id} value={item.id} disabled={occupiedMasters.has(String(item.id)) && String(item.id) !== String(currentLink?.reference_id) || item.unit_type !== linkItem?.unit_type}>{item.category_name} / {itemLabel(item)}</option>)}</select><p>Pilih master dengan satuan yang sama. Master yang sudah dipakai barang lain di cabang ini tidak dapat dipilih.</p><div className="gs-modal-actions"><Button type="button" variant="secondary" onClick={() => setModal('')}>Batal</Button><Button type="submit" loading={saving}>Simpan Hubungan</Button></div></form></Modal> : null}
   </div>
 }
