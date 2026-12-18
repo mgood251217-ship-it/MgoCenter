@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { api } from '../../api/client'
+import { api } from '../../api/axios'
 import Button from '../Button/Button'
 import './ApiAction.css'
 

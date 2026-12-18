@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { api, clearToken, getToken, setToken } from '../api/client'
+import { api, clearToken, getToken, setToken } from '../api/axios'
 import AuthContext from './context'
 
 export function AuthProvider({ children }) {

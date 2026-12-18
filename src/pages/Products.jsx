@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api } from '../api/client'
+import { api } from '../api/axios'
 import useAuth from '../auth/useAuth'
 import Button from '../components/Button/Button'
 import Icon from '../components/Icon/Icon'

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from '../api/client'
+import { api } from '../api/axios'
 import ApiAction from '../components/ApiAction/ApiAction'
 import Button from '../components/Button/Button'
 import DataPreview from '../components/DataPreview/DataPreview'
