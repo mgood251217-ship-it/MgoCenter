@@ -20,6 +20,7 @@ import Activities from './pages/Activities'
 import LoginActivity from './pages/LoginActivity'
 import ProductHistory from './pages/ProductHistory'
 import AdministratorAccess from './pages/AdministratorAccess'
+import Helpdesk from './pages/Helpdesk'
 import Module from './pages/Module'
 import Orders from './pages/Orders'
 import Order from './pages/Order'
@@ -71,6 +72,7 @@ function AppRoutes() {
           <Route path="/login-activity" element={<LoginActivity />} />
           <Route path="/product-history" element={<ProductHistory />} />
           <Route path="/administrator-access" element={<AdministratorAccess />} />
+          <Route path="/helpdesk" element={<Helpdesk />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/finance" element={<Finance />} />
@@ -107,7 +109,8 @@ function AppRoutes() {
                 module.path !== 'activities' &&
                 module.path !== 'login-activity' &&
                 module.path !== 'product-history' &&
-                module.path !== 'administrator-access'
+                module.path !== 'administrator-access' &&
+                module.path !== 'helpdesk'
             )
             .map((module) => (
             <Route
