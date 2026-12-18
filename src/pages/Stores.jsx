@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
+import Modal from '../components/Modal/Modal'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './Stores.css'
 
@@ -121,9 +122,13 @@ export default function Stores() {
       {message ? <p className="page-success">{message}</p> : null}
       {error ? <p className="page-error" role="alert">{error}</p> : null}
       {showForm ? (
-        <section className="store-form-card">
-          <h2>{editingId ? 'Edit Cabang' : 'Tambah Toko Baru'}</h2>
-          <form onSubmit={handleSubmit}>
+        <Modal
+          title={editingId ? 'Edit Cabang' : 'Tambah Toko Baru'}
+          size="small"
+          onClose={() => setShowForm(false)}
+          closeDisabled={loading}
+        >
+          <form className="store-modal-form" onSubmit={handleSubmit}>
             <label htmlFor="store-name">Nama Toko</label>
             <input
               id="store-name"
@@ -141,7 +146,7 @@ export default function Stores() {
             <label htmlFor="store-address">Alamat</label>
             <textarea
               id="store-address"
-              rows="2"
+              rows="4"
               value={form.address}
               onChange={(event) => setForm({ ...form, address: event.target.value })}
             />
@@ -186,12 +191,13 @@ export default function Stores() {
                 type="button"
                 variant="secondary"
                 onClick={() => setShowForm(false)}
+                disabled={loading}
               >
                 Batal
               </Button>
             </div>
           </form>
-        </section>
+        </Modal>
       ) : null}
       <section className="store-table-card">
         <header>
