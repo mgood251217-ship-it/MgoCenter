@@ -14,8 +14,6 @@ const statuses = [
   { value: 'ACCEPT', label: 'Accept' },
   { value: 'FINISHED', label: 'Finished' },
 ]
-const uploadBase = (import.meta.env.VITE_UPLOAD_URL || 'https://mgood.my.id/uploads').replace(/\/+$/, '')
-
 function dateLabel(value) {
   if (!value) return '-'
   const date = new Date(String(value).replace(' ', 'T'))
@@ -102,7 +100,7 @@ export default function Helpdesk() {
       <tbody>{tickets.length ? tickets.map((ticket) => {
         const status = normalizedStatus(ticket.status)
         const answer = String(ticket.answer || '')
-        const picture = ticket.picture && ticket.picture !== '0' ? `${uploadBase}/image/help_center/${encodeURIComponent(ticket.picture)}` : ''
+        const picture = ticket.picture_url || ''
         return <tr key={ticket.id}>
           <td>#{ticket.id}</td>
           <td><strong>{ticket.user_name || 'Unknown'}</strong><small>{ticket.store_name || 'Tanpa Toko'}</small><small>{ticket.username || '-'}</small></td>

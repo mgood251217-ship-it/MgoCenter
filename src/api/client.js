@@ -87,6 +87,33 @@ export const api = {
   postForm(path, formData) {
     return request(path, { method: 'POST', body: formData })
   },
+  postFormWithProgress(path, formData, onProgress) {
+    return new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+      const token = getToken()
+      xhr.open('POST', `${API_URL}${path}`)
+      if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`)
+      xhr.upload.addEventListener('progress', (event) => {
+        if (event.lengthComputable) onProgress?.(Math.min(100, Math.floor(event.loaded / event.total * 100)))
+      })
+      xhr.addEventListener('load', () => {
+        let payload
+        try { payload = JSON.parse(xhr.responseText) } catch {
+          reject(new ApiError(xhr.status === 413 ? 'Ukuran upload melebihi batas server.' : `Respons API Center tidak valid (HTTP ${xhr.status}).`, xhr.status))
+          return
+        }
+        if (xhr.status === 401) clearToken()
+        if (xhr.status < 200 || xhr.status >= 300 || payload.success === false) {
+          reject(new ApiError(payload.message || 'Permintaan API Center gagal.', xhr.status))
+          return
+        }
+        resolve(payload.data)
+      })
+      xhr.addEventListener('error', () => reject(new ApiError('Koneksi terputus saat mengirim file.')))
+      xhr.addEventListener('abort', () => reject(new ApiError('Upload dibatalkan.')))
+      xhr.send(formData)
+    })
+  },
   async download(path) {
     const headers = new Headers()
     const token = getToken()
