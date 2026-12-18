@@ -16,6 +16,7 @@ import Login from './pages/Login'
 import LaserConversions from './pages/LaserConversions'
 import Maklun from './pages/Maklun'
 import Analysis from './pages/Analysis'
+import Activities from './pages/Activities'
 import Module from './pages/Module'
 import Orders from './pages/Orders'
 import Order from './pages/Order'
@@ -63,6 +64,7 @@ function AppRoutes() {
           <Route path="/order" element={<Order />} />
           <Route path="/maklun" element={<Maklun />} />
           <Route path="/analysis" element={<Analysis />} />
+          <Route path="/activities" element={<Activities />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
           <Route path="/finance" element={<Finance />} />
@@ -95,7 +97,8 @@ function AppRoutes() {
                 module.path !== 'drive' &&
                 module.path !== 'orders' &&
                 module.path !== 'maklun' &&
-                module.path !== 'analysis'
+                module.path !== 'analysis' &&
+                module.path !== 'activities'
             )
             .map((module) => (
             <Route
