@@ -1,84 +1,67 @@
 import { useCallback, useEffect, useState } from 'react'
 import { api } from '../api/client'
 import Button from '../components/Button/Button'
+import Modal from '../components/Modal/Modal'
 import PageHeader from '../components/PageHeader/PageHeader'
 import './Users.css'
 
 const emptyForm = {
-  name: '',
-  username: '',
-  password: '',
-  initial: '',
-  role: '',
-  store_id: '',
+  name: '', username: '', password: '', initial: '', role: '', store_id: '',
+  production_sections: 'OUTDOOR',
+}
+const productionSections = ['OUTDOOR', 'INDOOR', 'DTF', 'SUBLIM', 'ENGRAVE']
+
+function errorMessage(cause) {
+  return cause?.message || 'Permintaan gagal. Coba lagi.'
 }
 
-function flattenUsers(groupedUsers) {
-  return Object.entries(groupedUsers || {}).flatMap(([store, users]) =>
-    (users || []).map((user) => ({ ...user, store_name: store }))
-  )
+function countLabel(value) {
+  return new Intl.NumberFormat('id-ID').format(Number(value) || 0)
 }
 
 export default function Users() {
-  const [data, setData] = useState({
-    groupedUsers: {},
-    deletedUsers: [],
-    stores: [],
-  })
+  const [data, setData] = useState({ groupedUsers: {}, deletedUsers: [], stores: [], productionSectionsAvailable: false })
+  const [permissions, setPermissions] = useState({ all: false, permissions: {} })
   const [form, setForm] = useState(emptyForm)
-  const [editingId, setEditingId] = useState(null)
+  const [editingUser, setEditingUser] = useState(null)
   const [picture, setPicture] = useState(null)
   const [showForm, setShowForm] = useState(false)
+  const [migration, setMigration] = useState(null)
+  const [targetUserId, setTargetUserId] = useState('')
+  const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
-  const loadUsers = useCallback(async () => {
-    setLoading(true)
+  const loadUsers = useCallback(async (showLoader = true) => {
+    if (showLoader) setLoading(true)
     setError('')
     try {
-      setData(await api.get('/users'))
+      const [users, access] = await Promise.all([api.get('/users'), api.get('/permissions')])
+      setData(users)
+      setPermissions(access)
     } catch (cause) {
-      setError(cause.message)
+      setError(errorMessage(cause))
     } finally {
       setLoading(false)
     }
   }, [])
 
-  useEffect(() => {
-    let active = true
-    api
-      .get('/users')
-      .then((result) => {
-        if (active) setData(result)
-      })
-      .catch((cause) => {
-        if (active) setError(cause.message)
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
-    return () => {
-      active = false
-    }
-  }, [])
+  useEffect(() => { loadUsers() }, [loadUsers])
 
   function openCreate() {
-    setEditingId(null)
+    setEditingUser(null)
     setForm(emptyForm)
     setPicture(null)
     setShowForm(true)
   }
 
   function openEdit(user) {
-    setEditingId(user.user_id)
+    setEditingUser(user)
     setForm({
-      name: user.name || '',
-      username: user.username || '',
-      password: '',
-      initial: user.initial || '',
-      role: user.role || '',
-      store_id: user.store_id || '',
+      name: user.name || '', username: user.username || '', password: '',
+      initial: user.initial || '', role: user.role || '', store_id: String(user.store_id || ''),
+      production_sections: user.production_sections?.[0] || 'OUTDOOR',
     })
     setPicture(null)
     setShowForm(true)
@@ -86,241 +69,182 @@ export default function Users() {
 
   async function handleSubmit(event) {
     event.preventDefault()
+    setBusy(true)
     setMessage('')
     setError('')
-    setLoading(true)
-
     try {
       const formData = new FormData()
       Object.entries(form).forEach(([key, value]) => {
         if (key !== 'password' || value) formData.append(key, value)
       })
+      if (form.role === 'PRODUKSI' && data.productionSectionsAvailable) {
+        formData.append('production_sections_present', '1')
+      }
       if (picture) formData.append('picture', picture)
-      const path = editingId ? `/users/${editingId}/update` : '/users'
-      await api.postForm(path, formData)
-      setMessage(editingId ? 'User berhasil diperbarui.' : 'User berhasil ditambahkan.')
+      await api.postForm(editingUser ? `/users/${editingUser.user_id}/update` : '/users', formData)
+      setMessage(editingUser ? 'User berhasil diperbarui.' : 'User berhasil ditambahkan.')
       setShowForm(false)
-      setEditingId(null)
-      setForm(emptyForm)
-      await loadUsers()
+      await loadUsers(false)
     } catch (cause) {
-      setError(cause.message)
+      setError(errorMessage(cause))
     } finally {
-      setLoading(false)
+      setBusy(false)
     }
   }
 
-  async function handleStatus(userId, restore) {
+  async function handleStatus(user, restore) {
+    if (!restore && !window.confirm(`Hapus user ${user.name}? User akan masuk ke daftar terhapus.`)) return
     setError('')
     try {
-      await api.post(`/users/${userId}/${restore ? 'restore' : 'delete'}`, {})
+      await api.post(`/users/${user.user_id}/${restore ? 'restore' : 'delete'}`, {})
       setMessage(restore ? 'User berhasil dipulihkan.' : 'User berhasil dihapus.')
-      await loadUsers()
+      await loadUsers(false)
     } catch (cause) {
-      setError(cause.message)
+      setError(errorMessage(cause))
     }
   }
 
-  async function handleMove(userId, storeId) {
+  async function handleMove(user, storeId) {
+    if (!storeId || String(user.store_id) === String(storeId)) return
+    const targetStore = data.stores.find((store) => String(store.store_id) === String(storeId))
+    if (!window.confirm(`Pindahkan ${user.name} ke ${targetStore?.name || 'toko pilihan'}?`)) return
     setError('')
     try {
-      await api.post(`/users/${userId}/move`, { store_id: storeId })
+      await api.post(`/users/${user.user_id}/move`, { store_id: storeId })
       setMessage('User berhasil dipindahkan.')
-      await loadUsers()
+      await loadUsers(false)
     } catch (cause) {
-      setError(cause.message)
+      setError(errorMessage(cause))
     }
   }
 
-  const users = flattenUsers(data.groupedUsers)
+  async function handleMigrate() {
+    if (!migration || !targetUserId) return
+    setBusy(true)
+    setError('')
+    try {
+      const result = await api.post('/users/migrate', {
+        source_user_id: migration.user_id,
+        target_user_id: targetUserId,
+        store_id: migration.store_id,
+      })
+      setMessage(result.count ? `${countLabel(result.count)} order berhasil dipindahkan.` : 'Migrasi order selesai.')
+      setMigration(null)
+      setTargetUserId('')
+      await loadUsers(false)
+    } catch (cause) {
+      setError(errorMessage(cause))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleDesktopLogin(user) {
+    setError('')
+    try {
+      const result = await api.post(`/stores/${user.store_id}/users/${user.user_id}/desktop-login`, {})
+      window.location.href = result.url
+    } catch (cause) {
+      setError(errorMessage(cause))
+    }
+  }
+
+  const canMigrate = permissions.all || permissions.permissions?.migrate_user === 1
+  const canManage = permissions.all || permissions.permissions?.set_user_session === 1
+  const groups = Array.isArray(data.groupedUsers) ? [] : Object.entries(data.groupedUsers || {})
+  const eligibleTargets = migration
+    ? groups.flatMap(([, users]) => users).filter((user) =>
+      String(user.store_id) === String(migration.store_id) && String(user.user_id) !== String(migration.user_id))
+    : []
 
   return (
-    <div>
-      <PageHeader
-        title="Pengguna"
-        description="Kelola user aktif, toko, peran, foto, dan pemulihan."
-        actions={<Button onClick={openCreate}>Tambah User</Button>}
-      />
-      {message ? <p className="page-success">{message}</p> : null}
+    <div className="users-page">
+      <PageHeader title="User & Karyawan" description="Kelola akun, peran, toko, dan order karyawan." actions={<Button onClick={openCreate}>Tambah User</Button>} />
+      {message ? <p className="page-success" role="status">{message}</p> : null}
       {error ? <p className="page-error" role="alert">{error}</p> : null}
-      {showForm ? (
-        <section className="user-form-card">
-          <h2>{editingId ? 'Edit User' : 'Tambah User'}</h2>
-          <form onSubmit={handleSubmit}>
-            <label htmlFor="user-name">Nama Lengkap</label>
-            <input
-              id="user-name"
-              value={form.name}
-              onChange={(event) => setForm({ ...form, name: event.target.value })}
-              required
-            />
-            <label htmlFor="user-username">Username</label>
-            <input
-              id="user-username"
-              value={form.username}
-              onChange={(event) => setForm({ ...form, username: event.target.value })}
-              required
-            />
-            <label htmlFor="user-password">Password</label>
-            <input
-              id="user-password"
-              type="password"
-              value={form.password}
-              onChange={(event) => setForm({ ...form, password: event.target.value })}
-              required={!editingId}
-            />
-            <label htmlFor="user-initial">Initial</label>
-            <input
-              id="user-initial"
-              value={form.initial}
-              onChange={(event) => setForm({ ...form, initial: event.target.value })}
-              required
-            />
-            <label htmlFor="user-role">Peran</label>
-            <select
-              id="user-role"
-              value={form.role}
-              onChange={(event) => setForm({ ...form, role: event.target.value })}
-              required
-            >
-              <option value="">-- Pilih Peran --</option>
-              <option value="ADMIN">ADMIN</option>
-              <option value="SETTING">SETTING</option>
-              <option value="ONLINE">ONLINE</option>
-              <option value="PRODUKSI">PRODUKSI</option>
-            </select>
-            <label htmlFor="user-store">Toko</label>
-            <select
-              id="user-store"
-              value={form.store_id}
-              onChange={(event) => setForm({ ...form, store_id: event.target.value })}
-              required
-            >
-              <option value="">-- Pilih Toko --</option>
-              {data.stores.map((store) => (
-                <option key={store.store_id} value={store.store_id}>
-                  {store.name}
-                </option>
-              ))}
-            </select>
-            <label htmlFor="user-picture">Foto</label>
-            <input
-              id="user-picture"
-              type="file"
-              accept="image/*"
-              onChange={(event) => setPicture(event.target.files?.[0] || null)}
-            />
-            <div className="user-form-actions">
-              <Button type="submit" loading={loading}>
-                {editingId ? 'Simpan Perubahan' : 'Simpan User'}
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => setShowForm(false)}
-              >
-                Batal
-              </Button>
-            </div>
-          </form>
-        </section>
-      ) : null}
-      <section className="user-table-card">
-        <header>
-          <h2>User Aktif</h2>
-          <span>{users.length} user</span>
-        </header>
-        <div className="user-table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Nama</th>
-                <th>Username</th>
-                <th>Initial</th>
-                <th>Peran</th>
-                <th>Toko</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody>
-              {users.map((user) => (
-                <tr key={user.user_id}>
-                  <td><strong>{user.name}</strong></td>
-                  <td>{user.username}</td>
-                  <td>{user.initial}</td>
-                  <td>{user.role}</td>
-                  <td>{user.store_name}</td>
-                  <td>
-                    <div className="user-row-actions">
-                      <Button variant="secondary" onClick={() => openEdit(user)}>
-                        Edit
-                      </Button>
-                      <Button
-                        variant="danger"
-                        onClick={() => handleStatus(user.user_id, false)}
-                      >
-                        Hapus
-                      </Button>
-                      <select
-                        aria-label={`Pindah ${user.name}`}
-                        defaultValue=""
-                        onChange={(event) =>
-                          event.target.value &&
-                          handleMove(user.user_id, event.target.value)
-                        }
-                      >
-                        <option value="">Pindah toko...</option>
-                        {data.stores.map((store) => (
-                          <option key={store.store_id} value={store.store_id}>
-                            {store.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      {data.deletedUsers.length ? (
-        <section className="user-table-card">
-          <header>
-            <h2>User Dihapus</h2>
-            <span>{data.deletedUsers.length} user</span>
-          </header>
-          <div className="user-table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nama</th>
-                  <th>Username</th>
-                  <th>Toko</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.deletedUsers.map((user) => (
+
+      {groups.length ? groups.map(([storeName, users]) => (
+        <section className="users-group" key={storeName}>
+          <h2><span aria-hidden="true">▣</span> {storeName}</h2>
+          <div className="user-table-card">
+            <div className="user-table-scroll">
+              <table>
+                <thead><tr>
+                  <th>No.</th><th>Foto</th><th>Nama</th><th>Username</th><th>Peran</th><th>Jumlah Order</th><th>Aksi & Pindah Toko</th>
+                </tr></thead>
+                <tbody>{users.map((user, index) => (
                   <tr key={user.user_id}>
-                    <td>{user.name}</td>
+                    <td>{index + 1}</td>
+                    <td>{user.picture_link ? <img className="user-avatar" src={user.picture_link} alt={`Foto ${user.name}`} loading="lazy" /> : <span className="user-avatar-placeholder">{(user.initial || user.name || '?').slice(0, 1)}</span>}</td>
+                    <td><strong>{user.name}</strong></td>
                     <td>{user.username}</td>
-                    <td>{user.store_name}</td>
+                    <td><span className="user-role-badge">{user.role}</span>{user.role === 'PRODUKSI' ? <small className="production-label">{user.production_sections?.join(', ') || 'OUTDOOR'}</small> : null}</td>
+                    <td>{countLabel(user.order_count)}</td>
                     <td>
-                      <Button
-                        variant="secondary"
-                        onClick={() => handleStatus(user.user_id, true)}
-                      >
-                        Pulihkan
-                      </Button>
+                      <div className="user-row-actions">
+                        {canMigrate && Number(user.order_count) > 0 ? <Button variant="secondary" onClick={() => { setMigration(user); setTargetUserId('') }}>Migrasi Order</Button> : null}
+                        <Button variant="secondary" onClick={() => openEdit(user)}>Edit</Button>
+                        <Button variant="danger" onClick={() => handleStatus(user, false)}>Hapus</Button>
+                        <select aria-label={`Pindahkan ${user.name}`} defaultValue="" onChange={(event) => handleMove(user, event.target.value)}>
+                          <option value="">Pindah</option>
+                          {data.stores.map((store) => <option key={store.store_id} value={store.store_id} disabled={String(store.store_id) === String(user.store_id)}>{store.name}</option>)}
+                        </select>
+                        {canManage ? <Button variant="danger" onClick={() => handleDesktopLogin(user)}>Kelola</Button> : null}
+                      </div>
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                ))}</tbody>
+              </table>
+            </div>
           </div>
         </section>
-      ) : null}
+      )) : !loading ? <div className="user-empty-state">Tidak ada data user aktif ditemukan.</div> : <div className="user-empty-state">Memuat data pengguna...</div>}
+
+      {data.deletedUsers?.length ? <section className="users-group deleted-users-group">
+        <h2><span aria-hidden="true">▣</span> User Terhapus</h2>
+        <div className="user-table-card"><div className="user-table-scroll"><table>
+          <thead><tr><th>No.</th><th>Nama</th><th>Username</th><th>Toko Terakhir</th><th>Peran</th><th>Jumlah Order</th><th>Aksi</th></tr></thead>
+          <tbody>{data.deletedUsers.map((user, index) => <tr key={user.user_id}>
+            <td>{index + 1}</td><td><strong>{user.name}</strong></td><td>{user.username}</td><td>{user.store_name || 'Tanpa Toko'}</td><td><span className="user-role-badge">{user.role}</span></td><td>{countLabel(user.order_count)}</td>
+            <td className="user-row-actions">{canMigrate && Number(user.order_count) > 0 ? <Button variant="secondary" onClick={() => { setMigration(user); setTargetUserId('') }}>Migrasi Order</Button> : null}<Button variant="secondary" onClick={() => handleStatus(user, true)}>Pulihkan</Button></td>
+          </tr>)}</tbody>
+        </table></div></div>
+      </section> : null}
+
+      {showForm ? <Modal title={editingUser ? 'Edit User' : 'Tambah User Baru'} size="small" onClose={() => setShowForm(false)} closeDisabled={busy}>
+        <form className="user-modal-form" onSubmit={handleSubmit}>
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
+          <label htmlFor="user-name">Nama Lengkap</label><input id="user-name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} required />
+          <label htmlFor="user-username">Username</label><input id="user-username" value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} required />
+          <label htmlFor="user-password">{editingUser ? 'Password (kosongkan jika tidak diubah)' : 'Password'}</label><input id="user-password" type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} required={!editingUser} />
+          <label htmlFor="user-initial">Initial (Singkatan Nama)</label><input id="user-initial" value={form.initial} onChange={(event) => setForm({ ...form, initial: event.target.value })} required />
+          <label htmlFor="user-role">Peran</label><select id="user-role" value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value })} required>
+            <option value="">-- Pilih Peran --</option>{['ADMIN', 'SETTING', 'ONLINE', 'PRODUKSI'].map((role) => <option key={role}>{role}</option>)}
+          </select>
+          {form.role === 'PRODUKSI' && data.productionSectionsAvailable ? <><label htmlFor="user-production-section">Bagian Produksi</label><select id="user-production-section" value={form.production_sections} onChange={(event) => setForm({ ...form, production_sections: event.target.value })} required>{productionSections.map((section) => <option key={section}>{section}</option>)}</select></> : null}
+          {form.role === 'PRODUKSI' && !data.productionSectionsAvailable ? <small>Pengaturan bagian produksi belum tersedia.</small> : null}
+          <label htmlFor="user-store">Toko</label><select id="user-store" value={form.store_id} onChange={(event) => setForm({ ...form, store_id: event.target.value })} required>
+            <option value="">-- Pilih Toko --</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id}>{store.name}</option>)}
+          </select>
+          <label htmlFor="user-picture">Foto {editingUser ? '(kosongkan jika tidak diubah)' : '(otomatis dikompres)'}</label><input id="user-picture" type="file" accept="image/*" onChange={(event) => setPicture(event.target.files?.[0] || null)} />
+          <div className="user-form-actions"><Button type="submit" loading={busy}>{editingUser ? 'Simpan Perubahan' : 'Simpan User'}</Button><Button type="button" variant="secondary" disabled={busy} onClick={() => setShowForm(false)}>Batal</Button></div>
+        </form>
+      </Modal> : null}
+
+      {migration ? <Modal title="Migrasi Order User" size="small" onClose={() => { setMigration(null); setTargetUserId('') }} closeDisabled={busy}>
+        <div className="migration-modal-content">
+          {error ? <p className="page-error" role="alert">{error}</p> : null}
+          <p>User asal: <strong>{migration.name} (#{migration.user_id})</strong></p>
+          <p>{countLabel(migration.order_count)} order pada toko ini.</p>
+          <label htmlFor="migration-target">User tujuan (toko yang sama)</label>
+          <select id="migration-target" value={targetUserId} onChange={(event) => setTargetUserId(event.target.value)} required>
+            <option value="">{eligibleTargets.length ? 'Pilih user tujuan' : 'Tidak ada user tujuan aktif di toko ini'}</option>
+            {eligibleTargets.map((user) => <option key={user.user_id} value={user.user_id}>{user.name} ({user.username}) #{user.user_id}</option>)}
+          </select>
+          <p>Semua order user asal pada toko ini akan dipindahkan ke user tujuan. Akun user asal tetap tersimpan.</p>
+          <div className="user-form-actions"><Button onClick={handleMigrate} disabled={!targetUserId || busy} loading={busy}>Migrasi Order</Button><Button variant="secondary" disabled={busy} onClick={() => { setMigration(null); setTargetUserId('') }}>Batal</Button></div>
+        </div>
+      </Modal> : null}
     </div>
   )
 }
