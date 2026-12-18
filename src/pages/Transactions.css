@@ -1,33 +1,37 @@
-.transaction-filter-card,
-.transaction-form-card,
-.transaction-table-card {
-  margin-top: 18px;
-  padding: 20px;
+.transactions-page { min-width: 0; }
+.transactions-filter-card,
+.transactions-table-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
   box-shadow: var(--shadow-card);
 }
-
-.transaction-filter-card {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 10px;
-  align-items: end;
+.transactions-filter-card {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 18px;
 }
-
-.transaction-filter-card label,
-.transaction-form-card label {
+.transactions-filter-field { display: grid; min-width: 0; gap: 7px; }
+.transactions-store-field { flex: 1.15 1 175px; }
+.transactions-filter-field:has(#payment-start),
+.transactions-filter-field:has(#payment-end) { flex: 1 1 145px; }
+.transactions-search-field { flex: 1.5 1 210px; }
+.transactions-limit-field { flex: 0.5 1 95px; }
+.transactions-filter-field label,
+.transaction-modal-form label {
   color: var(--color-text-muted);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
 }
-
-.transaction-filter-card input,
-.transaction-filter-card select,
-.transaction-form-card input,
-.transaction-form-card select {
+.transactions-filter-field input,
+.transactions-filter-field select,
+.transaction-modal-form input,
+.transaction-modal-form select,
+.transaction-modal-form textarea {
   width: 100%;
+  min-width: 0;
   min-height: 42px;
   padding: 9px 11px;
   color: var(--color-text);
@@ -36,79 +40,84 @@
   border-radius: 8px;
   font: inherit;
 }
-
-.transaction-form-card h2,
-.transaction-table-card h2 {
-  margin: 0 0 16px;
-  font-size: 1.05rem;
-}
-
-.transaction-form-card form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 16px;
-}
-
-.transaction-form-actions {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 10px;
-}
-
-.transaction-table-card header {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.transaction-table-card header span {
-  color: var(--color-text-muted);
-  font-size: 0.82rem;
-}
-
-.transaction-table-scroll {
-  overflow-x: auto;
-}
-
-.transaction-table-card table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.82rem;
-}
-
-.transaction-table-card th,
-.transaction-table-card td {
-  padding: 12px;
+.transactions-filter-card > button { flex: 0 0 auto; }
+.transactions-table-card { overflow: hidden; }
+.transactions-table-scroll { width: 100%; overflow-x: auto; }
+.transactions-table { width: 100%; border-collapse: collapse; text-align: left; }
+.transactions-table th,
+.transactions-table td {
+  padding: 12px 14px;
   border-bottom: 1px solid var(--color-border);
-  text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
+  white-space: nowrap;
 }
-
-.transaction-table-card th {
+.transactions-table th {
   color: var(--color-text-muted);
   background: var(--color-surface-muted);
   font-size: 0.75rem;
+  font-weight: 600;
 }
-
-.transaction-table-card td span {
-  display: block;
+.transactions-table td strong { display: block; font-size: 0.86rem; }
+.transactions-muted { display: block; margin-top: 4px; color: var(--color-text-muted); font-size: 0.75rem; }
+.transactions-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.transactions-status.is-paid { color: #047857; background: rgba(16, 185, 129, 0.14); }
+.transactions-status.is-dp { color: #b45309; background: rgba(245, 158, 11, 0.16); }
+.transactions-actions { display: flex; align-items: center; gap: 7px; }
+.transactions-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  text-decoration: none;
+}
+.transactions-icon-button:hover { color: var(--color-primary); border-color: var(--color-primary); }
+.transactions-actions .button-danger { color: #fff; background: #dc2626; border-color: #dc2626; }
+.transactions-empty { padding: 32px 16px !important; color: var(--color-text-muted); text-align: center; }
+.transactions-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
   color: var(--color-text-muted);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
 }
+.transactions-page-buttons { display: flex; align-items: center; gap: 10px; }
+.transactions-page-buttons .button { min-height: 36px; padding: 0 10px; font-size: 0.78rem; }
 
-@media (max-width: 1000px) {
-  .transaction-filter-card {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.transaction-modal-form { display: flex !important; flex-direction: column; gap: 8px !important; }
+.transaction-modal-form > p { margin: 0; color: var(--color-text-muted); white-space: normal; }
+.transaction-modal-form textarea { resize: vertical; }
+.transaction-modal-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+.transaction-modal-actions > * { flex: 1 1 auto; }
+
+@media (max-width: 1050px) {
+  .transactions-filter-card { flex-wrap: wrap; }
+  .transactions-filter-field { flex: 1 1 150px; }
+  .transactions-search-field { flex: 1.5 1 220px; }
 }
-
-@media (max-width: 620px) {
-  .transaction-filter-card,
-  .transaction-form-card form {
-    grid-template-columns: 1fr;
-  }
-
-  .transaction-form-actions {
-    grid-column: auto;
-  }
+@media (max-width: 640px) {
+  .transactions-filter-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; }
+  .transactions-store-field,
+  .transactions-search-field { grid-column: 1 / -1; }
+  .transactions-filter-card > button { width: 100%; }
+  .transactions-pagination { align-items: flex-start; flex-direction: column; }
+  .transactions-page-buttons { width: 100%; justify-content: space-between; }
+  .transactions-page-buttons > span { font-size: 0.75rem; }
 }
