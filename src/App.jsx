@@ -5,6 +5,7 @@ import AppLayout from './components/AppLayout/AppLayout'
 import { centerModules } from './config/modules'
 import Dashboard from './pages/Dashboard'
 import Drive from './pages/Drive'
+import Finance from './pages/Finance'
 import GlobalProducts from './pages/GlobalProducts'
 import GlobalFinishings from './pages/GlobalFinishings'
 import GlobalStockMasters from './pages/GlobalStockMasters'
@@ -52,6 +53,7 @@ function AppRoutes() {
           <Route path="/order" element={<Order />} />
           <Route path="/stores" element={<Stores />} />
           <Route path="/transactions" element={<Transactions />} />
+          <Route path="/finance" element={<Finance />} />
           <Route path="/users" element={<Users />} />
           {centerModules
             .filter(
@@ -68,6 +70,7 @@ function AppRoutes() {
                 module.path !== 'promotions' &&
                 module.path !== 'stores' &&
                 module.path !== 'transactions' &&
+                module.path !== 'finance' &&
                 module.path !== 'users' &&
                 module.path !== 'drive' &&
                 module.path !== 'orders'
