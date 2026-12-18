@@ -1,32 +1,32 @@
 .app-main {
-  min-height: 100vh;
-  margin-left: 76px;
-  display: flex;
-  flex-direction: column;
+    min-height: 100vh;
+    margin-left: 76px;
+    display: flex;
+    flex-direction: column;
 }
 
 .app-content {
-  width: 100%;
-  flex: 1;
-  padding: 24px;
+    width: 100%;
+    flex: 1;
+    padding: 24px;
 }
 
 .app-footer {
-  padding: 16px;
-  color: var(--color-text-muted);
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  font-size: 0.82rem;
-  text-align: center;
+    padding: 16px;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.82rem;
+    text-align: center;
 }
 
 @media (max-width: 768px) {
-  .app-main {
-    margin-left: 0;
-    padding-bottom: 60px;
-  }
+    .app-main {
+        margin-left: 0;
+        padding-bottom: 60px;
+    }
 
-  .app-content {
-    padding: 16px;
-  }
+    .app-content {
+        padding: 16px;
+    }
 }

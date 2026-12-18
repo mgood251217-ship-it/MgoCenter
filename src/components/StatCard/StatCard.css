@@ -1,74 +1,74 @@
 .stat-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
 }
 
 .stat-card > div {
-  display: grid;
-  gap: 8px;
+    display: grid;
+    gap: 8px;
 }
 
 .stat-card span {
-  color: var(--color-text-muted);
-  font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
 }
 
 .stat-card strong {
-  font-size: 1.55rem;
+    font-size: 1.55rem;
 }
 
 .stat-card-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 12px;
-  font-size: 1.1rem;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 12px;
+    font-size: 1.1rem;
 }
 
 .tone-blue {
-  color: #2563eb;
-  background: #dbeafe;
+    color: #2563eb;
+    background: #dbeafe;
 }
 
 .tone-green {
-  color: #059669;
-  background: #d1fae5;
+    color: #059669;
+    background: #d1fae5;
 }
 
 .tone-orange {
-  color: #d97706;
-  background: #ffedd5;
+    color: #d97706;
+    background: #ffedd5;
 }
 
 .tone-red {
-  color: #dc2626;
-  background: #fee2e2;
+    color: #dc2626;
+    background: #fee2e2;
 }
 
 :root[data-theme="dark"] .tone-blue {
-  color: #93c5fd;
-  background: #19304f;
+    color: #93c5fd;
+    background: #19304f;
 }
 
 :root[data-theme="dark"] .tone-green {
-  color: #6ee7b7;
-  background: #12392f;
+    color: #6ee7b7;
+    background: #12392f;
 }
 
 :root[data-theme="dark"] .tone-orange {
-  color: #fcd34d;
-  background: #443318;
+    color: #fcd34d;
+    background: #443318;
 }
 
 :root[data-theme="dark"] .tone-red {
-  color: #fda4af;
-  background: #451f2b;
+    color: #fda4af;
+    background: #451f2b;
 }

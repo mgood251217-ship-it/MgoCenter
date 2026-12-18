@@ -1,75 +1,138 @@
-.receivables-page { min-width: 0; }
+.receivables-page {
+    min-width: 0;
+}
 .receivables-filter-card,
 .receivables-total-card,
 .receivables-table-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: var(--shadow-card);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
 }
-.receivables-filter-card { margin-bottom: 16px; padding: 16px; }
-.receivables-filter-field { display: grid; width: min(100%, 320px); gap: 7px; }
-.receivables-filter-field label { color: var(--color-text-muted); font-size: 0.78rem; font-weight: 600; }
+.receivables-filter-card {
+    margin-bottom: 16px;
+    padding: 16px;
+}
+.receivables-filter-field {
+    display: grid;
+    width: min(100%, 320px);
+    gap: 7px;
+}
+.receivables-filter-field label {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
 .receivables-filter-field select {
-  width: 100%;
-  min-height: 42px;
-  padding: 9px 11px;
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 8px;
-  font: inherit;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    font: inherit;
 }
 .receivables-total-card {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 18px;
-  padding: 18px 20px;
-  border-left: 4px solid var(--color-primary);
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding: 18px 20px;
+    border-left: 4px solid var(--color-primary);
 }
-.receivables-total-card span { color: var(--color-text-muted); font-size: 0.82rem; }
-.receivables-total-card strong { font-size: 1.45rem; }
-.receivables-table-card { overflow: hidden; }
+.receivables-total-card span {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+}
+.receivables-total-card strong {
+    font-size: 1.45rem;
+}
+.receivables-table-card {
+    overflow: hidden;
+}
 .receivables-table-card > h2 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0;
-  padding: 16px 18px;
-  border-bottom: 1px solid var(--color-border);
-  font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 1rem;
 }
-.receivables-table-card > h2 .fas { color: var(--color-primary); }
-.receivables-table-scroll { width: 100%; overflow-x: auto; }
-.receivables-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.82rem; }
+.receivables-table-card > h2 .fas {
+    color: var(--color-primary);
+}
+.receivables-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+.receivables-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.82rem;
+}
 .receivables-table th,
 .receivables-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--color-border);
-  vertical-align: middle;
-  white-space: nowrap;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+    white-space: nowrap;
 }
-.receivables-table tbody tr:last-child td { border-bottom: 0; }
-.receivables-table th { color: var(--color-text-muted); background: var(--color-surface-muted); font-size: 0.75rem; font-weight: 600; }
-.receivables-debt { color: #ef4444; font-weight: 700; }
-.receivables-cashier { display: inline-flex; min-width: 30px; justify-content: center; padding: 4px 8px; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, transparent); border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.receivables-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+.receivables-table th {
+    color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.receivables-debt {
+    color: #ef4444;
+    font-weight: 700;
+}
+.receivables-cashier {
+    display: inline-flex;
+    min-width: 30px;
+    justify-content: center;
+    padding: 4px 8px;
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
 .receivables-open-button {
-  display: inline-grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  color: var(--color-text);
-  background: var(--color-surface-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  text-decoration: none;
+    display: inline-grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    color: var(--color-text);
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    text-decoration: none;
 }
-.receivables-open-button:hover { color: var(--color-primary); border-color: var(--color-primary); }
-.receivables-empty { padding: 32px 16px !important; color: var(--color-text-muted); text-align: center; }
+.receivables-open-button:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+.receivables-empty {
+    padding: 32px 16px !important;
+    color: var(--color-text-muted);
+    text-align: center;
+}
 
 @media (max-width: 640px) {
-  .receivables-filter-card { padding: 14px; }
-  .receivables-total-card { padding: 16px; }
-  .receivables-table th,
-  .receivables-table td { padding: 10px; }
+    .receivables-filter-card {
+        padding: 14px;
+    }
+    .receivables-total-card {
+        padding: 16px;
+    }
+    .receivables-table th,
+    .receivables-table td {
+        padding: 10px;
+    }
 }
