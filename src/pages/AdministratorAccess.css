@@ -1,0 +1,20 @@
+.administrator-access-page { min-width: 0; }
+.administrator-access-filter,
+.administrator-access-group,
+.administrator-access-warning,
+.administrator-access-info { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: var(--shadow-card); }
+.administrator-access-filter { display: grid; width: min(100%, 520px); gap: 8px; margin-bottom: 16px; padding: 16px; }
+.administrator-access-filter label,
+.administrator-access-group legend { color: var(--color-text-muted); font-size: .8rem; font-weight: 600; }
+.administrator-access-filter select { width: 100%; min-width: 0; min-height: 42px; padding: 9px 11px; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: 8px; font: inherit; }
+.administrator-access-warning { margin-bottom: 16px; padding: 14px 16px; color: #b45309; border-color: color-mix(in srgb, #f59e0b 40%, var(--color-border)); }
+.administrator-access-info { display: flex; align-items: center; gap: 9px; padding: 15px 17px; color: var(--color-primary); }
+.administrator-access-help { max-width: 1000px; color: var(--color-text-muted); font-size: .84rem; line-height: 1.6; }
+.administrator-access-form { display: grid; gap: 14px; }
+.administrator-access-group { min-width: 0; margin: 0; padding: 12px 16px 16px; }
+.administrator-access-group legend { padding: 0 6px; font-size: .95rem; }
+.administrator-access-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 4px 20px; }
+.administrator-access-option { display: flex; min-height: 42px; align-items: center; gap: 10px; padding: 7px 2px; color: var(--color-text); font-size: .84rem; cursor: pointer; }
+.administrator-access-option input { flex: 0 0 19px; width: 19px; height: 19px; margin: 0; accent-color: var(--color-primary); }
+.administrator-access-form > .button { justify-self: start; }
+@media (max-width: 560px) { .administrator-access-filter { width: 100%; padding: 14px; } .administrator-access-form > .button { width: 100%; } }
