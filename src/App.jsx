@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import Drive from './pages/Drive'
 import GlobalProducts from './pages/GlobalProducts'
 import GlobalFinishings from './pages/GlobalFinishings'
+import GlobalStockMasters from './pages/GlobalStockMasters'
 import Login from './pages/Login'
 import LaserConversions from './pages/LaserConversions'
 import Module from './pages/Module'
@@ -42,6 +43,7 @@ function AppRoutes() {
           <Route path="/products" element={<Products />} />
           <Route path="/global-products" element={<GlobalProducts />} />
           <Route path="/global-finishings" element={<GlobalFinishings />} />
+          <Route path="/global-stock-masters" element={<GlobalStockMasters />} />
           <Route path="/product-variants" element={<ProductVariants />} />
           <Route path="/laser-conversions" element={<LaserConversions />} />
           <Route path="/package-prices" element={<PackagePrices />} />
@@ -58,6 +60,7 @@ function AppRoutes() {
                 module.path !== 'products' &&
                 module.path !== 'global-products' &&
                 module.path !== 'global-finishings' &&
+                module.path !== 'global-stock-masters' &&
                 module.path !== 'product-variants' &&
                 module.path !== 'laser-conversions' &&
                 module.path !== 'package-prices' &&
