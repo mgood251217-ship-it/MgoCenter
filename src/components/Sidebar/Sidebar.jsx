@@ -13,6 +13,7 @@ const sidebarGroups = [
     { path: 'global-stock-masters', label: 'Master Stok Opname', icon: 'fa-boxes-stacked', all: true },
     { path: 'stores', label: 'Toko', icon: 'fa-store' },
     { path: 'users', label: 'Pengguna', icon: 'fa-users' },
+    { path: 'administrator-access', label: 'Akses Administrator', icon: 'fa-user-shield', all: true },
   ] },
   { label: 'Operasional', icon: 'fa-tasks', items: [
     { path: 'orders', label: 'Order', icon: 'fa-shopping-cart', routes: ['orders', 'order'] },
@@ -31,10 +32,6 @@ const sidebarGroups = [
     { path: 'activities', label: 'Aktivitas', icon: 'fa-list-alt', all: true },
     { path: 'login-activity', label: 'Aktivitas Login', icon: 'fa-sign-in-alt', all: true },
     { path: 'product-history', label: 'Riwayat Produk', icon: 'fa-history', all: true },
-  ] },
-  { label: 'Pengaturan', icon: 'fa-cog', items: [
-    { path: 'setting', label: 'Pengaturan Umum', icon: 'fa-cog' },
-    { path: 'administrator-access', label: 'Akses Administrator', icon: 'fa-user-shield', all: true },
   ] },
   { label: 'Bantuan', icon: 'fa-question-circle', items: [
     { path: 'helpdesk', label: 'Help Desk', icon: 'fa-headset' },

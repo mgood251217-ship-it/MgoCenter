@@ -173,12 +173,6 @@ export const centerModules = [
     actions: [{ label: 'Tambah Tutorial', path: '/tutorials' }],
   },
   {
-    path: 'setting',
-    title: 'Pengaturan',
-    description: 'Pengaturan produk dan finishing.',
-    endpoint: '/products',
-  },
-  {
     path: 'piutang',
     title: 'Piutang',
     description: 'Ringkasan piutang toko.',
