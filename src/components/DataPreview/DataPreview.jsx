@@ -1,4 +1,4 @@
-import DataTable from "../DataTable/DataTable";
+import Table from "../Table/Table";
 import "./DataPreview.css";
 
 function collectSections(value, prefix = "") {
@@ -53,7 +53,7 @@ export default function DataPreview({ data }) {
                 </section>
             ) : null}
             {sections.map((section) => (
-                <DataTable
+                <Table
                     key={section.title}
                     title={section.title}
                     rows={section.rows}

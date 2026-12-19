@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import "./DataTable.css";
+import "./Table.css";
 
 function formatValue(value) {
     if (value === null || value === undefined || value === "") return "-";
@@ -8,7 +8,7 @@ function formatValue(value) {
     return String(value);
 }
 
-export default function DataTable({ title, rows }) {
+export default function Table({ title, rows }) {
     const [query, setQuery] = useState("");
     const columns = useMemo(() => {
         const names = new Set();
