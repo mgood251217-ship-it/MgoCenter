@@ -58,6 +58,11 @@ export default function GlobalStocks() {
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [selectedIds, setSelectedIds] = useState([]);
     const [migrationSources, setMigrationSources] = useState([]);
+    const [useWeeklyTable, setUseWeeklyTable] = useState(
+        () =>
+            typeof window !== "undefined" &&
+            window.matchMedia("(max-width: 1000px)").matches,
+    );
     const itemForm = useForm({
         defaultValues: {
             id: "",
@@ -96,6 +101,14 @@ export default function GlobalStocks() {
         name: "master_id",
     });
     const [linkItem, setLinkItem] = useState(null);
+
+    useEffect(() => {
+        const media = window.matchMedia("(max-width: 1000px)");
+        const updateTableMode = () => setUseWeeklyTable(media.matches);
+        updateTableMode();
+        media.addEventListener("change", updateTableMode);
+        return () => media.removeEventListener("change", updateTableMode);
+    }, []);
 
     const query = buildQuery(params);
     const tab = params.get("tab") === "pengiriman" ? "pengiriman" : "stok";
@@ -329,6 +342,9 @@ export default function GlobalStocks() {
         return counts;
     }, [data?.categories]);
     const migrationItems = data?.migrationStocks || [];
+    const migrationItemIds = new Set(
+        migrationItems.map((item) => String(item.id)),
+    );
     const selectedItems = migrationSources
         .map((id) => migrationItems.find((item) => String(item.id) === id))
         .filter(Boolean);
@@ -427,8 +443,8 @@ export default function GlobalStocks() {
                     <tbody>
                         {rows.map((row, index) => {
                             const link = data?.masterLinks?.[row.id];
-                            const migration = migrationItems.find(
-                                (item) => String(item.id) === String(row.id),
+                            const migration = migrationItemIds.has(
+                                String(row.id),
                             );
                             const price = Number(row.price) || 0;
                             return (
@@ -893,7 +909,7 @@ export default function GlobalStocks() {
                         const weekRanges = [];
                         for (
                             let start = 1;
-                            start <= (data.days || 31);
+                            useWeeklyTable && start <= (data.days || 31);
                             start += 7
                         )
                             weekRanges.push(
@@ -923,33 +939,37 @@ export default function GlobalStocks() {
                                         ? ` (#${id})`
                                         : ""}
                                 </h2>
-                                <div className="global-stock-month-view">
-                                    {renderStockTable(
-                                        rows,
-                                        Array.from(
-                                            { length: data.days || 31 },
-                                            (_, index) => index + 1,
-                                        ),
-                                        first,
-                                    )}
-                                </div>
-                                <div className="global-stock-week-view">
-                                    {weekRanges.map((days) => (
-                                        <div
-                                            className="global-stock-week"
-                                            key={days[0]}
-                                        >
-                                            <h3>
-                                                Tanggal {days[0]}–{days.at(-1)}
-                                            </h3>
-                                            {renderStockTable(
-                                                rows,
-                                                days,
-                                                first,
-                                            )}
-                                        </div>
-                                    ))}
-                                </div>
+                                {useWeeklyTable ? (
+                                    <div className="global-stock-week-view">
+                                        {weekRanges.map((days) => (
+                                            <div
+                                                className="global-stock-week"
+                                                key={days[0]}
+                                            >
+                                                <h3>
+                                                    Tanggal {days[0]}–
+                                                    {days.at(-1)}
+                                                </h3>
+                                                {renderStockTable(
+                                                    rows,
+                                                    days,
+                                                    first,
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className="global-stock-month-view">
+                                        {renderStockTable(
+                                            rows,
+                                            Array.from(
+                                                { length: data.days || 31 },
+                                                (_, index) => index + 1,
+                                            ),
+                                            first,
+                                        )}
+                                    </div>
+                                )}
                             </section>
                         );
                     })}
