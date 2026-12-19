@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -443,7 +445,7 @@ export default function ProductVariants() {
             <section className="variant-filter-card">
                 <div className="variant-filter-field">
                     <label htmlFor="variant-store">Toko</label>
-                    <select
+                    <Select
                         id="variant-store"
                         value={storeId}
                         onChange={(event) =>
@@ -459,11 +461,11 @@ export default function ProductVariants() {
                                 {store.name}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="variant-filter-field">
                     <label htmlFor="variant-category">Kategori</label>
-                    <select
+                    <Select
                         id="variant-category"
                         value={categoryId}
                         onChange={(event) =>
@@ -482,11 +484,11 @@ export default function ProductVariants() {
                                 {category.name}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="variant-filter-field variant-filter-product">
                     <label htmlFor="variant-product">Produk</label>
-                    <select
+                    <Select
                         id="variant-product"
                         value={productId}
                         disabled={!data?.products?.length}
@@ -507,7 +509,7 @@ export default function ProductVariants() {
                                 {item.name} (#{item.product_id})
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
             </section>
 
@@ -703,7 +705,7 @@ export default function ProductVariants() {
                                         key={`option-${index}`}
                                     >
                                         <div>
-                                            <input
+                                            <Input
                                                 value={row.name}
                                                 list={`${datalistId}-names`}
                                                 onChange={(event) =>
@@ -732,7 +734,7 @@ export default function ProductVariants() {
                                             </datalist>
                                         </div>
                                         <div>
-                                            <input
+                                            <Input
                                                 value={row.value}
                                                 list={`${datalistId}-values`}
                                                 onChange={(event) =>
@@ -794,7 +796,7 @@ export default function ProductVariants() {
                             Harga Dasar Varian (Rp /{" "}
                             {product.unit_type || "PCS"})
                         </label>
-                        <input
+                        <Input
                             id="variant-price"
                             type="number"
                             min="0.01"
@@ -835,7 +837,7 @@ export default function ProductVariants() {
                                     className="variant-editor-grid"
                                     key={`component-${index}`}
                                 >
-                                    <input
+                                    <Input
                                         value={component.name}
                                         onChange={(event) =>
                                             setComponentRows((rows) =>
@@ -853,7 +855,7 @@ export default function ProductVariants() {
                                         maxLength={150}
                                         placeholder="Nama di meteran"
                                     />
-                                    <input
+                                    <Input
                                         type="number"
                                         min="0.0001"
                                         max="1000000"
@@ -940,7 +942,7 @@ export default function ProductVariants() {
                                 {groupRows.map((row, index) => (
                                     <tr key={`group-${index}`}>
                                         <td>
-                                            <input
+                                            <Input
                                                 {...groupsForm.register(
                                                     `rows.${index}.name`,
                                                     { required: true },
@@ -967,7 +969,7 @@ export default function ProductVariants() {
                                                 }}
                                                 required
                                             />
-                                            <input
+                                            <Input
                                                 type="hidden"
                                                 {...groupsForm.register(
                                                     `rows.${index}.original`,
@@ -982,7 +984,7 @@ export default function ProductVariants() {
                                                     Nilai tiap varian tetap
                                                 </small>
                                             ) : (
-                                                <input
+                                                <Input
                                                     {...groupsForm.register(
                                                         `rows.${index}.defaultValue`,
                                                         { required: true },
@@ -1178,7 +1180,7 @@ export default function ProductVariants() {
                         onSubmit={migrationForm.handleSubmit(submitMigration)}
                     >
                         <label htmlFor="migration-product">Produk tujuan</label>
-                        <select
+                        <Select
                             id="migration-product"
                             {...migrationForm.register("target_product_id", {
                                 required: true,
@@ -1194,9 +1196,9 @@ export default function ProductVariants() {
                                     {item.product_id})
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="migration-variant">Varian tujuan</label>
-                        <select
+                        <Select
                             id="migration-variant"
                             {...migrationForm.register("target_variant_id", {
                                 required: true,
@@ -1234,7 +1236,7 @@ export default function ProductVariants() {
                                         {formatRupiah(variant.price)}
                                     </option>
                                 ))}
-                        </select>
+                        </Select>
                         {migrationTargetProductId === String(productId) &&
                         migrationTargetVariants.length === 1 &&
                         Number(migrationTargetVariants[0].id) ===

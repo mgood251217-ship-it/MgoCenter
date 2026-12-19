@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import PasswordInput from "../components/PasswordInput/PasswordInput";
 import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -84,14 +86,14 @@ export default function Login() {
                 </header>
                 <form className="login-form" onSubmit={handleSubmit(submit)}>
                     <label htmlFor="username">Username</label>
-                    <input
+                    <Input
                         id="username"
                         autoComplete="username"
                         {...register("usernames", { required: true })}
                         required
                     />
                     <label htmlFor="password">Password</label>
-                    <input
+                    <PasswordInput
                         id="password"
                         type="password"
                         autoComplete="current-password"

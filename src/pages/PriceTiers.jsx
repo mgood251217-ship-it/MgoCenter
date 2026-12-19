@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
@@ -379,7 +381,7 @@ export default function PriceTiers() {
                 <section className="tier-filter-card">
                     <div className="tier-filter-field">
                         <label htmlFor="tiers-store">Toko</label>
-                        <select
+                        <Select
                             id="tiers-store"
                             value={storeId}
                             onChange={(event) =>
@@ -399,11 +401,11 @@ export default function PriceTiers() {
                                     {store.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
                     <div className="tier-filter-field">
                         <label htmlFor="tiers-category">Kategori</label>
-                        <select
+                        <Select
                             id="tiers-category"
                             value={categoryId}
                             onChange={(event) =>
@@ -423,7 +425,7 @@ export default function PriceTiers() {
                                     {category.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
                 </section>
             ) : null}
@@ -583,7 +585,7 @@ export default function PriceTiers() {
                                     <label htmlFor="tier-modal-category">
                                         Kategori
                                     </label>
-                                    <select
+                                    <Select
                                         id="tier-modal-category"
                                         value={editorCategory}
                                         onChange={(event) => {
@@ -609,13 +611,13 @@ export default function PriceTiers() {
                                                 </option>
                                             ),
                                         )}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="tier-field">
                                     <label htmlFor="tier-modal-product">
                                         Produk
                                     </label>
-                                    <select
+                                    <Select
                                         id="tier-modal-product"
                                         {...tierForm.register("product_id", {
                                             required: true,
@@ -644,7 +646,7 @@ export default function PriceTiers() {
                                                     {product.product_id})
                                                 </option>
                                             ))}
-                                    </select>
+                                    </Select>
                                 </div>
                             </div>
                         ) : (
@@ -663,7 +665,7 @@ export default function PriceTiers() {
                                         <label htmlFor="tier-modal-variant">
                                             Varian
                                         </label>
-                                        <select
+                                        <Select
                                             id="tier-modal-variant"
                                             {...tierForm.register(
                                                 "product_variant_id",
@@ -693,7 +695,7 @@ export default function PriceTiers() {
                                                     Varian tidak tersedia
                                                 </option>
                                             ) : null}
-                                        </select>
+                                        </Select>
                                     </div>
                                 ) : null}
                                 {editorWarning ? (
@@ -760,7 +762,7 @@ export default function PriceTiers() {
                                                     (field, index) => (
                                                         <tr key={field.id}>
                                                             <td>
-                                                                <input
+                                                                <Input
                                                                     aria-label="Jumlah lebih dari"
                                                                     type="number"
                                                                     min="0"
@@ -780,7 +782,7 @@ export default function PriceTiers() {
                                                                 />
                                                             </td>
                                                             <td>
-                                                                <input
+                                                                <Input
                                                                     aria-label="Harga tingkat"
                                                                     type="number"
                                                                     min="0.01"

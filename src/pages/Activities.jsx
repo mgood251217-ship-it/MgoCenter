@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -132,7 +134,7 @@ export default function Activities() {
             >
                 <div className="activities-filter-field activities-store-field">
                     <label htmlFor="activity-store">Toko</label>
-                    <select
+                    <Select
                         id="activity-store"
                         {...register("store_id")}
                         disabled={!data.stores.length}
@@ -150,11 +152,11 @@ export default function Activities() {
                         ) : (
                             <option value="">Tidak ada toko</option>
                         )}
-                    </select>
+                    </Select>
                 </div>
                 <div className="activities-filter-field">
                     <label htmlFor="activity-start">Dari tanggal</label>
-                    <input
+                    <Input
                         id="activity-start"
                         type="date"
                         {...register("start_date", { required: true })}
@@ -162,7 +164,7 @@ export default function Activities() {
                 </div>
                 <div className="activities-filter-field">
                     <label htmlFor="activity-end">Sampai tanggal</label>
-                    <input
+                    <Input
                         id="activity-end"
                         type="date"
                         {...register("end_date", { required: true })}

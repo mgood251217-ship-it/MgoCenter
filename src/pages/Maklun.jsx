@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -177,7 +179,7 @@ export default function Maklun() {
             >
                 <div className="maklun-filter-field">
                     <label htmlFor="maklun-store">Toko</label>
-                    <select id="maklun-store" {...filters.register("store_id")}>
+                    <Select id="maklun-store" {...filters.register("store_id")}>
                         {data.stores.length ? (
                             data.stores.map((store) => (
                                 <option
@@ -190,11 +192,11 @@ export default function Maklun() {
                         ) : (
                             <option value="">Tidak ada toko</option>
                         )}
-                    </select>
+                    </Select>
                 </div>
                 <div className="maklun-filter-field">
                     <label htmlFor="maklun-start">Dari tanggal order</label>
-                    <input
+                    <Input
                         id="maklun-start"
                         type="date"
                         {...filters.register("start_date", { required: true })}
@@ -202,7 +204,7 @@ export default function Maklun() {
                 </div>
                 <div className="maklun-filter-field">
                     <label htmlFor="maklun-end">Sampai tanggal order</label>
-                    <input
+                    <Input
                         id="maklun-end"
                         type="date"
                         {...filters.register("end_date", { required: true })}
@@ -382,7 +384,7 @@ export default function Maklun() {
                         <label htmlFor="maklun-target-store">
                             Pilih toko tujuan
                         </label>
-                        <select
+                        <Select
                             id="maklun-target-store"
                             {...assignment.register("store_id", {
                                 required: true,
@@ -403,7 +405,7 @@ export default function Maklun() {
                                         {store.name}
                                     </option>
                                 ))}
-                        </select>
+                        </Select>
                         <div className="maklun-modal-actions">
                             <Button
                                 type="button"

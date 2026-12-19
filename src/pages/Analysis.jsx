@@ -1,3 +1,4 @@
+import Input from "../components/Input/Input";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -88,7 +89,7 @@ export default function Analysis() {
             >
                 <div className="analysis-filter-field">
                     <label htmlFor="analysis-start">Dari Tanggal</label>
-                    <input
+                    <Input
                         id="analysis-start"
                         type="date"
                         {...register("start_date", { required: true })}
@@ -96,7 +97,7 @@ export default function Analysis() {
                 </div>
                 <div className="analysis-filter-field">
                     <label htmlFor="analysis-end">Sampai Tanggal</label>
-                    <input
+                    <Input
                         id="analysis-end"
                         type="date"
                         {...register("end_date", { required: true })}

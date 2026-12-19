@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -535,7 +537,7 @@ export default function GlobalProducts() {
                                 <label htmlFor="global-category-filter">
                                     Kategori Master
                                 </label>
-                                <select
+                                <Select
                                     id="global-category-filter"
                                     value={globalCategory}
                                     onChange={(event) =>
@@ -553,14 +555,14 @@ export default function GlobalProducts() {
                                             {category || "Tanpa Kategori"}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
                             {tab === "links" ? (
                                 <div className="global-field global-field-wide">
                                     <label htmlFor="global-target-filter">
                                         Master Produk tujuan
                                     </label>
-                                    <select
+                                    <Select
                                         id="global-target-filter"
                                         value={globalId}
                                         onChange={(event) =>
@@ -581,7 +583,7 @@ export default function GlobalProducts() {
                                                 </option>
                                             ),
                                         )}
-                                    </select>
+                                    </Select>
                                 </div>
                             ) : null}
                         </section>
@@ -711,7 +713,7 @@ export default function GlobalProducts() {
                             <div className="global-filter-grid">
                                 <div className="global-field">
                                     <label htmlFor="link-store">Toko</label>
-                                    <select
+                                    <Select
                                         id="link-store"
                                         value={storeId}
                                         onChange={(event) =>
@@ -730,13 +732,13 @@ export default function GlobalProducts() {
                                                 {store.name}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="global-field">
                                     <label htmlFor="link-category">
                                         Kategori Lokal
                                     </label>
-                                    <select
+                                    <Select
                                         id="link-category"
                                         value={localCategory}
                                         onChange={(event) =>
@@ -758,13 +760,13 @@ export default function GlobalProducts() {
                                                 </option>
                                             ),
                                         )}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="global-field global-field-wide">
                                     <label htmlFor="link-product">
                                         Produk Lokal
                                     </label>
-                                    <select
+                                    <Select
                                         id="link-product"
                                         value={productId}
                                         onChange={(event) =>
@@ -793,7 +795,7 @@ export default function GlobalProducts() {
                                                     : ""}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                             </div>
                             <p>
@@ -877,7 +879,7 @@ export default function GlobalProducts() {
                                         <label htmlFor="import-store">
                                             Toko Sumber
                                         </label>
-                                        <select
+                                        <Select
                                             id="import-store"
                                             value={storeId}
                                             onChange={(event) =>
@@ -897,13 +899,13 @@ export default function GlobalProducts() {
                                                     {store.name}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                     </div>
                                     <div className="global-field">
                                         <label htmlFor="import-category">
                                             Kategori Sumber
                                         </label>
-                                        <select
+                                        <Select
                                             id="import-category"
                                             value={localCategory}
                                             onChange={(event) =>
@@ -928,13 +930,13 @@ export default function GlobalProducts() {
                                                     </option>
                                                 ),
                                             )}
-                                        </select>
+                                        </Select>
                                     </div>
                                     <div className="global-field global-field-wide">
                                         <label htmlFor="import-product">
                                             Produk Sumber yang Belum Terhubung
                                         </label>
-                                        <select
+                                        <Select
                                             id="import-product"
                                             value={productId}
                                             onChange={(event) =>
@@ -966,7 +968,7 @@ export default function GlobalProducts() {
                                                         {product.unit_type})
                                                     </option>
                                                 ))}
-                                        </select>
+                                        </Select>
                                     </div>
                                 </div>
                             </section>
@@ -1076,7 +1078,7 @@ export default function GlobalProducts() {
                     >
                         <div className="global-field">
                             <label htmlFor="master-name">Nama Produk</label>
-                            <input
+                            <Input
                                 id="master-name"
                                 maxLength="255"
                                 {...masterForm.register("name", {
@@ -1089,7 +1091,7 @@ export default function GlobalProducts() {
                                 <label htmlFor="master-category">
                                     Kategori
                                 </label>
-                                <input
+                                <Input
                                     id="master-category"
                                     maxLength="255"
                                     {...masterForm.register("category")}
@@ -1097,7 +1099,7 @@ export default function GlobalProducts() {
                             </div>
                             <div className="global-field">
                                 <label htmlFor="master-unit">Satuan</label>
-                                <input
+                                <Input
                                     id="master-unit"
                                     list="master-units"
                                     maxLength="10"
@@ -1119,14 +1121,14 @@ export default function GlobalProducts() {
                                 <label htmlFor="master-stock">
                                     Kelola Stok
                                 </label>
-                                <select
+                                <Select
                                     id="master-stock"
                                     {...masterForm.register("track_stock")}
                                     disabled={!data?.globalStockTrackingReady}
                                 >
                                     <option value="1">Stok terbatas</option>
                                     <option value="0">Tanpa batas</option>
-                                </select>
+                                </Select>
                             </div>
                         </div>
                         {!data?.globalStockTrackingReady ? (
@@ -1140,7 +1142,7 @@ export default function GlobalProducts() {
                                 <fieldset className="global-scope-fieldset">
                                     <legend>Penerapan perubahan</legend>
                                     <label>
-                                        <input
+                                        <Input
                                             type="radio"
                                             value="global"
                                             {...masterForm.register(
@@ -1150,7 +1152,7 @@ export default function GlobalProducts() {
                                         Ubah master produk saja
                                     </label>
                                     <label>
-                                        <input
+                                        <Input
                                             type="radio"
                                             value="linked"
                                             {...masterForm.register(
@@ -1174,7 +1176,7 @@ export default function GlobalProducts() {
                                             ["price", "Harga Jual"],
                                         ].map(([field, title]) => (
                                             <label key={field}>
-                                                <input
+                                                <Input
                                                     type="checkbox"
                                                     checked={masterValues.linked_fields.includes(
                                                         field,
@@ -1200,7 +1202,7 @@ export default function GlobalProducts() {
                                                     Harga jual untuk produk
                                                     terhubung
                                                 </label>
-                                                <input
+                                                <Input
                                                     id="linked-price"
                                                     type="number"
                                                     min="0"
@@ -1262,7 +1264,7 @@ export default function GlobalProducts() {
                                 <label htmlFor="global-maklun">
                                     Harga Maklun per {global.unit_type}
                                 </label>
-                                <input
+                                <Input
                                     id="global-maklun"
                                     type="number"
                                     min="0"
@@ -1278,7 +1280,7 @@ export default function GlobalProducts() {
                                     <label htmlFor="global-failure">
                                         Harga Kegagalan per {global.unit_type}
                                     </label>
-                                    <input
+                                    <Input
                                         id="global-failure"
                                         type="number"
                                         min="0"
@@ -1325,7 +1327,7 @@ export default function GlobalProducts() {
                                                     )}
                                                 </td>
                                                 <td>
-                                                    <input
+                                                    <Input
                                                         type="number"
                                                         min="0"
                                                         step="0.01"
@@ -1337,7 +1339,7 @@ export default function GlobalProducts() {
                                                 </td>
                                                 <td>
                                                     {data.variantFailureReady ? (
-                                                        <input
+                                                        <Input
                                                             type="number"
                                                             min="0"
                                                             step="0.01"
@@ -1408,7 +1410,7 @@ export default function GlobalProducts() {
                                                 )}
                                             </td>
                                             <td>
-                                                <select
+                                                <Select
                                                     defaultValue={
                                                         variant.global_variant_id ||
                                                         ""
@@ -1431,7 +1433,7 @@ export default function GlobalProducts() {
                                                             )}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </td>
                                         </tr>
                                     ))}
@@ -1476,7 +1478,7 @@ export default function GlobalProducts() {
                     >
                         <div className="global-mode-tabs">
                             <label>
-                                <input
+                                <Input
                                     type="radio"
                                     checked={provideMode === "existing"}
                                     onChange={() => setProvideMode("existing")}
@@ -1484,7 +1486,7 @@ export default function GlobalProducts() {
                                 Produk / varian yang sudah ada
                             </label>
                             <label>
-                                <input
+                                <Input
                                     type="radio"
                                     checked={provideMode === "new"}
                                     onChange={() => setProvideMode("new")}
@@ -1493,7 +1495,7 @@ export default function GlobalProducts() {
                             </label>
                             {variants.length ? (
                                 <label>
-                                    <input
+                                    <Input
                                         type="radio"
                                         checked={provideMode === "edit"}
                                         onChange={() => {
@@ -1530,7 +1532,7 @@ export default function GlobalProducts() {
                                     <label htmlFor="provide-price">
                                         Harga Jual Produk Baru
                                     </label>
-                                    <input
+                                    <Input
                                         id="provide-price"
                                         type="number"
                                         min="0"
@@ -1570,7 +1572,7 @@ export default function GlobalProducts() {
                                                 return (
                                                     <tr key={id}>
                                                         <td>
-                                                            <input
+                                                            <Input
                                                                 type="checkbox"
                                                                 checked={
                                                                     selected
@@ -1644,7 +1646,7 @@ export default function GlobalProducts() {
                                                                 : "Belum terhubung"}
                                                         </td>
                                                         <td>
-                                                            <input
+                                                            <Input
                                                                 type="number"
                                                                 min="0.01"
                                                                 step="0.01"
@@ -1686,7 +1688,7 @@ export default function GlobalProducts() {
                                                                             className="global-recipe-row"
                                                                             key={`${id}-${index}`}
                                                                         >
-                                                                            <input
+                                                                            <Input
                                                                                 aria-label="Nama meteran"
                                                                                 value={
                                                                                     recipe.name
@@ -1723,7 +1725,7 @@ export default function GlobalProducts() {
                                                                                     !selected
                                                                                 }
                                                                             />
-                                                                            <input
+                                                                            <Input
                                                                                 aria-label="Jumlah per produk"
                                                                                 type="number"
                                                                                 min="0.0001"
@@ -1838,7 +1840,7 @@ export default function GlobalProducts() {
                                         >
                                             <div className="global-field">
                                                 <label>Nama Pilihan</label>
-                                                <input
+                                                <Input
                                                     value={row.name}
                                                     maxLength="120"
                                                     onChange={(event) =>
@@ -1853,7 +1855,7 @@ export default function GlobalProducts() {
                                             </div>
                                             <div className="global-field">
                                                 <label>Nilai</label>
-                                                <input
+                                                <Input
                                                     value={row.value}
                                                     maxLength="240"
                                                     onChange={(event) =>
@@ -1895,7 +1897,7 @@ export default function GlobalProducts() {
                                     </Button>
                                 </div>
                                 <label className="global-checkbox">
-                                    <input
+                                    <Input
                                         type="checkbox"
                                         checked={addToStores}
                                         onChange={(event) =>
@@ -1911,7 +1913,7 @@ export default function GlobalProducts() {
                                             <label htmlFor="new-variant-price">
                                                 Harga Jual Varian Baru
                                             </label>
-                                            <input
+                                            <Input
                                                 id="new-variant-price"
                                                 type="number"
                                                 min="0.01"
@@ -1937,7 +1939,7 @@ export default function GlobalProducts() {
                                     <label htmlFor="edit-variant">
                                         Varian yang Diubah
                                     </label>
-                                    <select
+                                    <Select
                                         id="edit-variant"
                                         value={editVariantId}
                                         onChange={(event) => {
@@ -1978,7 +1980,7 @@ export default function GlobalProducts() {
                                                 )}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="global-option-list">
                                     {variantOptions.map((row, index) => (
@@ -1990,14 +1992,14 @@ export default function GlobalProducts() {
                                                 <label>
                                                     Nama Pilihan (tetap)
                                                 </label>
-                                                <input
+                                                <Input
                                                     value={row.name}
                                                     readOnly
                                                 />
                                             </div>
                                             <div className="global-field">
                                                 <label>Nilai Pilihan</label>
-                                                <input
+                                                <Input
                                                     value={row.value}
                                                     onChange={(event) =>
                                                         changeOption(
@@ -2013,7 +2015,7 @@ export default function GlobalProducts() {
                                 </div>
                                 <div className="global-mode-tabs">
                                     <label>
-                                        <input
+                                        <Input
                                             type="radio"
                                             checked={
                                                 variantSaveScope === "global"
@@ -2025,7 +2027,7 @@ export default function GlobalProducts() {
                                         Ubah varian global saja
                                     </label>
                                     <label>
-                                        <input
+                                        <Input
                                             type="radio"
                                             checked={
                                                 variantSaveScope === "linked"
@@ -2102,7 +2104,7 @@ export default function GlobalProducts() {
                                     return (
                                         <tr key={variant.id}>
                                             <td>
-                                                <input
+                                                <Input
                                                     type="checkbox"
                                                     checked={
                                                         variantSalePrices[
@@ -2175,7 +2177,7 @@ export default function GlobalProducts() {
                                                     : "Belum terhubung"}
                                             </td>
                                             <td>
-                                                <input
+                                                <Input
                                                     type="number"
                                                     min="0.01"
                                                     step="0.01"
@@ -2266,7 +2268,7 @@ export default function GlobalProducts() {
                         kategori, dan satuan. Varian yang sama ikut dihubungkan.
                     </p>
                     <label className="global-checkbox">
-                        <input
+                        <Input
                             type="checkbox"
                             checked={matchAllStores}
                             onChange={(event) =>
@@ -2328,7 +2330,7 @@ function RecipeEditor({ rows, setRows, title }) {
                 <div className="global-recipe-row" key={index}>
                     <div className="global-field">
                         <label>Nama Meteran</label>
-                        <input
+                        <Input
                             value={row.name}
                             onChange={(event) =>
                                 setRows((current) =>
@@ -2348,7 +2350,7 @@ function RecipeEditor({ rows, setRows, title }) {
                     </div>
                     <div className="global-field">
                         <label>Jumlah per Produk</label>
-                        <input
+                        <Input
                             type="number"
                             min="0.0001"
                             max="1000000"

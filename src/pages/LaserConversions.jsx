@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -262,7 +264,7 @@ export default function LaserConversions() {
             <section className="laser-filter-card">
                 <div>
                     <label htmlFor="laser-store">Toko</label>
-                    <select
+                    <Select
                         id="laser-store"
                         value={storeId}
                         onChange={(event) => updateStore(event.target.value)}
@@ -272,7 +274,7 @@ export default function LaserConversions() {
                                 {store.name}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
             </section>
 
@@ -408,7 +410,7 @@ export default function LaserConversions() {
                             <label htmlFor="laser-product">
                                 Produk ANEKA CETAK
                             </label>
-                            <select
+                            <Select
                                 id="laser-product"
                                 {...formApi.register("product_id", {
                                     required: true,
@@ -440,13 +442,13 @@ export default function LaserConversions() {
                                         {product.product_id})
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                         <div className="laser-field">
                             <label htmlFor="laser-size">
                                 Ukuran (Opsional)
                             </label>
-                            <input
+                            <Input
                                 id="laser-size"
                                 maxLength={64}
                                 {...formApi.register("size")}
@@ -479,7 +481,7 @@ export default function LaserConversions() {
                                     )
                                     .map((item) => (
                                         <label key={item.finishing_id}>
-                                            <input
+                                            <Input
                                                 type="checkbox"
                                                 checked={form.finishing_ids.includes(
                                                     Number(item.finishing_id),
@@ -517,7 +519,7 @@ export default function LaserConversions() {
                                     )
                                     .map((id) => (
                                         <label key={`missing-${id}`}>
-                                            <input
+                                            <Input
                                                 type="checkbox"
                                                 checked
                                                 onChange={(event) =>
@@ -537,7 +539,7 @@ export default function LaserConversions() {
                             <label htmlFor="laser-price">
                                 Harga Final / pcs (Rp)
                             </label>
-                            <input
+                            <Input
                                 id="laser-price"
                                 type="number"
                                 min="0.01"
@@ -552,7 +554,7 @@ export default function LaserConversions() {
                             <label htmlFor="laser-product-quantity">
                                 Jumlah Produk
                             </label>
-                            <input
+                            <Input
                                 id="laser-product-quantity"
                                 type="number"
                                 min="1"
@@ -569,7 +571,7 @@ export default function LaserConversions() {
                             <label htmlFor="laser-material">
                                 Bahan Print Laser
                             </label>
-                            <select
+                            <Select
                                 id="laser-material"
                                 {...formApi.register("laser_product_id", {
                                     required: true,
@@ -595,13 +597,13 @@ export default function LaserConversions() {
                                         {item.name} (#{item.product_id})
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                         <div className="laser-field">
                             <label htmlFor="laser-print-quantity">
                                 Jumlah Print (pcs)
                             </label>
-                            <input
+                            <Input
                                 id="laser-print-quantity"
                                 type="number"
                                 min="1"

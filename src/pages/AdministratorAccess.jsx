@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useSearchParams } from "react-router-dom";
@@ -100,7 +102,7 @@ export default function AdministratorAccess() {
                 <label htmlFor="administrator-access-select">
                     Administrator
                 </label>
-                <select
+                <Select
                     id="administrator-access-select"
                     value={administratorId}
                     onChange={(event) =>
@@ -122,7 +124,7 @@ export default function AdministratorAccess() {
                             {administrator.access}
                         </option>
                     ))}
-                </select>
+                </Select>
             </form>
 
             {data.selected?.access === "ALL" ? (
@@ -158,7 +160,7 @@ export default function AdministratorAccess() {
                                                     className="administrator-access-option"
                                                     key={key}
                                                 >
-                                                    <input
+                                                    <Input
                                                         type="checkbox"
                                                         value={key}
                                                         {...register(

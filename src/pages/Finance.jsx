@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -191,7 +193,7 @@ export default function Finance() {
             >
                 <div className="finance-filter-field finance-store-field">
                     <label htmlFor="finance-store">Pilih Toko</label>
-                    <select
+                    <Select
                         id="finance-store"
                         {...filterForm.register("store_id")}
                     >
@@ -201,11 +203,11 @@ export default function Finance() {
                                 {store.name}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="finance-filter-field">
                     <label htmlFor="finance-start">Dari Tanggal</label>
-                    <input
+                    <Input
                         id="finance-start"
                         type="date"
                         {...filterForm.register("start_date")}
@@ -213,7 +215,7 @@ export default function Finance() {
                 </div>
                 <div className="finance-filter-field">
                     <label htmlFor="finance-end">Sampai Tanggal</label>
-                    <input
+                    <Input
                         id="finance-end"
                         type="date"
                         {...filterForm.register("end_date")}
@@ -467,7 +469,7 @@ export default function Finance() {
                                 <label htmlFor="finance-category">
                                     Kategori Pengeluaran
                                 </label>
-                                <select
+                                <Select
                                     id="finance-category"
                                     {...editForm.register(
                                         "expenditure_category_id",
@@ -485,20 +487,20 @@ export default function Finance() {
                                             </option>
                                         ),
                                     )}
-                                </select>
+                                </Select>
                             </>
                         ) : null}
                         <label htmlFor="finance-information">
                             Info / Keterangan Transaksi
                         </label>
-                        <input
+                        <Input
                             id="finance-information"
                             {...editForm.register("information", {
                                 required: true,
                             })}
                         />
                         <label htmlFor="finance-nominal">Nominal (Rp)</label>
-                        <input
+                        <Input
                             id="finance-nominal"
                             type="number"
                             step="0.01"
@@ -509,7 +511,7 @@ export default function Finance() {
                             })}
                         />
                         <label htmlFor="finance-date">Tanggal</label>
-                        <input
+                        <Input
                             id="finance-date"
                             type="date"
                             {...editForm.register("date", { required: true })}

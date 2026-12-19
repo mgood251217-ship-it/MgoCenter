@@ -17,6 +17,8 @@ const icons = {
     clock: "fa-clock",
     eraser: "fa-eraser",
     edit: "fa-edit",
+    eye: "fa-eye",
+    "eye-slash": "fa-eye-slash",
     "exchange-alt": "fa-exchange-alt",
     "file-invoice-dollar": "fa-file-invoice-dollar",
     "file-alt": "fa-file-alt",

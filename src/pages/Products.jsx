@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -850,7 +852,7 @@ export default function Products() {
                 <form onSubmit={filterEditor.handleSubmit(submitSearch)}>
                     <div className="product-filter-field">
                         <label htmlFor="product-store">Pilih Toko</label>
-                        <select
+                        <Select
                             id="product-store"
                             value={storeId}
                             onChange={changeStore}
@@ -868,11 +870,11 @@ export default function Products() {
                                     {store.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
                     <div className="product-filter-field">
                         <label htmlFor="product-category">Kategori</label>
-                        <select
+                        <Select
                             id="product-category"
                             {...filterEditor.register("category_id")}
                             value={filters.category_id}
@@ -893,11 +895,11 @@ export default function Products() {
                                     {item.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
                     <div className="product-filter-field product-search-field">
                         <label htmlFor="product-search">Cari Data</label>
-                        <input
+                        <Input
                             id="product-search"
                             {...filterEditor.register("search")}
                             value={search}
@@ -915,7 +917,7 @@ export default function Products() {
                         <label htmlFor="product-limit">
                             Tampilkan (Produk)
                         </label>
-                        <select
+                        <Select
                             id="product-limit"
                             {...filterEditor.register("limit")}
                             value={filters.limit}
@@ -934,7 +936,7 @@ export default function Products() {
                             <option value="25">25</option>
                             <option value="50">50</option>
                             <option value="100">100</option>
-                        </select>
+                        </Select>
                     </div>
                     <Button type="submit">
                         <Icon name="search" /> Cari
@@ -955,7 +957,7 @@ export default function Products() {
                         onSubmit={productEditor.handleSubmit(submitProductForm)}
                     >
                         <label htmlFor="product-name">Nama Produk</label>
-                        <input
+                        <Input
                             id="product-name"
                             {...productEditor.register("name", {
                                 required: true,
@@ -963,7 +965,7 @@ export default function Products() {
                             required
                         />
                         <label htmlFor="product-form-category">Kategori</label>
-                        <select
+                        <Select
                             id="product-form-category"
                             {...productEditor.register("category_id")}
                         >
@@ -976,9 +978,9 @@ export default function Products() {
                                     {item.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="product-unit">Satuan</label>
-                        <select
+                        <Select
                             id="product-unit"
                             {...productEditor.register("unit_type")}
                         >
@@ -987,9 +989,9 @@ export default function Products() {
                             <option value="KG">KG</option>
                             <option value="M">M</option>
                             <option value="CM">CM</option>
-                        </select>
+                        </Select>
                         <label htmlFor="product-price">Harga Jual (Rp)</label>
-                        <input
+                        <Input
                             id="product-price"
                             type="number"
                             min="0"
@@ -1000,7 +1002,7 @@ export default function Products() {
                             required
                         />
                         <label htmlFor="product-stock">Stok</label>
-                        <input
+                        <Input
                             id="product-stock"
                             type="number"
                             step="0.0001"
@@ -1010,7 +1012,7 @@ export default function Products() {
                             required
                         />
                         <label className="product-checkbox">
-                            <input
+                            <Input
                                 type="checkbox"
                                 {...productEditor.register("track_stock")}
                             />
@@ -1050,7 +1052,7 @@ export default function Products() {
                         )}
                     >
                         <label htmlFor="finishing-name">Nama Finishing</label>
-                        <input
+                        <Input
                             id="finishing-name"
                             {...finishingEditor.register("name", {
                                 required: true,
@@ -1058,7 +1060,7 @@ export default function Products() {
                             required
                         />
                         <label htmlFor="finishing-category">Kategori</label>
-                        <select
+                        <Select
                             id="finishing-category"
                             {...finishingEditor.register("category_id")}
                         >
@@ -1071,9 +1073,9 @@ export default function Products() {
                                     {item.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="finishing-unit">Satuan</label>
-                        <select
+                        <Select
                             id="finishing-unit"
                             {...finishingEditor.register("unit_type")}
                         >
@@ -1082,9 +1084,9 @@ export default function Products() {
                             <option value="KG">KG</option>
                             <option value="M">M</option>
                             <option value="CM">CM</option>
-                        </select>
+                        </Select>
                         <label htmlFor="finishing-price">Harga Jual (Rp)</label>
-                        <input
+                        <Input
                             id="finishing-price"
                             type="number"
                             min="0"
@@ -1095,7 +1097,7 @@ export default function Products() {
                             required
                         />
                         <label htmlFor="finishing-stock">Stok</label>
-                        <input
+                        <Input
                             id="finishing-stock"
                             type="number"
                             step="0.0001"
@@ -1105,7 +1107,7 @@ export default function Products() {
                             required
                         />
                         <label className="product-checkbox">
-                            <input
+                            <Input
                                 type="checkbox"
                                 {...finishingEditor.register("track_stock")}
                             />
@@ -1141,7 +1143,7 @@ export default function Products() {
                         )}
                     >
                         <label htmlFor="category-name">Nama Kategori</label>
-                        <input
+                        <Input
                             id="category-name"
                             {...categoryEditor.register("name", {
                                 required: true,
@@ -1190,7 +1192,7 @@ export default function Products() {
                                 <label htmlFor="bulk-product-category">
                                     Kategori tujuan
                                 </label>
-                                <select
+                                <Select
                                     id="bulk-product-category"
                                     {...bulkEditor.register("category_id")}
                                     value={bulkCategoryId}
@@ -1211,7 +1213,7 @@ export default function Products() {
                                             {item.name}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                                 <Button
                                     type="submit"
                                     variant="warning"
@@ -1254,7 +1256,7 @@ export default function Products() {
                             <thead>
                                 <tr>
                                     <th className="product-select-column">
-                                        <input
+                                        <Input
                                             type="checkbox"
                                             checked={
                                                 data.products.length > 0 &&
@@ -1289,7 +1291,7 @@ export default function Products() {
                                     data.products.map((row, index) => (
                                         <tr key={row.product_id}>
                                             <td className="product-select-column">
-                                                <input
+                                                <Input
                                                     type="checkbox"
                                                     checked={selectedProductIds.includes(
                                                         String(row.product_id),
@@ -1846,7 +1848,7 @@ export default function Products() {
                                 )
                                 .map((store) => (
                                     <label key={store.store_id}>
-                                        <input
+                                        <Input
                                             type="checkbox"
                                             {...copyEditor.register(
                                                 "store_ids",
@@ -1923,7 +1925,7 @@ export default function Products() {
                             {(data.migration_finishings || data.finishings).map(
                                 (item) => (
                                     <label key={item.finishing_id}>
-                                        <input
+                                        <Input
                                             type="checkbox"
                                             {...productFinishingsEditor.register(
                                                 "finishing_ids",
@@ -2010,7 +2012,7 @@ export default function Products() {
                         <label htmlFor="target-finishing">
                             Gabungkan referensi ke finishing
                         </label>
-                        <select
+                        <Select
                             id="target-finishing"
                             {...finishingMigrationEditor.register(
                                 "target_finishing_id",
@@ -2058,7 +2060,7 @@ export default function Products() {
                                         {item.category || "Tanpa Kategori"})
                                     </option>
                                 ))}
-                        </select>
+                        </Select>
                         <p className="modal-help-text">
                             Semua referensi finishing asal pada produk dan
                             transaksi akan diarahkan ke pilihan ini.
@@ -2116,7 +2118,7 @@ export default function Products() {
                                         <label htmlFor="global-link-category">
                                             Kategori Master
                                         </label>
-                                        <select
+                                        <Select
                                             id="global-link-category"
                                             value={globalLinkCategory}
                                             onChange={(event) => {
@@ -2159,13 +2161,13 @@ export default function Products() {
                                                     {value || "Tanpa Kategori"}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                     </div>
                                     <div className="product-form-field">
                                         <label htmlFor="global-link-target">
                                             Master Produk
                                         </label>
-                                        <select
+                                        <Select
                                             id="global-link-target"
                                             {...globalLinkEditor.register(
                                                 "global_id",
@@ -2218,7 +2220,7 @@ export default function Products() {
                                                         {item.unit_type})
                                                     </option>
                                                 ))}
-                                        </select>
+                                        </Select>
                                     </div>
                                 </div>
                                 {globalLinkLoading ? (
@@ -2247,7 +2249,7 @@ export default function Products() {
                                                                 )}
                                                             </td>
                                                             <td>
-                                                                <select
+                                                                <Select
                                                                     aria-label={`Varian global untuk ${globalVariantLabel(variant.options_json)}`}
                                                                     {...globalLinkEditor.register(
                                                                         `variant_links.${variant.id}`,
@@ -2311,7 +2313,7 @@ export default function Products() {
                                                                             </option>
                                                                         ),
                                                                     )}
-                                                                </select>
+                                                                </Select>
                                                             </td>
                                                         </tr>
                                                     ),
@@ -2370,7 +2372,7 @@ export default function Products() {
                         <label htmlFor="migration-target-product">
                             Produk tujuan
                         </label>
-                        <select
+                        <Select
                             id="migration-target-product"
                             {...productMigrationEditor.register(
                                 "target_product_id",
@@ -2415,7 +2417,7 @@ export default function Products() {
                                         {item.name}
                                     </option>
                                 ))}
-                        </select>
+                        </Select>
                         {migrationLoading ? (
                             <p className="modal-help-text">
                                 Memuat pilihan varian...
@@ -2437,7 +2439,7 @@ export default function Products() {
                                             ).join(" / ") ||
                                                 `Varian #${variant.id}`}
                                         </span>
-                                        <select
+                                        <Select
                                             id={`migration-variant-${variant.id}`}
                                             value={
                                                 variantMapping[variant.id] || ""
@@ -2467,7 +2469,7 @@ export default function Products() {
                                                         `Varian #${target.id}`}
                                                 </option>
                                             ))}
-                                        </select>
+                                        </Select>
                                     </label>
                                 ))}
                             </fieldset>
@@ -2476,7 +2478,7 @@ export default function Products() {
                                 <label htmlFor="migration-target-variant">
                                     Varian tujuan
                                 </label>
-                                <select
+                                <Select
                                     id="migration-target-variant"
                                     value={variantMapping.default || ""}
                                     onChange={(event) =>
@@ -2500,11 +2502,11 @@ export default function Products() {
                                                 `Varian #${variant.id}`}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </>
                         ) : null}
                         <label className="product-checkbox">
-                            <input
+                            <Input
                                 type="checkbox"
                                 checked={deleteMigrationSource}
                                 onChange={(event) =>

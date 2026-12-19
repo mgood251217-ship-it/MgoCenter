@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -97,18 +99,18 @@ export default function Productions() {
             >
                 <div className="production-filter-field production-store-field">
                     <label htmlFor="production-store">Pilih Toko</label>
-                    <select id="production-store" {...register("store_id")}>
+                    <Select id="production-store" {...register("store_id")}>
                         <option value="">-- Semua Toko (Global) --</option>
                         {data.stores.map((store) => (
                             <option key={store.store_id} value={store.store_id}>
                                 {store.name}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="production-filter-field">
                     <label htmlFor="production-start">Dari Tanggal</label>
-                    <input
+                    <Input
                         id="production-start"
                         type="date"
                         {...register("start_date")}
@@ -116,7 +118,7 @@ export default function Productions() {
                 </div>
                 <div className="production-filter-field">
                     <label htmlFor="production-end">Sampai Tanggal</label>
-                    <input
+                    <Input
                         id="production-end"
                         type="date"
                         {...register("end_date")}

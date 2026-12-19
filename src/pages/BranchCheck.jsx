@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -281,7 +283,7 @@ export default function BranchCheck() {
                     title="Upload Foto"
                 >
                     <Icon name={uploading === key ? "sync-alt" : "camera"} />
-                    <input
+                    <Input
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
                         disabled={Boolean(uploading)}
@@ -312,7 +314,7 @@ export default function BranchCheck() {
                 </td>
                 <td className="branch-check-choice">
                     <label>
-                        <input
+                        <Input
                             type="checkbox"
                             checked={entry.status === "ok"}
                             onChange={(event) =>
@@ -329,7 +331,7 @@ export default function BranchCheck() {
                 </td>
                 <td className="branch-check-choice">
                     <label>
-                        <input
+                        <Input
                             type="checkbox"
                             checked={entry.status === "not_ok"}
                             onChange={(event) =>
@@ -345,7 +347,7 @@ export default function BranchCheck() {
                     </label>
                 </td>
                 <td>
-                    <input
+                    <Input
                         className="branch-check-note"
                         value={entry.notes}
                         onChange={(event) =>
@@ -393,7 +395,7 @@ export default function BranchCheck() {
             >
                 <div className="branch-check-filter-field">
                     <label htmlFor="branch-check-store">Pilih Cabang</label>
-                    <select
+                    <Select
                         id="branch-check-store"
                         {...filterForm.register("store_id")}
                         onChange={(event) => {
@@ -415,13 +417,13 @@ export default function BranchCheck() {
                         ) : (
                             <option value="">Tidak ada cabang tersedia</option>
                         )}
-                    </select>
+                    </Select>
                 </div>
                 <div className="branch-check-filter-field">
                     <label htmlFor="branch-check-date">
                         Tanggal Pengecekan
                     </label>
-                    <input
+                    <Input
                         id="branch-check-date"
                         type="date"
                         {...filterForm.register("check_date")}
@@ -559,7 +561,7 @@ export default function BranchCheck() {
                                                             {group.name}
                                                         </td>
                                                         <td className="branch-check-choice">
-                                                            <input
+                                                            <Input
                                                                 type="checkbox"
                                                                 checked={group.items.every(
                                                                     (item) =>
@@ -774,7 +776,7 @@ export default function BranchCheck() {
                             {uploading === "summary"
                                 ? "Mengunggah..."
                                 : "Upload Foto"}
-                            <input
+                            <Input
                                 type="file"
                                 accept="image/jpeg,image/png,image/webp"
                                 disabled={Boolean(uploading)}
@@ -790,7 +792,7 @@ export default function BranchCheck() {
                             />
                         </label>
                         <label className="branch-pdf-photo-option">
-                            <input
+                            <Input
                                 type="checkbox"
                                 checked={includePhotos}
                                 onChange={(event) =>

@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -141,13 +143,13 @@ export default function Stores() {
                         onSubmit={form.handleSubmit(handleSubmit)}
                     >
                         <label htmlFor="store-name">Nama Toko</label>
-                        <input
+                        <Input
                             id="store-name"
                             {...form.register("name", { required: true })}
                             required
                         />
                         <label htmlFor="store-branch">Cabang</label>
-                        <input
+                        <Input
                             id="store-branch"
                             {...form.register("branch", { required: true })}
                             required
@@ -159,24 +161,24 @@ export default function Stores() {
                             {...form.register("address")}
                         />
                         <label htmlFor="store-number">Nomor</label>
-                        <input id="store-number" {...form.register("nomor")} />
+                        <Input id="store-number" {...form.register("nomor")} />
                         <label htmlFor="store-email">Email</label>
-                        <input
+                        <Input
                             id="store-email"
                             type="email"
                             {...form.register("email")}
                         />
                         <label htmlFor="store-owner">Manager</label>
-                        <select id="store-owner" {...form.register("owner_id")}>
+                        <Select id="store-owner" {...form.register("owner_id")}>
                             <option value="">-- Pilih Manager --</option>
                             {data.all_users.map((user) => (
                                 <option key={user.user_id} value={user.user_id}>
                                     {user.name} ({user.username})
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="store-logo">Logo</label>
-                        <input
+                        <Input
                             id="store-logo"
                             type="file"
                             accept="image/*"

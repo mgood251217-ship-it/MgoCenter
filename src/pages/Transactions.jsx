@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -234,7 +236,7 @@ export default function Transactions() {
             >
                 <div className="transactions-filter-field transactions-store-field">
                     <label htmlFor="payment-store">Pilih Toko</label>
-                    <select
+                    <Select
                         id="payment-store"
                         {...filterForm.register("store_id")}
                     >
@@ -250,11 +252,11 @@ export default function Transactions() {
                         ) : (
                             <option value="">Tidak ada toko tersedia</option>
                         )}
-                    </select>
+                    </Select>
                 </div>
                 <div className="transactions-filter-field">
                     <label htmlFor="payment-start">Dari Tanggal</label>
-                    <input
+                    <Input
                         id="payment-start"
                         type="date"
                         {...filterForm.register("start_date")}
@@ -262,7 +264,7 @@ export default function Transactions() {
                 </div>
                 <div className="transactions-filter-field">
                     <label htmlFor="payment-end">Sampai Tanggal</label>
-                    <input
+                    <Input
                         id="payment-end"
                         type="date"
                         {...filterForm.register("end_date")}
@@ -272,7 +274,7 @@ export default function Transactions() {
                     <label htmlFor="payment-search">
                         Cari Nomorator / Customer
                     </label>
-                    <input
+                    <Input
                         id="payment-search"
                         {...filterForm.register("search")}
                         placeholder="Ketik pencarian..."
@@ -280,7 +282,7 @@ export default function Transactions() {
                 </div>
                 <div className="transactions-filter-field transactions-limit-field">
                     <label htmlFor="payment-limit">Tampilkan</label>
-                    <select
+                    <Select
                         id="payment-limit"
                         {...filterForm.register("limit", {
                             valueAsNumber: true,
@@ -289,7 +291,7 @@ export default function Transactions() {
                         <option value="25">25</option>
                         <option value="50">50</option>
                         <option value="100">100</option>
-                    </select>
+                    </Select>
                 </div>
                 <Button type="submit" loading={loading}>
                     <Icon name="search" />
@@ -457,14 +459,14 @@ export default function Transactions() {
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="payment-order">Order ID</label>
-                        <input
+                        <Input
                             id="payment-order"
                             {...createForm.register("order_id", {
                                 required: true,
                             })}
                         />
                         <label htmlFor="payment-nominal">Nominal</label>
-                        <input
+                        <Input
                             id="payment-nominal"
                             type="number"
                             min="0.01"
@@ -474,24 +476,24 @@ export default function Transactions() {
                             })}
                         />
                         <label htmlFor="payment-method">Metode</label>
-                        <select
+                        <Select
                             id="payment-method"
                             {...createForm.register("payment_method")}
                         >
                             <option value="TF">TRANSFER</option>
                             <option value="CASH">CASH</option>
-                        </select>
+                        </Select>
                         <label htmlFor="payment-settlement">
                             Metode Pelunasan (opsional)
                         </label>
-                        <select
+                        <Select
                             id="payment-settlement"
                             {...createForm.register("lunas_method")}
                         >
                             <option value="">Pembayaran biasa</option>
                             <option value="TF">Pelunasan TRANSFER</option>
                             <option value="CASH">Pelunasan CASH</option>
-                        </select>
+                        </Select>
                         <div className="transaction-modal-actions">
                             <Button
                                 variant="success"
@@ -528,7 +530,7 @@ export default function Transactions() {
                         <label htmlFor="edit-payment-nominal">
                             Nominal Pembayaran (Rp)
                         </label>
-                        <input
+                        <Input
                             id="edit-payment-nominal"
                             type="number"
                             min="0.01"
@@ -540,7 +542,7 @@ export default function Transactions() {
                         <label htmlFor="edit-payment-method">
                             Metode Pembayaran
                         </label>
-                        <select
+                        <Select
                             id="edit-payment-method"
                             {...editForm.register("payment_method", {
                                 required: true,
@@ -548,11 +550,11 @@ export default function Transactions() {
                         >
                             <option value="CASH">CASH</option>
                             <option value="TF">TRANSFER</option>
-                        </select>
+                        </Select>
                         <label htmlFor="edit-payment-date">
                             Tanggal & Waktu
                         </label>
-                        <input
+                        <Input
                             id="edit-payment-date"
                             type="datetime-local"
                             {...editForm.register("tanggal", {

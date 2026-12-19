@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -117,7 +119,7 @@ export default function LoginActivity() {
             >
                 <div className="login-activity-field login-activity-store">
                     <label htmlFor="login-activity-store">Toko</label>
-                    <select id="login-activity-store" {...register("store_id")}>
+                    <Select id="login-activity-store" {...register("store_id")}>
                         <option value="0">Semua toko</option>
                         {data.stores.map((store) => (
                             <option key={store.store_id} value={store.store_id}>
@@ -125,11 +127,11 @@ export default function LoginActivity() {
                                 {store.branch ? ` - ${store.branch}` : ""}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="login-activity-field">
                     <label htmlFor="login-activity-start">Dari tanggal</label>
-                    <input
+                    <Input
                         id="login-activity-start"
                         type="date"
                         {...register("start_date", { required: true })}
@@ -137,7 +139,7 @@ export default function LoginActivity() {
                 </div>
                 <div className="login-activity-field">
                     <label htmlFor="login-activity-end">Sampai tanggal</label>
-                    <input
+                    <Input
                         id="login-activity-end"
                         type="date"
                         {...register("end_date", { required: true })}
@@ -145,14 +147,14 @@ export default function LoginActivity() {
                 </div>
                 <div className="login-activity-field login-activity-source">
                     <label htmlFor="login-activity-source">Sumber login</label>
-                    <select id="login-activity-source" {...register("source")}>
+                    <Select id="login-activity-source" {...register("source")}>
                         <option value="">Semua sumber</option>
                         {Object.entries(sources).map(([value, label]) => (
                             <option key={value} value={value}>
                                 {label}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <Button type="submit" loading={loading}>
                     <Icon name="search" />

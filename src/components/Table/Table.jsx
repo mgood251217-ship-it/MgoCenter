@@ -1,3 +1,4 @@
+import Input from "../Input/Input";
 import { useMemo, useState } from "react";
 import "./Table.css";
 
@@ -44,7 +45,7 @@ export default function Table({ title, rows = [], children, ...props }) {
                     <h2>{title}</h2>
                     <span>{filteredRows.length} data</span>
                 </div>
-                <input
+                <Input
                     aria-label={`Cari ${title}`}
                     placeholder="Cari..."
                     value={query}

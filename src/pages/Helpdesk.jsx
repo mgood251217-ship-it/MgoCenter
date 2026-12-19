@@ -1,3 +1,4 @@
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -320,7 +321,7 @@ export default function Helpdesk() {
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="helpdesk-status">Pilih status</label>
-                        <select
+                        <Select
                             id="helpdesk-status"
                             {...statusForm.register("status")}
                         >
@@ -329,7 +330,7 @@ export default function Helpdesk() {
                                     {item.label}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <div className="helpdesk-modal-actions">
                             <Button
                                 type="button"

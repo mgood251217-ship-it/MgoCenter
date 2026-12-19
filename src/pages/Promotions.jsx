@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -238,7 +240,7 @@ export default function Promotions() {
                 <section className="promotion-filter-card">
                     <div className="promotion-filter-field">
                         <label htmlFor="promotion-store">Toko</label>
-                        <select
+                        <Select
                             id="promotion-store"
                             value={storeId}
                             onChange={(event) =>
@@ -257,11 +259,11 @@ export default function Promotions() {
                                     {store.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
                     <div className="promotion-filter-field">
                         <label htmlFor="promotion-category">Kategori</label>
-                        <select
+                        <Select
                             id="promotion-category"
                             value={categoryId}
                             onChange={(event) =>
@@ -280,7 +282,7 @@ export default function Promotions() {
                                     {category.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
                 </section>
             ) : null}
@@ -417,7 +419,7 @@ export default function Promotions() {
                                     <label htmlFor="promotion-modal-category">
                                         Kategori
                                     </label>
-                                    <select
+                                    <Select
                                         id="promotion-modal-category"
                                         {...form.register("category_id", {
                                             required: true,
@@ -437,13 +439,13 @@ export default function Promotions() {
                                                 </option>
                                             ),
                                         )}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="promotion-field">
                                     <label htmlFor="promotion-modal-product">
                                         Produk
                                     </label>
-                                    <select
+                                    <Select
                                         id="promotion-modal-product"
                                         {...form.register("product_id", {
                                             required: true,
@@ -471,7 +473,7 @@ export default function Promotions() {
                                                 </option>
                                             ),
                                         )}
-                                    </select>
+                                    </Select>
                                 </div>
                             </div>
                         ) : (
@@ -504,7 +506,7 @@ export default function Promotions() {
                                         <label htmlFor="promotion-buy">
                                             Beli (pcs)
                                         </label>
-                                        <input
+                                        <Input
                                             id="promotion-buy"
                                             type="number"
                                             min="1"
@@ -521,7 +523,7 @@ export default function Promotions() {
                                         <label htmlFor="promotion-free">
                                             Gratis (pcs)
                                         </label>
-                                        <input
+                                        <Input
                                             id="promotion-free"
                                             type="number"
                                             min="1"

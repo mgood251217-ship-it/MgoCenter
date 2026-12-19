@@ -1,3 +1,4 @@
+import Input from "../components/Input/Input";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -306,7 +307,7 @@ export default function ChecklistMaster() {
                         <label htmlFor="checklist-entity-name">
                             Nama {entityTitles[editor.type]}
                         </label>
-                        <input
+                        <Input
                             id="checklist-entity-name"
                             autoFocus
                             maxLength="255"
@@ -354,7 +355,7 @@ export default function ChecklistMaster() {
                         <div className="checklist-visibility-options">
                             {data.stores.map((store) => (
                                 <label key={store.id}>
-                                    <input
+                                    <Input
                                         type="checkbox"
                                         value={String(store.id)}
                                         {...visibilityForm.register(

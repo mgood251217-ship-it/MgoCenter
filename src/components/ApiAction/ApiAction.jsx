@@ -1,3 +1,4 @@
+import Input from "../Input/Input";
 import { useState } from "react";
 import { api } from "../../api/axios";
 import Button from "../Button/Button";
@@ -35,7 +36,7 @@ export default function ApiAction({ label, method = "POST", path, onSuccess }) {
         <form className="api-action" onSubmit={handleSubmit}>
             <h3>{label}</h3>
             <label htmlFor={`path-${label}`}>Path API</label>
-            <input
+            <Input
                 id={`path-${label}`}
                 value={actionPath}
                 onChange={(event) => setActionPath(event.target.value)}

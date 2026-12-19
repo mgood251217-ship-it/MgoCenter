@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -364,7 +366,7 @@ export default function GlobalStockMasters() {
                         {tab === "links" ? (
                             <div className="gsm-field">
                                 <label htmlFor="gsm-store">Toko</label>
-                                <select
+                                <Select
                                     id="gsm-store"
                                     value={storeId}
                                     onChange={(event) =>
@@ -382,12 +384,12 @@ export default function GlobalStockMasters() {
                                             {store.name}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
                         ) : null}
                         <div className="gsm-field">
                             <label htmlFor="gsm-search">Cari Barang</label>
-                            <input
+                            <Input
                                 id="gsm-search"
                                 {...searchForm.register("search")}
                                 defaultValue={search}
@@ -838,7 +840,7 @@ export default function GlobalStockMasters() {
                             <label htmlFor="gsm-master-category">
                                 Kategori
                             </label>
-                            <select
+                            <Select
                                 id="gsm-master-category"
                                 {...masterForm.register("category_id", {
                                     required: true,
@@ -853,11 +855,11 @@ export default function GlobalStockMasters() {
                                         {category.name}
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                         <div className="gsm-field">
                             <label htmlFor="gsm-master-name">Nama</label>
-                            <input
+                            <Input
                                 id="gsm-master-name"
                                 maxLength="255"
                                 {...masterForm.register("name", {
@@ -867,7 +869,7 @@ export default function GlobalStockMasters() {
                         </div>
                         <div className="gsm-field">
                             <label htmlFor="gsm-master-variant">Varian</label>
-                            <input
+                            <Input
                                 id="gsm-master-variant"
                                 maxLength="255"
                                 {...masterForm.register("variant")}
@@ -875,20 +877,20 @@ export default function GlobalStockMasters() {
                         </div>
                         <div className="gsm-field">
                             <label htmlFor="gsm-master-unit">Satuan</label>
-                            <select
+                            <Select
                                 id="gsm-master-unit"
                                 {...masterForm.register("unit_type")}
                             >
                                 {allUnits.map((unit) => (
                                     <option key={unit}>{unit}</option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                         <div className="gsm-field">
                             <label htmlFor="gsm-master-price">
                                 Harga Acuan
                             </label>
-                            <input
+                            <Input
                                 id="gsm-master-price"
                                 type="number"
                                 min="0"
@@ -902,7 +904,7 @@ export default function GlobalStockMasters() {
                             <fieldset className="gsm-scope">
                                 <legend>Penerapan perubahan</legend>
                                 <label>
-                                    <input
+                                    <Input
                                         type="radio"
                                         value="global"
                                         {...masterForm.register("save_scope")}
@@ -910,7 +912,7 @@ export default function GlobalStockMasters() {
                                     Ubah barang master ini saja
                                 </label>
                                 <label>
-                                    <input
+                                    <Input
                                         type="radio"
                                         value="linked"
                                         {...masterForm.register("save_scope")}
@@ -931,7 +933,7 @@ export default function GlobalStockMasters() {
                                             ["price", "Harga acuan"],
                                         ].map(([field, title]) => (
                                             <label key={field}>
-                                                <input
+                                                <Input
                                                     type="checkbox"
                                                     checked={linkedFields.includes(
                                                         field,
@@ -990,7 +992,7 @@ export default function GlobalStockMasters() {
                                 <label htmlFor="gsm-new-category">
                                     Nama Kategori Baru
                                 </label>
-                                <input
+                                <Input
                                     id="gsm-new-category"
                                     {...categoryForm.register("name", {
                                         required: true,
@@ -1049,7 +1051,7 @@ export default function GlobalStockMasters() {
                             <label htmlFor="gsm-edit-category">
                                 Nama Kategori
                             </label>
-                            <input
+                            <Input
                                 id="gsm-edit-category"
                                 {...categoryForm.register("name", {
                                     required: true,
@@ -1131,7 +1133,7 @@ export default function GlobalStockMasters() {
                             <label htmlFor="gsm-local-item">
                                 Barang Cabang
                             </label>
-                            <select
+                            <Select
                                 id="gsm-local-item"
                                 {...linkForm.register("local_id", {
                                     required: true,
@@ -1161,13 +1163,13 @@ export default function GlobalStockMasters() {
                                         (#{item.id})
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                         <div className="gsm-field">
                             <label htmlFor="gsm-link-target">
                                 Barang Master
                             </label>
-                            <select
+                            <Select
                                 id="gsm-link-target"
                                 {...linkForm.register("master_id", {
                                     required: true,
@@ -1201,7 +1203,7 @@ export default function GlobalStockMasters() {
                                         </option>
                                     );
                                 })}
-                            </select>
+                            </Select>
                         </div>
                         <p className="gsm-help">
                             {local
@@ -1253,7 +1255,7 @@ export default function GlobalStockMasters() {
                             <label htmlFor="gsm-provide-master">
                                 Barang Master
                             </label>
-                            <select
+                            <Select
                                 id="gsm-provide-master"
                                 {...provideForm.register("master_id", {
                                     required: true,
@@ -1273,7 +1275,7 @@ export default function GlobalStockMasters() {
                                             {labelItem(item)}
                                         </option>
                                     ))}
-                            </select>
+                            </Select>
                         </div>
                         <div className="gsm-form-actions">
                             <Button
@@ -1314,7 +1316,7 @@ export default function GlobalStockMasters() {
                             <fieldset className="gsm-scope">
                                 <legend>Cabang tujuan</legend>
                                 <label>
-                                    <input
+                                    <Input
                                         type="radio"
                                         name="gsm-target-scope"
                                         checked={targetScope === "all"}
@@ -1323,7 +1325,7 @@ export default function GlobalStockMasters() {
                                     Semua cabang
                                 </label>
                                 <label>
-                                    <input
+                                    <Input
                                         type="radio"
                                         name="gsm-target-scope"
                                         checked={targetScope === "selected"}
@@ -1337,7 +1339,7 @@ export default function GlobalStockMasters() {
                                     <div className="gsm-store-list">
                                         {(data.stores || []).map((store) => (
                                             <label key={store.store_id}>
-                                                <input
+                                                <Input
                                                     type="checkbox"
                                                     checked={targetStoreIds.includes(
                                                         String(store.store_id),

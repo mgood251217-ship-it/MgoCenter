@@ -1,3 +1,4 @@
+import Input from "../components/Input/Input";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -460,7 +461,7 @@ export default function Tutorials() {
                         ) : null}
                         <div className="tutorial-field">
                             <label htmlFor="tutorial-title">Judul</label>
-                            <input
+                            <Input
                                 id="tutorial-title"
                                 maxLength="200"
                                 {...register("title", {
@@ -473,7 +474,7 @@ export default function Tutorials() {
                             <label htmlFor="tutorial-category">
                                 Kategori (opsional)
                             </label>
-                            <input
+                            <Input
                                 id="tutorial-category"
                                 maxLength="100"
                                 {...register("category", { maxLength: 100 })}
@@ -493,7 +494,7 @@ export default function Tutorials() {
                             <label htmlFor="tutorial-video">
                                 Video (opsional)
                             </label>
-                            <input
+                            <Input
                                 id="tutorial-video"
                                 type="file"
                                 accept=".mp4,.webm,.ogv,video/mp4,video/webm,video/ogg"
@@ -513,7 +514,7 @@ export default function Tutorials() {
                             <label htmlFor="tutorial-thumbnail">
                                 Thumbnail (opsional)
                             </label>
-                            <input
+                            <Input
                                 id="tutorial-thumbnail"
                                 type="file"
                                 accept="image/jpeg,image/png,image/webp"

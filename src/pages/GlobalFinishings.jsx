@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -249,7 +251,7 @@ export default function GlobalFinishings() {
                                     <label htmlFor="gf-category">
                                         Kategori
                                     </label>
-                                    <select
+                                    <Select
                                         id="gf-category"
                                         value={data.category || ""}
                                         onChange={(event) =>
@@ -271,7 +273,7 @@ export default function GlobalFinishings() {
                                                 </option>
                                             ),
                                         )}
-                                    </select>
+                                    </Select>
                                 </div>
                             </section>
                             <div className="gf-toolbar">
@@ -383,7 +385,7 @@ export default function GlobalFinishings() {
                                     <label htmlFor="gf-link-category">
                                         Kategori Master
                                     </label>
-                                    <select
+                                    <Select
                                         id="gf-link-category"
                                         value={data.category || ""}
                                         onChange={(event) =>
@@ -405,13 +407,13 @@ export default function GlobalFinishings() {
                                                 </option>
                                             ),
                                         )}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="gf-field gf-field-grow">
                                     <label htmlFor="gf-link-master">
                                         Master Finishing
                                     </label>
-                                    <select
+                                    <Select
                                         id="gf-link-master"
                                         value={globalId || 0}
                                         onChange={(event) =>
@@ -432,11 +434,11 @@ export default function GlobalFinishings() {
                                                 {unitLabel(item.unit_type)})
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="gf-field">
                                     <label htmlFor="gf-link-store">Toko</label>
-                                    <select
+                                    <Select
                                         id="gf-link-store"
                                         value={storeId}
                                         onChange={(event) =>
@@ -454,13 +456,13 @@ export default function GlobalFinishings() {
                                                 {store.name}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="gf-field gf-field-grow">
                                     <label htmlFor="gf-link-local">
                                         Finishing Lokal
                                     </label>
-                                    <select
+                                    <Select
                                         id="gf-link-local"
                                         value={localId}
                                         onChange={(event) =>
@@ -490,7 +492,7 @@ export default function GlobalFinishings() {
                                                     : ""}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                             </section>
                             <section className="gf-card gf-link-summary">
@@ -604,7 +606,7 @@ export default function GlobalFinishings() {
                         <div className="gf-form-grid">
                             <div className="gf-field gf-field-grow">
                                 <label htmlFor="gf-name">Nama finishing</label>
-                                <input
+                                <Input
                                     id="gf-name"
                                     maxLength="255"
                                     {...masterForm.register("name", {
@@ -616,7 +618,7 @@ export default function GlobalFinishings() {
                                 <label htmlFor="gf-master-category">
                                     Kategori
                                 </label>
-                                <input
+                                <Input
                                     id="gf-master-category"
                                     maxLength="255"
                                     {...masterForm.register("category")}
@@ -624,31 +626,31 @@ export default function GlobalFinishings() {
                             </div>
                             <div className="gf-field">
                                 <label htmlFor="gf-unit">Satuan</label>
-                                <select
+                                <Select
                                     id="gf-unit"
                                     {...masterForm.register("unit_type")}
                                 >
                                     {units.map((unit) => (
                                         <option key={unit}>{unit}</option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
                             <div className="gf-field">
                                 <label htmlFor="gf-track">Kelola stok</label>
-                                <select
+                                <Select
                                     id="gf-track"
                                     {...masterForm.register("track_stock")}
                                 >
                                     <option value="1">Stok terbatas</option>
                                     <option value="0">Tanpa batas</option>
-                                </select>
+                                </Select>
                             </div>
                         </div>
                         {masterId !== "0" ? (
                             <fieldset className="gf-scope-fieldset">
                                 <legend>Terapkan perubahan</legend>
                                 <label>
-                                    <input
+                                    <Input
                                         type="radio"
                                         value="global"
                                         {...masterForm.register("save_scope")}
@@ -656,7 +658,7 @@ export default function GlobalFinishings() {
                                     Ubah master finishing saja
                                 </label>
                                 <label>
-                                    <input
+                                    <Input
                                         type="radio"
                                         value="linked"
                                         {...masterForm.register("save_scope")}
@@ -682,7 +684,7 @@ export default function GlobalFinishings() {
                                                 ["track_stock", "Kelola stok"],
                                             ].map(([field, label]) => (
                                                 <label key={field}>
-                                                    <input
+                                                    <Input
                                                         type="checkbox"
                                                         checked={linkedFields.includes(
                                                             field,
@@ -703,7 +705,7 @@ export default function GlobalFinishings() {
                                             tetap.
                                         </p>
                                         <label>
-                                            <input
+                                            <Input
                                                 type="checkbox"
                                                 checked={linkedFields.includes(
                                                     "price",
@@ -715,7 +717,7 @@ export default function GlobalFinishings() {
                                             Harga jual
                                         </label>
                                         {linkedFields.includes("price") ? (
-                                            <input
+                                            <Input
                                                 type="number"
                                                 min="0"
                                                 step="0.01"
@@ -781,7 +783,7 @@ export default function GlobalFinishings() {
                             <label htmlFor="gf-maklun">
                                 Maklun per {unitLabel(selected.unit_type)}
                             </label>
-                            <input
+                            <Input
                                 id="gf-maklun"
                                 type="number"
                                 min="0"
@@ -795,7 +797,7 @@ export default function GlobalFinishings() {
                             <label htmlFor="gf-failed">
                                 Kegagalan per {unitLabel(selected.unit_type)}
                             </label>
-                            <input
+                            <Input
                                 id="gf-failed"
                                 type="number"
                                 min="0"
@@ -921,7 +923,7 @@ export default function GlobalFinishings() {
                             yang sudah ada dipertahankan.
                         </p>
                         <label className="gf-check">
-                            <input
+                            <Input
                                 type="checkbox"
                                 checked={allStores}
                                 onChange={(event) =>

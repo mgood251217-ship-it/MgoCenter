@@ -1,3 +1,4 @@
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -105,7 +106,7 @@ export default function Receivables() {
             >
                 <div className="receivables-filter-field">
                     <label htmlFor="receivables-store">Pilih Toko</label>
-                    <select
+                    <Select
                         id="receivables-store"
                         {...register("store_id", {
                             onChange: (event) =>
@@ -125,7 +126,7 @@ export default function Receivables() {
                         ) : (
                             <option value="">Tidak ada toko tersedia</option>
                         )}
-                    </select>
+                    </Select>
                 </div>
             </form>
 

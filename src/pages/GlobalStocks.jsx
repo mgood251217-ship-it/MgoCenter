@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -442,7 +444,7 @@ export default function GlobalStocks() {
                                         >
                                             {startNumber + index + 1}
                                             {permissions.migrate_global_stock ? (
-                                                <input
+                                                <Input
                                                     type="checkbox"
                                                     checked={selectedIds.includes(
                                                         String(row.id),
@@ -713,7 +715,7 @@ export default function GlobalStocks() {
             >
                 <div className="gs-filter-field">
                     <label htmlFor="gs-store">Toko</label>
-                    <select
+                    <Select
                         id="gs-store"
                         {...filterForm.register("store_id")}
                         onChange={(event) => {
@@ -736,11 +738,11 @@ export default function GlobalStocks() {
                         ) : (
                             <option value="">Tidak ada toko</option>
                         )}
-                    </select>
+                    </Select>
                 </div>
                 <div className="gs-filter-field">
                     <label htmlFor="gs-month">Bulan</label>
-                    <input
+                    <Input
                         id="gs-month"
                         type="month"
                         min="1000-01"
@@ -754,7 +756,7 @@ export default function GlobalStocks() {
                 </div>
                 <div className="gs-filter-field gs-search-field">
                     <label htmlFor="gs-search">Cari</label>
-                    <input
+                    <Input
                         id="gs-search"
                         maxLength="200"
                         {...filterForm.register("search")}
@@ -849,7 +851,7 @@ export default function GlobalStocks() {
                     {permissions.migrate_global_stock ? (
                         <div className="global-stock-bulk">
                             <label>
-                                <input
+                                <Input
                                     type="checkbox"
                                     checked={allVisibleSelected}
                                     onChange={(event) =>
@@ -1038,13 +1040,13 @@ export default function GlobalStocks() {
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="gs-item-name">Nama Barang</label>
-                        <input
+                        <Input
                             id="gs-item-name"
                             maxLength="255"
                             {...itemForm.register("name", { required: true })}
                         />
                         <label htmlFor="gs-item-category">Kategori</label>
-                        <select
+                        <Select
                             id="gs-item-category"
                             {...itemForm.register("category_id", {
                                 required: true,
@@ -1058,27 +1060,27 @@ export default function GlobalStocks() {
                                         : ""}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="gs-item-variant">
                             Varian (opsional)
                         </label>
-                        <input
+                        <Input
                             id="gs-item-variant"
                             maxLength="255"
                             {...itemForm.register("variant")}
                             placeholder="Contoh: Y, CMYK, lebar 1,6 m"
                         />
                         <label htmlFor="gs-item-unit">Satuan Stok</label>
-                        <select
+                        <Select
                             id="gs-item-unit"
                             {...itemForm.register("unit_type")}
                         >
                             {[...new Set([...units, itemUnit])].map((unit) => (
                                 <option key={unit}>{unit}</option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="gs-item-price">Harga per Satuan</label>
-                        <input
+                        <Input
                             id="gs-item-price"
                             type="number"
                             min="0"
@@ -1121,7 +1123,7 @@ export default function GlobalStocks() {
                             <label htmlFor="gs-new-category">
                                 Kategori Baru
                             </label>
-                            <input
+                            <Input
                                 id="gs-new-category"
                                 {...categoryForm.register("name", {
                                     required: true,
@@ -1181,7 +1183,7 @@ export default function GlobalStocks() {
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="gs-category-name">Nama Kategori</label>
-                        <input
+                        <Input
                             id="gs-category-name"
                             {...categoryForm.register("name", {
                                 required: true,
@@ -1266,7 +1268,7 @@ export default function GlobalStocks() {
                             0. Stok dan riwayat tetap.
                         </p>
                         <label htmlFor="gs-csv-file">File CSV (UTF-8)</label>
-                        <input
+                        <Input
                             id="gs-csv-file"
                             type="file"
                             accept=".csv,text/csv"
@@ -1329,7 +1331,7 @@ export default function GlobalStocks() {
                         <label htmlFor="gs-migration-category">
                             Kategori Tujuan
                         </label>
-                        <select
+                        <Select
                             id="gs-migration-category"
                             {...migrationForm.register("category_id", {
                                 required: true,
@@ -1351,11 +1353,11 @@ export default function GlobalStocks() {
                                     {category.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="gs-migration-target">
                             Barang Tujuan
                         </label>
-                        <select
+                        <Select
                             id="gs-migration-target"
                             {...migrationForm.register("target_id", {
                                 required: true,
@@ -1374,7 +1376,7 @@ export default function GlobalStocks() {
                                     {stockNumber(item.stock)}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         {migrationTarget
                             ? (() => {
                                   const target = migrationItems.find(
@@ -1447,7 +1449,7 @@ export default function GlobalStocks() {
                         <label htmlFor="gs-link-target">
                             Master Stok Opname
                         </label>
-                        <select
+                        <Select
                             id="gs-link-target"
                             {...linkForm.register("master_id")}
                         >
@@ -1473,7 +1475,7 @@ export default function GlobalStocks() {
                                     {item.category_name} / {itemLabel(item)}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <p>
                             Pilih master dengan satuan yang sama. Master yang
                             sudah dipakai barang lain di cabang ini tidak dapat

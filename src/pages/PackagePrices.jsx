@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -436,7 +438,7 @@ export default function PackagePrices() {
                 <section className="package-filter-card">
                     <div className="package-filter-field">
                         <label htmlFor="package-store">Toko</label>
-                        <select
+                        <Select
                             id="package-store"
                             value={storeId}
                             onChange={(event) =>
@@ -454,12 +456,12 @@ export default function PackagePrices() {
                                     {store.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                     </div>
                     {tab === "packages" ? (
                         <div className="package-filter-field">
                             <label htmlFor="package-category">Kategori</label>
-                            <select
+                            <Select
                                 id="package-category"
                                 value={categoryId}
                                 onChange={(event) =>
@@ -474,7 +476,7 @@ export default function PackagePrices() {
                                         {name}
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                     ) : null}
                 </section>
@@ -722,7 +724,7 @@ export default function PackagePrices() {
                                     <label htmlFor="package-modal-category">
                                         Kategori
                                     </label>
-                                    <select
+                                    <Select
                                         id="package-modal-category"
                                         value={packageCategoryId}
                                         onChange={(event) => {
@@ -751,13 +753,13 @@ export default function PackagePrices() {
                                                 {name}
                                             </option>
                                         ))}
-                                    </select>
+                                    </Select>
                                 </div>
                                 <div className="package-field">
                                     <label htmlFor="package-target-product">
                                         Bahan yang Digunakan
                                     </label>
-                                    <select
+                                    <Select
                                         id="package-target-product"
                                         {...packageForm.register("product_id", {
                                             required: true,
@@ -786,7 +788,7 @@ export default function PackagePrices() {
                                                     {item.product_id})
                                                 </option>
                                             ))}
-                                    </select>
+                                    </Select>
                                 </div>
                             </fieldset>
                         )}
@@ -794,7 +796,7 @@ export default function PackagePrices() {
                             <label htmlFor="package-finishing">
                                 Finishing Paket
                             </label>
-                            <select
+                            <Select
                                 id="package-finishing"
                                 {...packageForm.register("finishing_id", {
                                     required: true,
@@ -820,7 +822,7 @@ export default function PackagePrices() {
                                         {packageFinishingId})
                                     </option>
                                 ) : null}
-                            </select>
+                            </Select>
                             <small>
                                 Finishing boleh berbeda kategori; otomatis
                                 ditambahkan ke produk saat disimpan.
@@ -832,7 +834,7 @@ export default function PackagePrices() {
                                     <label htmlFor="package-length">
                                         Panjang (m)
                                     </label>
-                                    <input
+                                    <Input
                                         id="package-length"
                                         type="number"
                                         min="0.0001"
@@ -847,7 +849,7 @@ export default function PackagePrices() {
                                     <label htmlFor="package-width">
                                         Lebar (m)
                                     </label>
-                                    <input
+                                    <Input
                                         id="package-width"
                                         type="number"
                                         min="0.0001"
@@ -875,7 +877,7 @@ export default function PackagePrices() {
                             <label htmlFor="package-price">
                                 Harga Final / Set (Rp)
                             </label>
-                            <input
+                            <Input
                                 id="package-price"
                                 type="number"
                                 min="0.01"
@@ -968,7 +970,7 @@ export default function PackagePrices() {
                                 <label htmlFor="bundle-parent">
                                     Produk Paket
                                 </label>
-                                <select
+                                <Select
                                     id="bundle-parent"
                                     {...bundleForm.register("product_id", {
                                         required: true,
@@ -990,13 +992,13 @@ export default function PackagePrices() {
                                             #{item.product_id} {item.name}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                             </div>
                             <div className="package-field">
                                 <label htmlFor="bundle-price">
                                     Harga Paket (Rp)
                                 </label>
-                                <input
+                                <Input
                                     id="bundle-price"
                                     type="number"
                                     min="0.01"
@@ -1054,7 +1056,7 @@ export default function PackagePrices() {
                                     return (
                                         <tr key={`bundle-row-${index}`}>
                                             <td data-label="Produk">
-                                                <select
+                                                <Select
                                                     value={row.product_id}
                                                     onChange={(event) =>
                                                         updateBundleProduct(
@@ -1102,10 +1104,10 @@ export default function PackagePrices() {
                                                                 / {item.name}
                                                             </option>
                                                         ))}
-                                                </select>
+                                                </Select>
                                             </td>
                                             <td data-label="Varian">
-                                                <select
+                                                <Select
                                                     value={
                                                         row.product_variant_id
                                                     }
@@ -1137,10 +1139,10 @@ export default function PackagePrices() {
                                                             {item.label}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </td>
                                             <td data-label="Konversi Print Laser">
-                                                <select
+                                                <Select
                                                     value={
                                                         row.laser_conversion_id
                                                     }
@@ -1181,10 +1183,10 @@ export default function PackagePrices() {
                                                                 .join(" / ")}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </td>
                                             <td data-label="Ukuran">
-                                                <input
+                                                <Input
                                                     value={row.size}
                                                     onChange={(event) =>
                                                         updateBundleRow(
@@ -1199,7 +1201,7 @@ export default function PackagePrices() {
                                                 />
                                             </td>
                                             <td data-label="Jumlah">
-                                                <input
+                                                <Input
                                                     type="number"
                                                     min="1"
                                                     max="10000"

@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -597,7 +599,7 @@ export default function Order() {
                                 <label htmlFor="order-item-category">
                                     Kategori
                                 </label>
-                                <select
+                                <Select
                                     id="order-item-category"
                                     value={categoryId}
                                     onChange={(event) => {
@@ -623,11 +625,11 @@ export default function Order() {
                                             </option>
                                         ),
                                     )}
-                                </select>
+                                </Select>
                                 <label htmlFor="order-item-product">
                                     Judul Produk
                                 </label>
-                                <select
+                                <Select
                                     id="order-item-product"
                                     value={itemForm.product_id}
                                     onChange={(event) =>
@@ -652,7 +654,7 @@ export default function Order() {
                                             {product.name}
                                         </option>
                                     ))}
-                                </select>
+                                </Select>
                                 {itemForm.product_id ? (
                                     <>
                                         {variants.length ? (
@@ -660,7 +662,7 @@ export default function Order() {
                                                 <label htmlFor="order-item-variant">
                                                     Varian Produk
                                                 </label>
-                                                <select
+                                                <Select
                                                     id="order-item-variant"
                                                     value={
                                                         itemForm.product_variant_id ||
@@ -691,7 +693,7 @@ export default function Order() {
                                                                 ).join(" / ")}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </>
                                         ) : null}
                                         {showDimensions ? (
@@ -708,7 +710,7 @@ export default function Order() {
                                                             : "m"}
                                                         )
                                                     </label>
-                                                    <input
+                                                    <Input
                                                         id="order-item-length"
                                                         type="number"
                                                         min="0"
@@ -741,7 +743,7 @@ export default function Order() {
                                                             : "m"}
                                                         )
                                                     </label>
-                                                    <input
+                                                    <Input
                                                         id="order-item-width"
                                                         type="number"
                                                         min="0"
@@ -780,7 +782,7 @@ export default function Order() {
                                                     <label htmlFor="order-item-sublim-length">
                                                         Panjang (m)
                                                     </label>
-                                                    <input
+                                                    <Input
                                                         id="order-item-sublim-length"
                                                         type="number"
                                                         min="0"
@@ -807,7 +809,7 @@ export default function Order() {
                                                     <label htmlFor="order-item-sublim-width">
                                                         Lebar Bahan
                                                     </label>
-                                                    <select
+                                                    <Select
                                                         id="order-item-sublim-width"
                                                         value={
                                                             itemForm.lebarSublim
@@ -839,7 +841,7 @@ export default function Order() {
                                                                 {width}
                                                             </option>
                                                         ))}
-                                                    </select>
+                                                    </Select>
                                                 </div>
                                             </div>
                                         ) : null}
@@ -848,7 +850,7 @@ export default function Order() {
                                                 <label htmlFor="order-item-jersey-size">
                                                     Ukuran
                                                 </label>
-                                                <select
+                                                <Select
                                                     id="order-item-jersey-size"
                                                     value={
                                                         itemForm.size === "-"
@@ -885,7 +887,7 @@ export default function Order() {
                                                             {size}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </div>
                                         ) : null}
                                         {showWeight ? (
@@ -893,7 +895,7 @@ export default function Order() {
                                                 <label htmlFor="order-item-weight">
                                                     Kiloan (kg)
                                                 </label>
-                                                <input
+                                                <Input
                                                     id="order-item-weight"
                                                     type="number"
                                                     min="0.01"
@@ -916,7 +918,7 @@ export default function Order() {
                                                 <label htmlFor="order-item-time">
                                                     Waktu Pengerjaan
                                                 </label>
-                                                <input
+                                                <Input
                                                     id="order-item-time"
                                                     type="number"
                                                     min="0.01"
@@ -940,7 +942,7 @@ export default function Order() {
                                                     <label htmlFor="order-laser-material">
                                                         Bahan
                                                     </label>
-                                                    <select
+                                                    <Select
                                                         id="order-laser-material"
                                                         value={
                                                             itemForm.laser_product_id
@@ -969,13 +971,13 @@ export default function Order() {
                                                                 </option>
                                                             ),
                                                         )}
-                                                    </select>
+                                                    </Select>
                                                 </div>
                                                 <div className="order-form-field">
                                                     <label htmlFor="order-laser-size">
                                                         Ukuran
                                                     </label>
-                                                    <select
+                                                    <Select
                                                         id="order-laser-size"
                                                         value={
                                                             itemForm.size ===
@@ -1013,7 +1015,7 @@ export default function Order() {
                                                                 </option>
                                                             ),
                                                         )}
-                                                    </select>
+                                                    </Select>
                                                 </div>
                                             </>
                                         ) : sizeOptions.length > 0 ? (
@@ -1021,7 +1023,7 @@ export default function Order() {
                                                 <label htmlFor="order-item-size">
                                                     Variasi Ukuran
                                                 </label>
-                                                <select
+                                                <Select
                                                     id="order-item-size"
                                                     value={itemForm.size}
                                                     onChange={(event) =>
@@ -1043,7 +1045,7 @@ export default function Order() {
                                                             {size}
                                                         </option>
                                                     ))}
-                                                </select>
+                                                </Select>
                                             </div>
                                         ) : null}
                                         {packageChoices.length ? (
@@ -1051,7 +1053,7 @@ export default function Order() {
                                                 <label htmlFor="order-package-size">
                                                     Ukuran Paket
                                                 </label>
-                                                <select
+                                                <Select
                                                     id="order-package-size"
                                                     value={
                                                         itemForm.package_rule_id ||
@@ -1106,7 +1108,7 @@ export default function Order() {
                                                             </option>
                                                         ),
                                                     )}
-                                                </select>
+                                                </Select>
                                                 <small>
                                                     Harga per set sudah termasuk
                                                     bahan dan finishing.
@@ -1122,7 +1124,7 @@ export default function Order() {
                                                             finishing.finishing_id
                                                         }
                                                     >
-                                                        <input
+                                                        <Input
                                                             type="checkbox"
                                                             checked={itemForm.finishing.includes(
                                                                 String(
@@ -1169,7 +1171,7 @@ export default function Order() {
                                     <label htmlFor="order-item-quantity">
                                         Quantity
                                     </label>
-                                    <input
+                                    <Input
                                         id="order-item-quantity"
                                         type="number"
                                         min="1"
@@ -1185,7 +1187,7 @@ export default function Order() {
                                     />
                                 </div>
                                 <label className="order-discount-toggle">
-                                    <input
+                                    <Input
                                         type="checkbox"
                                         checked={discountEnabled}
                                         onChange={(event) => {
@@ -1206,7 +1208,7 @@ export default function Order() {
                                         <label htmlFor="order-item-discount">
                                             Nominal Diskon (Rp)
                                         </label>
-                                        <input
+                                        <Input
                                             id="order-item-discount"
                                             type="number"
                                             min="0"
@@ -1534,7 +1536,7 @@ export default function Order() {
                         <label htmlFor="order-payment-amount">
                             Nominal pembayaran
                         </label>
-                        <input
+                        <Input
                             id="order-payment-amount"
                             type="number"
                             min="1"
@@ -1546,7 +1548,7 @@ export default function Order() {
                         <label htmlFor="order-payment-method">
                             Metode pembayaran
                         </label>
-                        <select
+                        <Select
                             id="order-payment-method"
                             {...paymentForm.register("payment_method")}
                         >
@@ -1558,7 +1560,7 @@ export default function Order() {
                                     {label}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <div className="order-payment-modal-actions">
                             <Button
                                 variant="secondary"
@@ -1636,7 +1638,7 @@ export default function Order() {
                         <label htmlFor="order-maklun-target">
                             Pilih toko tujuan
                         </label>
-                        <select
+                        <Select
                             id="order-maklun-target"
                             {...maklunForm.register("store_id")}
                         >
@@ -1655,7 +1657,7 @@ export default function Order() {
                                         {store.name}
                                     </option>
                                 ))}
-                        </select>
+                        </Select>
                         <div className="order-payment-modal-actions">
                             <Button
                                 variant="secondary"
@@ -1692,7 +1694,7 @@ export default function Order() {
                         <label htmlFor="edit-payment-nominal">
                             Nominal Pembayaran
                         </label>
-                        <input
+                        <Input
                             id="edit-payment-nominal"
                             type="number"
                             min="1"
@@ -1704,7 +1706,7 @@ export default function Order() {
                         <label htmlFor="edit-payment-method">
                             Metode Pembayaran
                         </label>
-                        <select
+                        <Select
                             id="edit-payment-method"
                             {...paymentEditForm.register("payment_method")}
                         >
@@ -1716,11 +1718,11 @@ export default function Order() {
                                     {label}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="edit-payment-date">
                             Tanggal Pembayaran
                         </label>
-                        <input
+                        <Input
                             id="edit-payment-date"
                             type="datetime-local"
                             {...paymentEditForm.register("tanggal", {
@@ -1730,7 +1732,7 @@ export default function Order() {
                         <label htmlFor="edit-payment-reason">
                             Keterangan / Alasan Ubah
                         </label>
-                        <input
+                        <Input
                             id="edit-payment-reason"
                             {...paymentEditForm.register("keterangan", {
                                 required: true,
@@ -1774,7 +1776,7 @@ export default function Order() {
                         <label htmlFor="delete-payment-reason">
                             Keterangan / alasan
                         </label>
-                        <input
+                        <Input
                             id="delete-payment-reason"
                             {...paymentDeleteForm.register("keterangan_hapus", {
                                 required: true,

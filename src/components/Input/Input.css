@@ -1,0 +1,25 @@
+.center-input {
+    min-height: 42px;
+    padding: 8px 10px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.center-input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+}
+
+.center-input:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 24%, transparent);
+    outline-offset: 1px;
+    border-color: var(--color-primary);
+}
+
+.center-input:disabled,
+.center-input[readonly] {
+    opacity: 0.7;
+}

@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -123,7 +125,7 @@ export default function ProductHistory() {
                     >
                         <div className="product-history-field product-history-store">
                             <label htmlFor="product-history-store">Toko</label>
-                            <select
+                            <Select
                                 id="product-history-store"
                                 {...register("store_id")}
                             >
@@ -136,13 +138,13 @@ export default function ProductHistory() {
                                         {store.name}
                                     </option>
                                 ))}
-                            </select>
+                            </Select>
                         </div>
                         <div className="product-history-field product-history-search">
                             <label htmlFor="product-history-search">
                                 Cari produk atau pembuat
                             </label>
-                            <input
+                            <Input
                                 id="product-history-search"
                                 type="search"
                                 maxLength="200"

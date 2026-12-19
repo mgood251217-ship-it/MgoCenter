@@ -1,3 +1,6 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
+import PasswordInput from "../components/PasswordInput/PasswordInput";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -338,7 +341,7 @@ export default function Users() {
                                                     >
                                                         Hapus
                                                     </Button>
-                                                    <select
+                                                    <Select
                                                         aria-label={`Pindahkan ${user.name}`}
                                                         defaultValue=""
                                                         onChange={(event) =>
@@ -374,7 +377,7 @@ export default function Users() {
                                                                 </option>
                                                             ),
                                                         )}
-                                                    </select>
+                                                    </Select>
                                                     {canManage ? (
                                                         <Button
                                                             variant="danger"
@@ -482,12 +485,12 @@ export default function Users() {
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="user-name">Nama Lengkap</label>
-                        <input
+                        <Input
                             id="user-name"
                             {...form.register("name", { required: true })}
                         />
                         <label htmlFor="user-username">Username</label>
-                        <input
+                        <Input
                             id="user-username"
                             {...form.register("username", { required: true })}
                         />
@@ -496,7 +499,7 @@ export default function Users() {
                                 ? "Password (kosongkan jika tidak diubah)"
                                 : "Password"}
                         </label>
-                        <input
+                        <PasswordInput
                             id="user-password"
                             type="password"
                             {...form.register("password", {
@@ -506,12 +509,12 @@ export default function Users() {
                         <label htmlFor="user-initial">
                             Initial (Singkatan Nama)
                         </label>
-                        <input
+                        <Input
                             id="user-initial"
                             {...form.register("initial", { required: true })}
                         />
                         <label htmlFor="user-role">Peran</label>
-                        <select
+                        <Select
                             id="user-role"
                             {...form.register("role", { required: true })}
                         >
@@ -521,14 +524,14 @@ export default function Users() {
                                     <option key={role}>{role}</option>
                                 ),
                             )}
-                        </select>
+                        </Select>
                         {role === "PRODUKSI" &&
                         data.productionSectionsAvailable ? (
                             <>
                                 <label htmlFor="user-production-section">
                                     Bagian Produksi
                                 </label>
-                                <select
+                                <Select
                                     id="user-production-section"
                                     {...form.register("production_sections", {
                                         required: true,
@@ -537,7 +540,7 @@ export default function Users() {
                                     {productionSections.map((section) => (
                                         <option key={section}>{section}</option>
                                     ))}
-                                </select>
+                                </Select>
                             </>
                         ) : null}
                         {role === "PRODUKSI" &&
@@ -547,7 +550,7 @@ export default function Users() {
                             </small>
                         ) : null}
                         <label htmlFor="user-store">Toko</label>
-                        <select
+                        <Select
                             id="user-store"
                             {...form.register("store_id", { required: true })}
                         >
@@ -560,14 +563,14 @@ export default function Users() {
                                     {store.name}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <label htmlFor="user-picture">
                             Foto{" "}
                             {editingUser
                                 ? "(kosongkan jika tidak diubah)"
                                 : "(otomatis dikompres)"}
                         </label>
-                        <input
+                        <Input
                             id="user-picture"
                             type="file"
                             accept="image/*"
@@ -619,7 +622,7 @@ export default function Users() {
                         <label htmlFor="migration-target">
                             User tujuan (toko yang sama)
                         </label>
-                        <select
+                        <Select
                             id="migration-target"
                             value={targetUserId}
                             onChange={(event) =>
@@ -638,7 +641,7 @@ export default function Users() {
                                     {user.user_id}
                                 </option>
                             ))}
-                        </select>
+                        </Select>
                         <p>
                             Semua order user asal pada toko ini akan dipindahkan
                             ke user tujuan. Akun user asal tetap tersimpan.

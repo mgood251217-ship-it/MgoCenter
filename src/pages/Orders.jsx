@@ -1,3 +1,5 @@
+import Input from "../components/Input/Input";
+import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -155,7 +157,7 @@ export default function Orders() {
             >
                 <div className="orders-filter-field">
                     <label htmlFor="orders-store">Pilih Toko</label>
-                    <select id="orders-store" {...register("store_id")}>
+                    <Select id="orders-store" {...register("store_id")}>
                         {!data.stores.length ? (
                             <option value="">Tidak ada toko tersedia</option>
                         ) : null}
@@ -164,11 +166,11 @@ export default function Orders() {
                                 {store.name}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <div className="orders-filter-field">
                     <label htmlFor="orders-start">Dari Tanggal</label>
-                    <input
+                    <Input
                         id="orders-start"
                         type="date"
                         {...register("start_date")}
@@ -176,7 +178,7 @@ export default function Orders() {
                 </div>
                 <div className="orders-filter-field">
                     <label htmlFor="orders-end">Sampai Tanggal</label>
-                    <input
+                    <Input
                         id="orders-end"
                         type="date"
                         {...register("end_date")}
@@ -186,7 +188,7 @@ export default function Orders() {
                     <label htmlFor="orders-search">
                         Cari Nomorator / Customer
                     </label>
-                    <input
+                    <Input
                         id="orders-search"
                         type="search"
                         {...register("search")}
@@ -195,13 +197,13 @@ export default function Orders() {
                 </div>
                 <div className="orders-filter-field">
                     <label htmlFor="orders-limit">Tampilkan</label>
-                    <select id="orders-limit" {...register("limit")}>
+                    <Select id="orders-limit" {...register("limit")}>
                         {[25, 50, 100].map((limit) => (
                             <option key={limit} value={limit}>
                                 {limit}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                 </div>
                 <Button type="submit" disabled={!data.current_store_id}>
                     <Icon name="search" size={14} />
@@ -406,7 +408,7 @@ export default function Orders() {
                                 <label htmlFor="orders-delete-reason">
                                     Alasan / keterangan
                                 </label>
-                                <input
+                                <Input
                                     id="orders-delete-reason"
                                     value={reason}
                                     onChange={(event) =>
