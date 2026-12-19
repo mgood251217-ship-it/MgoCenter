@@ -23,13 +23,6 @@
 .laser-field input,
 .laser-field select {
     width: 100%;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 
 .laser-notice {

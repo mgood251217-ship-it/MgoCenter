@@ -66,13 +66,6 @@
 .user-modal-form select,
 .migration-modal-content select {
     width: 100%;
-    min-height: 40px;
-    padding: 8px 10px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 .user-row-actions select {
     width: auto;

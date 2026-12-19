@@ -125,13 +125,6 @@
 .order-form-field > select {
     width: 100%;
     min-width: 0;
-    min-height: 40px;
-    padding: 8px 10px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 .order-form-field {
     display: grid;
@@ -236,9 +229,7 @@
     gap: 10px;
     padding: 16px 18px 18px;
 }
-.order-note-form textarea,
-.order-payment-form input,
-.order-payment-form select {
+.order-note-form textarea {
     width: 100%;
     min-width: 0;
     padding: 10px 12px;
@@ -247,6 +238,11 @@
     border: 1px solid var(--color-border-strong);
     border-radius: 8px;
     font: inherit;
+}
+.order-payment-form input,
+.order-payment-form select {
+    width: 100%;
+    min-width: 0;
 }
 .order-note-form textarea {
     min-height: 100px;
@@ -345,13 +341,6 @@
 }
 .order-delete-confirm > input {
     width: 100%;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 .order-delete-item {
     display: inline-grid;
@@ -415,13 +404,6 @@
 }
 .order-maklun-form select {
     width: 100%;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 
 @media (max-width: 1000px) {

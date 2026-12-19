@@ -23,13 +23,6 @@
 .analysis-filter-field input {
     width: 100%;
     min-width: 0;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 .analysis-filter-card > button {
     flex: 0 0 auto;

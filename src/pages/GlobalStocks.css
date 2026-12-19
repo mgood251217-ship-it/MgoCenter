@@ -42,13 +42,7 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.gs-filter-field input,
-.gs-filter-field select,
-.gs-modal-form input,
-.gs-modal-form select,
-.gs-modal-form textarea,
-.gs-category-create input,
-.gs-category-row input {
+.gs-modal-form textarea {
     width: 100%;
     min-width: 0;
     min-height: 40px;
@@ -58,6 +52,15 @@
     border: 1px solid var(--color-border-strong);
     border-radius: 8px;
     font: inherit;
+}
+.gs-filter-field input,
+.gs-filter-field select,
+.gs-modal-form input,
+.gs-modal-form select,
+.gs-category-create input,
+.gs-category-row input {
+    width: 100%;
+    min-width: 0;
 }
 .global-stocks-filter > button {
     flex: 0 0 auto;

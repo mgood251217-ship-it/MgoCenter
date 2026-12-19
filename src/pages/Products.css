@@ -40,13 +40,6 @@
 .product-filter-card select,
 .product-bulk-actions select {
     width: 100%;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 
 .product-form-actions {
@@ -83,13 +76,6 @@
 .global-product-link-form select {
     width: 100%;
     min-width: 0;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 .global-product-link-variants {
     min-width: 0;
@@ -191,13 +177,6 @@
 }
 .migration-variant-list select {
     min-width: 0;
-    min-height: 40px;
-    padding: 8px 10px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 
 .category-badge {

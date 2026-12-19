@@ -72,18 +72,6 @@
 
 .login-form input {
     width: 100%;
-    min-height: 46px;
-    padding: 0 13px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-}
-
-.login-form input:focus {
-    border-color: #2563eb;
-    outline: 3px solid rgba(37, 99, 235, 0.14);
 }
 
 .login-button {

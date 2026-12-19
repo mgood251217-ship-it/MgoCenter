@@ -32,10 +32,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.transactions-filter-field input,
-.transactions-filter-field select,
-.transaction-modal-form input,
-.transaction-modal-form select,
 .transaction-modal-form textarea {
     width: 100%;
     min-width: 0;
@@ -46,6 +42,13 @@
     border: 1px solid var(--color-border-strong);
     border-radius: 8px;
     font: inherit;
+}
+.transactions-filter-field input,
+.transactions-filter-field select,
+.transaction-modal-form input,
+.transaction-modal-form select {
+    width: 100%;
+    min-width: 0;
 }
 .transactions-filter-card > button {
     flex: 0 0 auto;

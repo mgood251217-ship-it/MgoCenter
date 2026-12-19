@@ -205,7 +205,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.tutorial-field input,
 .tutorial-field textarea {
     width: 100%;
     min-width: 0;
@@ -216,6 +215,10 @@
     border: 1px solid var(--color-border-strong);
     border-radius: 8px;
     font: inherit;
+}
+.tutorial-field input {
+    width: 100%;
+    min-width: 0;
 }
 .tutorial-field textarea {
     min-height: 150px;

@@ -28,8 +28,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.branch-check-filter-field input,
-.branch-check-filter-field select,
 .branch-summary-card textarea,
 .branch-check-note {
     width: 100%;
@@ -41,6 +39,11 @@
     border: 1px solid var(--color-border-strong);
     border-radius: 8px;
     font: inherit;
+}
+.branch-check-filter-field input,
+.branch-check-filter-field select {
+    width: 100%;
+    min-width: 0;
 }
 .branch-check-card {
     overflow: hidden;
