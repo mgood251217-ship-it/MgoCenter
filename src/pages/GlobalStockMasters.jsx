@@ -8,22 +8,7 @@ import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./GlobalStockMasters.css";
 
-const commonUnits = [
-    "PCS",
-    "ROLL",
-    "LEMBAR",
-    "RIM",
-    "SET",
-    "PAK",
-    "BOX",
-    "BOTOL",
-    "KG",
-    "GRAM",
-    "M",
-    "CM",
-    "LITER",
-    "ML",
-];
+const commonUnits = ["PCS", "ROLL", "RIM", "PAK", "BOX", "DUS", "BOTOL"];
 const fold = (value) =>
     String(value || "")
         .trim()

@@ -8,22 +8,7 @@ import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./GlobalStocks.css";
 
-const units = [
-    "PCS",
-    "ROLL",
-    "LEMBAR",
-    "RIM",
-    "SET",
-    "PAK",
-    "BOX",
-    "BOTOL",
-    "KG",
-    "GRAM",
-    "M",
-    "CM",
-    "LITER",
-    "ML",
-];
+const units = ["PCS", "ROLL", "RIM", "PAK", "BOX", "DUS", "BOTOL"];
 const money = (value) =>
     new Intl.NumberFormat("id-ID", {
         style: "currency",
