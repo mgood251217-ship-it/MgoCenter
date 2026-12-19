@@ -76,7 +76,9 @@ export default function GlobalStocks() {
             search: params.get("search") || "",
         },
     });
-    const migrationForm = useForm({ defaultValues: { target_id: "" } });
+    const migrationForm = useForm({
+        defaultValues: { category_id: "", target_id: "" },
+    });
     const linkForm = useForm({ defaultValues: { master_id: "0" } });
     const importForm = useForm({ defaultValues: { file: null } });
     const itemId = useWatch({ control: itemForm.control, name: "id" });
@@ -84,6 +86,10 @@ export default function GlobalStocks() {
     const migrationTarget = useWatch({
         control: migrationForm.control,
         name: "target_id",
+    });
+    const migrationCategory = useWatch({
+        control: migrationForm.control,
+        name: "category_id",
     });
     const linkTarget = useWatch({
         control: linkForm.control,
@@ -278,7 +284,7 @@ export default function GlobalStocks() {
     function openMigration(sourceIds = selectedIds) {
         const ids = [...new Set(sourceIds.map(String))];
         setMigrationSources(ids);
-        migrationForm.reset({ target_id: "" });
+        migrationForm.reset({ category_id: "", target_id: "" });
         setModal("migration");
     }
 
@@ -327,12 +333,31 @@ export default function GlobalStocks() {
         .map((id) => migrationItems.find((item) => String(item.id) === id))
         .filter(Boolean);
     const migrationUnits = new Set(selectedItems.map((item) => item.unit_type));
-    const migrationTargets = migrationItems.filter(
+    const migrationCandidates = migrationItems.filter(
         (item) =>
             !migrationSources.includes(String(item.id)) &&
             selectedItems.length &&
             item.unit_type === selectedItems[0].unit_type,
     );
+    const migrationCategoriesById = new Map();
+    for (const item of migrationCandidates) {
+        const category = (data?.categories || []).find(
+            (row) =>
+                String(row.id) === String(item.category_id) ||
+                fold(row.name) === fold(item.category),
+        );
+        if (category)
+            migrationCategoriesById.set(String(category.id), category);
+    }
+    const migrationCategories = [...migrationCategoriesById.values()];
+    const migrationTargets = migrationCandidates.filter((item) => {
+        const category = (data?.categories || []).find(
+            (row) =>
+                String(row.id) === String(item.category_id) ||
+                fold(row.name) === fold(item.category),
+        );
+        return String(category?.id || "") === String(migrationCategory);
+    });
     const currentLink = linkItem ? data?.masterLinks?.[linkItem.id] : null;
     const occupiedMasters = new Set(
         Object.entries(data?.masterLinks || {})
@@ -1296,6 +1321,7 @@ export default function GlobalStocks() {
                         <ul className="gs-migration-list">
                             {selectedItems.map((item) => (
                                 <li key={item.id}>
+                                    {item.category || "Tanpa Kategori"} /{" "}
                                     {itemLabel(item)} (#{item.id}), stok{" "}
                                     {stockNumber(item.stock)}
                                 </li>
@@ -1306,18 +1332,50 @@ export default function GlobalStocks() {
                                 Pilih barang sumber dengan satuan yang sama.
                             </p>
                         ) : null}
+                        <label htmlFor="gs-migration-category">
+                            Kategori Tujuan
+                        </label>
+                        <select
+                            id="gs-migration-category"
+                            {...migrationForm.register("category_id", {
+                                required: true,
+                            })}
+                            onChange={(event) => {
+                                migrationForm.setValue(
+                                    "category_id",
+                                    event.target.value,
+                                    { shouldValidate: true },
+                                );
+                                migrationForm.setValue("target_id", "", {
+                                    shouldValidate: true,
+                                });
+                            }}
+                        >
+                            <option value="">Pilih kategori tujuan</option>
+                            {migrationCategories.map((category) => (
+                                <option key={category.id} value={category.id}>
+                                    {category.name}
+                                </option>
+                            ))}
+                        </select>
                         <label htmlFor="gs-migration-target">
-                            Gabungkan ke Barang
+                            Barang Tujuan
                         </label>
                         <select
                             id="gs-migration-target"
                             {...migrationForm.register("target_id", {
                                 required: true,
                             })}
+                            disabled={!migrationCategory}
                         >
-                            <option value="">Pilih barang tujuan</option>
+                            <option value="">
+                                {migrationCategory
+                                    ? "Pilih barang tujuan"
+                                    : "Pilih kategori terlebih dahulu"}
+                            </option>
                             {migrationTargets.map((item) => (
                                 <option key={item.id} value={item.id}>
+                                    {item.category || "Tanpa Kategori"} /{" "}
                                     {itemLabel(item)} (#{item.id}), stok{" "}
                                     {stockNumber(item.stock)}
                                 </option>
