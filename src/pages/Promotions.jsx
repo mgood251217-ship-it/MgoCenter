@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -305,7 +306,7 @@ export default function Promotions() {
                     </div>
                     <section className="promotion-table-card">
                         <div className="promotion-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>Kategori / Produk</th>
@@ -406,7 +407,7 @@ export default function Promotions() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
                 </>

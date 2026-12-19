@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -112,7 +113,7 @@ export default function Analysis() {
 
             <section className="analysis-table-card">
                 <div className="analysis-table-scroll">
-                    <table className="analysis-table">
+                    <Table className="analysis-table">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -175,7 +176,7 @@ export default function Analysis() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
         </div>

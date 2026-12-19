@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -545,7 +546,7 @@ export default function ProductVariants() {
                             <span>{data.variants.length} varian</span>
                         </header>
                         <div className="variant-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>Varian</th>
@@ -673,7 +674,7 @@ export default function ProductVariants() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
                 </>
@@ -950,7 +951,7 @@ export default function ProductVariants() {
                             dapat disimpan.
                         </p>
                         <div className="groups-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>Jenis Varian</th>
@@ -1106,7 +1107,7 @@ export default function ProductVariants() {
                                         </tr>
                                     ))}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                         <datalist id="variant-group-names">
                             {availableOptionNames.map((name) => (

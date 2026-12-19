@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -450,7 +451,7 @@ export default function PriceTiers() {
                     </div>
                     <section className="tier-table-card">
                         <div className="tier-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>Kategori / Produk</th>
@@ -566,7 +567,7 @@ export default function PriceTiers() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
                 </>
@@ -757,7 +758,7 @@ export default function PriceTiers() {
                                             </p>
                                         ) : null}
                                         <div className="tier-table-scroll tier-editor-table">
-                                            <table>
+                                            <Table>
                                                 <thead>
                                                     <tr>
                                                         <th>
@@ -834,7 +835,7 @@ export default function PriceTiers() {
                                                         ),
                                                     )}
                                                 </tbody>
-                                            </table>
+                                            </Table>
                                         </div>
                                         <Button
                                             variant="success"

@@ -33,8 +33,6 @@
     overflow-x: auto;
 }
 .user-table-card table {
-    width: 100%;
-    border-collapse: collapse;
     font-size: 0.82rem;
 }
 .user-table-card th,
@@ -48,9 +46,6 @@
     border-bottom: 0;
 }
 .user-table-card th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
     white-space: nowrap;
 }
 .users-group:not(.deleted-users-group) th:last-child,

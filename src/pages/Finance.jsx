@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -241,7 +242,7 @@ export default function Finance() {
             <section className="finance-section finance-summary-section">
                 <h2>Riwayat Rekap Harian</h2>
                 <div className="finance-table-scroll">
-                    <table className="finance-table">
+                    <Table className="finance-table">
                         <thead>
                             <tr>
                                 <th>No.</th>
@@ -286,7 +287,7 @@ export default function Finance() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
 
@@ -297,7 +298,7 @@ export default function Finance() {
                         Pengeluaran (Expenditure)
                     </h2>
                     <div className="finance-table-scroll">
-                        <table className="finance-table">
+                        <Table className="finance-table">
                             <thead>
                                 <tr>
                                     <th>Toko</th>
@@ -380,7 +381,7 @@ export default function Finance() {
                                     </tr>
                                 )}
                             </tbody>
-                        </table>
+                        </Table>
                     </div>
                 </section>
 
@@ -390,7 +391,7 @@ export default function Finance() {
                         Pemasukan (Income)
                     </h2>
                     <div className="finance-table-scroll">
-                        <table className="finance-table">
+                        <Table className="finance-table">
                             <thead>
                                 <tr>
                                     <th>Toko</th>
@@ -468,7 +469,7 @@ export default function Finance() {
                                     </tr>
                                 )}
                             </tbody>
-                        </table>
+                        </Table>
                     </div>
                 </section>
             </div>

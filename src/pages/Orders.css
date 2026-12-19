@@ -67,25 +67,12 @@
     overflow-x: auto;
 }
 
-.orders-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
 .orders-table th,
 .orders-table td {
     padding: 12px 14px;
     border-bottom: 1px solid var(--color-border);
     vertical-align: middle;
     white-space: nowrap;
-}
-
-.orders-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
 }
 
 .orders-table td strong {

@@ -113,9 +113,7 @@
     overflow-x: auto;
 }
 .global-product-link-scroll table {
-    width: 100%;
     min-width: 560px;
-    border-collapse: collapse;
     font-size: 0.84rem;
 }
 .global-product-link-scroll th,
@@ -124,11 +122,6 @@
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
-}
-.global-product-link-scroll th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
 }
 
 .product-table-card header {
@@ -260,9 +253,7 @@
 }
 
 .product-table-card table {
-    width: 100%;
     min-width: 1180px;
-    border-collapse: collapse;
     font-size: 0.82rem;
 }
 
@@ -276,12 +267,6 @@
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
-}
-
-.product-table-card th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
 }
 
 .product-table-card td small {

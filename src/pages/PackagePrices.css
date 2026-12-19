@@ -100,9 +100,7 @@
     overflow-x: auto;
 }
 .package-table-card table {
-    width: 100%;
     min-width: 980px;
-    border-collapse: collapse;
     font-size: 0.84rem;
 }
 .package-table-card .bundle-list-table {
@@ -114,11 +112,6 @@
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
-}
-.package-table-card th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
 }
 .package-table-card td small {
     display: block;
@@ -216,9 +209,7 @@
     gap: 14px;
 }
 .bundle-table-scroll table {
-    width: 100%;
     min-width: 1080px;
-    border-collapse: collapse;
     font-size: 0.81rem;
 }
 .bundle-table-scroll th,
@@ -227,11 +218,6 @@
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
-}
-.bundle-table-scroll th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.74rem;
 }
 .bundle-table-scroll select,
 .bundle-table-scroll input {

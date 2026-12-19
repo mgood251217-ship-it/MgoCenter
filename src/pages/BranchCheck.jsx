@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -453,7 +454,7 @@ export default function BranchCheck() {
                         <span>{data.history_count} pengecekan tercatat</span>
                     </header>
                     <div className="branch-check-scroll">
-                        <table className="branch-check-table">
+                        <Table className="branch-check-table">
                             <thead>
                                 <tr>
                                     <th>Tanggal</th>
@@ -498,7 +499,7 @@ export default function BranchCheck() {
                                     </tr>
                                 ))}
                             </tbody>
-                        </table>
+                        </Table>
                     </div>
                 </section>
             ) : null}
@@ -526,7 +527,7 @@ export default function BranchCheck() {
                 >
                     <h2>{table.name}</h2>
                     <div className="branch-check-scroll">
-                        <table className="branch-check-table branch-checklist-table">
+                        <Table className="branch-check-table branch-checklist-table">
                             <colgroup>
                                 <col className="branch-col-number" />
                                 <col className="branch-col-name" />
@@ -656,7 +657,7 @@ export default function BranchCheck() {
                                     </tr>
                                 )}
                             </tbody>
-                        </table>
+                        </Table>
                     </div>
                 </section>
             ))}
@@ -668,7 +669,7 @@ export default function BranchCheck() {
                 </h2>
                 {problemRows.length ? (
                     <div className="branch-check-scroll">
-                        <table className="branch-check-table">
+                        <Table className="branch-check-table">
                             <thead>
                                 <tr>
                                     <th>No.</th>
@@ -687,7 +688,7 @@ export default function BranchCheck() {
                                     </tr>
                                 ))}
                             </tbody>
-                        </table>
+                        </Table>
                     </div>
                 ) : (
                     <p className="branch-check-empty-note">

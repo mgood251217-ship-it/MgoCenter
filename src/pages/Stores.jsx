@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -208,7 +209,7 @@ export default function Stores() {
                     <span>{data.stores.length} toko</span>
                 </header>
                 <div className="store-table-scroll">
-                    <table>
+                    <Table>
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -258,7 +259,7 @@ export default function Stores() {
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
         </div>

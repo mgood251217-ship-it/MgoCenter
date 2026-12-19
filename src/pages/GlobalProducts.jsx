@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
 import useAuth from "../auth/useAuth";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -602,7 +603,7 @@ export default function GlobalProducts() {
                             </div>
                             <section className="global-table-card">
                                 <div className="global-table-scroll">
-                                    <table>
+                                    <Table>
                                         <thead>
                                             <tr>
                                                 <th>Nama Produk</th>
@@ -717,7 +718,7 @@ export default function GlobalProducts() {
                                                 </tr>
                                             ) : null}
                                         </tbody>
-                                    </table>
+                                    </Table>
                                 </div>
                             </section>
                         </>
@@ -1009,7 +1010,7 @@ export default function GlobalProducts() {
                                     </p>
                                     {data.localVariants.length ? (
                                         <div className="global-table-scroll">
-                                            <table>
+                                            <Table>
                                                 <thead>
                                                     <tr>
                                                         <th>
@@ -1040,7 +1041,7 @@ export default function GlobalProducts() {
                                                         ),
                                                     )}
                                                 </tbody>
-                                            </table>
+                                            </Table>
                                         </div>
                                     ) : (
                                         <p>
@@ -1342,7 +1343,7 @@ export default function GlobalProducts() {
                                     produk masing-masing.
                                 </p>
                                 <div className="global-table-scroll">
-                                    <table>
+                                    <Table>
                                         <thead>
                                             <tr>
                                                 <th>Varian</th>
@@ -1387,7 +1388,7 @@ export default function GlobalProducts() {
                                                 </tr>
                                             ))}
                                         </tbody>
-                                    </table>
+                                    </Table>
                                 </div>
                             </>
                         ) : null}
@@ -1432,7 +1433,7 @@ export default function GlobalProducts() {
                         </p>
                         {localVariants.length ? (
                             <div className="global-table-scroll">
-                                <table>
+                                <Table>
                                     <thead>
                                         <tr>
                                             <th>Varian Lokal</th>
@@ -1482,7 +1483,7 @@ export default function GlobalProducts() {
                                             </tr>
                                         ))}
                                     </tbody>
-                                </table>
+                                </Table>
                             </div>
                         ) : (
                             <p>
@@ -1599,7 +1600,7 @@ export default function GlobalProducts() {
                                 </div>
                                 {variants.length ? (
                                     <div className="global-table-scroll">
-                                        <table>
+                                        <Table>
                                             <thead>
                                                 <tr>
                                                     <th>Pilih</th>
@@ -1883,7 +1884,7 @@ export default function GlobalProducts() {
                                                     );
                                                 })}
                                             </tbody>
-                                        </table>
+                                        </Table>
                                     </div>
                                 ) : null}
                             </>
@@ -2151,7 +2152,7 @@ export default function GlobalProducts() {
                             seluruh cabang yang terhubung.
                         </p>
                         <div className="global-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>Ubah</th>
@@ -2283,7 +2284,7 @@ export default function GlobalProducts() {
                                         );
                                     })}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                         <div className="global-form-actions">
                             <Button type="submit" loading={saving}>

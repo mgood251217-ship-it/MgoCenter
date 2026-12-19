@@ -52,9 +52,6 @@
     overflow-x: auto;
 }
 .production-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.84rem;
 }
 .production-table th,
@@ -63,12 +60,6 @@
     border-bottom: 1px solid var(--color-border);
     vertical-align: middle;
     white-space: nowrap;
-}
-.production-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
 }
 .production-table td strong {
     font-weight: 650;

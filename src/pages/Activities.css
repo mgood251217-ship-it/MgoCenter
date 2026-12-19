@@ -69,10 +69,7 @@
     overflow: auto;
 }
 .activities-table {
-    width: 100%;
     min-width: 1000px;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.8rem;
 }
 .activities-table th,
@@ -82,9 +79,6 @@
     vertical-align: top;
 }
 .activities-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.73rem;
     white-space: nowrap;
 }
 .activities-table td {

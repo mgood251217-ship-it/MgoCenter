@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import useAuth from "../auth/useAuth";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -1265,7 +1266,7 @@ export default function Products() {
                             </form>
                         ) : null}
                         <div className="product-table-scroll">
-                            <table className="catalog-products-table">
+                            <Table className="catalog-products-table">
                                 <thead>
                                     <tr>
                                         <th className="product-select-column">
@@ -1525,7 +1526,7 @@ export default function Products() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                         {data.total_pages > 1 ? (
                             <div className="product-pagination">
@@ -1614,7 +1615,7 @@ export default function Products() {
                             <span>{data.finishings.length} finishing</span>
                         </header>
                         <div className="product-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -1768,7 +1769,7 @@ export default function Products() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
 
@@ -1780,7 +1781,7 @@ export default function Products() {
                             <span>{data.categories.length} kategori</span>
                         </header>
                         <div className="product-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>No</th>
@@ -1862,7 +1863,7 @@ export default function Products() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
                 </>
@@ -2285,7 +2286,7 @@ export default function Products() {
                                 globalLinkData.local_variants?.length ? (
                                     <div className="global-product-link-variants">
                                         <div className="global-product-link-scroll">
-                                            <table>
+                                            <Table>
                                                 <thead>
                                                     <tr>
                                                         <th>Varian Lokal</th>
@@ -2375,7 +2376,7 @@ export default function Products() {
                                                         ),
                                                     )}
                                                 </tbody>
-                                            </table>
+                                            </Table>
                                         </div>
                                     </div>
                                 ) : null}

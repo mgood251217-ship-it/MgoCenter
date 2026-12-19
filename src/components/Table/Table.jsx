@@ -8,7 +8,23 @@ function formatValue(value) {
     return String(value);
 }
 
-export default function Table({ title, rows }) {
+export default function Table({
+    title,
+    rows = [],
+    children,
+    className,
+    ...props
+}) {
+    if (children !== undefined) {
+        return (
+            <table
+                className={`table-component ${className || ""}`.trim()}
+                {...props}
+            >
+                {children}
+            </table>
+        );
+    }
     const [query, setQuery] = useState("");
     const columns = useMemo(() => {
         const names = new Set();

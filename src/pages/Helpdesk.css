@@ -46,10 +46,7 @@
     overflow: auto;
 }
 .helpdesk-table {
-    width: 100%;
     min-width: 1250px;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.8rem;
 }
 .helpdesk-table th,
@@ -59,9 +56,6 @@
     vertical-align: top;
 }
 .helpdesk-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.73rem;
     white-space: nowrap;
 }
 .helpdesk-table td {

@@ -63,10 +63,7 @@
     overflow: auto;
 }
 .product-history-table {
-    width: 100%;
     min-width: 790px;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.82rem;
 }
 .product-history-table th,
@@ -76,9 +73,6 @@
     vertical-align: middle;
 }
 .product-history-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.74rem;
     white-space: nowrap;
 }
 .product-history-table td {

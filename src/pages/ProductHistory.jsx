@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -164,7 +165,7 @@ export default function ProductHistory() {
                     </p>
                     <section className="product-history-table-card">
                         <div className="product-history-scroll">
-                            <table className="product-history-table">
+                            <Table className="product-history-table">
                                 <thead>
                                     <tr>
                                         <th>Waktu</th>
@@ -245,7 +246,7 @@ export default function ProductHistory() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
 

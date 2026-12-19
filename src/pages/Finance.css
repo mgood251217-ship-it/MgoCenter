@@ -99,9 +99,6 @@
     overflow-x: auto;
 }
 .finance-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.82rem;
 }
 .finance-table th,
@@ -113,12 +110,6 @@
 }
 .finance-table tbody tr:last-child td {
     border-bottom: 0;
-}
-.finance-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.73rem;
-    font-weight: 600;
 }
 .finance-table td strong {
     font-weight: 650;

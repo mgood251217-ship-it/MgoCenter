@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Receivables.css";
@@ -142,7 +143,7 @@ export default function Receivables() {
                     Rincian Hutang Customer
                 </h2>
                 <div className="receivables-table-scroll">
-                    <table className="receivables-table">
+                    <Table className="receivables-table">
                         <thead>
                             <tr>
                                 <th>No.</th>
@@ -199,7 +200,7 @@ export default function Receivables() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
         </div>

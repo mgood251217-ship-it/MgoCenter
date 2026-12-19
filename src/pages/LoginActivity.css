@@ -60,10 +60,7 @@
     overflow: auto;
 }
 .login-activity-table {
-    width: 100%;
     min-width: 900px;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.82rem;
 }
 .login-activity-table th,
@@ -73,9 +70,6 @@
     vertical-align: middle;
 }
 .login-activity-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.74rem;
     white-space: nowrap;
 }
 .login-activity-table td {

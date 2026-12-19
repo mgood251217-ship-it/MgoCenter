@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -509,7 +510,7 @@ export default function PackagePrices() {
                     </div>
                     <section className="package-table-card">
                         <div className="package-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>Kategori / Bahan</th>
@@ -601,7 +602,7 @@ export default function PackagePrices() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
                 </>
@@ -624,7 +625,7 @@ export default function PackagePrices() {
                     </div>
                     <section className="package-table-card">
                         <div className="package-table-scroll">
-                            <table className="bundle-list-table">
+                            <Table className="bundle-list-table">
                                 <thead>
                                     <tr>
                                         <th>Paket</th>
@@ -705,7 +706,7 @@ export default function PackagePrices() {
                                         </tr>
                                     )}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                     </section>
                 </>
@@ -1049,7 +1050,7 @@ export default function PackagePrices() {
                             </div>
                         </div>
                         <div className="bundle-table-scroll">
-                            <table>
+                            <Table>
                                 <thead>
                                     <tr>
                                         <th>Produk</th>
@@ -1301,7 +1302,7 @@ export default function PackagePrices() {
                                         );
                                     })}
                                 </tbody>
-                            </table>
+                            </Table>
                         </div>
                         <div className="bundle-editor-controls">
                             <Button

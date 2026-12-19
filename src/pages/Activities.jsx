@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -183,7 +184,7 @@ export default function Activities() {
             <section className="activities-section">
                 <h2>Aktivitas</h2>
                 <div className="activities-table-scroll">
-                    <table className="activities-table">
+                    <Table className="activities-table">
                         <thead>
                             <tr>
                                 <th>Waktu</th>
@@ -251,7 +252,7 @@ export default function Activities() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
 
@@ -296,7 +297,7 @@ export default function Activities() {
                             </div>
                             {row.items?.length ? (
                                 <div className="activities-table-scroll">
-                                    <table className="activities-table activities-items-table">
+                                    <Table className="activities-table activities-items-table">
                                         <thead>
                                             <tr>
                                                 <th>Produk</th>
@@ -366,7 +367,7 @@ export default function Activities() {
                                                 </tr>
                                             ))}
                                         </tbody>
-                                    </table>
+                                    </Table>
                                 </div>
                             ) : (
                                 <p className="activities-no-items">

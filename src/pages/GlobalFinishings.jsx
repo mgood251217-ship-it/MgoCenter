@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -288,7 +289,7 @@ export default function GlobalFinishings() {
                             </div>
                             <section className="gf-card gf-table-card">
                                 <div className="gf-table-scroll">
-                                    <table className="gf-table">
+                                    <Table className="gf-table">
                                         <thead>
                                             <tr>
                                                 <th>Nama Finishing</th>
@@ -395,7 +396,7 @@ export default function GlobalFinishings() {
                                                 </tr>
                                             ) : null}
                                         </tbody>
-                                    </table>
+                                    </Table>
                                 </div>
                             </section>
                         </>

@@ -71,9 +71,7 @@
     overflow-x: auto;
 }
 .promotion-table-card table {
-    width: 100%;
     min-width: 700px;
-    border-collapse: collapse;
     font-size: 0.86rem;
 }
 .promotion-table-card th,
@@ -82,11 +80,6 @@
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
-}
-.promotion-table-card th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
 }
 .promotion-table-card td small {
     display: block;

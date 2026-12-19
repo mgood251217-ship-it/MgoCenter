@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -1256,7 +1257,7 @@ export default function Order() {
                                     <span>{items.length} item</span>
                                 </header>
                                 <div className="order-items-scroll">
-                                    <table className="order-items-table">
+                                    <Table className="order-items-table">
                                         <thead>
                                             <tr>
                                                 <th>Judul</th>
@@ -1366,7 +1367,7 @@ export default function Order() {
                                                 <th />
                                             </tr>
                                         </tfoot>
-                                    </table>
+                                    </Table>
                                 </div>
                             </section>
                             <div className="order-bottom-grid">

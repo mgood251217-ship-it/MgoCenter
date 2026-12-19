@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -303,7 +304,7 @@ export default function Transactions() {
 
             <section className="transactions-table-card">
                 <div className="transactions-table-scroll">
-                    <table className="transactions-table">
+                    <Table className="transactions-table">
                         <thead>
                             <tr>
                                 <th>No.</th>
@@ -406,7 +407,7 @@ export default function Transactions() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
                 <div className="transactions-pagination">
                     <span>

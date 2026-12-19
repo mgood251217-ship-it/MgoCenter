@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -168,7 +169,7 @@ export default function LoginActivity() {
             </p>
             <section className="login-activity-table-card">
                 <div className="login-activity-scroll">
-                    <table className="login-activity-table">
+                    <Table className="login-activity-table">
                         <thead>
                             <tr>
                                 <th>Waktu</th>
@@ -241,7 +242,7 @@ export default function LoginActivity() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
 

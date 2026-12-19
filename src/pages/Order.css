@@ -80,11 +80,6 @@
     width: 100%;
     overflow-x: auto;
 }
-.order-items-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
 .order-items-table th,
 .order-items-table td {
     padding: 12px 15px;
@@ -92,10 +87,6 @@
     vertical-align: middle;
 }
 .order-items-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
     white-space: nowrap;
 }
 .order-items-table td {
@@ -109,11 +100,6 @@
     margin-top: 4px;
     color: var(--color-text-muted);
     font-size: 0.75rem;
-}
-.order-items-table tfoot th {
-    color: var(--color-text);
-    background: var(--color-surface);
-    font-size: 0.85rem;
 }
 .order-items-table tfoot th:last-child {
     white-space: nowrap;

@@ -67,9 +67,6 @@
     overflow-x: auto;
 }
 .receivables-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.82rem;
 }
 .receivables-table th,
@@ -81,12 +78,6 @@
 }
 .receivables-table tbody tr:last-child td {
     border-bottom: 0;
-}
-.receivables-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
-    font-weight: 600;
 }
 .receivables-debt {
     color: #ef4444;

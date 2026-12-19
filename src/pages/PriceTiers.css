@@ -78,9 +78,7 @@
     overflow-x: auto;
 }
 .tier-table-card table {
-    width: 100%;
     min-width: 940px;
-    border-collapse: collapse;
     font-size: 0.85rem;
 }
 .tier-table-card th,
@@ -89,11 +87,6 @@
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: top;
-}
-.tier-table-card th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.75rem;
 }
 .tier-table-card td small {
     display: block;
@@ -140,9 +133,7 @@
     font-size: 0.86rem;
 }
 .tier-editor-table table {
-    width: 100%;
     min-width: 620px;
-    border-collapse: collapse;
     font-size: 0.82rem;
 }
 .tier-editor-table th,
@@ -151,11 +142,6 @@
     border-bottom: 1px solid var(--color-border);
     text-align: left;
     vertical-align: middle;
-}
-.tier-editor-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.74rem;
 }
 .tier-editor-table td:last-child {
     width: 1%;

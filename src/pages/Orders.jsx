@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -217,7 +218,7 @@ export default function Orders() {
 
             <section className="orders-table-card">
                 <div className="orders-table-scroll">
-                    <table className="orders-table">
+                    <Table className="orders-table">
                         <thead>
                             <tr>
                                 <th>No</th>
@@ -345,7 +346,7 @@ export default function Orders() {
                                   })
                                 : null}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
 
                 {data.total_pages > 1 ? (

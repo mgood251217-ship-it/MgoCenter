@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -134,7 +135,7 @@ export default function Helpdesk() {
 
             <section className="helpdesk-table-card">
                 <div className="helpdesk-table-scroll">
-                    <table className="helpdesk-table">
+                    <Table className="helpdesk-table">
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -276,7 +277,7 @@ export default function Helpdesk() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
 

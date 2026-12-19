@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -132,7 +133,7 @@ export default function Productions() {
 
             <section className="production-table-card">
                 <div className="production-table-scroll">
-                    <table className="production-table">
+                    <Table className="production-table">
                         <thead>
                             <tr>
                                 <th>No.</th>
@@ -186,7 +187,7 @@ export default function Productions() {
                                 </tr>
                             )}
                         </tbody>
-                    </table>
+                    </Table>
                 </div>
             </section>
         </div>

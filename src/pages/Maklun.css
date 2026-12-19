@@ -87,10 +87,7 @@
     overflow: auto;
 }
 .maklun-table {
-    width: 100%;
     min-width: 1050px;
-    border-collapse: collapse;
-    text-align: left;
     font-size: 0.8rem;
 }
 .maklun-table th,
@@ -100,9 +97,6 @@
     vertical-align: middle;
 }
 .maklun-table th {
-    color: var(--color-text-muted);
-    background: var(--color-surface-muted);
-    font-size: 0.74rem;
     white-space: nowrap;
 }
 .maklun-table td {
