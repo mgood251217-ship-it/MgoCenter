@@ -80,29 +80,11 @@
     width: 100%;
     overflow-x: auto;
 }
-.order-items-table th,
-.order-items-table td {
-    padding: 12px 15px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-}
-.order-items-table th {
-    white-space: nowrap;
-}
-.order-items-table td {
-    font-size: 0.86rem;
-}
-.order-items-table td strong {
-    display: block;
-}
 .order-item-subtitle {
     display: block;
     margin-top: 4px;
     color: var(--color-text-muted);
     font-size: 0.75rem;
-}
-.order-items-table tfoot th:last-child {
-    white-space: nowrap;
 }
 .order-empty {
     padding: 28px !important;

@@ -1,14 +1,6 @@
 .product-history-page {
     min-width: 0;
 }
-.product-history-filter,
-.product-history-table-card,
-.product-history-not-ready {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .product-history-filter {
     display: flex;
     align-items: flex-end;
@@ -55,37 +47,9 @@
     color: var(--color-text-muted);
     font-size: 0.84rem;
 }
-.product-history-table-card {
-    overflow: hidden;
-}
 .product-history-scroll {
     width: 100%;
     overflow: auto;
-}
-.product-history-table {
-    min-width: 790px;
-    font-size: 0.82rem;
-}
-.product-history-table th,
-.product-history-table td {
-    padding: 11px 13px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-}
-.product-history-table th {
-    white-space: nowrap;
-}
-.product-history-table td {
-    white-space: nowrap;
-}
-.product-history-table td strong,
-.product-history-table td small {
-    display: block;
-}
-.product-history-table td small {
-    margin-top: 3px;
-    color: var(--color-text-muted);
-    font-size: 0.74rem;
 }
 .product-history-empty {
     padding: 30px 14px !important;

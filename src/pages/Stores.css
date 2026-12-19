@@ -6,20 +6,6 @@
     border-radius: 8px;
 }
 
-.store-table-card {
-    margin-top: 18px;
-    padding: 20px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
-
-.store-table-card h2 {
-    margin: 0 0 16px;
-    font-size: 1.05rem;
-}
-
 .store-modal-form {
     display: flex !important;
     flex-direction: column;
@@ -50,33 +36,6 @@
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 6px;
-}
-
-.store-table-card header {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.store-table-card header span {
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-}
-
-.store-table-scroll {
-    overflow-x: auto;
-}
-
-.store-table-card table {
-    font-size: 0.82rem;
-}
-
-.store-table-card th,
-.store-table-card td {
-    padding: 12px;
-    border-bottom: 1px solid var(--color-border);
-    text-align: left;
-    vertical-align: top;
 }
 
 .store-row-actions {

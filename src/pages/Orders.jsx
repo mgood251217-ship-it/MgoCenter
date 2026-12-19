@@ -216,138 +216,128 @@ export default function Orders() {
                 </Button>
             </form>
 
-            <section className="orders-table-card">
-                <div className="orders-table-scroll">
-                    <Table className="orders-table">
-                        <thead>
+            <section className="table-card">
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nomorator</th>
+                            <th>Customer</th>
+                            <th>Item</th>
+                            <th>Total Biaya</th>
+                            <th>Terbayar</th>
+                            <th>Pembayaran</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {loading ? (
                             <tr>
-                                <th>No</th>
-                                <th>Nomorator</th>
-                                <th>Customer</th>
-                                <th>Item</th>
-                                <th>Total Biaya</th>
-                                <th>Terbayar</th>
-                                <th>Pembayaran</th>
-                                <th>Aksi</th>
+                                <td className="orders-empty" colSpan="8">
+                                    Memuat pesanan...
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            {loading ? (
-                                <tr>
-                                    <td className="orders-empty" colSpan="8">
-                                        Memuat pesanan...
-                                    </td>
-                                </tr>
-                            ) : null}
-                            {!loading && !data.orders.length ? (
-                                <tr>
-                                    <td className="orders-empty" colSpan="8">
-                                        Tidak ada pesanan ditemukan
-                                    </td>
-                                </tr>
-                            ) : null}
-                            {!loading
-                                ? data.orders.map((order, index) => {
-                                      const status = paymentStatus(order);
-                                      const pageNumber = Number(
-                                          data.current_page || 1,
-                                      );
-                                      const pageLimit = Number(
-                                          data.limit || 25,
-                                      );
-                                      return (
-                                          <tr key={order.order_id}>
-                                              <td>
-                                                  {(pageNumber - 1) *
-                                                      pageLimit +
-                                                      index +
-                                                      1}
-                                              </td>
-                                              <td>
-                                                  <strong>
-                                                      {order.nomorator || "-"}
-                                                  </strong>
-                                                  <span className="orders-muted">
-                                                      {dateLabel(order.date)}
-                                                  </span>
-                                              </td>
-                                              <td>
-                                                  <strong>
-                                                      {order.customer_name ||
-                                                          "-"}
-                                                  </strong>
-                                                  <span className="orders-muted">
-                                                      OP:{" "}
-                                                      {order.op_initial || "-"}
-                                                  </span>
-                                              </td>
-                                              <td>
-                                                  <span className="orders-item-badge">
-                                                      {Number(
-                                                          order.item_count,
-                                                      ) || 0}{" "}
-                                                      Item
-                                                  </span>
-                                              </td>
-                                              <td>{rupiah(order.total)}</td>
-                                              <td>
-                                                  {rupiah(order.total_paid)}
-                                              </td>
-                                              <td>
-                                                  <span
-                                                      className={`orders-payment-badge ${status.className}`}
+                        ) : null}
+                        {!loading && !data.orders.length ? (
+                            <tr>
+                                <td className="orders-empty" colSpan="8">
+                                    Tidak ada pesanan ditemukan
+                                </td>
+                            </tr>
+                        ) : null}
+                        {!loading
+                            ? data.orders.map((order, index) => {
+                                  const status = paymentStatus(order);
+                                  const pageNumber = Number(
+                                      data.current_page || 1,
+                                  );
+                                  const pageLimit = Number(data.limit || 25);
+                                  return (
+                                      <tr key={order.order_id}>
+                                          <td>
+                                              {(pageNumber - 1) * pageLimit +
+                                                  index +
+                                                  1}
+                                          </td>
+                                          <td>
+                                              <strong>
+                                                  {order.nomorator || "-"}
+                                              </strong>
+                                              <span className="orders-muted">
+                                                  {dateLabel(order.date)}
+                                              </span>
+                                          </td>
+                                          <td>
+                                              <strong>
+                                                  {order.customer_name || "-"}
+                                              </strong>
+                                              <span className="orders-muted">
+                                                  OP: {order.op_initial || "-"}
+                                              </span>
+                                          </td>
+                                          <td>
+                                              <span className="orders-item-badge">
+                                                  {Number(order.item_count) ||
+                                                      0}{" "}
+                                                  Item
+                                              </span>
+                                          </td>
+                                          <td>{rupiah(order.total)}</td>
+                                          <td>{rupiah(order.total_paid)}</td>
+                                          <td>
+                                              <span
+                                                  className={`orders-payment-badge ${status.className}`}
+                                              >
+                                                  {status.label}
+                                              </span>
+                                          </td>
+                                          <td>
+                                              <div className="orders-actions">
+                                                  <Link
+                                                      className="orders-icon-button open-order"
+                                                      to={`/order?store_id=${encodeURIComponent(storeId)}&id=${encodeURIComponent(order.order_id)}`}
+                                                      title="Buka Order"
+                                                      aria-label={`Buka order ${order.nomorator}`}
                                                   >
-                                                      {status.label}
-                                                  </span>
-                                              </td>
-                                              <td>
-                                                  <div className="orders-actions">
-                                                      <Link
-                                                          className="orders-icon-button open-order"
-                                                          to={`/order?store_id=${encodeURIComponent(storeId)}&id=${encodeURIComponent(order.order_id)}`}
-                                                          title="Buka Order"
-                                                          aria-label={`Buka order ${order.nomorator}`}
-                                                      >
-                                                          <Icon name="folder-open" />
-                                                      </Link>
-                                                      <button
-                                                          type="button"
-                                                          className="orders-icon-button clear-order"
-                                                          title="Kosongkan Item Order"
-                                                          aria-label={`Kosongkan item order ${order.nomorator}`}
-                                                          onClick={() =>
-                                                              setActiveOrder({
-                                                                  order,
-                                                                  action: "clear",
-                                                              })
-                                                          }
-                                                      >
-                                                          <Icon name="eraser" />
-                                                      </button>
-                                                      <button
-                                                          type="button"
-                                                          className="orders-icon-button delete-order"
-                                                          title="Hapus Order"
-                                                          aria-label={`Hapus order ${order.nomorator}`}
-                                                          onClick={() => {
-                                                              setReason("");
-                                                              setActiveOrder({
-                                                                  order,
-                                                                  action: "delete",
-                                                              });
-                                                          }}
-                                                      >
-                                                          <Icon name="trash" />
-                                                      </button>
-                                                  </div>
-                                              </td>
-                                          </tr>
-                                      );
-                                  })
-                                : null}
-                        </tbody>
-                    </Table>
-                </div>
+                                                      <Icon name="folder-open" />
+                                                  </Link>
+                                                  <button
+                                                      type="button"
+                                                      className="orders-icon-button clear-order"
+                                                      title="Kosongkan Item Order"
+                                                      aria-label={`Kosongkan item order ${order.nomorator}`}
+                                                      onClick={() =>
+                                                          setActiveOrder({
+                                                              order,
+                                                              action: "clear",
+                                                          })
+                                                      }
+                                                  >
+                                                      <Icon name="eraser" />
+                                                  </button>
+                                                  <button
+                                                      type="button"
+                                                      className="orders-icon-button delete-order"
+                                                      title="Hapus Order"
+                                                      aria-label={`Hapus order ${order.nomorator}`}
+                                                      onClick={() => {
+                                                          setReason("");
+                                                          setActiveOrder({
+                                                              order,
+                                                              action: "delete",
+                                                          });
+                                                      }}
+                                                  >
+                                                      <Icon name="trash" />
+                                                  </button>
+                                              </div>
+                                          </td>
+                                      </tr>
+                                  );
+                              })
+                            : null}
+                    </tbody>
+                </Table>
 
                 {data.total_pages > 1 ? (
                     <div className="orders-pagination">

@@ -453,54 +453,50 @@ export default function BranchCheck() {
                         <h2>Riwayat Pengecekan Cabang Ini</h2>
                         <span>{data.history_count} pengecekan tercatat</span>
                     </header>
-                    <div className="branch-check-scroll">
-                        <Table className="branch-check-table">
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Diperiksa Oleh</th>
-                                    <th>Sesuai</th>
-                                    <th>Tidak Sesuai</th>
-                                    <th>Aksi</th>
+                    <Table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Diperiksa Oleh</th>
+                                <th>Sesuai</th>
+                                <th>Tidak Sesuai</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {data.history.map((row) => (
+                                <tr
+                                    className={
+                                        row.check_date === checkDate
+                                            ? "is-current"
+                                            : ""
+                                    }
+                                    key={row.id}
+                                >
+                                    <td>{dayLabel(row.check_date)}</td>
+                                    <td>{row.checked_by_name || "-"}</td>
+                                    <td>{row.total_ok}</td>
+                                    <td>{row.total_not_ok}</td>
+                                    <td>
+                                        <Button
+                                            variant="info"
+                                            title="Buka riwayat"
+                                            aria-label="Buka riwayat"
+                                            onClick={() => {
+                                                setCheckDate(row.check_date);
+                                                loadCheck(
+                                                    storeId,
+                                                    row.check_date,
+                                                );
+                                            }}
+                                        >
+                                            <Icon name="folder-open" />
+                                        </Button>
+                                    </td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                {data.history.map((row) => (
-                                    <tr
-                                        className={
-                                            row.check_date === checkDate
-                                                ? "is-current"
-                                                : ""
-                                        }
-                                        key={row.id}
-                                    >
-                                        <td>{dayLabel(row.check_date)}</td>
-                                        <td>{row.checked_by_name || "-"}</td>
-                                        <td>{row.total_ok}</td>
-                                        <td>{row.total_not_ok}</td>
-                                        <td>
-                                            <Button
-                                                variant="info"
-                                                title="Buka riwayat"
-                                                aria-label="Buka riwayat"
-                                                onClick={() => {
-                                                    setCheckDate(
-                                                        row.check_date,
-                                                    );
-                                                    loadCheck(
-                                                        storeId,
-                                                        row.check_date,
-                                                    );
-                                                }}
-                                            >
-                                                <Icon name="folder-open" />
-                                            </Button>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </Table>
-                    </div>
+                            ))}
+                        </tbody>
+                    </Table>
                 </section>
             ) : null}
 
@@ -522,143 +518,127 @@ export default function BranchCheck() {
 
             {data.tables.map((table) => (
                 <section
-                    className="branch-check-card branch-check-table-card"
+                    className="branch-check-card table-card"
                     key={table.id}
                 >
                     <h2>{table.name}</h2>
-                    <div className="branch-check-scroll">
-                        <Table className="branch-check-table branch-checklist-table">
-                            <colgroup>
-                                <col className="branch-col-number" />
-                                <col className="branch-col-name" />
-                                <col className="branch-col-check" />
-                                <col className="branch-col-check" />
-                                <col className="branch-col-notes" />
-                                <col className="branch-col-photos" />
-                            </colgroup>
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Item Pemeriksaan</th>
-                                    <th className="branch-check-choice">
-                                        Sesuai<small>Baik / Berjalan</small>
-                                    </th>
-                                    <th className="branch-check-choice">
-                                        Tidak Sesuai
-                                        <small>Rusak / Terhenti</small>
-                                    </th>
-                                    <th>Keterangan</th>
-                                    <th>Foto</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {table.categories?.length ? (
-                                    table.categories.map((category) => (
-                                        <Fragment key={category.id}>
-                                            <tr className="branch-category-row">
-                                                <td colSpan="6">
-                                                    <strong>
-                                                        {category.name}
-                                                    </strong>
+                    <Table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Item Pemeriksaan</th>
+                                <th className="branch-check-choice">
+                                    Sesuai<small>Baik / Berjalan</small>
+                                </th>
+                                <th className="branch-check-choice">
+                                    Tidak Sesuai
+                                    <small>Rusak / Terhenti</small>
+                                </th>
+                                <th>Keterangan</th>
+                                <th>Foto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {table.categories?.length ? (
+                                table.categories.map((category) => (
+                                    <Fragment key={category.id}>
+                                        <tr className="branch-category-row">
+                                            <td colSpan="6">
+                                                <strong>{category.name}</strong>
+                                            </td>
+                                        </tr>
+                                        {!category.groups?.length ? (
+                                            <tr>
+                                                <td
+                                                    className="branch-check-empty-cell"
+                                                    colSpan="6"
+                                                >
+                                                    Belum ada grup pada kategori
+                                                    ini.
                                                 </td>
                                             </tr>
-                                            {!category.groups?.length ? (
-                                                <tr>
-                                                    <td
-                                                        className="branch-check-empty-cell"
-                                                        colSpan="6"
-                                                    >
-                                                        Belum ada grup pada
-                                                        kategori ini.
-                                                    </td>
-                                                </tr>
-                                            ) : null}
-                                            {category.groups?.map((group) =>
-                                                group.items?.length ? (
-                                                    <Fragment key={group.id}>
-                                                        <tr className="branch-group-row">
-                                                            <td colSpan="2">
-                                                                {group.name}
-                                                            </td>
-                                                            <td className="branch-check-choice">
-                                                                <input
-                                                                    type="checkbox"
-                                                                    checked={group.items.every(
-                                                                        (
-                                                                            item,
-                                                                        ) =>
-                                                                            checks[
-                                                                                checkKey(
-                                                                                    "item",
-                                                                                    item.id,
-                                                                                )
-                                                                            ]
-                                                                                ?.status ===
-                                                                            "ok",
-                                                                    )}
-                                                                    onChange={(
-                                                                        event,
-                                                                    ) =>
-                                                                        setGroupItems(
-                                                                            group,
-                                                                            event
-                                                                                .target
-                                                                                .checked,
-                                                                        )
-                                                                    }
-                                                                    aria-label={`Centang semua ${group.name}`}
-                                                                />
-                                                            </td>
-                                                            <td colSpan="3"></td>
-                                                        </tr>
-                                                        {group.items.map(
-                                                            (item) =>
-                                                                renderRow(
-                                                                    "item",
-                                                                    item,
-                                                                    leafRows.find(
-                                                                        (row) =>
-                                                                            row.key ===
+                                        ) : null}
+                                        {category.groups?.map((group) =>
+                                            group.items?.length ? (
+                                                <Fragment key={group.id}>
+                                                    <tr className="branch-group-row">
+                                                        <td colSpan="2">
+                                                            {group.name}
+                                                        </td>
+                                                        <td className="branch-check-choice">
+                                                            <input
+                                                                type="checkbox"
+                                                                checked={group.items.every(
+                                                                    (item) =>
+                                                                        checks[
                                                                             checkKey(
                                                                                 "item",
                                                                                 item.id,
-                                                                            ),
-                                                                    )?.number ||
-                                                                        "-",
-                                                                    group.id,
-                                                                ),
-                                                        )}
-                                                    </Fragment>
-                                                ) : (
-                                                    renderRow(
-                                                        "group",
-                                                        group,
-                                                        leafRows.find(
-                                                            (row) =>
-                                                                row.key ===
-                                                                checkKey(
-                                                                    "group",
-                                                                    group.id,
-                                                                ),
-                                                        )?.number || "-",
-                                                    )
-                                                ),
-                                            )}
-                                        </Fragment>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            className="branch-check-empty-cell"
-                                            colSpan="6"
-                                        >
-                                            Belum ada kategori pada tabel ini.
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </Table>
-                    </div>
+                                                                            )
+                                                                        ]
+                                                                            ?.status ===
+                                                                        "ok",
+                                                                )}
+                                                                onChange={(
+                                                                    event,
+                                                                ) =>
+                                                                    setGroupItems(
+                                                                        group,
+                                                                        event
+                                                                            .target
+                                                                            .checked,
+                                                                    )
+                                                                }
+                                                                aria-label={`Centang semua ${group.name}`}
+                                                            />
+                                                        </td>
+                                                        <td colSpan="3"></td>
+                                                    </tr>
+                                                    {group.items.map((item) =>
+                                                        renderRow(
+                                                            "item",
+                                                            item,
+                                                            leafRows.find(
+                                                                (row) =>
+                                                                    row.key ===
+                                                                    checkKey(
+                                                                        "item",
+                                                                        item.id,
+                                                                    ),
+                                                            )?.number || "-",
+                                                            group.id,
+                                                        ),
+                                                    )}
+                                                </Fragment>
+                                            ) : (
+                                                renderRow(
+                                                    "group",
+                                                    group,
+                                                    leafRows.find(
+                                                        (row) =>
+                                                            row.key ===
+                                                            checkKey(
+                                                                "group",
+                                                                group.id,
+                                                            ),
+                                                    )?.number || "-",
+                                                )
+                                            ),
+                                        )}
+                                    </Fragment>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td
+                                        className="branch-check-empty-cell"
+                                        colSpan="6"
+                                    >
+                                        Belum ada kategori pada tabel ini.
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </Table>
                 </section>
             ))}
 
@@ -668,28 +648,26 @@ export default function BranchCheck() {
                     Rincian Item Bermasalah
                 </h2>
                 {problemRows.length ? (
-                    <div className="branch-check-scroll">
-                        <Table className="branch-check-table">
-                            <thead>
-                                <tr>
-                                    <th>No.</th>
-                                    <th>Tabel</th>
-                                    <th>List Check</th>
-                                    <th>Keterangan</th>
+                    <Table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Tabel</th>
+                                <th>List Check</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {problemRows.map((row) => (
+                                <tr key={row.key}>
+                                    <td>{row.number}</td>
+                                    <td>{row.table}</td>
+                                    <td>{row.name}</td>
+                                    <td>{checks[row.key]?.notes || "-"}</td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                {problemRows.map((row) => (
-                                    <tr key={row.key}>
-                                        <td>{row.number}</td>
-                                        <td>{row.table}</td>
-                                        <td>{row.name}</td>
-                                        <td>{checks[row.key]?.notes || "-"}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </Table>
-                    </div>
+                            ))}
+                        </tbody>
+                    </Table>
                 ) : (
                     <p className="branch-check-empty-note">
                         Tidak ada item bermasalah.

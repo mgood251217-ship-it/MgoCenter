@@ -7,16 +7,6 @@
     flex-wrap: wrap;
     justify-content: flex-end;
 }
-
-.promotion-filter-card,
-.promotion-table-card {
-    margin-bottom: 24px;
-    padding: 20px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .promotion-filter-card {
     display: flex;
     flex-wrap: wrap;
@@ -62,28 +52,6 @@
 }
 .promotion-page-actions {
     margin-bottom: 16px;
-}
-.promotion-table-card {
-    padding: 0;
-    overflow: hidden;
-}
-.promotion-table-scroll {
-    overflow-x: auto;
-}
-.promotion-table-card table {
-    min-width: 700px;
-    font-size: 0.86rem;
-}
-.promotion-table-card th,
-.promotion-table-card td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--color-border);
-    text-align: left;
-    vertical-align: top;
-}
-.promotion-table-card td small {
-    display: block;
-    margin-top: 5px;
 }
 .promotion-invalid {
     color: var(--color-text-muted);

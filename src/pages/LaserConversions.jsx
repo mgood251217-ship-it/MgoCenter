@@ -309,105 +309,90 @@ export default function LaserConversions() {
                             <Icon name="plus" /> Tambah Konversi
                         </Button>
                     </div>
-                    <section className="laser-table-card">
-                        <div className="laser-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Produk</th>
-                                        <th>Ukuran</th>
-                                        <th>Finishing</th>
-                                        <th>Harga Final / pcs</th>
-                                        <th>Konversi</th>
-                                        <th>Bahan Print</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {data.rules.length ? (
-                                        data.rules.map((rule) => (
-                                            <tr key={rule.id}>
-                                                <td>
-                                                    {rule.product_name ||
-                                                        `Produk tidak tersedia (#${rule.product_id})`}
-                                                    {!rule.valid ? (
-                                                        <small className="laser-invalid">
-                                                            Periksa produk,
-                                                            bahan print, dan
-                                                            finishing yang
-                                                            diizinkan.
-                                                        </small>
-                                                    ) : null}
-                                                </td>
-                                                <td>
-                                                    {rule.size ||
-                                                        "Tanpa ukuran"}
-                                                </td>
-                                                <td>
-                                                    {rule.finishing_names ||
-                                                        "Tanpa finishing"}
-                                                </td>
-                                                <td>
-                                                    {formatRupiah(
-                                                        rule.price ??
-                                                            rule.product_price,
-                                                    )}
-                                                </td>
-                                                <td>
-                                                    {Number(
-                                                        rule.product_quantity,
-                                                    )}{" "}
-                                                    produk ={" "}
-                                                    {Number(
-                                                        rule.print_quantity,
-                                                    )}{" "}
-                                                    print
-                                                </td>
-                                                <td>
-                                                    {rule.laser_name ||
-                                                        `Bahan tidak tersedia (#${rule.laser_product_id})`}
-                                                </td>
-                                                <td>
-                                                    <div className="laser-row-actions">
-                                                        <Button
-                                                            variant="info"
-                                                            onClick={() =>
-                                                                openEditor(rule)
-                                                            }
-                                                        >
-                                                            <Icon name="pen" />{" "}
-                                                            Ubah
-                                                        </Button>
-                                                        <Button
-                                                            variant="danger"
-                                                            onClick={() => {
-                                                                setError("");
-                                                                setDeleteRule(
-                                                                    rule,
-                                                                );
-                                                            }}
-                                                        >
-                                                            <Icon name="trash" />{" "}
-                                                            Hapus
-                                                        </Button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr>
-                                            <td
-                                                colSpan="7"
-                                                className="laser-empty"
-                                            >
-                                                Belum ada konversi untuk toko
-                                                ini.
+                    <section className="table-card">
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>Ukuran</th>
+                                    <th>Finishing</th>
+                                    <th>Harga Final / pcs</th>
+                                    <th>Konversi</th>
+                                    <th>Bahan Print</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {data.rules.length ? (
+                                    data.rules.map((rule) => (
+                                        <tr key={rule.id}>
+                                            <td>
+                                                {rule.product_name ||
+                                                    `Produk tidak tersedia (#${rule.product_id})`}
+                                                {!rule.valid ? (
+                                                    <small className="laser-invalid">
+                                                        Periksa produk, bahan
+                                                        print, dan finishing
+                                                        yang diizinkan.
+                                                    </small>
+                                                ) : null}
+                                            </td>
+                                            <td>
+                                                {rule.size || "Tanpa ukuran"}
+                                            </td>
+                                            <td>
+                                                {rule.finishing_names ||
+                                                    "Tanpa finishing"}
+                                            </td>
+                                            <td>
+                                                {formatRupiah(
+                                                    rule.price ??
+                                                        rule.product_price,
+                                                )}
+                                            </td>
+                                            <td>
+                                                {Number(rule.product_quantity)}{" "}
+                                                produk ={" "}
+                                                {Number(rule.print_quantity)}{" "}
+                                                print
+                                            </td>
+                                            <td>
+                                                {rule.laser_name ||
+                                                    `Bahan tidak tersedia (#${rule.laser_product_id})`}
+                                            </td>
+                                            <td>
+                                                <div className="laser-row-actions">
+                                                    <Button
+                                                        variant="info"
+                                                        onClick={() =>
+                                                            openEditor(rule)
+                                                        }
+                                                    >
+                                                        <Icon name="pen" /> Ubah
+                                                    </Button>
+                                                    <Button
+                                                        variant="danger"
+                                                        onClick={() => {
+                                                            setError("");
+                                                            setDeleteRule(rule);
+                                                        }}
+                                                    >
+                                                        <Icon name="trash" />{" "}
+                                                        Hapus
+                                                    </Button>
+                                                </div>
                                             </td>
                                         </tr>
-                                    )}
-                                </tbody>
-                            </Table>
-                        </div>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan="7" className="laser-empty">
+                                            Belum ada konversi untuk toko ini.
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </Table>
                     </section>
                 </>
             ) : null}

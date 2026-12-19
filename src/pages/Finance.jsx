@@ -241,54 +241,52 @@ export default function Finance() {
 
             <section className="finance-section finance-summary-section">
                 <h2>Riwayat Rekap Harian</h2>
-                <div className="finance-table-scroll">
-                    <Table className="finance-table">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Tanggal</th>
-                                <th>Nama Toko</th>
-                                <th>Total Omset</th>
-                                <th>Cash</th>
-                                <th>Omset Offline</th>
-                                <th>Omset Online</th>
-                                <th>Saldo</th>
-                                <th>Transfer</th>
-                                <th>Pengeluaran</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.finances.length ? (
-                                data.finances.map((row, index) => (
-                                    <tr key={`${row.store_id}-${row.date}`}>
-                                        <td>{index + 1}</td>
-                                        <td>{dateLabel(row.date)}</td>
-                                        <td>
-                                            <strong>{row.store_name}</strong>
-                                        </td>
-                                        <td>{rupiah(row.total_omset)}</td>
-                                        <td>{rupiah(row.cash)}</td>
-                                        <td>{rupiah(row.omset_offline)}</td>
-                                        <td>{rupiah(row.omset_online)}</td>
-                                        <td>{rupiah(row.saldo)}</td>
-                                        <td>{rupiah(row.transfer)}</td>
-                                        <td className="finance-negative">
-                                            {rupiah(row.expenditure)}
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td className="finance-empty" colSpan="10">
-                                        {loading
-                                            ? "Memuat rekap..."
-                                            : "Tidak ada data keuangan ditemukan."}
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Tanggal</th>
+                            <th>Nama Toko</th>
+                            <th>Total Omset</th>
+                            <th>Cash</th>
+                            <th>Omset Offline</th>
+                            <th>Omset Online</th>
+                            <th>Saldo</th>
+                            <th>Transfer</th>
+                            <th>Pengeluaran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.finances.length ? (
+                            data.finances.map((row, index) => (
+                                <tr key={`${row.store_id}-${row.date}`}>
+                                    <td>{index + 1}</td>
+                                    <td>{dateLabel(row.date)}</td>
+                                    <td>
+                                        <strong>{row.store_name}</strong>
+                                    </td>
+                                    <td>{rupiah(row.total_omset)}</td>
+                                    <td>{rupiah(row.cash)}</td>
+                                    <td>{rupiah(row.omset_offline)}</td>
+                                    <td>{rupiah(row.omset_online)}</td>
+                                    <td>{rupiah(row.saldo)}</td>
+                                    <td>{rupiah(row.transfer)}</td>
+                                    <td className="finance-negative">
+                                        {rupiah(row.expenditure)}
                                     </td>
                                 </tr>
-                            )}
-                        </tbody>
-                    </Table>
-                </div>
+                            ))
+                        ) : (
+                            <tr>
+                                <td className="finance-empty" colSpan="10">
+                                    {loading
+                                        ? "Memuat rekap..."
+                                        : "Tidak ada data keuangan ditemukan."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
             </section>
 
             <div className="finance-ledger-grid">
@@ -297,92 +295,85 @@ export default function Finance() {
                         <Icon name="arrow-down" />
                         Pengeluaran (Expenditure)
                     </h2>
-                    <div className="finance-table-scroll">
-                        <Table className="finance-table">
-                            <thead>
-                                <tr>
-                                    <th>Toko</th>
-                                    <th>Kategori</th>
-                                    <th>Keterangan</th>
-                                    <th>Nominal</th>
-                                    <th>Tanggal</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {data.expenditures.length ? (
-                                    data.expenditures.map((row) => (
-                                        <tr key={row.expenditure_id}>
-                                            <td>
-                                                <strong>
-                                                    {row.store_name}
-                                                </strong>
-                                            </td>
-                                            <td>
-                                                {row.expenditure_category_name ||
-                                                    "-"}
-                                            </td>
-                                            <td className="finance-information">
-                                                {row.information || "-"}
-                                            </td>
-                                            <td className="finance-negative">
-                                                {rupiah(row.nominal)}
-                                            </td>
-                                            <td>{dateLabel(row.date)}</td>
-                                            <td>
-                                                <div className="finance-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        className="finance-icon-button"
-                                                        onClick={() =>
-                                                            openEdit(
-                                                                "expenditure",
-                                                                row,
-                                                            )
-                                                        }
-                                                        title="Edit Pengeluaran"
-                                                        aria-label="Edit Pengeluaran"
-                                                    >
-                                                        <Icon name="pen" />
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        className="finance-icon-button"
-                                                        onClick={() => {
-                                                            setDeleting({
-                                                                type: "expenditure",
-                                                                row,
-                                                            });
-                                                            deleteForm.reset({
-                                                                keterangan_hapus:
-                                                                    "",
-                                                            });
-                                                            setError("");
-                                                        }}
-                                                        title="Hapus Pengeluaran"
-                                                        aria-label="Hapus Pengeluaran"
-                                                    >
-                                                        <Icon name="trash" />
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            className="finance-empty"
-                                            colSpan="6"
-                                        >
-                                            {loading
-                                                ? "Memuat pengeluaran..."
-                                                : "Tidak ada pengeluaran ditemukan."}
+                    <Table>
+                        <thead>
+                            <tr>
+                                <th>Toko</th>
+                                <th>Kategori</th>
+                                <th>Keterangan</th>
+                                <th>Nominal</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {data.expenditures.length ? (
+                                data.expenditures.map((row) => (
+                                    <tr key={row.expenditure_id}>
+                                        <td>
+                                            <strong>{row.store_name}</strong>
+                                        </td>
+                                        <td>
+                                            {row.expenditure_category_name ||
+                                                "-"}
+                                        </td>
+                                        <td className="finance-information">
+                                            {row.information || "-"}
+                                        </td>
+                                        <td className="finance-negative">
+                                            {rupiah(row.nominal)}
+                                        </td>
+                                        <td>{dateLabel(row.date)}</td>
+                                        <td>
+                                            <div className="finance-actions">
+                                                <Button
+                                                    variant="info"
+                                                    className="finance-icon-button"
+                                                    onClick={() =>
+                                                        openEdit(
+                                                            "expenditure",
+                                                            row,
+                                                        )
+                                                    }
+                                                    title="Edit Pengeluaran"
+                                                    aria-label="Edit Pengeluaran"
+                                                >
+                                                    <Icon name="pen" />
+                                                </Button>
+                                                <Button
+                                                    variant="danger"
+                                                    className="finance-icon-button"
+                                                    onClick={() => {
+                                                        setDeleting({
+                                                            type: "expenditure",
+                                                            row,
+                                                        });
+                                                        deleteForm.reset({
+                                                            keterangan_hapus:
+                                                                "",
+                                                        });
+                                                        setError("");
+                                                    }}
+                                                    title="Hapus Pengeluaran"
+                                                    aria-label="Hapus Pengeluaran"
+                                                >
+                                                    <Icon name="trash" />
+                                                </Button>
+                                            </div>
                                         </td>
                                     </tr>
-                                )}
-                            </tbody>
-                        </Table>
-                    </div>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td className="finance-empty" colSpan="6">
+                                        {loading
+                                            ? "Memuat pengeluaran..."
+                                            : "Tidak ada pengeluaran ditemukan."}
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </Table>
                 </section>
 
                 <section className="finance-section">
@@ -390,87 +381,77 @@ export default function Finance() {
                         <Icon name="arrow-up" />
                         Pemasukan (Income)
                     </h2>
-                    <div className="finance-table-scroll">
-                        <Table className="finance-table">
-                            <thead>
-                                <tr>
-                                    <th>Toko</th>
-                                    <th>Keterangan</th>
-                                    <th>Nominal</th>
-                                    <th>Tanggal</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {data.incomes.length ? (
-                                    data.incomes.map((row) => (
-                                        <tr key={row.income_id}>
-                                            <td>
-                                                <strong>
-                                                    {row.store_name}
-                                                </strong>
-                                            </td>
-                                            <td className="finance-information">
-                                                {row.information || "-"}
-                                            </td>
-                                            <td className="finance-positive">
-                                                {rupiah(row.nominal)}
-                                            </td>
-                                            <td>{dateLabel(row.date)}</td>
-                                            <td>
-                                                <div className="finance-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        className="finance-icon-button"
-                                                        onClick={() =>
-                                                            openEdit(
-                                                                "income",
-                                                                row,
-                                                            )
-                                                        }
-                                                        title="Edit Pemasukan"
-                                                        aria-label="Edit Pemasukan"
-                                                    >
-                                                        <Icon name="pen" />
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        className="finance-icon-button finance-delete-button"
-                                                        onClick={() => {
-                                                            setDeleting({
-                                                                type: "income",
-                                                                row,
-                                                            });
-                                                            deleteForm.reset({
-                                                                keterangan_hapus:
-                                                                    "",
-                                                            });
-                                                            setError("");
-                                                        }}
-                                                        title="Hapus Pemasukan"
-                                                        aria-label="Hapus Pemasukan"
-                                                    >
-                                                        <Icon name="trash" />
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            className="finance-empty"
-                                            colSpan="5"
-                                        >
-                                            {loading
-                                                ? "Memuat pemasukan..."
-                                                : "Tidak ada pemasukan ditemukan."}
+                    <Table>
+                        <thead>
+                            <tr>
+                                <th>Toko</th>
+                                <th>Keterangan</th>
+                                <th>Nominal</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {data.incomes.length ? (
+                                data.incomes.map((row) => (
+                                    <tr key={row.income_id}>
+                                        <td>
+                                            <strong>{row.store_name}</strong>
+                                        </td>
+                                        <td className="finance-information">
+                                            {row.information || "-"}
+                                        </td>
+                                        <td className="finance-positive">
+                                            {rupiah(row.nominal)}
+                                        </td>
+                                        <td>{dateLabel(row.date)}</td>
+                                        <td>
+                                            <div className="finance-actions">
+                                                <Button
+                                                    variant="info"
+                                                    className="finance-icon-button"
+                                                    onClick={() =>
+                                                        openEdit("income", row)
+                                                    }
+                                                    title="Edit Pemasukan"
+                                                    aria-label="Edit Pemasukan"
+                                                >
+                                                    <Icon name="pen" />
+                                                </Button>
+                                                <Button
+                                                    variant="danger"
+                                                    className="finance-icon-button finance-delete-button"
+                                                    onClick={() => {
+                                                        setDeleting({
+                                                            type: "income",
+                                                            row,
+                                                        });
+                                                        deleteForm.reset({
+                                                            keterangan_hapus:
+                                                                "",
+                                                        });
+                                                        setError("");
+                                                    }}
+                                                    title="Hapus Pemasukan"
+                                                    aria-label="Hapus Pemasukan"
+                                                >
+                                                    <Icon name="trash" />
+                                                </Button>
+                                            </div>
                                         </td>
                                     </tr>
-                                )}
-                            </tbody>
-                        </Table>
-                    </div>
+                                ))
+                            ) : (
+                                <tr>
+                                    <td className="finance-empty" colSpan="5">
+                                        {loading
+                                            ? "Memuat pemasukan..."
+                                            : "Tidak ada pemasukan ditemukan."}
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </Table>
                 </section>
             </div>
 

@@ -137,71 +137,66 @@ export default function Receivables() {
                 <strong>{rupiah(data.total)}</strong>
             </section>
 
-            <section className="receivables-table-card">
+            <section className="table-card">
                 <h2>
                     <Icon name="file-invoice-dollar" />
                     Rincian Hutang Customer
                 </h2>
-                <div className="receivables-table-scroll">
-                    <Table className="receivables-table">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Tanggal</th>
-                                <th>Nomorator</th>
-                                <th>Nama Customer</th>
-                                <th>Total Order</th>
-                                <th>Kekurangan (Hutang)</th>
-                                <th>Kasir</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.data.length ? (
-                                data.data.map((row, index) => (
-                                    <tr key={`${row.store_id}-${row.order_id}`}>
-                                        <td>{index + 1}</td>
-                                        <td>{dateLabel(row.date)}</td>
-                                        <td>
-                                            <strong>{row.nomorator}</strong>
-                                        </td>
-                                        <td>{titleCase(row.nama)}</td>
-                                        <td>{rupiah(row.total)}</td>
-                                        <td className="receivables-debt">
-                                            {rupiah(row.hutang)}
-                                        </td>
-                                        <td>
-                                            <span className="receivables-cashier">
-                                                {row.op_initial || "-"}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <Link
-                                                className="receivables-open-button"
-                                                to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`}
-                                                title="Buka Order"
-                                                aria-label="Buka Order"
-                                            >
-                                                <Icon name="folder-open" />
-                                            </Link>
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td
-                                        className="receivables-empty"
-                                        colSpan="8"
-                                    >
-                                        {loading
-                                            ? "Memuat data piutang..."
-                                            : "Tidak ada data piutang / hutang customer saat ini."}
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Tanggal</th>
+                            <th>Nomorator</th>
+                            <th>Nama Customer</th>
+                            <th>Total Order</th>
+                            <th>Kekurangan (Hutang)</th>
+                            <th>Kasir</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.data.length ? (
+                            data.data.map((row, index) => (
+                                <tr key={`${row.store_id}-${row.order_id}`}>
+                                    <td>{index + 1}</td>
+                                    <td>{dateLabel(row.date)}</td>
+                                    <td>
+                                        <strong>{row.nomorator}</strong>
+                                    </td>
+                                    <td>{titleCase(row.nama)}</td>
+                                    <td>{rupiah(row.total)}</td>
+                                    <td className="receivables-debt">
+                                        {rupiah(row.hutang)}
+                                    </td>
+                                    <td>
+                                        <span className="receivables-cashier">
+                                            {row.op_initial || "-"}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <Link
+                                            className="receivables-open-button"
+                                            to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`}
+                                            title="Buka Order"
+                                            aria-label="Buka Order"
+                                        >
+                                            <Icon name="folder-open" />
+                                        </Link>
                                     </td>
                                 </tr>
-                            )}
-                        </tbody>
-                    </Table>
-                </div>
+                            ))
+                        ) : (
+                            <tr>
+                                <td className="receivables-empty" colSpan="8">
+                                    {loading
+                                        ? "Memuat data piutang..."
+                                        : "Tidak ada data piutang / hutang customer saat ini."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
             </section>
         </div>
     );

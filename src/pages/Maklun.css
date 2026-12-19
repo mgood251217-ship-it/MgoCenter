@@ -1,13 +1,6 @@
 .maklun-page {
     min-width: 0;
 }
-.maklun-filter-card,
-.maklun-table-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .maklun-filter-card {
     display: flex;
     align-items: flex-end;
@@ -78,36 +71,6 @@
 }
 .maklun-total strong {
     color: var(--color-text);
-}
-.maklun-table-card {
-    overflow: hidden;
-}
-.maklun-table-scroll {
-    width: 100%;
-    overflow: auto;
-}
-.maklun-table {
-    min-width: 1050px;
-    font-size: 0.8rem;
-}
-.maklun-table th,
-.maklun-table td {
-    padding: 11px 13px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-}
-.maklun-table th {
-    white-space: nowrap;
-}
-.maklun-table td {
-    white-space: nowrap;
-}
-.maklun-table td a {
-    color: var(--color-primary);
-    text-decoration: none;
-}
-.maklun-table td a:hover {
-    text-decoration: none;
 }
 .maklun-item-cell {
     min-width: 200px;

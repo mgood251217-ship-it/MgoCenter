@@ -253,163 +253,153 @@ export default function Users() {
                         <h2>
                             <span aria-hidden="true">▣</span> {storeName}
                         </h2>
-                        <div className="user-table-card">
-                            <div className="user-table-scroll">
-                                <Table>
-                                    <thead>
-                                        <tr>
-                                            <th>No.</th>
-                                            <th>Foto</th>
-                                            <th>Nama</th>
-                                            <th>Username</th>
-                                            <th>Peran</th>
-                                            <th>Jumlah Order</th>
-                                            <th>Aksi & Pindah Toko</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {users.map((user, index) => (
-                                            <tr key={user.user_id}>
-                                                <td>{index + 1}</td>
-                                                <td>
-                                                    {user.picture_link ? (
-                                                        <img
-                                                            className="user-avatar"
-                                                            src={
-                                                                user.picture_link
-                                                            }
-                                                            alt={`Foto ${user.name}`}
-                                                            loading="lazy"
-                                                        />
-                                                    ) : (
-                                                        <span className="user-avatar-placeholder">
-                                                            {(
-                                                                user.initial ||
-                                                                user.name ||
-                                                                "?"
-                                                            ).slice(0, 1)}
-                                                        </span>
-                                                    )}
-                                                </td>
-                                                <td>
-                                                    <strong>{user.name}</strong>
-                                                </td>
-                                                <td>{user.username}</td>
-                                                <td>
-                                                    <span className="user-role-badge">
-                                                        {user.role}
+                        <div className="table-card">
+                            <Table>
+                                <thead>
+                                    <tr>
+                                        <th>No.</th>
+                                        <th>Foto</th>
+                                        <th>Nama</th>
+                                        <th>Username</th>
+                                        <th>Peran</th>
+                                        <th>Jumlah Order</th>
+                                        <th>Aksi & Pindah Toko</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {users.map((user, index) => (
+                                        <tr key={user.user_id}>
+                                            <td>{index + 1}</td>
+                                            <td>
+                                                {user.picture_link ? (
+                                                    <img
+                                                        className="user-avatar"
+                                                        src={user.picture_link}
+                                                        alt={`Foto ${user.name}`}
+                                                        loading="lazy"
+                                                    />
+                                                ) : (
+                                                    <span className="user-avatar-placeholder">
+                                                        {(
+                                                            user.initial ||
+                                                            user.name ||
+                                                            "?"
+                                                        ).slice(0, 1)}
                                                     </span>
-                                                    {user.role ===
-                                                    "PRODUKSI" ? (
-                                                        <small className="production-label">
-                                                            {user.production_sections?.join(
-                                                                ", ",
-                                                            ) || "OUTDOOR"}
-                                                        </small>
-                                                    ) : null}
-                                                </td>
-                                                <td>
-                                                    {countLabel(
-                                                        user.order_count,
-                                                    )}
-                                                </td>
-                                                <td>
-                                                    <div className="user-row-actions">
-                                                        {canMigrate &&
-                                                        Number(
-                                                            user.order_count,
-                                                        ) > 0 ? (
-                                                            <Button
-                                                                variant="warning"
-                                                                onClick={() => {
-                                                                    setMigration(
-                                                                        user,
-                                                                    );
-                                                                    setTargetUserId(
-                                                                        "",
-                                                                    );
-                                                                }}
-                                                            >
-                                                                Migrasi Order
-                                                            </Button>
-                                                        ) : null}
+                                                )}
+                                            </td>
+                                            <td>
+                                                <strong>{user.name}</strong>
+                                            </td>
+                                            <td>{user.username}</td>
+                                            <td>
+                                                <span className="user-role-badge">
+                                                    {user.role}
+                                                </span>
+                                                {user.role === "PRODUKSI" ? (
+                                                    <small className="production-label">
+                                                        {user.production_sections?.join(
+                                                            ", ",
+                                                        ) || "OUTDOOR"}
+                                                    </small>
+                                                ) : null}
+                                            </td>
+                                            <td>
+                                                {countLabel(user.order_count)}
+                                            </td>
+                                            <td>
+                                                <div className="user-row-actions">
+                                                    {canMigrate &&
+                                                    Number(user.order_count) >
+                                                        0 ? (
                                                         <Button
-                                                            variant="info"
-                                                            onClick={() =>
-                                                                openEdit(user)
-                                                            }
+                                                            variant="warning"
+                                                            onClick={() => {
+                                                                setMigration(
+                                                                    user,
+                                                                );
+                                                                setTargetUserId(
+                                                                    "",
+                                                                );
+                                                            }}
                                                         >
-                                                            Edit
+                                                            Migrasi Order
                                                         </Button>
+                                                    ) : null}
+                                                    <Button
+                                                        variant="info"
+                                                        onClick={() =>
+                                                            openEdit(user)
+                                                        }
+                                                    >
+                                                        Edit
+                                                    </Button>
+                                                    <Button
+                                                        variant="danger"
+                                                        onClick={() =>
+                                                            handleStatus(
+                                                                user,
+                                                                false,
+                                                            )
+                                                        }
+                                                    >
+                                                        Hapus
+                                                    </Button>
+                                                    <select
+                                                        aria-label={`Pindahkan ${user.name}`}
+                                                        defaultValue=""
+                                                        onChange={(event) =>
+                                                            handleMove(
+                                                                user,
+                                                                event.target
+                                                                    .value,
+                                                            )
+                                                        }
+                                                    >
+                                                        <option value="">
+                                                            Pindah
+                                                        </option>
+                                                        {data.stores.map(
+                                                            (store) => (
+                                                                <option
+                                                                    key={
+                                                                        store.store_id
+                                                                    }
+                                                                    value={
+                                                                        store.store_id
+                                                                    }
+                                                                    disabled={
+                                                                        String(
+                                                                            store.store_id,
+                                                                        ) ===
+                                                                        String(
+                                                                            user.store_id,
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    {store.name}
+                                                                </option>
+                                                            ),
+                                                        )}
+                                                    </select>
+                                                    {canManage ? (
                                                         <Button
                                                             variant="danger"
                                                             onClick={() =>
-                                                                handleStatus(
+                                                                handleDesktopLogin(
                                                                     user,
-                                                                    false,
                                                                 )
                                                             }
                                                         >
-                                                            Hapus
+                                                            Kelola
                                                         </Button>
-                                                        <select
-                                                            aria-label={`Pindahkan ${user.name}`}
-                                                            defaultValue=""
-                                                            onChange={(event) =>
-                                                                handleMove(
-                                                                    user,
-                                                                    event.target
-                                                                        .value,
-                                                                )
-                                                            }
-                                                        >
-                                                            <option value="">
-                                                                Pindah
-                                                            </option>
-                                                            {data.stores.map(
-                                                                (store) => (
-                                                                    <option
-                                                                        key={
-                                                                            store.store_id
-                                                                        }
-                                                                        value={
-                                                                            store.store_id
-                                                                        }
-                                                                        disabled={
-                                                                            String(
-                                                                                store.store_id,
-                                                                            ) ===
-                                                                            String(
-                                                                                user.store_id,
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        {
-                                                                            store.name
-                                                                        }
-                                                                    </option>
-                                                                ),
-                                                            )}
-                                                        </select>
-                                                        {canManage ? (
-                                                            <Button
-                                                                variant="danger"
-                                                                onClick={() =>
-                                                                    handleDesktopLogin(
-                                                                        user,
-                                                                    )
-                                                                }
-                                                            >
-                                                                Kelola
-                                                            </Button>
-                                                        ) : null}
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </Table>
-                            </div>
+                                                    ) : null}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </Table>
                         </div>
                     </section>
                 ))
@@ -426,67 +416,62 @@ export default function Users() {
                     <h2>
                         <span aria-hidden="true">▣</span> User Terhapus
                     </h2>
-                    <div className="user-table-card">
-                        <div className="user-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>No.</th>
-                                        <th>Nama</th>
-                                        <th>Username</th>
-                                        <th>Toko Terakhir</th>
-                                        <th>Peran</th>
-                                        <th>Jumlah Order</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {data.deletedUsers.map((user, index) => (
-                                        <tr key={user.user_id}>
-                                            <td>{index + 1}</td>
-                                            <td>
-                                                <strong>{user.name}</strong>
-                                            </td>
-                                            <td>{user.username}</td>
-                                            <td>
-                                                {user.store_name ||
-                                                    "Tanpa Toko"}
-                                            </td>
-                                            <td>
-                                                <span className="user-role-badge">
-                                                    {user.role}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                {countLabel(user.order_count)}
-                                            </td>
-                                            <td className="user-row-actions">
-                                                {canMigrate &&
-                                                Number(user.order_count) > 0 ? (
-                                                    <Button
-                                                        variant="warning"
-                                                        onClick={() => {
-                                                            setMigration(user);
-                                                            setTargetUserId("");
-                                                        }}
-                                                    >
-                                                        Migrasi Order
-                                                    </Button>
-                                                ) : null}
+                    <div className="table-card">
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama</th>
+                                    <th>Username</th>
+                                    <th>Toko Terakhir</th>
+                                    <th>Peran</th>
+                                    <th>Jumlah Order</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {data.deletedUsers.map((user, index) => (
+                                    <tr key={user.user_id}>
+                                        <td>{index + 1}</td>
+                                        <td>
+                                            <strong>{user.name}</strong>
+                                        </td>
+                                        <td>{user.username}</td>
+                                        <td>
+                                            {user.store_name || "Tanpa Toko"}
+                                        </td>
+                                        <td>
+                                            <span className="user-role-badge">
+                                                {user.role}
+                                            </span>
+                                        </td>
+                                        <td>{countLabel(user.order_count)}</td>
+                                        <td className="user-row-actions">
+                                            {canMigrate &&
+                                            Number(user.order_count) > 0 ? (
                                                 <Button
-                                                    variant="success"
-                                                    onClick={() =>
-                                                        handleStatus(user, true)
-                                                    }
+                                                    variant="warning"
+                                                    onClick={() => {
+                                                        setMigration(user);
+                                                        setTargetUserId("");
+                                                    }}
                                                 >
-                                                    Pulihkan
+                                                    Migrasi Order
                                                 </Button>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </Table>
-                        </div>
+                                            ) : null}
+                                            <Button
+                                                variant="success"
+                                                onClick={() =>
+                                                    handleStatus(user, true)
+                                                }
+                                            >
+                                                Pulihkan
+                                            </Button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </Table>
                     </div>
                 </section>
             ) : null}

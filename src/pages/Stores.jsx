@@ -203,64 +203,65 @@ export default function Stores() {
                     </form>
                 </Modal>
             ) : null}
-            <section className="store-table-card">
+            <section
+                className="table-card"
+                style={{ marginTop: 18, padding: 20 }}
+            >
                 <header>
                     <h2>Daftar Toko</h2>
                     <span>{data.stores.length} toko</span>
                 </header>
-                <div className="store-table-scroll">
-                    <Table>
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama</th>
-                                <th>Cabang</th>
-                                <th>Alamat</th>
-                                <th>Nomor</th>
-                                <th>Email</th>
-                                <th>Manager</th>
-                                <th>Karyawan</th>
-                                <th>Aksi</th>
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama</th>
+                            <th>Cabang</th>
+                            <th>Alamat</th>
+                            <th>Nomor</th>
+                            <th>Email</th>
+                            <th>Manager</th>
+                            <th>Karyawan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.stores.map((store, index) => (
+                            <tr key={store.store_id}>
+                                <td>{index + 1}</td>
+                                <td>
+                                    <strong>{store.name}</strong>
+                                </td>
+                                <td>{store.branch}</td>
+                                <td>{store.address}</td>
+                                <td>{store.nomor}</td>
+                                <td>{store.email}</td>
+                                <td>{store.owner_name || "-"}</td>
+                                <td>{store.total_karyawan || 0} Orang</td>
+                                <td>
+                                    <div className="store-row-actions">
+                                        <Button
+                                            variant="info"
+                                            onClick={() => openEdit(store)}
+                                        >
+                                            Edit
+                                        </Button>
+                                        <Button
+                                            variant="danger"
+                                            onClick={() =>
+                                                handleDesktopLogin(
+                                                    store.store_id,
+                                                )
+                                            }
+                                        >
+                                            Kelola
+                                        </Button>
+                                    </div>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            {data.stores.map((store, index) => (
-                                <tr key={store.store_id}>
-                                    <td>{index + 1}</td>
-                                    <td>
-                                        <strong>{store.name}</strong>
-                                    </td>
-                                    <td>{store.branch}</td>
-                                    <td>{store.address}</td>
-                                    <td>{store.nomor}</td>
-                                    <td>{store.email}</td>
-                                    <td>{store.owner_name || "-"}</td>
-                                    <td>{store.total_karyawan || 0} Orang</td>
-                                    <td>
-                                        <div className="store-row-actions">
-                                            <Button
-                                                variant="info"
-                                                onClick={() => openEdit(store)}
-                                            >
-                                                Edit
-                                            </Button>
-                                            <Button
-                                                variant="danger"
-                                                onClick={() =>
-                                                    handleDesktopLogin(
-                                                        store.store_id,
-                                                    )
-                                                }
-                                            >
-                                                Kelola
-                                            </Button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </Table>
-                </div>
+                        ))}
+                    </tbody>
+                </Table>
             </section>
         </div>
     );

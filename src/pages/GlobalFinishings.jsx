@@ -287,117 +287,100 @@ export default function GlobalFinishings() {
                                     Tambah Master Finishing
                                 </Button>
                             </div>
-                            <section className="gf-card gf-table-card">
-                                <div className="gf-table-scroll">
-                                    <Table className="gf-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Nama Finishing</th>
-                                                <th>Satuan</th>
-                                                <th>Kelola Stok</th>
-                                                <th>Maklun</th>
-                                                <th>Kegagalan</th>
-                                                <th>Cabang Terhubung</th>
-                                                <th>Aksi</th>
+                            <section className="gf-card table-card">
+                                <Table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Finishing</th>
+                                            <th>Satuan</th>
+                                            <th>Kelola Stok</th>
+                                            <th>Maklun</th>
+                                            <th>Kegagalan</th>
+                                            <th>Cabang Terhubung</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {(data.options || []).map((item) => (
+                                            <tr key={item.id}>
+                                                <td>
+                                                    <strong>{item.name}</strong>
+                                                    <span className="gf-muted">
+                                                        {item.category ||
+                                                            "Tanpa kategori"}
+                                                    </span>
+                                                </td>
+                                                <td>
+                                                    {unitLabel(item.unit_type)}
+                                                </td>
+                                                <td>
+                                                    {Number(
+                                                        item.track_stock,
+                                                    ) === 1
+                                                        ? "Terbatas"
+                                                        : "Tanpa batas"}
+                                                </td>
+                                                <td>
+                                                    {currency(
+                                                        item.maklun_price,
+                                                    )}
+                                                </td>
+                                                <td>
+                                                    {currency(
+                                                        item.failed_price,
+                                                    )}
+                                                </td>
+                                                <td>
+                                                    {Number(
+                                                        data.catalogSummary?.[
+                                                            item.id
+                                                        ]?.stores || 0,
+                                                    )}{" "}
+                                                    cabang
+                                                </td>
+                                                <td>
+                                                    <div className="gf-row-actions">
+                                                        <Button
+                                                            variant="info"
+                                                            onClick={() =>
+                                                                openMaster(item)
+                                                            }
+                                                        >
+                                                            <Icon
+                                                                name="pen"
+                                                                size={14}
+                                                            />
+                                                            Edit
+                                                        </Button>
+                                                        <Button
+                                                            onClick={() =>
+                                                                openPrices(item)
+                                                            }
+                                                        >
+                                                            <Icon
+                                                                name="wallet"
+                                                                size={14}
+                                                            />
+                                                            Maklun &amp;
+                                                            Kegagalan
+                                                        </Button>
+                                                    </div>
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            {(data.options || []).map(
-                                                (item) => (
-                                                    <tr key={item.id}>
-                                                        <td>
-                                                            <strong>
-                                                                {item.name}
-                                                            </strong>
-                                                            <span className="gf-muted">
-                                                                {item.category ||
-                                                                    "Tanpa kategori"}
-                                                            </span>
-                                                        </td>
-                                                        <td>
-                                                            {unitLabel(
-                                                                item.unit_type,
-                                                            )}
-                                                        </td>
-                                                        <td>
-                                                            {Number(
-                                                                item.track_stock,
-                                                            ) === 1
-                                                                ? "Terbatas"
-                                                                : "Tanpa batas"}
-                                                        </td>
-                                                        <td>
-                                                            {currency(
-                                                                item.maklun_price,
-                                                            )}
-                                                        </td>
-                                                        <td>
-                                                            {currency(
-                                                                item.failed_price,
-                                                            )}
-                                                        </td>
-                                                        <td>
-                                                            {Number(
-                                                                data
-                                                                    .catalogSummary?.[
-                                                                    item.id
-                                                                ]?.stores || 0,
-                                                            )}{" "}
-                                                            cabang
-                                                        </td>
-                                                        <td>
-                                                            <div className="gf-row-actions">
-                                                                <Button
-                                                                    variant="info"
-                                                                    onClick={() =>
-                                                                        openMaster(
-                                                                            item,
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Icon
-                                                                        name="pen"
-                                                                        size={
-                                                                            14
-                                                                        }
-                                                                    />
-                                                                    Edit
-                                                                </Button>
-                                                                <Button
-                                                                    onClick={() =>
-                                                                        openPrices(
-                                                                            item,
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Icon
-                                                                        name="wallet"
-                                                                        size={
-                                                                            14
-                                                                        }
-                                                                    />
-                                                                    Maklun &amp;
-                                                                    Kegagalan
-                                                                </Button>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                ),
-                                            )}
-                                            {!data.options?.length ? (
-                                                <tr>
-                                                    <td
-                                                        className="gf-empty"
-                                                        colSpan="7"
-                                                    >
-                                                        Belum ada finishing pada
-                                                        kategori ini.
-                                                    </td>
-                                                </tr>
-                                            ) : null}
-                                        </tbody>
-                                    </Table>
-                                </div>
+                                        ))}
+                                        {!data.options?.length ? (
+                                            <tr>
+                                                <td
+                                                    className="gf-empty"
+                                                    colSpan="7"
+                                                >
+                                                    Belum ada finishing pada
+                                                    kategori ini.
+                                                </td>
+                                            </tr>
+                                        ) : null}
+                                    </tbody>
+                                </Table>
                             </section>
                         </>
                     ) : (

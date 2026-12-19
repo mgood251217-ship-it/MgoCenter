@@ -21,38 +21,6 @@
     padding-top: 20px;
     border-top: 1px solid var(--color-border);
 }
-
-.user-table-card {
-    overflow: hidden;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
-.user-table-scroll {
-    overflow-x: auto;
-}
-.user-table-card table {
-    font-size: 0.82rem;
-}
-.user-table-card th,
-.user-table-card td {
-    padding: 12px;
-    border-bottom: 1px solid var(--color-border);
-    text-align: left;
-    vertical-align: middle;
-}
-.user-table-card tbody tr:last-child td {
-    border-bottom: 0;
-}
-.user-table-card th {
-    white-space: nowrap;
-}
-.users-group:not(.deleted-users-group) th:last-child,
-.users-group:not(.deleted-users-group) td:last-child {
-    width: 1%;
-    white-space: nowrap;
-}
 .user-avatar,
 .user-avatar-placeholder {
     display: grid;
@@ -161,10 +129,6 @@
 }
 
 @media (max-width: 720px) {
-    .user-table-card th,
-    .user-table-card td {
-        padding: 10px 9px;
-    }
     .user-row-actions {
         min-width: 320px;
         flex-wrap: wrap;

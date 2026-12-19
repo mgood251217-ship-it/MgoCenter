@@ -1,14 +1,6 @@
 .receivables-page {
     min-width: 0;
 }
-.receivables-filter-card,
-.receivables-total-card,
-.receivables-table-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .receivables-filter-card {
     margin-bottom: 16px;
     padding: 16px;
@@ -46,38 +38,6 @@
 }
 .receivables-total-card strong {
     font-size: 1.45rem;
-}
-.receivables-table-card {
-    overflow: hidden;
-}
-.receivables-table-card > h2 {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 0;
-    padding: 16px 18px;
-    border-bottom: 1px solid var(--color-border);
-    font-size: 1rem;
-}
-.receivables-table-card > h2 .fas {
-    color: var(--color-primary);
-}
-.receivables-table-scroll {
-    width: 100%;
-    overflow-x: auto;
-}
-.receivables-table {
-    font-size: 0.82rem;
-}
-.receivables-table th,
-.receivables-table td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-    white-space: nowrap;
-}
-.receivables-table tbody tr:last-child td {
-    border-bottom: 0;
 }
 .receivables-debt {
     color: #ef4444;
@@ -121,9 +81,5 @@
     }
     .receivables-total-card {
         padding: 16px;
-    }
-    .receivables-table th,
-    .receivables-table td {
-        padding: 10px;
     }
 }

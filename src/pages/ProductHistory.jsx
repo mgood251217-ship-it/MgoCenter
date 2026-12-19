@@ -163,91 +163,86 @@ export default function ProductHistory() {
                         {Number(data.total || 0).toLocaleString("id-ID")}{" "}
                         penambahan produk
                     </p>
-                    <section className="product-history-table-card">
-                        <div className="product-history-scroll">
-                            <Table className="product-history-table">
-                                <thead>
-                                    <tr>
-                                        <th>Waktu</th>
-                                        <th>Ditambahkan oleh</th>
-                                        <th>Toko</th>
-                                        <th>Produk</th>
-                                        <th>Kategori</th>
-                                        <th>Harga saat ini</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {data.rows.length ? (
-                                        data.rows.map((row) => (
-                                            <tr key={row.id}>
-                                                <td>
-                                                    {dateLabel(row.created_at)}
-                                                </td>
-                                                <td>
-                                                    <strong>
-                                                        {row.administrator_name ||
-                                                            "Akun dihapus"}
-                                                    </strong>
-                                                    <small>
-                                                        {row.administrator_username ||
-                                                            ""}{" "}
-                                                        (#{row.administrator_id}
-                                                        )
-                                                    </small>
-                                                </td>
-                                                <td>
-                                                    {row.store_id == null ? (
-                                                        "-"
-                                                    ) : (
-                                                        <>
-                                                            {row.store_name ||
-                                                                "Toko dihapus"}{" "}
-                                                            (#{row.store_id})
-                                                        </>
-                                                    )}
-                                                </td>
-                                                <td>
-                                                    <strong>
-                                                        {row.product_name ||
-                                                            "Produk dihapus"}
-                                                    </strong>
-                                                    <small>
-                                                        (#{row.product_id})
-                                                    </small>
-                                                </td>
-                                                <td>
-                                                    {row.product_name !== null
-                                                        ? row.category_name ||
-                                                          "Tanpa Kategori"
-                                                        : "-"}
-                                                </td>
-                                                <td>
-                                                    {row.price == null ? (
-                                                        "-"
-                                                    ) : (
-                                                        <>
-                                                            {rupiah(row.price)}{" "}
-                                                            / {row.unit_type}
-                                                        </>
-                                                    )}
-                                                </td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr>
-                                            <td
-                                                className="product-history-empty"
-                                                colSpan="6"
-                                            >
-                                                {loading
-                                                    ? "Memuat riwayat produk..."
-                                                    : "Belum ada penambahan produk yang sesuai."}
+                    <section className="table-card">
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Waktu</th>
+                                    <th>Ditambahkan oleh</th>
+                                    <th>Toko</th>
+                                    <th>Produk</th>
+                                    <th>Kategori</th>
+                                    <th>Harga saat ini</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {data.rows.length ? (
+                                    data.rows.map((row) => (
+                                        <tr key={row.id}>
+                                            <td>{dateLabel(row.created_at)}</td>
+                                            <td>
+                                                <strong>
+                                                    {row.administrator_name ||
+                                                        "Akun dihapus"}
+                                                </strong>
+                                                <small>
+                                                    {row.administrator_username ||
+                                                        ""}{" "}
+                                                    (#{row.administrator_id})
+                                                </small>
+                                            </td>
+                                            <td>
+                                                {row.store_id == null ? (
+                                                    "-"
+                                                ) : (
+                                                    <>
+                                                        {row.store_name ||
+                                                            "Toko dihapus"}{" "}
+                                                        (#{row.store_id})
+                                                    </>
+                                                )}
+                                            </td>
+                                            <td>
+                                                <strong>
+                                                    {row.product_name ||
+                                                        "Produk dihapus"}
+                                                </strong>
+                                                <small>
+                                                    (#{row.product_id})
+                                                </small>
+                                            </td>
+                                            <td>
+                                                {row.product_name !== null
+                                                    ? row.category_name ||
+                                                      "Tanpa Kategori"
+                                                    : "-"}
+                                            </td>
+                                            <td>
+                                                {row.price == null ? (
+                                                    "-"
+                                                ) : (
+                                                    <>
+                                                        {rupiah(row.price)} /{" "}
+                                                        {row.unit_type}
+                                                    </>
+                                                )}
                                             </td>
                                         </tr>
-                                    )}
-                                </tbody>
-                            </Table>
-                        </div>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td
+                                            className="product-history-empty"
+                                            colSpan="6"
+                                        >
+                                            {loading
+                                                ? "Memuat riwayat produk..."
+                                                : "Belum ada penambahan produk yang sesuai."}
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </Table>
                     </section>
 
                     {Number(data.totalPages) > 1 ? (

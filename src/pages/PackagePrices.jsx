@@ -508,102 +508,94 @@ export default function PackagePrices() {
                             <Icon name="plus" /> Tambah Paket
                         </Button>
                     </div>
-                    <section className="package-table-card">
-                        <div className="package-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Kategori / Bahan</th>
-                                        <th>Finishing</th>
-                                        <th>Ukuran (m)</th>
-                                        <th>Harga Final / Set</th>
-                                        <th>Jumlah Item Order</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {visibleRules.length ? (
-                                        visibleRules.map((rule) => (
-                                            <tr key={rule.id}>
-                                                <td>
-                                                    <small>
-                                                        {rule.category ||
-                                                            "Tanpa Kategori"}
+                    <section className="table-card">
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Kategori / Bahan</th>
+                                    <th>Finishing</th>
+                                    <th>Ukuran (m)</th>
+                                    <th>Harga Final / Set</th>
+                                    <th>Jumlah Item Order</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {visibleRules.length ? (
+                                    visibleRules.map((rule) => (
+                                        <tr key={rule.id}>
+                                            <td>
+                                                <small>
+                                                    {rule.category ||
+                                                        "Tanpa Kategori"}
+                                                </small>
+                                                <br />
+                                                {rule.product_name ||
+                                                    `Bahan tidak tersedia (#${rule.product_id})`}
+                                                {!rule.valid ? (
+                                                    <small className="package-invalid">
+                                                        Bahan / finishing perlu
+                                                        diperiksa.
                                                     </small>
-                                                    <br />
-                                                    {rule.product_name ||
-                                                        `Bahan tidak tersedia (#${rule.product_id})`}
-                                                    {!rule.valid ? (
-                                                        <small className="package-invalid">
-                                                            Bahan / finishing
-                                                            perlu diperiksa.
-                                                        </small>
-                                                    ) : null}
-                                                </td>
-                                                <td>
-                                                    {rule.finishing_name ||
-                                                        `Finishing tidak tersedia (#${rule.finishing_id})`}
-                                                </td>
-                                                <td>
-                                                    {rule.requires_size
-                                                        ? `${Number(rule.panjang)} × ${Number(rule.lebar)}`
-                                                        : "Tanpa Ukuran"}
-                                                </td>
-                                                <td>
-                                                    {formatRupiah(rule.price)}
-                                                </td>
-                                                <td>
-                                                    {Number(
-                                                        rule.order_item_count ||
-                                                            0,
-                                                    ).toLocaleString("id-ID")}
-                                                </td>
-                                                <td>
-                                                    <div className="package-row-actions">
-                                                        <Button
-                                                            variant="info"
-                                                            onClick={() =>
-                                                                openPackage(
-                                                                    rule,
-                                                                )
-                                                            }
-                                                        >
-                                                            <Icon name="pen" />{" "}
-                                                            Ubah
-                                                        </Button>
-                                                        <Button
-                                                            variant="danger"
-                                                            onClick={() => {
-                                                                setError("");
-                                                                setDeletePackage(
-                                                                    rule,
-                                                                );
-                                                            }}
-                                                        >
-                                                            <Icon name="trash" />{" "}
-                                                            Hapus
-                                                        </Button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr>
-                                            <td
-                                                colSpan="6"
-                                                className="package-empty"
-                                            >
-                                                Belum ada paket
-                                                {categoryId
-                                                    ? " pada kategori ini"
-                                                    : " untuk toko ini"}
-                                                .
+                                                ) : null}
+                                            </td>
+                                            <td>
+                                                {rule.finishing_name ||
+                                                    `Finishing tidak tersedia (#${rule.finishing_id})`}
+                                            </td>
+                                            <td>
+                                                {rule.requires_size
+                                                    ? `${Number(rule.panjang)} × ${Number(rule.lebar)}`
+                                                    : "Tanpa Ukuran"}
+                                            </td>
+                                            <td>{formatRupiah(rule.price)}</td>
+                                            <td>
+                                                {Number(
+                                                    rule.order_item_count || 0,
+                                                ).toLocaleString("id-ID")}
+                                            </td>
+                                            <td>
+                                                <div className="package-row-actions">
+                                                    <Button
+                                                        variant="info"
+                                                        onClick={() =>
+                                                            openPackage(rule)
+                                                        }
+                                                    >
+                                                        <Icon name="pen" /> Ubah
+                                                    </Button>
+                                                    <Button
+                                                        variant="danger"
+                                                        onClick={() => {
+                                                            setError("");
+                                                            setDeletePackage(
+                                                                rule,
+                                                            );
+                                                        }}
+                                                    >
+                                                        <Icon name="trash" />{" "}
+                                                        Hapus
+                                                    </Button>
+                                                </div>
                                             </td>
                                         </tr>
-                                    )}
-                                </tbody>
-                            </Table>
-                        </div>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td
+                                            colSpan="6"
+                                            className="package-empty"
+                                        >
+                                            Belum ada paket
+                                            {categoryId
+                                                ? " pada kategori ini"
+                                                : " untuk toko ini"}
+                                            .
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </Table>
                     </section>
                 </>
             ) : null}
@@ -623,91 +615,84 @@ export default function PackagePrices() {
                             <Icon name="plus" /> Tambah Paket Gabungan
                         </Button>
                     </div>
-                    <section className="package-table-card">
-                        <div className="package-table-scroll">
-                            <Table className="bundle-list-table">
-                                <thead>
-                                    <tr>
-                                        <th>Paket</th>
-                                        <th>Harga</th>
-                                        <th>Isi</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {data.bundles?.length ? (
-                                        data.bundles.map((bundle) => (
-                                            <tr key={bundle.id}>
-                                                <td>
-                                                    {bundle.name ||
-                                                        "Produk tidak tersedia"}
-                                                    {bundle.error ? (
-                                                        <small className="package-invalid">
-                                                            {bundle.error}
-                                                        </small>
-                                                    ) : null}
-                                                </td>
-                                                <td>
-                                                    {formatRupiah(bundle.price)}
-                                                </td>
-                                                <td>
-                                                    {(
-                                                        bundle.display_items ||
-                                                        bundle.contents ||
-                                                        []
-                                                    ).map((item, index) => (
-                                                        <div
-                                                            key={`${bundle.id}-${index}`}
-                                                        >
-                                                            {Number(
-                                                                item.quantity,
-                                                            )}{" "}
-                                                            × {item.label}
-                                                        </div>
-                                                    ))}
-                                                </td>
-                                                <td>
-                                                    <div className="package-row-actions">
-                                                        <Button
-                                                            variant="info"
-                                                            onClick={() =>
-                                                                openBundle(
-                                                                    bundle,
-                                                                )
-                                                            }
-                                                        >
-                                                            <Icon name="pen" />{" "}
-                                                            Ubah
-                                                        </Button>
-                                                        <Button
-                                                            variant="danger"
-                                                            onClick={() => {
-                                                                setError("");
-                                                                setDeleteBundle(
-                                                                    bundle,
-                                                                );
-                                                            }}
-                                                        >
-                                                            <Icon name="trash" />{" "}
-                                                            Hapus
-                                                        </Button>
+                    <section className="table-card">
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Paket</th>
+                                    <th>Harga</th>
+                                    <th>Isi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {data.bundles?.length ? (
+                                    data.bundles.map((bundle) => (
+                                        <tr key={bundle.id}>
+                                            <td>
+                                                {bundle.name ||
+                                                    "Produk tidak tersedia"}
+                                                {bundle.error ? (
+                                                    <small className="package-invalid">
+                                                        {bundle.error}
+                                                    </small>
+                                                ) : null}
+                                            </td>
+                                            <td>
+                                                {formatRupiah(bundle.price)}
+                                            </td>
+                                            <td>
+                                                {(
+                                                    bundle.display_items ||
+                                                    bundle.contents ||
+                                                    []
+                                                ).map((item, index) => (
+                                                    <div
+                                                        key={`${bundle.id}-${index}`}
+                                                    >
+                                                        {Number(item.quantity)}{" "}
+                                                        × {item.label}
                                                     </div>
-                                                </td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr>
-                                            <td
-                                                colSpan="4"
-                                                className="package-empty"
-                                            >
-                                                Belum ada paket gabungan.
+                                                ))}
+                                            </td>
+                                            <td>
+                                                <div className="package-row-actions">
+                                                    <Button
+                                                        variant="info"
+                                                        onClick={() =>
+                                                            openBundle(bundle)
+                                                        }
+                                                    >
+                                                        <Icon name="pen" /> Ubah
+                                                    </Button>
+                                                    <Button
+                                                        variant="danger"
+                                                        onClick={() => {
+                                                            setError("");
+                                                            setDeleteBundle(
+                                                                bundle,
+                                                            );
+                                                        }}
+                                                    >
+                                                        <Icon name="trash" />{" "}
+                                                        Hapus
+                                                    </Button>
+                                                </div>
                                             </td>
                                         </tr>
-                                    )}
-                                </tbody>
-                            </Table>
-                        </div>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td
+                                            colSpan="4"
+                                            className="package-empty"
+                                        >
+                                            Belum ada paket gabungan.
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </Table>
                     </section>
                 </>
             ) : null}
@@ -1049,261 +1034,233 @@ export default function PackagePrices() {
                                 />
                             </div>
                         </div>
-                        <div className="bundle-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Produk</th>
-                                        <th>Varian</th>
-                                        <th>Konversi Print Laser</th>
-                                        <th>Ukuran (Opsional)</th>
-                                        <th>Jumlah</th>
-                                        <th />
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {bundleRows.map((row, index) => {
-                                        const variants = (
-                                            data.variants || []
-                                        ).filter(
-                                            (item) =>
-                                                String(item.product_id) ===
-                                                String(row.product_id),
-                                        );
-                                        const rules = (data.rules || []).filter(
-                                            (item) =>
-                                                String(item.product_id) ===
-                                                String(row.product_id),
-                                        );
-                                        const itemProduct = bundleProducts.find(
-                                            (item) =>
-                                                String(item.product_id) ===
-                                                String(row.product_id),
-                                        );
-                                        const isLaserProduct =
-                                            String(itemProduct?.category || "")
-                                                .trim()
-                                                .toUpperCase() ===
-                                            "ANEKA CETAK";
-                                        return (
-                                            <tr key={`bundle-row-${index}`}>
-                                                <td data-label="Produk">
-                                                    <select
-                                                        value={row.product_id}
-                                                        onChange={(event) =>
-                                                            updateBundleProduct(
-                                                                index,
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                        required
-                                                    >
-                                                        <option value="">
-                                                            Pilih Produk Isi
-                                                        </option>
-                                                        {bundleProducts
-                                                            .filter(
-                                                                (item) =>
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>Varian</th>
+                                    <th>Konversi Print Laser</th>
+                                    <th>Ukuran (Opsional)</th>
+                                    <th>Jumlah</th>
+                                    <th />
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {bundleRows.map((row, index) => {
+                                    const variants = (
+                                        data.variants || []
+                                    ).filter(
+                                        (item) =>
+                                            String(item.product_id) ===
+                                            String(row.product_id),
+                                    );
+                                    const rules = (data.rules || []).filter(
+                                        (item) =>
+                                            String(item.product_id) ===
+                                            String(row.product_id),
+                                    );
+                                    const itemProduct = bundleProducts.find(
+                                        (item) =>
+                                            String(item.product_id) ===
+                                            String(row.product_id),
+                                    );
+                                    const isLaserProduct =
+                                        String(itemProduct?.category || "")
+                                            .trim()
+                                            .toUpperCase() === "ANEKA CETAK";
+                                    return (
+                                        <tr key={`bundle-row-${index}`}>
+                                            <td data-label="Produk">
+                                                <select
+                                                    value={row.product_id}
+                                                    onChange={(event) =>
+                                                        updateBundleProduct(
+                                                            index,
+                                                            event.target.value,
+                                                        )
+                                                    }
+                                                    required
+                                                >
+                                                    <option value="">
+                                                        Pilih Produk Isi
+                                                    </option>
+                                                    {bundleProducts
+                                                        .filter(
+                                                            (item) =>
+                                                                Number(
+                                                                    item.product_id,
+                                                                ) !==
                                                                     Number(
-                                                                        item.product_id,
-                                                                    ) !==
+                                                                        bundleProductId,
+                                                                    ) &&
+                                                                !(
+                                                                    data.bundles ||
+                                                                    []
+                                                                ).some(
+                                                                    (bundle) =>
                                                                         Number(
-                                                                            bundleProductId,
-                                                                        ) &&
-                                                                    !(
-                                                                        data.bundles ||
-                                                                        []
-                                                                    ).some(
-                                                                        (
-                                                                            bundle,
-                                                                        ) =>
-                                                                            Number(
-                                                                                bundle.product_id,
-                                                                            ) ===
-                                                                            Number(
-                                                                                item.product_id,
-                                                                            ),
-                                                                    ),
-                                                            )
-                                                            .map((item) => (
-                                                                <option
-                                                                    key={
-                                                                        item.product_id
-                                                                    }
-                                                                    value={
-                                                                        item.product_id
-                                                                    }
-                                                                >
-                                                                    {
-                                                                        item.category
-                                                                    }{" "}
-                                                                    /{" "}
-                                                                    {item.name}
-                                                                </option>
-                                                            ))}
-                                                    </select>
-                                                </td>
-                                                <td data-label="Varian">
-                                                    <select
-                                                        value={
-                                                            row.product_variant_id
-                                                        }
-                                                        onChange={(event) =>
-                                                            updateBundleRow(
-                                                                index,
-                                                                "product_variant_id",
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                        required={
-                                                            variants.length > 0
-                                                        }
-                                                        disabled={
-                                                            !row.product_id ||
-                                                            !variants.length
-                                                        }
-                                                    >
-                                                        <option value="">
-                                                            {variants.length
-                                                                ? "Pilih Varian"
-                                                                : "Tanpa Varian"}
-                                                        </option>
-                                                        {variants.map(
-                                                            (item) => (
-                                                                <option
-                                                                    key={
-                                                                        item.id
-                                                                    }
-                                                                    value={
-                                                                        item.id
-                                                                    }
-                                                                >
-                                                                    {item.label}
-                                                                </option>
-                                                            ),
-                                                        )}
-                                                    </select>
-                                                </td>
-                                                <td data-label="Konversi Print Laser">
-                                                    <select
-                                                        value={
-                                                            row.laser_conversion_id
-                                                        }
-                                                        onChange={(event) =>
-                                                            updateBundleRow(
-                                                                index,
-                                                                "laser_conversion_id",
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                        required={
-                                                            isLaserProduct ||
-                                                            rules.length > 0
-                                                        }
-                                                        disabled={
-                                                            !row.product_id ||
-                                                            !rules.length
-                                                        }
-                                                    >
-                                                        <option value="">
-                                                            {rules.length
-                                                                ? "Pilih Konversi"
-                                                                : isLaserProduct
-                                                                  ? "Belum Ada Konversi"
-                                                                  : "Tanpa Konversi"}
-                                                        </option>
-                                                        {rules.map((item) => (
+                                                                            bundle.product_id,
+                                                                        ) ===
+                                                                        Number(
+                                                                            item.product_id,
+                                                                        ),
+                                                                ),
+                                                        )
+                                                        .map((item) => (
                                                             <option
-                                                                key={item.id}
-                                                                value={item.id}
+                                                                key={
+                                                                    item.product_id
+                                                                }
+                                                                value={
+                                                                    item.product_id
+                                                                }
                                                             >
-                                                                {[
-                                                                    item.laser_name,
-                                                                    item.size,
-                                                                    item.finishing_names,
-                                                                ]
-                                                                    .filter(
-                                                                        Boolean,
-                                                                    )
-                                                                    .join(
-                                                                        " / ",
-                                                                    )}
+                                                                {item.category}{" "}
+                                                                / {item.name}
                                                             </option>
                                                         ))}
-                                                    </select>
-                                                </td>
-                                                <td data-label="Ukuran">
-                                                    <input
-                                                        value={row.size}
-                                                        onChange={(event) =>
-                                                            updateBundleRow(
-                                                                index,
-                                                                "size",
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                        maxLength={80}
-                                                        placeholder="Ukuran"
-                                                        disabled={
-                                                            rules.length > 0
-                                                        }
-                                                    />
-                                                </td>
-                                                <td data-label="Jumlah">
-                                                    <input
-                                                        type="number"
-                                                        min="1"
-                                                        max="10000"
-                                                        step="1"
-                                                        value={row.quantity}
-                                                        onChange={(event) =>
-                                                            updateBundleRow(
-                                                                index,
-                                                                "quantity",
-                                                                event.target
-                                                                    .value,
-                                                            )
-                                                        }
-                                                        required
-                                                    />
-                                                </td>
-                                                <td>
-                                                    <Button
-                                                        variant="danger"
-                                                        onClick={() =>
-                                                            setBundleRows(
-                                                                (rows) =>
-                                                                    rows.length >
-                                                                    2
-                                                                        ? rows.filter(
-                                                                              (
-                                                                                  _,
-                                                                                  rowIndex,
-                                                                              ) =>
-                                                                                  rowIndex !==
-                                                                                  index,
-                                                                          )
-                                                                        : rows,
-                                                            )
-                                                        }
-                                                        disabled={
-                                                            bundleRows.length <=
-                                                            2
-                                                        }
-                                                    >
-                                                        Hapus
-                                                    </Button>
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </Table>
-                        </div>
+                                                </select>
+                                            </td>
+                                            <td data-label="Varian">
+                                                <select
+                                                    value={
+                                                        row.product_variant_id
+                                                    }
+                                                    onChange={(event) =>
+                                                        updateBundleRow(
+                                                            index,
+                                                            "product_variant_id",
+                                                            event.target.value,
+                                                        )
+                                                    }
+                                                    required={
+                                                        variants.length > 0
+                                                    }
+                                                    disabled={
+                                                        !row.product_id ||
+                                                        !variants.length
+                                                    }
+                                                >
+                                                    <option value="">
+                                                        {variants.length
+                                                            ? "Pilih Varian"
+                                                            : "Tanpa Varian"}
+                                                    </option>
+                                                    {variants.map((item) => (
+                                                        <option
+                                                            key={item.id}
+                                                            value={item.id}
+                                                        >
+                                                            {item.label}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </td>
+                                            <td data-label="Konversi Print Laser">
+                                                <select
+                                                    value={
+                                                        row.laser_conversion_id
+                                                    }
+                                                    onChange={(event) =>
+                                                        updateBundleRow(
+                                                            index,
+                                                            "laser_conversion_id",
+                                                            event.target.value,
+                                                        )
+                                                    }
+                                                    required={
+                                                        isLaserProduct ||
+                                                        rules.length > 0
+                                                    }
+                                                    disabled={
+                                                        !row.product_id ||
+                                                        !rules.length
+                                                    }
+                                                >
+                                                    <option value="">
+                                                        {rules.length
+                                                            ? "Pilih Konversi"
+                                                            : isLaserProduct
+                                                              ? "Belum Ada Konversi"
+                                                              : "Tanpa Konversi"}
+                                                    </option>
+                                                    {rules.map((item) => (
+                                                        <option
+                                                            key={item.id}
+                                                            value={item.id}
+                                                        >
+                                                            {[
+                                                                item.laser_name,
+                                                                item.size,
+                                                                item.finishing_names,
+                                                            ]
+                                                                .filter(Boolean)
+                                                                .join(" / ")}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </td>
+                                            <td data-label="Ukuran">
+                                                <input
+                                                    value={row.size}
+                                                    onChange={(event) =>
+                                                        updateBundleRow(
+                                                            index,
+                                                            "size",
+                                                            event.target.value,
+                                                        )
+                                                    }
+                                                    maxLength={80}
+                                                    placeholder="Ukuran"
+                                                    disabled={rules.length > 0}
+                                                />
+                                            </td>
+                                            <td data-label="Jumlah">
+                                                <input
+                                                    type="number"
+                                                    min="1"
+                                                    max="10000"
+                                                    step="1"
+                                                    value={row.quantity}
+                                                    onChange={(event) =>
+                                                        updateBundleRow(
+                                                            index,
+                                                            "quantity",
+                                                            event.target.value,
+                                                        )
+                                                    }
+                                                    required
+                                                />
+                                            </td>
+                                            <td>
+                                                <Button
+                                                    variant="danger"
+                                                    onClick={() =>
+                                                        setBundleRows((rows) =>
+                                                            rows.length > 2
+                                                                ? rows.filter(
+                                                                      (
+                                                                          _,
+                                                                          rowIndex,
+                                                                      ) =>
+                                                                          rowIndex !==
+                                                                          index,
+                                                                  )
+                                                                : rows,
+                                                        )
+                                                    }
+                                                    disabled={
+                                                        bundleRows.length <= 2
+                                                    }
+                                                >
+                                                    Hapus
+                                                </Button>
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </Table>
                         <div className="bundle-editor-controls">
                             <Button
                                 variant="info"

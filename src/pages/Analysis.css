@@ -1,13 +1,6 @@
 .analysis-page {
     min-width: 0;
 }
-.analysis-filter-card,
-.analysis-table-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .analysis-filter-card {
     display: flex;
     align-items: flex-end;
@@ -40,24 +33,6 @@
 }
 .analysis-filter-card > button {
     flex: 0 0 auto;
-}
-.analysis-table-card {
-    overflow: hidden;
-}
-.analysis-table-scroll {
-    width: 100%;
-    overflow: auto;
-}
-.analysis-table {
-    min-width: 920px;
-    font-size: 0.82rem;
-}
-.analysis-table th,
-.analysis-table td {
-    padding: 11px 13px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-    white-space: nowrap;
 }
 .analysis-count {
     display: inline-flex;

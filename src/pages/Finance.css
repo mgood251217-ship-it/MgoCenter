@@ -94,26 +94,6 @@
 .finance-section > h2 .fa-arrow-up {
     color: #10b981;
 }
-.finance-table-scroll {
-    width: 100%;
-    overflow-x: auto;
-}
-.finance-table {
-    font-size: 0.82rem;
-}
-.finance-table th,
-.finance-table td {
-    padding: 11px 12px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-    white-space: nowrap;
-}
-.finance-table tbody tr:last-child td {
-    border-bottom: 0;
-}
-.finance-table td strong {
-    font-weight: 650;
-}
 .finance-negative {
     color: #ef4444;
 }

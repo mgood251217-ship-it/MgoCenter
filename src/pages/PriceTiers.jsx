@@ -449,126 +449,119 @@ export default function PriceTiers() {
                             <Icon name="plus" /> Tambah Harga Bertingkat
                         </Button>
                     </div>
-                    <section className="tier-table-card">
-                        <div className="tier-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Kategori / Produk</th>
-                                        <th>Varian</th>
-                                        <th>Harga Bertingkat</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {visibleGroups.length ? (
-                                        visibleGroups.map(([key, rows]) => {
-                                            const row = rows[0];
-                                            const productId = Number(
-                                                row.product_id,
-                                            );
-                                            const variantId = Number(
-                                                row.product_variant_id || 0,
-                                            );
-                                            const product = productById.get(
-                                                String(productId),
-                                            );
-                                            const name =
-                                                row.product_name ||
-                                                `Produk tidak tersedia (#${productId})`;
-                                            const variantLabel = variantId
-                                                ? String(
-                                                      row.variant_label ||
-                                                          `Varian #${variantId}`,
-                                                  ).toUpperCase()
-                                                : "Tanpa varian";
-                                            const tierUnit = product
-                                                ? unitLabel(measureFor(product))
-                                                : unitLabel("pcs");
-                                            return (
-                                                <tr key={key}>
-                                                    <td>
-                                                        <small>
-                                                            {row.category ||
-                                                                "Tanpa kategori"}
-                                                        </small>
-                                                        <br />
-                                                        {name}
-                                                    </td>
-                                                    <td>{variantLabel}</td>
-                                                    <td>
-                                                        {rows.map(
-                                                            (tier, index) => (
-                                                                <div
-                                                                    key={`${key}-${index}`}
-                                                                >
-                                                                    Lebih dari{" "}
-                                                                    {formatNumber(
-                                                                        tier.quantity_above,
-                                                                    )}{" "}
-                                                                    {tierUnit}:{" "}
-                                                                    <strong>
-                                                                        {formatRupiah(
-                                                                            tier.price,
-                                                                        )}
-                                                                    </strong>
-                                                                </div>
-                                                            ),
-                                                        )}
-                                                    </td>
-                                                    <td>
-                                                        <div className="tier-row-actions">
-                                                            {product ? (
-                                                                <Button
-                                                                    variant="info"
-                                                                    onClick={() =>
-                                                                        openEditor(
-                                                                            product,
-                                                                            variantId,
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Icon name="pen" />{" "}
-                                                                    Ubah
-                                                                </Button>
-                                                            ) : null}
+                    <section className="table-card">
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Kategori / Produk</th>
+                                    <th>Varian</th>
+                                    <th>Harga Bertingkat</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {visibleGroups.length ? (
+                                    visibleGroups.map(([key, rows]) => {
+                                        const row = rows[0];
+                                        const productId = Number(
+                                            row.product_id,
+                                        );
+                                        const variantId = Number(
+                                            row.product_variant_id || 0,
+                                        );
+                                        const product = productById.get(
+                                            String(productId),
+                                        );
+                                        const name =
+                                            row.product_name ||
+                                            `Produk tidak tersedia (#${productId})`;
+                                        const variantLabel = variantId
+                                            ? String(
+                                                  row.variant_label ||
+                                                      `Varian #${variantId}`,
+                                              ).toUpperCase()
+                                            : "Tanpa varian";
+                                        const tierUnit = product
+                                            ? unitLabel(measureFor(product))
+                                            : unitLabel("pcs");
+                                        return (
+                                            <tr key={key}>
+                                                <td>
+                                                    <small>
+                                                        {row.category ||
+                                                            "Tanpa kategori"}
+                                                    </small>
+                                                    <br />
+                                                    {name}
+                                                </td>
+                                                <td>{variantLabel}</td>
+                                                <td>
+                                                    {rows.map((tier, index) => (
+                                                        <div
+                                                            key={`${key}-${index}`}
+                                                        >
+                                                            Lebih dari{" "}
+                                                            {formatNumber(
+                                                                tier.quantity_above,
+                                                            )}{" "}
+                                                            {tierUnit}:{" "}
+                                                            <strong>
+                                                                {formatRupiah(
+                                                                    tier.price,
+                                                                )}
+                                                            </strong>
+                                                        </div>
+                                                    ))}
+                                                </td>
+                                                <td>
+                                                    <div className="tier-row-actions">
+                                                        {product ? (
                                                             <Button
-                                                                variant="danger"
+                                                                variant="info"
                                                                 onClick={() =>
-                                                                    openDelete({
-                                                                        product_id:
-                                                                            productId,
-                                                                        product_variant_id:
-                                                                            variantId,
-                                                                        name: `${name} / ${variantLabel}`,
-                                                                    })
+                                                                    openEditor(
+                                                                        product,
+                                                                        variantId,
+                                                                    )
                                                                 }
                                                             >
-                                                                <Icon name="trash" />{" "}
-                                                                Hapus
+                                                                <Icon name="pen" />{" "}
+                                                                Ubah
                                                             </Button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            );
-                                        })
-                                    ) : (
-                                        <tr>
-                                            <td
-                                                colSpan="4"
-                                                className="tier-empty"
-                                            >
-                                                Belum ada harga bertingkat
-                                                {categoryId
-                                                    ? " pada kategori ini"
-                                                    : " di toko ini"}
-                                                .
-                                            </td>
-                                        </tr>
-                                    )}
-                                </tbody>
-                            </Table>
-                        </div>
+                                                        ) : null}
+                                                        <Button
+                                                            variant="danger"
+                                                            onClick={() =>
+                                                                openDelete({
+                                                                    product_id:
+                                                                        productId,
+                                                                    product_variant_id:
+                                                                        variantId,
+                                                                    name: `${name} / ${variantLabel}`,
+                                                                })
+                                                            }
+                                                        >
+                                                            <Icon name="trash" />{" "}
+                                                            Hapus
+                                                        </Button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })
+                                ) : (
+                                    <tr>
+                                        <td colSpan="4" className="tier-empty">
+                                            Belum ada harga bertingkat
+                                            {categoryId
+                                                ? " pada kategori ini"
+                                                : " di toko ini"}
+                                            .
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </Table>
                     </section>
                 </>
             ) : null}
@@ -757,86 +750,83 @@ export default function PriceTiers() {
                                                 tetap Rp7.500.
                                             </p>
                                         ) : null}
-                                        <div className="tier-table-scroll tier-editor-table">
-                                            <Table>
-                                                <thead>
-                                                    <tr>
-                                                        <th>
-                                                            Jumlah lebih dari (
-                                                            {selectedUnit})
-                                                        </th>
-                                                        <th>
-                                                            Harga dasar /{" "}
-                                                            {selectedUnit} (Rp)
-                                                        </th>
-                                                        <th>Aksi</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {tierFields.map(
-                                                        (field, index) => (
-                                                            <tr key={field.id}>
-                                                                <td>
-                                                                    <input
-                                                                        aria-label="Jumlah lebih dari"
-                                                                        type="number"
-                                                                        min="0"
-                                                                        max="999999999999.9999"
-                                                                        step={
-                                                                            measure ===
-                                                                            "pcs"
-                                                                                ? "1"
-                                                                                : "0.0001"
-                                                                        }
-                                                                        {...tierForm.register(
-                                                                            `tiers.${index}.quantity_above`,
-                                                                            {
-                                                                                required: true,
-                                                                            },
-                                                                        )}
-                                                                    />
-                                                                </td>
-                                                                <td>
-                                                                    <input
-                                                                        aria-label="Harga tingkat"
-                                                                        type="number"
-                                                                        min="0.01"
-                                                                        max="9999999999999.99"
-                                                                        step="0.01"
-                                                                        {...tierForm.register(
-                                                                            `tiers.${index}.price`,
-                                                                            {
-                                                                                required: true,
-                                                                            },
-                                                                        )}
-                                                                    />
-                                                                </td>
-                                                                <td>
-                                                                    <Button
-                                                                        variant="danger"
-                                                                        onClick={() =>
-                                                                            removeTier(
-                                                                                index,
-                                                                            )
-                                                                        }
-                                                                        disabled={
-                                                                            form
-                                                                                .tiers
-                                                                                .length <=
-                                                                            1
-                                                                        }
-                                                                    >
-                                                                        <Icon name="trash" />{" "}
-                                                                        Hapus
-                                                                        baris
-                                                                    </Button>
-                                                                </td>
-                                                            </tr>
-                                                        ),
-                                                    )}
-                                                </tbody>
-                                            </Table>
-                                        </div>
+                                        <Table>
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        Jumlah lebih dari (
+                                                        {selectedUnit})
+                                                    </th>
+                                                    <th>
+                                                        Harga dasar /{" "}
+                                                        {selectedUnit} (Rp)
+                                                    </th>
+                                                    <th>Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {tierFields.map(
+                                                    (field, index) => (
+                                                        <tr key={field.id}>
+                                                            <td>
+                                                                <input
+                                                                    aria-label="Jumlah lebih dari"
+                                                                    type="number"
+                                                                    min="0"
+                                                                    max="999999999999.9999"
+                                                                    step={
+                                                                        measure ===
+                                                                        "pcs"
+                                                                            ? "1"
+                                                                            : "0.0001"
+                                                                    }
+                                                                    {...tierForm.register(
+                                                                        `tiers.${index}.quantity_above`,
+                                                                        {
+                                                                            required: true,
+                                                                        },
+                                                                    )}
+                                                                />
+                                                            </td>
+                                                            <td>
+                                                                <input
+                                                                    aria-label="Harga tingkat"
+                                                                    type="number"
+                                                                    min="0.01"
+                                                                    max="9999999999999.99"
+                                                                    step="0.01"
+                                                                    {...tierForm.register(
+                                                                        `tiers.${index}.price`,
+                                                                        {
+                                                                            required: true,
+                                                                        },
+                                                                    )}
+                                                                />
+                                                            </td>
+                                                            <td>
+                                                                <Button
+                                                                    variant="danger"
+                                                                    onClick={() =>
+                                                                        removeTier(
+                                                                            index,
+                                                                        )
+                                                                    }
+                                                                    disabled={
+                                                                        form
+                                                                            .tiers
+                                                                            .length <=
+                                                                        1
+                                                                    }
+                                                                >
+                                                                    <Icon name="trash" />{" "}
+                                                                    Hapus baris
+                                                                </Button>
+                                                            </td>
+                                                        </tr>
+                                                    ),
+                                                )}
+                                            </tbody>
+                                        </Table>
                                         <Button
                                             variant="success"
                                             onClick={addTier}

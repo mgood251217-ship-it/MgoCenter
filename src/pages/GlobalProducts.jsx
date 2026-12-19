@@ -601,125 +601,114 @@ export default function GlobalProducts() {
                                     <Icon name="plus" /> Tambah Master Produk
                                 </Button>
                             </div>
-                            <section className="global-table-card">
-                                <div className="global-table-scroll">
-                                    <Table>
-                                        <thead>
-                                            <tr>
-                                                <th>Nama Produk</th>
-                                                <th>Satuan</th>
-                                                <th>Varian</th>
-                                                <th>Cabang Terhubung</th>
-                                                <th>Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {selectedGlobalOptions.map(
-                                                (product) => {
-                                                    const summary = data
-                                                        .catalogSummary?.[
-                                                        product.id
-                                                    ] || {
-                                                        variants: 0,
-                                                        stores: 0,
-                                                    };
-                                                    return (
-                                                        <tr key={product.id}>
-                                                            <td>
-                                                                {product.name}
-                                                            </td>
-                                                            <td>
-                                                                {
-                                                                    product.unit_type
-                                                                }
-                                                            </td>
-                                                            <td>
-                                                                {
-                                                                    summary.variants
-                                                                }
-                                                            </td>
-                                                            <td>
-                                                                {summary.stores}{" "}
-                                                                cabang
-                                                            </td>
-                                                            <td>
-                                                                <div className="global-row-actions">
+                            <section className="table-card">
+                                <Table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nama Produk</th>
+                                            <th>Satuan</th>
+                                            <th>Varian</th>
+                                            <th>Cabang Terhubung</th>
+                                            <th>Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {selectedGlobalOptions.map(
+                                            (product) => {
+                                                const summary = data
+                                                    .catalogSummary?.[
+                                                    product.id
+                                                ] || {
+                                                    variants: 0,
+                                                    stores: 0,
+                                                };
+                                                return (
+                                                    <tr key={product.id}>
+                                                        <td>{product.name}</td>
+                                                        <td>
+                                                            {product.unit_type}
+                                                        </td>
+                                                        <td>
+                                                            {summary.variants}
+                                                        </td>
+                                                        <td>
+                                                            {summary.stores}{" "}
+                                                            cabang
+                                                        </td>
+                                                        <td>
+                                                            <div className="global-row-actions">
+                                                                <Button
+                                                                    variant="info"
+                                                                    onClick={() =>
+                                                                        showGlobalModal(
+                                                                            product.id,
+                                                                            "master",
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    <Icon name="pen" />{" "}
+                                                                    Edit Produk
+                                                                </Button>
+                                                                <Button
+                                                                    onClick={() =>
+                                                                        showGlobalModal(
+                                                                            product.id,
+                                                                            "prices",
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    <Icon name="tags" />{" "}
+                                                                    Maklun &amp;
+                                                                    Kegagalan
+                                                                </Button>
+                                                                <Button
+                                                                    onClick={() =>
+                                                                        showGlobalModal(
+                                                                            product.id,
+                                                                            "provision",
+                                                                        )
+                                                                    }
+                                                                >
+                                                                    <Icon name="plus" />{" "}
+                                                                    Varian /
+                                                                    Tambah ke
+                                                                    Cabang
+                                                                </Button>
+                                                                {summary.variants ? (
                                                                     <Button
                                                                         variant="info"
                                                                         onClick={() =>
                                                                             showGlobalModal(
                                                                                 product.id,
-                                                                                "master",
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        <Icon name="pen" />{" "}
-                                                                        Edit
-                                                                        Produk
-                                                                    </Button>
-                                                                    <Button
-                                                                        onClick={() =>
-                                                                            showGlobalModal(
-                                                                                product.id,
-                                                                                "prices",
+                                                                                "variant-sale",
                                                                             )
                                                                         }
                                                                     >
                                                                         <Icon name="tags" />{" "}
-                                                                        Maklun
-                                                                        &amp;
-                                                                        Kegagalan
+                                                                        Harga
+                                                                        Jual
+                                                                        Varian
                                                                     </Button>
-                                                                    <Button
-                                                                        onClick={() =>
-                                                                            showGlobalModal(
-                                                                                product.id,
-                                                                                "provision",
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        <Icon name="plus" />{" "}
-                                                                        Varian /
-                                                                        Tambah
-                                                                        ke
-                                                                        Cabang
-                                                                    </Button>
-                                                                    {summary.variants ? (
-                                                                        <Button
-                                                                            variant="info"
-                                                                            onClick={() =>
-                                                                                showGlobalModal(
-                                                                                    product.id,
-                                                                                    "variant-sale",
-                                                                                )
-                                                                            }
-                                                                        >
-                                                                            <Icon name="tags" />{" "}
-                                                                            Harga
-                                                                            Jual
-                                                                            Varian
-                                                                        </Button>
-                                                                    ) : null}
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    );
-                                                },
-                                            )}
-                                            {!selectedGlobalOptions.length ? (
-                                                <tr>
-                                                    <td
-                                                        colSpan="5"
-                                                        className="global-empty"
-                                                    >
-                                                        Belum ada produk pada
-                                                        kategori ini.
-                                                    </td>
-                                                </tr>
-                                            ) : null}
-                                        </tbody>
-                                    </Table>
-                                </div>
+                                                                ) : null}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            },
+                                        )}
+                                        {!selectedGlobalOptions.length ? (
+                                            <tr>
+                                                <td
+                                                    colSpan="5"
+                                                    className="global-empty"
+                                                >
+                                                    Belum ada produk pada
+                                                    kategori ini.
+                                                </td>
+                                            </tr>
+                                        ) : null}
+                                    </tbody>
+                                </Table>
                             </section>
                         </>
                     ) : null}
@@ -1009,40 +998,32 @@ export default function GlobalProducts() {
                                         variannya otomatis dihubungkan.
                                     </p>
                                     {data.localVariants.length ? (
-                                        <div className="global-table-scroll">
-                                            <Table>
-                                                <thead>
-                                                    <tr>
-                                                        <th>
-                                                            Varian yang Diambil
-                                                        </th>
-                                                        <th>
-                                                            Harga Jual Sumber
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    {data.localVariants.map(
-                                                        (variant) => (
-                                                            <tr
-                                                                key={variant.id}
-                                                            >
-                                                                <td>
-                                                                    {labelVariant(
-                                                                        variant.options_json,
-                                                                    )}
-                                                                </td>
-                                                                <td>
-                                                                    {formatCurrency(
-                                                                        variant.price,
-                                                                    )}
-                                                                </td>
-                                                            </tr>
-                                                        ),
-                                                    )}
-                                                </tbody>
-                                            </Table>
-                                        </div>
+                                        <Table>
+                                            <thead>
+                                                <tr>
+                                                    <th>Varian yang Diambil</th>
+                                                    <th>Harga Jual Sumber</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {data.localVariants.map(
+                                                    (variant) => (
+                                                        <tr key={variant.id}>
+                                                            <td>
+                                                                {labelVariant(
+                                                                    variant.options_json,
+                                                                )}
+                                                            </td>
+                                                            <td>
+                                                                {formatCurrency(
+                                                                    variant.price,
+                                                                )}
+                                                            </td>
+                                                        </tr>
+                                                    ),
+                                                )}
+                                            </tbody>
+                                        </Table>
                                     ) : (
                                         <p>
                                             Produk sumber tidak memiliki varian.
@@ -1342,54 +1323,52 @@ export default function GlobalProducts() {
                                     Harga varian yang kosong mengikuti harga
                                     produk masing-masing.
                                 </p>
-                                <div className="global-table-scroll">
-                                    <Table>
-                                        <thead>
-                                            <tr>
-                                                <th>Varian</th>
-                                                <th>Harga Maklun</th>
-                                                <th>Harga Kegagalan</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {variants.map((variant) => (
-                                                <tr key={variant.id}>
-                                                    <td>
-                                                        {labelVariant(
-                                                            variant.options_json,
+                                <Table>
+                                    <thead>
+                                        <tr>
+                                            <th>Varian</th>
+                                            <th>Harga Maklun</th>
+                                            <th>Harga Kegagalan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {variants.map((variant) => (
+                                            <tr key={variant.id}>
+                                                <td>
+                                                    {labelVariant(
+                                                        variant.options_json,
+                                                    )}
+                                                </td>
+                                                <td>
+                                                    <input
+                                                        type="number"
+                                                        min="0"
+                                                        step="0.01"
+                                                        placeholder="Ikuti produk"
+                                                        {...pricesForm.register(
+                                                            `variant_prices.${variant.id}`,
                                                         )}
-                                                    </td>
-                                                    <td>
+                                                    />
+                                                </td>
+                                                <td>
+                                                    {data.variantFailureReady ? (
                                                         <input
                                                             type="number"
                                                             min="0"
                                                             step="0.01"
                                                             placeholder="Ikuti produk"
                                                             {...pricesForm.register(
-                                                                `variant_prices.${variant.id}`,
+                                                                `variant_failure_prices.${variant.id}`,
                                                             )}
                                                         />
-                                                    </td>
-                                                    <td>
-                                                        {data.variantFailureReady ? (
-                                                            <input
-                                                                type="number"
-                                                                min="0"
-                                                                step="0.01"
-                                                                placeholder="Ikuti produk"
-                                                                {...pricesForm.register(
-                                                                    `variant_failure_prices.${variant.id}`,
-                                                                )}
-                                                            />
-                                                        ) : (
-                                                            "Belum tersedia"
-                                                        )}
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </Table>
-                                </div>
+                                                    ) : (
+                                                        "Belum tersedia"
+                                                    )}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </Table>
                             </>
                         ) : null}
                         <div className="global-form-actions">
@@ -1432,59 +1411,51 @@ export default function GlobalProducts() {
                             <strong>{global.name}</strong> ({global.unit_type}).
                         </p>
                         {localVariants.length ? (
-                            <div className="global-table-scroll">
-                                <Table>
-                                    <thead>
-                                        <tr>
-                                            <th>Varian Lokal</th>
-                                            <th>Varian Global</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {localVariants.map((variant) => (
-                                            <tr key={variant.id}>
-                                                <td>
-                                                    {labelVariant(
-                                                        variant.options_json,
+                            <Table>
+                                <thead>
+                                    <tr>
+                                        <th>Varian Lokal</th>
+                                        <th>Varian Global</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {localVariants.map((variant) => (
+                                        <tr key={variant.id}>
+                                            <td>
+                                                {labelVariant(
+                                                    variant.options_json,
+                                                )}
+                                            </td>
+                                            <td>
+                                                <select
+                                                    defaultValue={
+                                                        variant.global_variant_id ||
+                                                        ""
+                                                    }
+                                                    {...linkForm.register(
+                                                        `variant_links.${variant.id}`,
                                                     )}
-                                                </td>
-                                                <td>
-                                                    <select
-                                                        defaultValue={
-                                                            variant.global_variant_id ||
-                                                            ""
-                                                        }
-                                                        {...linkForm.register(
-                                                            `variant_links.${variant.id}`,
-                                                        )}
-                                                    >
-                                                        <option value="">
-                                                            Ikuti harga master
-                                                            produk
+                                                >
+                                                    <option value="">
+                                                        Ikuti harga master
+                                                        produk
+                                                    </option>
+                                                    {variants.map((target) => (
+                                                        <option
+                                                            key={target.id}
+                                                            value={target.id}
+                                                        >
+                                                            {labelVariant(
+                                                                target.options_json,
+                                                            )}
                                                         </option>
-                                                        {variants.map(
-                                                            (target) => (
-                                                                <option
-                                                                    key={
-                                                                        target.id
-                                                                    }
-                                                                    value={
-                                                                        target.id
-                                                                    }
-                                                                >
-                                                                    {labelVariant(
-                                                                        target.options_json,
-                                                                    )}
-                                                                </option>
-                                                            ),
-                                                        )}
-                                                    </select>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </Table>
-                            </div>
+                                                    ))}
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </Table>
                         ) : (
                             <p>
                                 Produk ini tidak memiliki varian; hanya hubungan
@@ -1599,293 +1570,283 @@ export default function GlobalProducts() {
                                     </small>
                                 </div>
                                 {variants.length ? (
-                                    <div className="global-table-scroll">
-                                        <Table>
-                                            <thead>
-                                                <tr>
-                                                    <th>Pilih</th>
-                                                    <th>Varian</th>
-                                                    <th>Terhubung</th>
-                                                    <th>
-                                                        Harga Jual Varian Baru
-                                                    </th>
-                                                    <th>
-                                                        Nama Meteran / Jumlah
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                {variants.map((variant) => {
-                                                    const id = String(
-                                                        variant.id,
+                                    <Table>
+                                        <thead>
+                                            <tr>
+                                                <th>Pilih</th>
+                                                <th>Varian</th>
+                                                <th>Terhubung</th>
+                                                <th>Harga Jual Varian Baru</th>
+                                                <th>Nama Meteran / Jumlah</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {variants.map((variant) => {
+                                                const id = String(variant.id);
+                                                const selected =
+                                                    selectedVariantIds.includes(
+                                                        id,
                                                     );
-                                                    const selected =
-                                                        selectedVariantIds.includes(
-                                                            id,
-                                                        );
-                                                    const recipes =
-                                                        variantRecipes[id] || [
-                                                            newRecipe(),
-                                                        ];
-                                                    return (
-                                                        <tr key={id}>
-                                                            <td>
-                                                                <input
-                                                                    type="checkbox"
-                                                                    checked={
-                                                                        selected
-                                                                    }
-                                                                    onChange={(
-                                                                        event,
-                                                                    ) =>
-                                                                        setSelectedVariantIds(
-                                                                            (
-                                                                                current,
-                                                                            ) =>
-                                                                                event
-                                                                                    .target
-                                                                                    .checked
-                                                                                    ? [
-                                                                                          ...current,
+                                                const recipes = variantRecipes[
+                                                    id
+                                                ] || [newRecipe()];
+                                                return (
+                                                    <tr key={id}>
+                                                        <td>
+                                                            <input
+                                                                type="checkbox"
+                                                                checked={
+                                                                    selected
+                                                                }
+                                                                onChange={(
+                                                                    event,
+                                                                ) =>
+                                                                    setSelectedVariantIds(
+                                                                        (
+                                                                            current,
+                                                                        ) =>
+                                                                            event
+                                                                                .target
+                                                                                .checked
+                                                                                ? [
+                                                                                      ...current,
+                                                                                      id,
+                                                                                  ]
+                                                                                : current.filter(
+                                                                                      (
+                                                                                          value,
+                                                                                      ) =>
+                                                                                          value !==
                                                                                           id,
-                                                                                      ]
-                                                                                    : current.filter(
-                                                                                          (
-                                                                                              value,
-                                                                                          ) =>
-                                                                                              value !==
-                                                                                              id,
-                                                                                      ),
-                                                                        )
-                                                                    }
-                                                                />
-                                                            </td>
-                                                            <td>
-                                                                {labelVariant(
-                                                                    variant.options_json,
-                                                                )}{" "}
+                                                                                  ),
+                                                                    )
+                                                                }
+                                                            />
+                                                        </td>
+                                                        <td>
+                                                            {labelVariant(
+                                                                variant.options_json,
+                                                            )}{" "}
+                                                            <Button
+                                                                variant="info"
+                                                                onClick={() => {
+                                                                    setProvideMode(
+                                                                        "edit",
+                                                                    );
+                                                                    setEditVariantId(
+                                                                        id,
+                                                                    );
+                                                                    setVariantOptions(
+                                                                        Object.entries(
+                                                                            toOptions(
+                                                                                variant.options_json,
+                                                                            ),
+                                                                        ).map(
+                                                                            ([
+                                                                                name,
+                                                                                value,
+                                                                            ]) => ({
+                                                                                name,
+                                                                                value: String(
+                                                                                    value,
+                                                                                ),
+                                                                            }),
+                                                                        ),
+                                                                    );
+                                                                }}
+                                                            >
+                                                                Edit
+                                                            </Button>
+                                                        </td>
+                                                        <td>
+                                                            {data
+                                                                .variantSales?.[
+                                                                id
+                                                            ]
+                                                                ? `${data.variantSales[id].variant_count} varian / ${data.variantSales[id].store_count} cabang`
+                                                                : "Belum terhubung"}
+                                                        </td>
+                                                        <td>
+                                                            <input
+                                                                type="number"
+                                                                min="0.01"
+                                                                step="0.01"
+                                                                value={
+                                                                    variantPrices[
+                                                                        id
+                                                                    ] || ""
+                                                                }
+                                                                onChange={(
+                                                                    event,
+                                                                ) =>
+                                                                    setVariantPrices(
+                                                                        (
+                                                                            current,
+                                                                        ) => ({
+                                                                            ...current,
+                                                                            [id]: event
+                                                                                .target
+                                                                                .value,
+                                                                        }),
+                                                                    )
+                                                                }
+                                                                required={
+                                                                    selected
+                                                                }
+                                                                disabled={
+                                                                    !selected
+                                                                }
+                                                            />
+                                                        </td>
+                                                        <td>
+                                                            <div className="global-recipe-list">
+                                                                {recipes.map(
+                                                                    (
+                                                                        recipe,
+                                                                        index,
+                                                                    ) => (
+                                                                        <div
+                                                                            className="global-recipe-row"
+                                                                            key={`${id}-${index}`}
+                                                                        >
+                                                                            <input
+                                                                                aria-label="Nama meteran"
+                                                                                value={
+                                                                                    recipe.name
+                                                                                }
+                                                                                maxLength="150"
+                                                                                onChange={(
+                                                                                    event,
+                                                                                ) =>
+                                                                                    setVariantRecipes(
+                                                                                        (
+                                                                                            current,
+                                                                                        ) => ({
+                                                                                            ...current,
+                                                                                            [id]: recipes.map(
+                                                                                                (
+                                                                                                    row,
+                                                                                                    i,
+                                                                                                ) =>
+                                                                                                    i ===
+                                                                                                    index
+                                                                                                        ? {
+                                                                                                              ...row,
+                                                                                                              name: event.target.value.toUpperCase(),
+                                                                                                          }
+                                                                                                        : row,
+                                                                                            ),
+                                                                                        }),
+                                                                                    )
+                                                                                }
+                                                                                required={
+                                                                                    selected
+                                                                                }
+                                                                                disabled={
+                                                                                    !selected
+                                                                                }
+                                                                            />
+                                                                            <input
+                                                                                aria-label="Jumlah per produk"
+                                                                                type="number"
+                                                                                min="0.0001"
+                                                                                step="0.0001"
+                                                                                value={
+                                                                                    recipe.quantity
+                                                                                }
+                                                                                onChange={(
+                                                                                    event,
+                                                                                ) =>
+                                                                                    setVariantRecipes(
+                                                                                        (
+                                                                                            current,
+                                                                                        ) => ({
+                                                                                            ...current,
+                                                                                            [id]: recipes.map(
+                                                                                                (
+                                                                                                    row,
+                                                                                                    i,
+                                                                                                ) =>
+                                                                                                    i ===
+                                                                                                    index
+                                                                                                        ? {
+                                                                                                              ...row,
+                                                                                                              quantity:
+                                                                                                                  event
+                                                                                                                      .target
+                                                                                                                      .value,
+                                                                                                          }
+                                                                                                        : row,
+                                                                                            ),
+                                                                                        }),
+                                                                                    )
+                                                                                }
+                                                                                required={
+                                                                                    selected
+                                                                                }
+                                                                                disabled={
+                                                                                    !selected
+                                                                                }
+                                                                            />
+                                                                            <Button
+                                                                                variant="danger"
+                                                                                disabled={
+                                                                                    !selected ||
+                                                                                    recipes.length <=
+                                                                                        1
+                                                                                }
+                                                                                onClick={() =>
+                                                                                    setVariantRecipes(
+                                                                                        (
+                                                                                            current,
+                                                                                        ) => ({
+                                                                                            ...current,
+                                                                                            [id]: recipes.filter(
+                                                                                                (
+                                                                                                    _,
+                                                                                                    i,
+                                                                                                ) =>
+                                                                                                    i !==
+                                                                                                    index,
+                                                                                            ),
+                                                                                        }),
+                                                                                    )
+                                                                                }
+                                                                            >
+                                                                                Hapus
+                                                                            </Button>
+                                                                        </div>
+                                                                    ),
+                                                                )}
                                                                 <Button
                                                                     variant="info"
-                                                                    onClick={() => {
-                                                                        setProvideMode(
-                                                                            "edit",
-                                                                        );
-                                                                        setEditVariantId(
-                                                                            id,
-                                                                        );
-                                                                        setVariantOptions(
-                                                                            Object.entries(
-                                                                                toOptions(
-                                                                                    variant.options_json,
-                                                                                ),
-                                                                            ).map(
-                                                                                ([
-                                                                                    name,
-                                                                                    value,
-                                                                                ]) => ({
-                                                                                    name,
-                                                                                    value: String(
-                                                                                        value,
-                                                                                    ),
-                                                                                }),
-                                                                            ),
-                                                                        );
-                                                                    }}
-                                                                >
-                                                                    Edit
-                                                                </Button>
-                                                            </td>
-                                                            <td>
-                                                                {data
-                                                                    .variantSales?.[
-                                                                    id
-                                                                ]
-                                                                    ? `${data.variantSales[id].variant_count} varian / ${data.variantSales[id].store_count} cabang`
-                                                                    : "Belum terhubung"}
-                                                            </td>
-                                                            <td>
-                                                                <input
-                                                                    type="number"
-                                                                    min="0.01"
-                                                                    step="0.01"
-                                                                    value={
-                                                                        variantPrices[
-                                                                            id
-                                                                        ] || ""
+                                                                    disabled={
+                                                                        !selected
                                                                     }
-                                                                    onChange={(
-                                                                        event,
-                                                                    ) =>
-                                                                        setVariantPrices(
+                                                                    onClick={() =>
+                                                                        setVariantRecipes(
                                                                             (
                                                                                 current,
                                                                             ) => ({
                                                                                 ...current,
-                                                                                [id]: event
-                                                                                    .target
-                                                                                    .value,
+                                                                                [id]: [
+                                                                                    ...recipes,
+                                                                                    newRecipe(),
+                                                                                ],
                                                                             }),
                                                                         )
                                                                     }
-                                                                    required={
-                                                                        selected
-                                                                    }
-                                                                    disabled={
-                                                                        !selected
-                                                                    }
-                                                                />
-                                                            </td>
-                                                            <td>
-                                                                <div className="global-recipe-list">
-                                                                    {recipes.map(
-                                                                        (
-                                                                            recipe,
-                                                                            index,
-                                                                        ) => (
-                                                                            <div
-                                                                                className="global-recipe-row"
-                                                                                key={`${id}-${index}`}
-                                                                            >
-                                                                                <input
-                                                                                    aria-label="Nama meteran"
-                                                                                    value={
-                                                                                        recipe.name
-                                                                                    }
-                                                                                    maxLength="150"
-                                                                                    onChange={(
-                                                                                        event,
-                                                                                    ) =>
-                                                                                        setVariantRecipes(
-                                                                                            (
-                                                                                                current,
-                                                                                            ) => ({
-                                                                                                ...current,
-                                                                                                [id]: recipes.map(
-                                                                                                    (
-                                                                                                        row,
-                                                                                                        i,
-                                                                                                    ) =>
-                                                                                                        i ===
-                                                                                                        index
-                                                                                                            ? {
-                                                                                                                  ...row,
-                                                                                                                  name: event.target.value.toUpperCase(),
-                                                                                                              }
-                                                                                                            : row,
-                                                                                                ),
-                                                                                            }),
-                                                                                        )
-                                                                                    }
-                                                                                    required={
-                                                                                        selected
-                                                                                    }
-                                                                                    disabled={
-                                                                                        !selected
-                                                                                    }
-                                                                                />
-                                                                                <input
-                                                                                    aria-label="Jumlah per produk"
-                                                                                    type="number"
-                                                                                    min="0.0001"
-                                                                                    step="0.0001"
-                                                                                    value={
-                                                                                        recipe.quantity
-                                                                                    }
-                                                                                    onChange={(
-                                                                                        event,
-                                                                                    ) =>
-                                                                                        setVariantRecipes(
-                                                                                            (
-                                                                                                current,
-                                                                                            ) => ({
-                                                                                                ...current,
-                                                                                                [id]: recipes.map(
-                                                                                                    (
-                                                                                                        row,
-                                                                                                        i,
-                                                                                                    ) =>
-                                                                                                        i ===
-                                                                                                        index
-                                                                                                            ? {
-                                                                                                                  ...row,
-                                                                                                                  quantity:
-                                                                                                                      event
-                                                                                                                          .target
-                                                                                                                          .value,
-                                                                                                              }
-                                                                                                            : row,
-                                                                                                ),
-                                                                                            }),
-                                                                                        )
-                                                                                    }
-                                                                                    required={
-                                                                                        selected
-                                                                                    }
-                                                                                    disabled={
-                                                                                        !selected
-                                                                                    }
-                                                                                />
-                                                                                <Button
-                                                                                    variant="danger"
-                                                                                    disabled={
-                                                                                        !selected ||
-                                                                                        recipes.length <=
-                                                                                            1
-                                                                                    }
-                                                                                    onClick={() =>
-                                                                                        setVariantRecipes(
-                                                                                            (
-                                                                                                current,
-                                                                                            ) => ({
-                                                                                                ...current,
-                                                                                                [id]: recipes.filter(
-                                                                                                    (
-                                                                                                        _,
-                                                                                                        i,
-                                                                                                    ) =>
-                                                                                                        i !==
-                                                                                                        index,
-                                                                                                ),
-                                                                                            }),
-                                                                                        )
-                                                                                    }
-                                                                                >
-                                                                                    Hapus
-                                                                                </Button>
-                                                                            </div>
-                                                                        ),
-                                                                    )}
-                                                                    <Button
-                                                                        variant="info"
-                                                                        disabled={
-                                                                            !selected
-                                                                        }
-                                                                        onClick={() =>
-                                                                            setVariantRecipes(
-                                                                                (
-                                                                                    current,
-                                                                                ) => ({
-                                                                                    ...current,
-                                                                                    [id]: [
-                                                                                        ...recipes,
-                                                                                        newRecipe(),
-                                                                                    ],
-                                                                                }),
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        Tambah
-                                                                        Nama
-                                                                        Meteran
-                                                                    </Button>
-                                                                </div>
-                                                            </td>
-                                                        </tr>
-                                                    );
-                                                })}
-                                            </tbody>
-                                        </Table>
-                                    </div>
+                                                                >
+                                                                    Tambah Nama
+                                                                    Meteran
+                                                                </Button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </Table>
                                 ) : null}
                             </>
                         ) : null}
@@ -2151,141 +2112,130 @@ export default function GlobalProducts() {
                             Pilih varian yang harganya ingin diterapkan ke
                             seluruh cabang yang terhubung.
                         </p>
-                        <div className="global-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Ubah</th>
-                                        <th>Varian</th>
-                                        <th>Harga Saat Ini</th>
-                                        <th>Terhubung</th>
-                                        <th>Harga Baru</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {variants.map((variant) => {
-                                        const sales =
-                                            data.variantSales?.[variant.id];
-                                        return (
-                                            <tr key={variant.id}>
-                                                <td>
-                                                    <input
-                                                        type="checkbox"
-                                                        checked={
-                                                            variantSalePrices[
-                                                                variant.id
-                                                            ] !== ""
-                                                        }
-                                                        disabled={!sales}
-                                                        onChange={(event) => {
-                                                            const value = event
-                                                                .target.checked
-                                                                ? String(
-                                                                      sales?.min_price ??
-                                                                          "",
-                                                                  )
-                                                                : "";
-                                                            setVariantSalePrices(
-                                                                (current) => ({
-                                                                    ...current,
-                                                                    [variant.id]:
-                                                                        value,
-                                                                }),
-                                                            );
-                                                            saleForm.setValue(
-                                                                `variant_sale_prices.${variant.id}`,
-                                                                value,
-                                                            );
-                                                            saleForm.setValue(
-                                                                "sale_variant_ids",
-                                                                Object.entries({
-                                                                    ...variantSalePrices,
-                                                                    [variant.id]:
-                                                                        value,
-                                                                })
-                                                                    .filter(
-                                                                        ([
-                                                                            ,
-                                                                            price,
-                                                                        ]) =>
-                                                                            price !==
-                                                                            "",
-                                                                    )
-                                                                    .map(
-                                                                        ([
-                                                                            id,
-                                                                        ]) =>
-                                                                            String(
-                                                                                id,
-                                                                            ),
-                                                                    ),
-                                                            );
-                                                        }}
-                                                    />
-                                                </td>
-                                                <td>
-                                                    {labelVariant(
-                                                        variant.options_json,
-                                                    )}
-                                                </td>
-                                                <td>
-                                                    {sales
-                                                        ? formatCurrency(
-                                                              sales.min_price,
-                                                          ) +
-                                                          (Number(
-                                                              sales.min_price,
-                                                          ) ===
-                                                          Number(
-                                                              sales.max_price,
-                                                          )
-                                                              ? ""
-                                                              : ` - ${formatCurrency(sales.max_price)}`)
-                                                        : "-"}
-                                                </td>
-                                                <td>
-                                                    {sales
-                                                        ? `${sales.variant_count} varian / ${sales.store_count} cabang`
-                                                        : "Belum terhubung"}
-                                                </td>
-                                                <td>
-                                                    <input
-                                                        type="number"
-                                                        min="0.01"
-                                                        step="0.01"
-                                                        {...saleForm.register(
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Ubah</th>
+                                    <th>Varian</th>
+                                    <th>Harga Saat Ini</th>
+                                    <th>Terhubung</th>
+                                    <th>Harga Baru</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {variants.map((variant) => {
+                                    const sales =
+                                        data.variantSales?.[variant.id];
+                                    return (
+                                        <tr key={variant.id}>
+                                            <td>
+                                                <input
+                                                    type="checkbox"
+                                                    checked={
+                                                        variantSalePrices[
+                                                            variant.id
+                                                        ] !== ""
+                                                    }
+                                                    disabled={!sales}
+                                                    onChange={(event) => {
+                                                        const value = event
+                                                            .target.checked
+                                                            ? String(
+                                                                  sales?.min_price ??
+                                                                      "",
+                                                              )
+                                                            : "";
+                                                        setVariantSalePrices(
+                                                            (current) => ({
+                                                                ...current,
+                                                                [variant.id]:
+                                                                    value,
+                                                            }),
+                                                        );
+                                                        saleForm.setValue(
                                                             `variant_sale_prices.${variant.id}`,
-                                                        )}
-                                                        onChange={(event) => {
-                                                            setVariantSalePrices(
-                                                                (current) => ({
-                                                                    ...current,
-                                                                    [variant.id]:
-                                                                        event
-                                                                            .target
-                                                                            .value,
-                                                                }),
-                                                            );
-                                                            saleForm.setValue(
-                                                                `variant_sale_prices.${variant.id}`,
-                                                                event.target
-                                                                    .value,
-                                                            );
-                                                        }}
-                                                        disabled={
-                                                            !sales ||
-                                                            variantSalePrices[
-                                                                variant.id
-                                                            ] === ""
-                                                        }
-                                                    />
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </Table>
-                        </div>
+                                                            value,
+                                                        );
+                                                        saleForm.setValue(
+                                                            "sale_variant_ids",
+                                                            Object.entries({
+                                                                ...variantSalePrices,
+                                                                [variant.id]:
+                                                                    value,
+                                                            })
+                                                                .filter(
+                                                                    ([
+                                                                        ,
+                                                                        price,
+                                                                    ]) =>
+                                                                        price !==
+                                                                        "",
+                                                                )
+                                                                .map(([id]) =>
+                                                                    String(id),
+                                                                ),
+                                                        );
+                                                    }}
+                                                />
+                                            </td>
+                                            <td>
+                                                {labelVariant(
+                                                    variant.options_json,
+                                                )}
+                                            </td>
+                                            <td>
+                                                {sales
+                                                    ? formatCurrency(
+                                                          sales.min_price,
+                                                      ) +
+                                                      (Number(
+                                                          sales.min_price,
+                                                      ) ===
+                                                      Number(sales.max_price)
+                                                          ? ""
+                                                          : ` - ${formatCurrency(sales.max_price)}`)
+                                                    : "-"}
+                                            </td>
+                                            <td>
+                                                {sales
+                                                    ? `${sales.variant_count} varian / ${sales.store_count} cabang`
+                                                    : "Belum terhubung"}
+                                            </td>
+                                            <td>
+                                                <input
+                                                    type="number"
+                                                    min="0.01"
+                                                    step="0.01"
+                                                    {...saleForm.register(
+                                                        `variant_sale_prices.${variant.id}`,
+                                                    )}
+                                                    onChange={(event) => {
+                                                        setVariantSalePrices(
+                                                            (current) => ({
+                                                                ...current,
+                                                                [variant.id]:
+                                                                    event.target
+                                                                        .value,
+                                                            }),
+                                                        );
+                                                        saleForm.setValue(
+                                                            `variant_sale_prices.${variant.id}`,
+                                                            event.target.value,
+                                                        );
+                                                    }}
+                                                    disabled={
+                                                        !sales ||
+                                                        variantSalePrices[
+                                                            variant.id
+                                                        ] === ""
+                                                    }
+                                                />
+                                            </td>
+                                        </tr>
+                                    );
+                                })}
+                            </tbody>
+                        </Table>
                         <div className="global-form-actions">
                             <Button type="submit" loading={saving}>
                                 Terapkan Harga ke Semua Cabang

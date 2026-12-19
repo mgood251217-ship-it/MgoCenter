@@ -167,83 +167,76 @@ export default function LoginActivity() {
                 {Number(data.total || 0).toLocaleString("id-ID")} login
                 berhasil, diurutkan dari yang terbaru.
             </p>
-            <section className="login-activity-table-card">
-                <div className="login-activity-scroll">
-                    <Table className="login-activity-table">
-                        <thead>
-                            <tr>
-                                <th>Waktu</th>
-                                <th>User</th>
-                                <th>Toko</th>
-                                <th>Sumber</th>
-                                <th>Alamat IP</th>
-                                <th>Administrator melalui Center</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.rows.length ? (
-                                data.rows.map((row, index) => (
-                                    <tr
-                                        key={`${row.user_id}-${row.date}-${index}`}
-                                    >
-                                        <td>{dateLabel(row.date)}</td>
-                                        <td>
-                                            <strong>
-                                                {row.user_name ||
-                                                    "User dihapus"}
-                                            </strong>
-                                            <small>
-                                                {row.username || ""} (#
-                                                {row.user_id})
-                                            </small>
-                                        </td>
-                                        <td>
-                                            {row.store_id == null ? (
-                                                "Belum tercatat"
-                                            ) : (
-                                                <>
-                                                    {row.store_name ||
-                                                        "Toko dihapus"}
-                                                    {row.branch
-                                                        ? ` - ${row.branch}`
-                                                        : ""}
-                                                    <small>
-                                                        (#{row.store_id})
-                                                    </small>
-                                                </>
-                                            )}
-                                        </td>
-                                        <td>
-                                            <span className="login-activity-source-badge">
-                                                {sources[row.source] ||
-                                                    "Belum tercatat"}
-                                            </span>
-                                        </td>
-                                        <td className="login-activity-address">
-                                            {row.address || "-"}
-                                        </td>
-                                        <td>
-                                            {row.administrator_id == null
-                                                ? "-"
-                                                : `${row.administrator_name || "Akun dihapus"} (#${row.administrator_id})`}
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td
-                                        className="login-activity-empty"
-                                        colSpan="6"
-                                    >
-                                        {loading
-                                            ? "Memuat aktivitas login..."
-                                            : "Tidak ada aktivitas login yang sesuai."}
+            <section className="table-card">
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>Waktu</th>
+                            <th>User</th>
+                            <th>Toko</th>
+                            <th>Sumber</th>
+                            <th>Alamat IP</th>
+                            <th>Administrator melalui Center</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.rows.length ? (
+                            data.rows.map((row, index) => (
+                                <tr key={`${row.user_id}-${row.date}-${index}`}>
+                                    <td>{dateLabel(row.date)}</td>
+                                    <td>
+                                        <strong>
+                                            {row.user_name || "User dihapus"}
+                                        </strong>
+                                        <small>
+                                            {row.username || ""} (#
+                                            {row.user_id})
+                                        </small>
+                                    </td>
+                                    <td>
+                                        {row.store_id == null ? (
+                                            "Belum tercatat"
+                                        ) : (
+                                            <>
+                                                {row.store_name ||
+                                                    "Toko dihapus"}
+                                                {row.branch
+                                                    ? ` - ${row.branch}`
+                                                    : ""}
+                                                <small>(#{row.store_id})</small>
+                                            </>
+                                        )}
+                                    </td>
+                                    <td>
+                                        <span className="login-activity-source-badge">
+                                            {sources[row.source] ||
+                                                "Belum tercatat"}
+                                        </span>
+                                    </td>
+                                    <td className="login-activity-address">
+                                        {row.address || "-"}
+                                    </td>
+                                    <td>
+                                        {row.administrator_id == null
+                                            ? "-"
+                                            : `${row.administrator_name || "Akun dihapus"} (#${row.administrator_id})`}
                                     </td>
                                 </tr>
-                            )}
-                        </tbody>
-                    </Table>
-                </div>
+                            ))
+                        ) : (
+                            <tr>
+                                <td
+                                    className="login-activity-empty"
+                                    colSpan="6"
+                                >
+                                    {loading
+                                        ? "Memuat aktivitas login..."
+                                        : "Tidak ada aktivitas login yang sesuai."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
             </section>
 
             {Number(data.totalPages) > 1 ? (

@@ -7,15 +7,6 @@
     flex-wrap: wrap;
     justify-content: flex-end;
 }
-.tier-filter-card,
-.tier-table-card {
-    margin-bottom: 24px;
-    padding: 20px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .tier-filter-card {
     display: flex;
     flex-wrap: wrap;
@@ -38,20 +29,6 @@
     font-size: 0.82rem;
     font-weight: 600;
 }
-.tier-filter-field select,
-.tier-field select,
-.tier-field input,
-.tier-editor-table input {
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-}
 .tier-notice,
 .tier-promotion-notice {
     margin-bottom: 16px;
@@ -69,28 +46,6 @@
 }
 .tier-page-actions {
     margin-bottom: 16px;
-}
-.tier-table-card {
-    padding: 0;
-    overflow: hidden;
-}
-.tier-table-scroll {
-    overflow-x: auto;
-}
-.tier-table-card table {
-    min-width: 940px;
-    font-size: 0.85rem;
-}
-.tier-table-card th,
-.tier-table-card td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--color-border);
-    text-align: left;
-    vertical-align: top;
-}
-.tier-table-card td small {
-    display: block;
-    margin-top: 5px;
 }
 .tier-row-actions {
     display: flex;
@@ -132,21 +87,6 @@
     color: var(--color-text-soft);
     font-size: 0.86rem;
 }
-.tier-editor-table table {
-    min-width: 620px;
-    font-size: 0.82rem;
-}
-.tier-editor-table th,
-.tier-editor-table td {
-    padding: 10px;
-    border-bottom: 1px solid var(--color-border);
-    text-align: left;
-    vertical-align: middle;
-}
-.tier-editor-table td:last-child {
-    width: 1%;
-    white-space: nowrap;
-}
 .tier-howto {
     padding: 12px 14px;
     border: 1px solid var(--color-border);
@@ -185,8 +125,5 @@
     }
     .tier-picker {
         grid-template-columns: 1fr;
-    }
-    .tier-editor-table table {
-        min-width: 620px;
     }
 }

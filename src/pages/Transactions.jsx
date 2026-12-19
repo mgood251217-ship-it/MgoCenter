@@ -302,113 +302,104 @@ export default function Transactions() {
                 </Button>
             </form>
 
-            <section className="transactions-table-card">
-                <div className="transactions-table-scroll">
-                    <Table className="transactions-table">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>ID / Ref</th>
-                                <th>Customer</th>
-                                <th>Metode</th>
-                                <th>Nominal</th>
-                                <th>Status</th>
-                                <th>Tanggal</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.payments.length ? (
-                                data.payments.map((row, index) => (
-                                    <tr key={row.payment_id}>
-                                        <td>
-                                            {(Number(data.current_page || 1) -
-                                                1) *
-                                                Number(data.limit || 25) +
-                                                index +
-                                                1}
-                                        </td>
-                                        <td>
-                                            <strong>#{row.payment_id}</strong>
-                                            <span className="transactions-muted">
-                                                {row.nomorator}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <strong>{row.customer_name}</strong>
-                                        </td>
-                                        <td>
-                                            <strong>
-                                                {row.payment_method === "TF"
-                                                    ? "TRANSFER"
-                                                    : row.payment_method}
-                                            </strong>
-                                        </td>
-                                        <td>{rupiah(row.nominal)}</td>
-                                        <td>
-                                            <span
-                                                className={`transactions-status ${row.status === "LUNAS" ? "is-paid" : "is-dp"}`}
+            <section className="table-card">
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>ID / Ref</th>
+                            <th>Customer</th>
+                            <th>Metode</th>
+                            <th>Nominal</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.payments.length ? (
+                            data.payments.map((row, index) => (
+                                <tr key={row.payment_id}>
+                                    <td>
+                                        {(Number(data.current_page || 1) - 1) *
+                                            Number(data.limit || 25) +
+                                            index +
+                                            1}
+                                    </td>
+                                    <td>
+                                        <strong>#{row.payment_id}</strong>
+                                        <span className="transactions-muted">
+                                            {row.nomorator}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <strong>{row.customer_name}</strong>
+                                    </td>
+                                    <td>
+                                        <strong>
+                                            {row.payment_method === "TF"
+                                                ? "TRANSFER"
+                                                : row.payment_method}
+                                        </strong>
+                                    </td>
+                                    <td>{rupiah(row.nominal)}</td>
+                                    <td>
+                                        <span
+                                            className={`transactions-status ${row.status === "LUNAS" ? "is-paid" : "is-dp"}`}
+                                        >
+                                            {row.status}
+                                        </span>
+                                    </td>
+                                    <td>{dateLabel(row.date)}</td>
+                                    <td>
+                                        <div className="transactions-actions">
+                                            <Link
+                                                className="transactions-icon-button"
+                                                to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`}
+                                                title="Buka Order"
+                                                aria-label="Buka Order"
                                             >
-                                                {row.status}
-                                            </span>
-                                        </td>
-                                        <td>{dateLabel(row.date)}</td>
-                                        <td>
-                                            <div className="transactions-actions">
-                                                <Link
-                                                    className="transactions-icon-button"
-                                                    to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`}
-                                                    title="Buka Order"
-                                                    aria-label="Buka Order"
-                                                >
-                                                    <Icon name="folder-open" />
-                                                </Link>
-                                                <Button
-                                                    variant="info"
-                                                    className="transactions-icon-button"
-                                                    onClick={() =>
-                                                        openEdit(row)
-                                                    }
-                                                    title="Edit Pembayaran"
-                                                    aria-label="Edit Pembayaran"
-                                                >
-                                                    <Icon name="pen" />
-                                                </Button>
-                                                <Button
-                                                    variant="danger"
-                                                    className="transactions-icon-button"
-                                                    onClick={() => {
-                                                        setDeleting(row);
-                                                        deleteForm.reset({
-                                                            keterangan_hapus:
-                                                                "",
-                                                        });
-                                                        setError("");
-                                                    }}
-                                                    title="Hapus Pembayaran"
-                                                    aria-label="Hapus Pembayaran"
-                                                >
-                                                    <Icon name="trash" />
-                                                </Button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td
-                                        className="transactions-empty"
-                                        colSpan="8"
-                                    >
-                                        {loading
-                                            ? "Memuat pembayaran..."
-                                            : "Tidak ada pembayaran ditemukan."}
+                                                <Icon name="folder-open" />
+                                            </Link>
+                                            <Button
+                                                variant="info"
+                                                className="transactions-icon-button"
+                                                onClick={() => openEdit(row)}
+                                                title="Edit Pembayaran"
+                                                aria-label="Edit Pembayaran"
+                                            >
+                                                <Icon name="pen" />
+                                            </Button>
+                                            <Button
+                                                variant="danger"
+                                                className="transactions-icon-button"
+                                                onClick={() => {
+                                                    setDeleting(row);
+                                                    deleteForm.reset({
+                                                        keterangan_hapus: "",
+                                                    });
+                                                    setError("");
+                                                }}
+                                                title="Hapus Pembayaran"
+                                                aria-label="Hapus Pembayaran"
+                                            >
+                                                <Icon name="trash" />
+                                            </Button>
+                                        </div>
                                     </td>
                                 </tr>
-                            )}
-                        </tbody>
-                    </Table>
-                </div>
+                            ))
+                        ) : (
+                            <tr>
+                                <td className="transactions-empty" colSpan="8">
+                                    {loading
+                                        ? "Memuat pembayaran..."
+                                        : "Tidak ada pembayaran ditemukan."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
                 <div className="transactions-pagination">
                     <span>
                         Menampilkan total{" "}

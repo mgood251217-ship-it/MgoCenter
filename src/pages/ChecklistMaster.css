@@ -1,36 +1,8 @@
 .checklist-master-page {
     min-width: 0;
 }
-.checklist-master-table,
-.checklist-master-empty {
-    margin-top: 18px;
-    padding: 18px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .checklist-master-empty {
     color: var(--color-text-muted);
-}
-.checklist-master-table > header,
-.checklist-master-category > header,
-.checklist-master-group > header,
-.checklist-master-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-}
-.checklist-master-table > header {
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--color-border);
-}
-.checklist-master-table h2,
-.checklist-master-category h3,
-.checklist-master-group h4 {
-    margin: 0;
-    font-size: 0.98rem;
 }
 .checklist-master-category {
     margin: 14px 0 0 8px;

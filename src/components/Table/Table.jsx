@@ -8,21 +8,14 @@ function formatValue(value) {
     return String(value);
 }
 
-export default function Table({
-    title,
-    rows = [],
-    children,
-    className,
-    ...props
-}) {
+export default function Table({ title, rows = [], children, ...props }) {
     if (children !== undefined) {
         return (
-            <table
-                className={`table-component ${className || ""}`.trim()}
-                {...props}
-            >
-                {children}
-            </table>
+            <div className="table-scroll">
+                <table className="table-component" {...props}>
+                    {children}
+                </table>
+            </div>
         );
     }
     const [query, setQuery] = useState("");

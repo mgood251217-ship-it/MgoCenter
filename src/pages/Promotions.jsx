@@ -304,111 +304,102 @@ export default function Promotions() {
                             <Icon name="plus" /> Tambah Promo
                         </Button>
                     </div>
-                    <section className="promotion-table-card">
-                        <div className="promotion-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Kategori / Produk</th>
-                                        <th>Promo</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {visibleRules.length ? (
-                                        visibleRules.map((rule) => {
-                                            const product = products.find(
-                                                (item) =>
-                                                    Number(item.product_id) ===
-                                                    Number(rule.product_id),
-                                            );
-                                            const name =
-                                                rule.product_name ||
-                                                `Produk tidak tersedia (#${rule.product_id})`;
-                                            return (
-                                                <tr key={rule.product_id}>
-                                                    <td>
-                                                        <small>
-                                                            {rule.category ||
-                                                                "Tanpa kategori"}
+                    <section className="table-card">
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Kategori / Produk</th>
+                                    <th>Promo</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {visibleRules.length ? (
+                                    visibleRules.map((rule) => {
+                                        const product = products.find(
+                                            (item) =>
+                                                Number(item.product_id) ===
+                                                Number(rule.product_id),
+                                        );
+                                        const name =
+                                            rule.product_name ||
+                                            `Produk tidak tersedia (#${rule.product_id})`;
+                                        return (
+                                            <tr key={rule.product_id}>
+                                                <td>
+                                                    <small>
+                                                        {rule.category ||
+                                                            "Tanpa kategori"}
+                                                    </small>
+                                                    <br />
+                                                    {name}
+                                                </td>
+                                                <td>
+                                                    Beli{" "}
+                                                    {Number(rule.buy_quantity)}{" "}
+                                                    gratis{" "}
+                                                    {Number(rule.free_quantity)}
+                                                    {product &&
+                                                    !isEligible(product) ? (
+                                                        <small className="promotion-invalid">
+                                                            Produk sudah tidak
+                                                            sesuai; promo tidak
+                                                            diterapkan pada nota
+                                                            baru.
                                                         </small>
-                                                        <br />
-                                                        {name}
-                                                    </td>
-                                                    <td>
-                                                        Beli{" "}
-                                                        {Number(
-                                                            rule.buy_quantity,
-                                                        )}{" "}
-                                                        gratis{" "}
-                                                        {Number(
-                                                            rule.free_quantity,
-                                                        )}
-                                                        {product &&
-                                                        !isEligible(product) ? (
-                                                            <small className="promotion-invalid">
-                                                                Produk sudah
-                                                                tidak sesuai;
-                                                                promo tidak
-                                                                diterapkan pada
-                                                                nota baru.
-                                                            </small>
-                                                        ) : null}
-                                                    </td>
-                                                    <td>
-                                                        <div className="promotion-row-actions">
-                                                            {product ? (
-                                                                <Button
-                                                                    variant="info"
-                                                                    onClick={() =>
-                                                                        openEditor(
-                                                                            product,
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Icon name="pen" />{" "}
-                                                                    Ubah
-                                                                </Button>
-                                                            ) : null}
+                                                    ) : null}
+                                                </td>
+                                                <td>
+                                                    <div className="promotion-row-actions">
+                                                        {product ? (
                                                             <Button
-                                                                variant="danger"
-                                                                onClick={() => {
-                                                                    setError(
-                                                                        "",
-                                                                    );
-                                                                    setDeleteTarget(
-                                                                        {
-                                                                            ...rule,
-                                                                            name,
-                                                                        },
-                                                                    );
-                                                                }}
+                                                                variant="info"
+                                                                onClick={() =>
+                                                                    openEditor(
+                                                                        product,
+                                                                    )
+                                                                }
                                                             >
-                                                                <Icon name="trash" />{" "}
-                                                                Hapus
+                                                                <Icon name="pen" />{" "}
+                                                                Ubah
                                                             </Button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            );
-                                        })
-                                    ) : (
-                                        <tr>
-                                            <td
-                                                colSpan="3"
-                                                className="promotion-empty"
-                                            >
-                                                Belum ada promo
-                                                {categoryId
-                                                    ? " pada kategori ini"
-                                                    : " di toko ini"}
-                                                .
-                                            </td>
-                                        </tr>
-                                    )}
-                                </tbody>
-                            </Table>
-                        </div>
+                                                        ) : null}
+                                                        <Button
+                                                            variant="danger"
+                                                            onClick={() => {
+                                                                setError("");
+                                                                setDeleteTarget(
+                                                                    {
+                                                                        ...rule,
+                                                                        name,
+                                                                    },
+                                                                );
+                                                            }}
+                                                        >
+                                                            <Icon name="trash" />{" "}
+                                                            Hapus
+                                                        </Button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        );
+                                    })
+                                ) : (
+                                    <tr>
+                                        <td
+                                            colSpan="3"
+                                            className="promotion-empty"
+                                        >
+                                            Belum ada promo
+                                            {categoryId
+                                                ? " pada kategori ini"
+                                                : " di toko ini"}
+                                            .
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </Table>
                     </section>
                 </>
             ) : null}

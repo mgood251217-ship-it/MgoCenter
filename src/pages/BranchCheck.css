@@ -54,103 +54,12 @@
     padding: 15px 18px;
     border-bottom: 1px solid var(--color-border);
 }
-.branch-history-card h2,
-.branch-check-table-card > h2,
-.branch-summary-card > h2 {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 0;
-    font-size: 1rem;
-}
 .branch-history-card > header span {
     padding: 4px 9px;
     color: var(--color-primary);
     background: color-mix(in srgb, var(--color-primary) 12%, transparent);
     border-radius: 999px;
     font-size: 0.75rem;
-}
-.branch-check-table-card > h2 {
-    padding: 15px 18px;
-    border-bottom: 1px solid var(--color-border);
-}
-.branch-check-table-card > h2 .fas {
-    color: var(--color-primary);
-}
-.branch-check-scroll {
-    width: 100%;
-    overflow-x: auto;
-}
-.branch-check-table {
-    font-size: 0.82rem;
-}
-.branch-check-table th,
-.branch-check-table td {
-    padding: 10px 12px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-}
-.branch-check-table tbody tr:last-child td {
-    border-bottom: 0;
-}
-.branch-check-table small {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.68rem;
-    font-weight: 400;
-}
-.branch-check-table .is-current {
-    background: color-mix(in srgb, var(--color-primary) 7%, transparent);
-}
-.branch-checklist-table {
-    min-width: 940px;
-    table-layout: fixed;
-}
-.branch-col-number {
-    width: 50px;
-}
-.branch-col-name {
-    width: 25%;
-}
-.branch-col-check {
-    width: 105px;
-}
-.branch-col-notes {
-    width: 24%;
-}
-.branch-col-photos {
-    width: 170px;
-}
-.branch-check-choice {
-    text-align: center;
-}
-.branch-check-choice input {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    accent-color: var(--color-primary);
-    cursor: pointer;
-}
-.branch-category-row td {
-    padding-top: 13px;
-    padding-bottom: 13px;
-    background: color-mix(
-        in srgb,
-        var(--color-primary) 9%,
-        var(--color-surface)
-    );
-}
-.branch-category-row strong {
-    color: var(--color-text);
-}
-.branch-group-row td {
-    background: var(--color-surface-muted);
-    font-weight: 600;
-}
-.branch-check-empty-cell {
-    padding: 18px !important;
-    color: var(--color-text-muted);
-    text-align: center;
 }
 .branch-check-note {
     min-height: 36px;
@@ -394,15 +303,6 @@
         margin: 0 0 12px;
         box-shadow: none;
         border: 1px solid #bbb;
-    }
-    .branch-check-table {
-        min-width: 0;
-        font-size: 9px;
-    }
-    .branch-check-table th,
-    .branch-check-table td {
-        padding: 5px;
-        border-color: #ccc;
     }
     .branch-check-note {
         min-height: 0;

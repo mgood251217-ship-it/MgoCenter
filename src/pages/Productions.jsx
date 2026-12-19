@@ -131,64 +131,55 @@ export default function Productions() {
                 </Button>
             </form>
 
-            <section className="production-table-card">
-                <div className="production-table-scroll">
-                    <Table className="production-table">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Nama Barang / Produk</th>
-                                <th>Satuan</th>
-                                <th>Total Terjual</th>
-                                <th>Total Omset</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.productions.length ? (
-                                <>
-                                    {data.productions.map((row, index) => (
-                                        <tr
-                                            key={`${row.nama_barang}-${row.satuan}`}
-                                        >
-                                            <td>{index + 1}</td>
-                                            <td>
-                                                <strong>
-                                                    {row.nama_barang}
-                                                </strong>
-                                            </td>
-                                            <td>
-                                                <span className="production-unit-badge">
-                                                    {row.satuan}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                {quantity(row.total_terjual)}
-                                            </td>
-                                            <td className="production-money">
-                                                {rupiah(row.total_omset)}
-                                            </td>
-                                        </tr>
-                                    ))}
-                                    <tr className="production-grand-total">
-                                        <td colSpan="4">GRAND TOTAL OMSET</td>
-                                        <td>{rupiah(total)}</td>
-                                    </tr>
-                                </>
-                            ) : (
-                                <tr>
-                                    <td
-                                        className="production-empty"
-                                        colSpan="5"
+            <section className="table-card">
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Barang / Produk</th>
+                            <th>Satuan</th>
+                            <th>Total Terjual</th>
+                            <th>Total Omset</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.productions.length ? (
+                            <>
+                                {data.productions.map((row, index) => (
+                                    <tr
+                                        key={`${row.nama_barang}-${row.satuan}`}
                                     >
-                                        {loading
-                                            ? "Memuat data produksi..."
-                                            : "Tidak ada data produksi ditemukan."}
-                                    </td>
+                                        <td>{index + 1}</td>
+                                        <td>
+                                            <strong>{row.nama_barang}</strong>
+                                        </td>
+                                        <td>
+                                            <span className="production-unit-badge">
+                                                {row.satuan}
+                                            </span>
+                                        </td>
+                                        <td>{quantity(row.total_terjual)}</td>
+                                        <td className="production-money">
+                                            {rupiah(row.total_omset)}
+                                        </td>
+                                    </tr>
+                                ))}
+                                <tr className="production-grand-total">
+                                    <td colSpan="4">GRAND TOTAL OMSET</td>
+                                    <td>{rupiah(total)}</td>
                                 </tr>
-                            )}
-                        </tbody>
-                    </Table>
-                </div>
+                            </>
+                        ) : (
+                            <tr>
+                                <td className="production-empty" colSpan="5">
+                                    {loading
+                                        ? "Memuat data produksi..."
+                                        : "Tidak ada data produksi ditemukan."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
             </section>
         </div>
     );

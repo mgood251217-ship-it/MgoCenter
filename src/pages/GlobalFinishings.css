@@ -59,29 +59,6 @@
     border-radius: 8px;
     font: inherit;
 }
-.gf-table-card {
-    overflow: hidden;
-}
-.gf-table-scroll {
-    width: 100%;
-    overflow-x: auto;
-}
-.gf-table th,
-.gf-table td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-}
-.gf-table th {
-    white-space: nowrap;
-}
-.gf-table td {
-    font-size: 0.86rem;
-}
-.gf-table td strong,
-.gf-muted {
-    display: block;
-}
 .gf-muted {
     margin-top: 4px;
     color: var(--color-text-muted);

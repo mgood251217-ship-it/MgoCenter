@@ -1,13 +1,6 @@
 .transactions-page {
     min-width: 0;
 }
-.transactions-filter-card,
-.transactions-table-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .transactions-filter-card {
     display: flex;
     align-items: flex-end;
@@ -56,24 +49,6 @@
 }
 .transactions-filter-card > button {
     flex: 0 0 auto;
-}
-.transactions-table-card {
-    overflow: hidden;
-}
-.transactions-table-scroll {
-    width: 100%;
-    overflow-x: auto;
-}
-.transactions-table th,
-.transactions-table td {
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-    white-space: nowrap;
-}
-.transactions-table td strong {
-    display: block;
-    font-size: 0.86rem;
 }
 .transactions-muted {
     display: block;

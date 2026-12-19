@@ -8,17 +8,6 @@
     justify-content: flex-end;
 }
 
-.variant-filter-card,
-.variant-product-summary,
-.variant-table-card {
-    margin-bottom: 24px;
-    padding: 20px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
-
 .variant-filter-card {
     display: grid;
     grid-template-columns: minmax(160px, 1fr) minmax(160px, 1fr) minmax(
@@ -76,40 +65,6 @@
     margin: 0;
     color: var(--color-text-muted);
     font-size: 0.85rem;
-}
-
-.variant-table-card header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 16px;
-}
-.variant-table-card header h2 {
-    margin: 0;
-    font-size: 1.05rem;
-}
-.variant-table-card header span {
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-}
-.variant-table-scroll,
-.groups-table-scroll {
-    overflow-x: auto;
-}
-.variant-table-card table,
-.groups-table-scroll table {
-    min-width: 760px;
-    font-size: 0.84rem;
-}
-.variant-table-card th,
-.variant-table-card td,
-.groups-table-scroll th,
-.groups-table-scroll td {
-    padding: 12px;
-    border-bottom: 1px solid var(--color-border);
-    text-align: left;
-    vertical-align: top;
 }
 .variant-row-actions,
 .group-row-actions {
@@ -203,9 +158,6 @@
     gap: 10px;
     padding-top: 12px;
     border-top: 1px solid var(--color-border);
-}
-.groups-table-scroll input {
-    min-width: 150px;
 }
 .group-row-actions .button {
     min-width: 42px;

@@ -111,73 +111,71 @@ export default function Analysis() {
                 </Button>
             </form>
 
-            <section className="analysis-table-card">
-                <div className="analysis-table-scroll">
-                    <Table className="analysis-table">
-                        <thead>
-                            <tr>
-                                <th>No</th>
-                                <th>Nama Toko</th>
-                                <th>Cabang</th>
-                                <th>Jumlah Pesanan</th>
-                                <th>Belum Bayar</th>
-                                <th>DP</th>
-                                <th>Lunas</th>
-                                <th>Total Nominal</th>
-                                <th>Pendapatan</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.storesData.length ? (
-                                data.storesData.map((store, index) => (
-                                    <tr
-                                        key={`${store.name}-${store.branch}-${index}`}
-                                    >
-                                        <td>{index + 1}</td>
-                                        <td>
-                                            <strong>{store.name}</strong>
-                                        </td>
-                                        <td>{store.branch}</td>
-                                        <td>
-                                            <span className="analysis-count is-primary">
-                                                {store.jumlahPesanan}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <span className="analysis-count is-danger">
-                                                {store.belumBayar}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <span className="analysis-count is-warning">
-                                                {store.dp}
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <span className="analysis-count is-success">
-                                                {store.lunas}
-                                            </span>
-                                        </td>
-                                        <td>{rupiah(store.totalNominal)}</td>
-                                        <td>
-                                            <strong>
-                                                {rupiah(store.pendapatan)}
-                                            </strong>
-                                        </td>
-                                    </tr>
-                                ))
-                            ) : (
-                                <tr>
-                                    <td className="analysis-empty" colSpan="9">
-                                        {loading
-                                            ? "Memuat ringkasan pesanan..."
-                                            : "Tidak ada data ditemukan."}
+            <section className="table-card">
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Toko</th>
+                            <th>Cabang</th>
+                            <th>Jumlah Pesanan</th>
+                            <th>Belum Bayar</th>
+                            <th>DP</th>
+                            <th>Lunas</th>
+                            <th>Total Nominal</th>
+                            <th>Pendapatan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {data.storesData.length ? (
+                            data.storesData.map((store, index) => (
+                                <tr
+                                    key={`${store.name}-${store.branch}-${index}`}
+                                >
+                                    <td>{index + 1}</td>
+                                    <td>
+                                        <strong>{store.name}</strong>
+                                    </td>
+                                    <td>{store.branch}</td>
+                                    <td>
+                                        <span className="analysis-count is-primary">
+                                            {store.jumlahPesanan}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span className="analysis-count is-danger">
+                                            {store.belumBayar}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span className="analysis-count is-warning">
+                                            {store.dp}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span className="analysis-count is-success">
+                                            {store.lunas}
+                                        </span>
+                                    </td>
+                                    <td>{rupiah(store.totalNominal)}</td>
+                                    <td>
+                                        <strong>
+                                            {rupiah(store.pendapatan)}
+                                        </strong>
                                     </td>
                                 </tr>
-                            )}
-                        </tbody>
-                    </Table>
-                </div>
+                            ))
+                        ) : (
+                            <tr>
+                                <td className="analysis-empty" colSpan="9">
+                                    {loading
+                                        ? "Memuat ringkasan pesanan..."
+                                        : "Tidak ada data ditemukan."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
             </section>
         </div>
     );

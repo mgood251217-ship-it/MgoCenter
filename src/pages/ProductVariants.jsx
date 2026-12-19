@@ -540,142 +540,133 @@ export default function ProductVariants() {
                             <Icon name="plus" /> Tambah Varian
                         </Button>
                     </section>
-                    <section className="variant-table-card">
+                    <section className="table-card">
                         <header>
                             <h2>Daftar Varian</h2>
                             <span>{data.variants.length} varian</span>
                         </header>
-                        <div className="variant-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Varian</th>
-                                        <th>Harga Dasar</th>
-                                        <th>Komponen Produksi</th>
-                                        <th>Item Order</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {data.variants.length ? (
-                                        data.variants.map((variant) => (
-                                            <tr key={variant.id}>
-                                                <td>
-                                                    {Object.entries(
-                                                        variant.options || {},
-                                                    ).map(([name, value]) => (
-                                                        <div key={name}>
-                                                            {name}:{" "}
-                                                            <strong>
-                                                                {value}
-                                                            </strong>
-                                                        </div>
-                                                    ))}
-                                                </td>
-                                                <td>
-                                                    {formatRupiah(
-                                                        variant.price,
-                                                    )}
-                                                </td>
-                                                <td>
-                                                    {variant.components?.length
-                                                        ? variant.components.map(
-                                                              (component) => (
-                                                                  <div
-                                                                      key={
-                                                                          component.recipe_id ||
-                                                                          `${component.name}-${component.quantity}`
-                                                                      }
-                                                                  >
-                                                                      {
-                                                                          component.name
-                                                                      }
-                                                                      :{" "}
-                                                                      {
-                                                                          component.quantity
-                                                                      }
-                                                                  </div>
-                                                              ),
-                                                          )
-                                                        : "—"}
-                                                </td>
-                                                <td>
-                                                    {Number(
-                                                        variant.order_item_count ||
-                                                            0,
-                                                    ).toLocaleString("id-ID")}
-                                                </td>
-                                                <td>
-                                                    <div className="variant-row-actions">
-                                                        <Button
-                                                            variant="info"
-                                                            onClick={() =>
-                                                                openVariant(
-                                                                    variant,
-                                                                )
-                                                            }
-                                                        >
-                                                            <Icon name="pen" />{" "}
-                                                            Ubah
-                                                        </Button>
-                                                        <Button
-                                                            variant="warning"
-                                                            disabled={
-                                                                !Number(
-                                                                    variant.order_item_count,
-                                                                )
-                                                            }
-                                                            onClick={() =>
-                                                                openMigration(
-                                                                    variant,
-                                                                )
-                                                            }
-                                                            title={
-                                                                !Number(
-                                                                    variant.order_item_count,
-                                                                )
-                                                                    ? "Varian ini belum dipakai pada item order"
-                                                                    : "Migrasikan item order ke varian lain"
-                                                            }
-                                                        >
-                                                            <Icon name="exchange-alt" />{" "}
-                                                            Migrasi
-                                                        </Button>
-                                                        <Link
-                                                            className="button button-secondary"
-                                                            to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}
-                                                        >
-                                                            Harga Bertingkat
-                                                        </Link>
-                                                        <Button
-                                                            variant="danger"
-                                                            onClick={() =>
-                                                                setDeleteVariant(
-                                                                    variant,
-                                                                )
-                                                            }
-                                                        >
-                                                            <Icon name="trash" />{" "}
-                                                            Hapus
-                                                        </Button>
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Varian</th>
+                                    <th>Harga Dasar</th>
+                                    <th>Komponen Produksi</th>
+                                    <th>Item Order</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {data.variants.length ? (
+                                    data.variants.map((variant) => (
+                                        <tr key={variant.id}>
+                                            <td>
+                                                {Object.entries(
+                                                    variant.options || {},
+                                                ).map(([name, value]) => (
+                                                    <div key={name}>
+                                                        {name}:{" "}
+                                                        <strong>{value}</strong>
                                                     </div>
-                                                </td>
-                                            </tr>
-                                        ))
-                                    ) : (
-                                        <tr>
-                                            <td
-                                                colSpan="5"
-                                                className="variant-empty"
-                                            >
-                                                Belum ada varian. Produk ini
-                                                masih mengikuti harga biasa.
+                                                ))}
+                                            </td>
+                                            <td>
+                                                {formatRupiah(variant.price)}
+                                            </td>
+                                            <td>
+                                                {variant.components?.length
+                                                    ? variant.components.map(
+                                                          (component) => (
+                                                              <div
+                                                                  key={
+                                                                      component.recipe_id ||
+                                                                      `${component.name}-${component.quantity}`
+                                                                  }
+                                                              >
+                                                                  {
+                                                                      component.name
+                                                                  }
+                                                                  :{" "}
+                                                                  {
+                                                                      component.quantity
+                                                                  }
+                                                              </div>
+                                                          ),
+                                                      )
+                                                    : "—"}
+                                            </td>
+                                            <td>
+                                                {Number(
+                                                    variant.order_item_count ||
+                                                        0,
+                                                ).toLocaleString("id-ID")}
+                                            </td>
+                                            <td>
+                                                <div className="variant-row-actions">
+                                                    <Button
+                                                        variant="info"
+                                                        onClick={() =>
+                                                            openVariant(variant)
+                                                        }
+                                                    >
+                                                        <Icon name="pen" /> Ubah
+                                                    </Button>
+                                                    <Button
+                                                        variant="warning"
+                                                        disabled={
+                                                            !Number(
+                                                                variant.order_item_count,
+                                                            )
+                                                        }
+                                                        onClick={() =>
+                                                            openMigration(
+                                                                variant,
+                                                            )
+                                                        }
+                                                        title={
+                                                            !Number(
+                                                                variant.order_item_count,
+                                                            )
+                                                                ? "Varian ini belum dipakai pada item order"
+                                                                : "Migrasikan item order ke varian lain"
+                                                        }
+                                                    >
+                                                        <Icon name="exchange-alt" />{" "}
+                                                        Migrasi
+                                                    </Button>
+                                                    <Link
+                                                        className="button button-secondary"
+                                                        to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}
+                                                    >
+                                                        Harga Bertingkat
+                                                    </Link>
+                                                    <Button
+                                                        variant="danger"
+                                                        onClick={() =>
+                                                            setDeleteVariant(
+                                                                variant,
+                                                            )
+                                                        }
+                                                    >
+                                                        <Icon name="trash" />{" "}
+                                                        Hapus
+                                                    </Button>
+                                                </div>
                                             </td>
                                         </tr>
-                                    )}
-                                </tbody>
-                            </Table>
-                        </div>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td
+                                            colSpan="5"
+                                            className="variant-empty"
+                                        >
+                                            Belum ada varian. Produk ini masih
+                                            mengikuti harga biasa.
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </Table>
                     </section>
                 </>
             ) : null}
@@ -950,29 +941,69 @@ export default function ProductVariants() {
                             membuat kombinasi varian menjadi duplikat tidak
                             dapat disimpan.
                         </p>
-                        <div className="groups-table-scroll">
-                            <Table>
-                                <thead>
-                                    <tr>
-                                        <th>Jenis Varian</th>
-                                        <th>Nilai Awal untuk Jenis Baru</th>
-                                        <th>Urutan / Hapus</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {groupRows.map((row, index) => (
-                                        <tr key={`group-${index}`}>
-                                            <td>
+                        <Table>
+                            <thead>
+                                <tr>
+                                    <th>Jenis Varian</th>
+                                    <th>Nilai Awal untuk Jenis Baru</th>
+                                    <th>Urutan / Hapus</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {groupRows.map((row, index) => (
+                                    <tr key={`group-${index}`}>
+                                        <td>
+                                            <input
+                                                {...groupsForm.register(
+                                                    `rows.${index}.name`,
+                                                    { required: true },
+                                                )}
+                                                value={row.name}
+                                                list="variant-group-names"
+                                                onChange={(event) => {
+                                                    groupsForm.setValue(
+                                                        `rows.${index}.name`,
+                                                        event.target.value.toUpperCase(),
+                                                    );
+                                                    setGroupRows((rows) =>
+                                                        rows.map(
+                                                            (item, rowIndex) =>
+                                                                rowIndex ===
+                                                                index
+                                                                    ? {
+                                                                          ...item,
+                                                                          name: event.target.value.toUpperCase(),
+                                                                      }
+                                                                    : item,
+                                                        ),
+                                                    );
+                                                }}
+                                                required
+                                            />
+                                            <input
+                                                type="hidden"
+                                                {...groupsForm.register(
+                                                    `rows.${index}.original`,
+                                                )}
+                                                value={row.original}
+                                                readOnly
+                                            />
+                                        </td>
+                                        <td>
+                                            {row.original ? (
+                                                <small>
+                                                    Nilai tiap varian tetap
+                                                </small>
+                                            ) : (
                                                 <input
                                                     {...groupsForm.register(
-                                                        `rows.${index}.name`,
+                                                        `rows.${index}.defaultValue`,
                                                         { required: true },
                                                     )}
-                                                    value={row.name}
-                                                    list="variant-group-names"
+                                                    value={row.defaultValue}
                                                     onChange={(event) => {
                                                         groupsForm.setValue(
-                                                            `rows.${index}.name`,
+                                                            `rows.${index}.defaultValue`,
                                                             event.target.value.toUpperCase(),
                                                         );
                                                         setGroupRows((rows) =>
@@ -985,7 +1016,8 @@ export default function ProductVariants() {
                                                                     index
                                                                         ? {
                                                                               ...item,
-                                                                              name: event.target.value.toUpperCase(),
+                                                                              defaultValue:
+                                                                                  event.target.value.toUpperCase(),
                                                                           }
                                                                         : item,
                                                             ),
@@ -993,122 +1025,68 @@ export default function ProductVariants() {
                                                     }}
                                                     required
                                                 />
-                                                <input
-                                                    type="hidden"
-                                                    {...groupsForm.register(
-                                                        `rows.${index}.original`,
-                                                    )}
-                                                    value={row.original}
-                                                    readOnly
-                                                />
-                                            </td>
-                                            <td>
-                                                {row.original ? (
-                                                    <small>
-                                                        Nilai tiap varian tetap
-                                                    </small>
-                                                ) : (
-                                                    <input
-                                                        {...groupsForm.register(
-                                                            `rows.${index}.defaultValue`,
-                                                            { required: true },
-                                                        )}
-                                                        value={row.defaultValue}
-                                                        onChange={(event) => {
-                                                            groupsForm.setValue(
-                                                                `rows.${index}.defaultValue`,
-                                                                event.target.value.toUpperCase(),
-                                                            );
-                                                            setGroupRows(
-                                                                (rows) =>
-                                                                    rows.map(
-                                                                        (
-                                                                            item,
-                                                                            rowIndex,
-                                                                        ) =>
-                                                                            rowIndex ===
-                                                                            index
-                                                                                ? {
-                                                                                      ...item,
-                                                                                      defaultValue:
-                                                                                          event.target.value.toUpperCase(),
-                                                                                  }
-                                                                                : item,
-                                                                    ),
-                                                            );
-                                                        }}
-                                                        required
-                                                    />
-                                                )}
-                                            </td>
-                                            <td>
-                                                <div className="group-row-actions">
-                                                    <Button
-                                                        variant="secondary"
-                                                        onClick={() =>
-                                                            moveGroup(index, -1)
-                                                        }
-                                                        disabled={index === 0}
-                                                        aria-label="Naikkan urutan"
-                                                    >
-                                                        ↑
-                                                    </Button>
-                                                    <Button
-                                                        variant="secondary"
-                                                        onClick={() =>
-                                                            moveGroup(index, 1)
-                                                        }
-                                                        disabled={
-                                                            index ===
-                                                            groupRows.length - 1
-                                                        }
-                                                        aria-label="Turunkan urutan"
-                                                    >
-                                                        ↓
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        onClick={() => {
-                                                            const rows =
-                                                                groupsForm.getValues(
-                                                                    "rows",
-                                                                ) || groupRows;
-                                                            if (
-                                                                rows.length > 1
-                                                            ) {
-                                                                const next =
-                                                                    rows.filter(
-                                                                        (
-                                                                            _,
-                                                                            rowIndex,
-                                                                        ) =>
-                                                                            rowIndex !==
-                                                                            index,
-                                                                    );
-                                                                setGroupRows(
-                                                                    next,
+                                            )}
+                                        </td>
+                                        <td>
+                                            <div className="group-row-actions">
+                                                <Button
+                                                    variant="secondary"
+                                                    onClick={() =>
+                                                        moveGroup(index, -1)
+                                                    }
+                                                    disabled={index === 0}
+                                                    aria-label="Naikkan urutan"
+                                                >
+                                                    ↑
+                                                </Button>
+                                                <Button
+                                                    variant="secondary"
+                                                    onClick={() =>
+                                                        moveGroup(index, 1)
+                                                    }
+                                                    disabled={
+                                                        index ===
+                                                        groupRows.length - 1
+                                                    }
+                                                    aria-label="Turunkan urutan"
+                                                >
+                                                    ↓
+                                                </Button>
+                                                <Button
+                                                    variant="danger"
+                                                    onClick={() => {
+                                                        const rows =
+                                                            groupsForm.getValues(
+                                                                "rows",
+                                                            ) || groupRows;
+                                                        if (rows.length > 1) {
+                                                            const next =
+                                                                rows.filter(
+                                                                    (
+                                                                        _,
+                                                                        rowIndex,
+                                                                    ) =>
+                                                                        rowIndex !==
+                                                                        index,
                                                                 );
-                                                                groupsForm.reset(
-                                                                    {
-                                                                        rows: next,
-                                                                    },
-                                                                );
-                                                            }
-                                                        }}
-                                                        disabled={
-                                                            groupRows.length <=
-                                                            1
+                                                            setGroupRows(next);
+                                                            groupsForm.reset({
+                                                                rows: next,
+                                                            });
                                                         }
-                                                    >
-                                                        Hapus
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </Table>
-                        </div>
+                                                    }}
+                                                    disabled={
+                                                        groupRows.length <= 1
+                                                    }
+                                                >
+                                                    Hapus
+                                                </Button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </Table>
                         <datalist id="variant-group-names">
                             {availableOptionNames.map((name) => (
                                 <option key={name} value={name} />

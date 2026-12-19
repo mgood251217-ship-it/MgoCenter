@@ -133,152 +133,144 @@ export default function Helpdesk() {
                     ))}
             </section>
 
-            <section className="helpdesk-table-card">
-                <div className="helpdesk-table-scroll">
-                    <Table className="helpdesk-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Pengguna</th>
-                                <th>Kategori</th>
-                                <th>Subjek</th>
-                                <th>Detail</th>
-                                <th>Jawaban</th>
-                                <th>Lampiran</th>
-                                <th>Status</th>
-                                <th>Waktu</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {tickets.length ? (
-                                tickets.map((ticket) => {
-                                    const status = normalizedStatus(
-                                        ticket.status,
-                                    );
-                                    const answer = String(ticket.answer || "");
-                                    const picture = ticket.picture_url || "";
-                                    return (
-                                        <tr key={ticket.id}>
-                                            <td>#{ticket.id}</td>
-                                            <td>
-                                                <strong>
-                                                    {ticket.user_name ||
-                                                        "Unknown"}
-                                                </strong>
-                                                <small>
-                                                    {ticket.store_name ||
-                                                        "Tanpa Toko"}
-                                                </small>
-                                                <small>
-                                                    {ticket.username || "-"}
-                                                </small>
-                                            </td>
-                                            <td>
-                                                <span className="helpdesk-category">
-                                                    {String(
-                                                        ticket.category || "-",
-                                                    ).toUpperCase()}
-                                                </span>
-                                            </td>
-                                            <td className="helpdesk-subject">
-                                                {ticket.subject || "-"}
-                                            </td>
-                                            <td className="helpdesk-detail">
-                                                {ticket.detail || "-"}
-                                            </td>
-                                            <td className="helpdesk-answer">
-                                                <div>
-                                                    {answer || (
-                                                        <span className="helpdesk-muted">
-                                                            Belum dijawab
-                                                        </span>
-                                                    )}
-                                                </div>
-                                                <Button
-                                                    variant="secondary"
-                                                    onClick={() => {
-                                                        setError("");
-                                                        answerForm.reset({
-                                                            answer,
-                                                        });
-                                                        setAnswerTicket(ticket);
-                                                    }}
-                                                >
-                                                    <Icon
-                                                        name={
-                                                            answer.trim()
-                                                                ? "edit"
-                                                                : "plus"
-                                                        }
-                                                    />
-                                                    {answer.trim()
-                                                        ? "Edit Jawaban"
-                                                        : "Tambah Jawaban"}
-                                                </Button>
-                                            </td>
-                                            <td>
-                                                {picture ? (
-                                                    <a
-                                                        className="helpdesk-attachment"
-                                                        href={picture}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                    >
-                                                        <img
-                                                            src={picture}
-                                                            alt="Lampiran tiket"
-                                                            loading="lazy"
-                                                        />
-                                                    </a>
-                                                ) : (
+            <section className="table-card">
+                <Table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Pengguna</th>
+                            <th>Kategori</th>
+                            <th>Subjek</th>
+                            <th>Detail</th>
+                            <th>Jawaban</th>
+                            <th>Lampiran</th>
+                            <th>Status</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {tickets.length ? (
+                            tickets.map((ticket) => {
+                                const status = normalizedStatus(ticket.status);
+                                const answer = String(ticket.answer || "");
+                                const picture = ticket.picture_url || "";
+                                return (
+                                    <tr key={ticket.id}>
+                                        <td>#{ticket.id}</td>
+                                        <td>
+                                            <strong>
+                                                {ticket.user_name || "Unknown"}
+                                            </strong>
+                                            <small>
+                                                {ticket.store_name ||
+                                                    "Tanpa Toko"}
+                                            </small>
+                                            <small>
+                                                {ticket.username || "-"}
+                                            </small>
+                                        </td>
+                                        <td>
+                                            <span className="helpdesk-category">
+                                                {String(
+                                                    ticket.category || "-",
+                                                ).toUpperCase()}
+                                            </span>
+                                        </td>
+                                        <td className="helpdesk-subject">
+                                            {ticket.subject || "-"}
+                                        </td>
+                                        <td className="helpdesk-detail">
+                                            {ticket.detail || "-"}
+                                        </td>
+                                        <td className="helpdesk-answer">
+                                            <div>
+                                                {answer || (
                                                     <span className="helpdesk-muted">
-                                                        -
+                                                        Belum dijawab
                                                     </span>
                                                 )}
-                                            </td>
-                                            <td>
-                                                <span
-                                                    className={`helpdesk-status is-${status.toLowerCase()}`}
+                                            </div>
+                                            <Button
+                                                variant="secondary"
+                                                onClick={() => {
+                                                    setError("");
+                                                    answerForm.reset({
+                                                        answer,
+                                                    });
+                                                    setAnswerTicket(ticket);
+                                                }}
+                                            >
+                                                <Icon
+                                                    name={
+                                                        answer.trim()
+                                                            ? "edit"
+                                                            : "plus"
+                                                    }
+                                                />
+                                                {answer.trim()
+                                                    ? "Edit Jawaban"
+                                                    : "Tambah Jawaban"}
+                                            </Button>
+                                        </td>
+                                        <td>
+                                            {picture ? (
+                                                <a
+                                                    className="helpdesk-attachment"
+                                                    href={picture}
+                                                    target="_blank"
+                                                    rel="noreferrer"
                                                 >
-                                                    {statuses.find(
-                                                        (item) =>
-                                                            item.value ===
-                                                            status,
-                                                    )?.label || status}
+                                                    <img
+                                                        src={picture}
+                                                        alt="Lampiran tiket"
+                                                        loading="lazy"
+                                                    />
+                                                </a>
+                                            ) : (
+                                                <span className="helpdesk-muted">
+                                                    -
                                                 </span>
-                                                <Button
-                                                    className="helpdesk-status-button"
-                                                    variant="warning"
-                                                    onClick={() => {
-                                                        setError("");
-                                                        statusForm.reset({
-                                                            status,
-                                                        });
-                                                        setStatusTicket(ticket);
-                                                    }}
-                                                >
-                                                    <Icon name="edit" />
-                                                    Ubah Status
-                                                </Button>
-                                            </td>
-                                            <td>
-                                                {dateLabel(ticket.datetime)}
-                                            </td>
-                                        </tr>
-                                    );
-                                })
-                            ) : (
-                                <tr>
-                                    <td className="helpdesk-empty" colSpan="9">
-                                        {loading
-                                            ? "Memuat tiket..."
-                                            : "Belum ada tiket."}
-                                    </td>
-                                </tr>
-                            )}
-                        </tbody>
-                    </Table>
-                </div>
+                                            )}
+                                        </td>
+                                        <td>
+                                            <span
+                                                className={`helpdesk-status is-${status.toLowerCase()}`}
+                                            >
+                                                {statuses.find(
+                                                    (item) =>
+                                                        item.value === status,
+                                                )?.label || status}
+                                            </span>
+                                            <Button
+                                                className="helpdesk-status-button"
+                                                variant="warning"
+                                                onClick={() => {
+                                                    setError("");
+                                                    statusForm.reset({
+                                                        status,
+                                                    });
+                                                    setStatusTicket(ticket);
+                                                }}
+                                            >
+                                                <Icon name="edit" />
+                                                Ubah Status
+                                            </Button>
+                                        </td>
+                                        <td>{dateLabel(ticket.datetime)}</td>
+                                    </tr>
+                                );
+                            })
+                        ) : (
+                            <tr>
+                                <td className="helpdesk-empty" colSpan="9">
+                                    {loading
+                                        ? "Memuat tiket..."
+                                        : "Belum ada tiket."}
+                                </td>
+                            </tr>
+                        )}
+                    </tbody>
+                </Table>
             </section>
 
             {answerTicket ? (

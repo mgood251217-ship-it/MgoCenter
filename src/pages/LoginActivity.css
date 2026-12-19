@@ -1,13 +1,6 @@
 .login-activity-page {
     min-width: 0;
 }
-.login-activity-filter,
-.login-activity-table-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .login-activity-filter {
     display: flex;
     align-items: flex-end;
@@ -52,42 +45,9 @@
     color: var(--color-text-muted);
     font-size: 0.84rem;
 }
-.login-activity-table-card {
-    overflow: hidden;
-}
 .login-activity-scroll {
     width: 100%;
     overflow: auto;
-}
-.login-activity-table {
-    min-width: 900px;
-    font-size: 0.82rem;
-}
-.login-activity-table th,
-.login-activity-table td {
-    padding: 11px 13px;
-    border-bottom: 1px solid var(--color-border);
-    vertical-align: middle;
-}
-.login-activity-table th {
-    white-space: nowrap;
-}
-.login-activity-table td {
-    white-space: nowrap;
-}
-.login-activity-table td strong,
-.login-activity-table td small {
-    display: block;
-}
-.login-activity-table td small {
-    margin-top: 3px;
-    color: var(--color-text-muted);
-    font-size: 0.74rem;
-}
-.login-activity-table td.login-activity-address {
-    max-width: 240px;
-    white-space: normal;
-    overflow-wrap: anywhere;
 }
 .login-activity-source-badge {
     display: inline-flex;
