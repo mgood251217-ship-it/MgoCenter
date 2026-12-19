@@ -560,7 +560,7 @@ export default function PackagePrices() {
                                                 <td>
                                                     <div className="package-row-actions">
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openPackage(
                                                                     rule,
@@ -668,7 +668,7 @@ export default function PackagePrices() {
                                                 <td>
                                                     <div className="package-row-actions">
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openBundle(
                                                                     bundle,
@@ -1305,7 +1305,7 @@ export default function PackagePrices() {
                         </div>
                         <div className="bundle-editor-controls">
                             <Button
-                                variant="secondary"
+                                variant="info"
                                 onClick={() =>
                                     setBundleRows((rows) =>
                                         rows.length < 30
@@ -1323,7 +1323,11 @@ export default function PackagePrices() {
                             </span>
                         </div>
                         <div className="package-form-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Paket
                             </Button>
                             <Button

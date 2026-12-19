@@ -50,14 +50,72 @@
     border-color: var(--color-border-strong);
 }
 
+.button-secondary:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+}
+
 .button-danger {
     color: #fff;
     background: #dc2626;
     border-color: #dc2626;
 }
 
+.button-danger:hover:not(:disabled) {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
 .button-success {
     color: #fff;
     background: #059669;
     border-color: #059669;
+}
+
+.button-success:hover:not(:disabled) {
+    background: #047857;
+    border-color: #047857;
+}
+
+.button-warning {
+    color: #1f2937;
+    background: #fbbf24;
+    border-color: #fbbf24;
+}
+
+.button-warning:hover:not(:disabled) {
+    background: #f59e0b;
+    border-color: #f59e0b;
+}
+
+.button-info {
+    color: #fff;
+    background: #0891b2;
+    border-color: #0891b2;
+}
+
+.button-info:hover:not(:disabled) {
+    background: #0e7490;
+    border-color: #0e7490;
+}
+
+.button-light {
+    color: #1f2937;
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+.button-light:hover:not(:disabled) {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.button-dark {
+    color: #fff;
+    background: #1f2937;
+    border-color: #1f2937;
+}
+
+.button-dark:hover:not(:disabled) {
+    background: #111827;
+    border-color: #111827;
 }

@@ -369,7 +369,7 @@ export default function LaserConversions() {
                                                 <td>
                                                     <div className="laser-row-actions">
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openEditor(rule)
                                                             }

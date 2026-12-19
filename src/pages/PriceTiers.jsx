@@ -519,7 +519,7 @@ export default function PriceTiers() {
                                                         <div className="tier-row-actions">
                                                             {product ? (
                                                                 <Button
-                                                                    variant="secondary"
+                                                                    variant="info"
                                                                     onClick={() =>
                                                                         openEditor(
                                                                             product,
@@ -837,7 +837,7 @@ export default function PriceTiers() {
                                             </table>
                                         </div>
                                         <Button
-                                            variant="secondary"
+                                            variant="success"
                                             onClick={addTier}
                                         >
                                             <Icon name="plus" /> Tambah Tingkat
@@ -894,6 +894,7 @@ export default function PriceTiers() {
                         ) : null}
                         <div className="tier-form-actions">
                             <Button
+                                variant="success"
                                 type="submit"
                                 loading={saving}
                                 disabled={

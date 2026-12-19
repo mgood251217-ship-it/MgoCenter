@@ -1391,7 +1391,11 @@ export default function Order() {
                                             rows="4"
                                             placeholder="Ketik catatan khusus untuk order ini..."
                                         />
-                                        <Button type="submit" loading={saving}>
+                                        <Button
+                                            variant="success"
+                                            type="submit"
+                                            loading={saving}
+                                        >
                                             <Icon name="save" size={14} />
                                             Simpan Catatan
                                         </Button>
@@ -1577,7 +1581,11 @@ export default function Order() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 <Icon name="plus" size={14} />
                                 Simpan Pembayaran
                             </Button>
@@ -1670,7 +1678,11 @@ export default function Order() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 <Icon name="save" size={14} />
                                 Simpan Maklun
                             </Button>
@@ -1747,7 +1759,11 @@ export default function Order() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Perubahan
                             </Button>
                         </div>

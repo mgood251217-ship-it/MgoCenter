@@ -392,7 +392,7 @@ export default function Tutorials() {
                                         </time>
                                         <div className="tutorial-actions">
                                             <Button
-                                                variant="secondary"
+                                                variant="info"
                                                 onClick={() =>
                                                     openEdit(tutorial)
                                                 }
@@ -429,7 +429,7 @@ export default function Tutorials() {
                                 : "Tambahkan panduan pertama melalui tombol di atas."}
                         </p>
                         {!loading ? (
-                            <Button variant="secondary" onClick={openCreate}>
+                            <Button variant="success" onClick={openCreate}>
                                 <Icon name="plus" />
                                 Tambah Tutorial
                             </Button>
@@ -564,7 +564,11 @@ export default function Tutorials() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 <Icon name="save" />
                                 Simpan Tutorial
                             </Button>

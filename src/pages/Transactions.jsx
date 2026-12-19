@@ -363,7 +363,7 @@ export default function Transactions() {
                                                     <Icon name="folder-open" />
                                                 </Link>
                                                 <Button
-                                                    variant="secondary"
+                                                    variant="info"
                                                     className="transactions-icon-button"
                                                     onClick={() =>
                                                         openEdit(row)
@@ -510,7 +510,11 @@ export default function Transactions() {
                             <option value="CASH">Pelunasan CASH</option>
                         </select>
                         <div className="transaction-modal-actions">
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 Simpan Pembayaran
                             </Button>
                             <Button
@@ -586,7 +590,11 @@ export default function Transactions() {
                             placeholder="Catatan perubahan..."
                         />
                         <div className="transaction-modal-actions">
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 Simpan Perubahan
                             </Button>
                             <Button

@@ -319,7 +319,7 @@ export default function Users() {
                                                             user.order_count,
                                                         ) > 0 ? (
                                                             <Button
-                                                                variant="secondary"
+                                                                variant="warning"
                                                                 onClick={() => {
                                                                     setMigration(
                                                                         user,
@@ -333,7 +333,7 @@ export default function Users() {
                                                             </Button>
                                                         ) : null}
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openEdit(user)
                                                             }
@@ -463,7 +463,7 @@ export default function Users() {
                                                 {canMigrate &&
                                                 Number(user.order_count) > 0 ? (
                                                     <Button
-                                                        variant="secondary"
+                                                        variant="warning"
                                                         onClick={() => {
                                                             setMigration(user);
                                                             setTargetUserId("");
@@ -473,7 +473,7 @@ export default function Users() {
                                                     </Button>
                                                 ) : null}
                                                 <Button
-                                                    variant="secondary"
+                                                    variant="success"
                                                     onClick={() =>
                                                         handleStatus(user, true)
                                                     }

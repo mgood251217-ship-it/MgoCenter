@@ -529,7 +529,7 @@ export default function GlobalStocks() {
                                             {data?.canManageMasters &&
                                             data?.masterLinksReady ? (
                                                 <Button
-                                                    variant="secondary"
+                                                    variant="info"
                                                     className="gs-link-button"
                                                     onClick={() =>
                                                         openLink(row)
@@ -555,7 +555,7 @@ export default function GlobalStocks() {
                                                 <div className="global-stock-row-actions">
                                                     {permissions.migrate_global_stock ? (
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="warning"
                                                             disabled={
                                                                 !migration
                                                             }
@@ -572,7 +572,7 @@ export default function GlobalStocks() {
                                                     ) : null}
                                                     {permissions.edit_global_stock ? (
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openItem(row)
                                                             }
@@ -685,20 +685,20 @@ export default function GlobalStocks() {
                             permissions.edit_global_stock_category ||
                             permissions.delete_global_stock_category) ? (
                             <Button
-                                variant="secondary"
+                                variant="info"
                                 onClick={() => openCategory()}
                             >
                                 Kelola Kategori
                             </Button>
                         ) : null}
                         {storeId && permissions.export_global_stock ? (
-                            <Button variant="secondary" onClick={exportCsv}>
+                            <Button variant="info" onClick={exportCsv}>
                                 Ekspor CSV
                             </Button>
                         ) : null}
                         {storeId && permissions.import_global_stock ? (
                             <Button
-                                variant="secondary"
+                                variant="info"
                                 onClick={() => {
                                     importForm.reset({ file: null });
                                     setModal("import");
@@ -888,7 +888,7 @@ export default function GlobalStocks() {
                             </label>
                             <span>{selectedIds.length} barang dipilih</span>
                             <Button
-                                variant="secondary"
+                                variant="warning"
                                 disabled={!selectedIds.length}
                                 onClick={() => openMigration(selectedIds)}
                             >
@@ -1108,7 +1108,11 @@ export default function GlobalStocks() {
                             {...itemForm.register("price", { required: true })}
                         />
                         <div className="gs-modal-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan
                             </Button>
                             <Button
@@ -1159,7 +1163,7 @@ export default function GlobalStocks() {
                                 <div>
                                     {permissions.edit_global_stock_category ? (
                                         <Button
-                                            variant="secondary"
+                                            variant="info"
                                             onClick={() =>
                                                 openCategory(category)
                                             }
@@ -1214,7 +1218,11 @@ export default function GlobalStocks() {
                             })}
                         />
                         <div className="gs-modal-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan
                             </Button>
                             <Button
@@ -1513,7 +1521,11 @@ export default function GlobalStocks() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Hubungan
                             </Button>
                         </div>

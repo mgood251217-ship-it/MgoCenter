@@ -366,10 +366,7 @@ export default function BranchCheck() {
                 description="Catat kondisi cabang, tindak lanjut, dan dokumentasi foto."
                 actions={
                     <>
-                        <Button
-                            variant="secondary"
-                            onClick={() => window.print()}
-                        >
+                        <Button variant="info" onClick={() => window.print()}>
                             <Icon name="file-pdf" />
                             Export PDF
                         </Button>
@@ -482,7 +479,7 @@ export default function BranchCheck() {
                                         <td>{row.total_not_ok}</td>
                                         <td>
                                             <Button
-                                                variant="secondary"
+                                                variant="info"
                                                 title="Buka riwayat"
                                                 aria-label="Buka riwayat"
                                                 onClick={() => {

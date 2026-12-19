@@ -436,7 +436,7 @@ export default function GlobalStockMasters() {
                                     Tambah Barang
                                 </Button>
                                 <Button
-                                    variant="secondary"
+                                    variant="info"
                                     onClick={() => setModal("categories")}
                                 >
                                     Kelola Kategori
@@ -449,7 +449,7 @@ export default function GlobalStockMasters() {
                                     Atur Hubungan
                                 </Button>
                                 <Button
-                                    variant="secondary"
+                                    variant="success"
                                     onClick={() => {
                                         provideForm.reset({ master_id: "" });
                                         setModal("provide");
@@ -460,7 +460,7 @@ export default function GlobalStockMasters() {
                             </>
                         )}
                         <Button
-                            variant="secondary"
+                            variant="info"
                             onClick={() => openAction("auto_link")}
                         >
                             <Icon name="link" size={14} />
@@ -646,7 +646,7 @@ export default function GlobalStockMasters() {
                                                                         <td>
                                                                             <div className="gsm-row-actions">
                                                                                 <Button
-                                                                                    variant="secondary"
+                                                                                    variant="info"
                                                                                     onClick={() =>
                                                                                         openMaster(
                                                                                             item,
@@ -977,7 +977,11 @@ export default function GlobalStockMasters() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 <Icon name="save" size={14} />
                                 Simpan Barang Master
                             </Button>
@@ -1025,7 +1029,7 @@ export default function GlobalStockMasters() {
                                     <span>{category.name}</span>
                                     <div>
                                         <Button
-                                            variant="secondary"
+                                            variant="info"
                                             onClick={() => {
                                                 categoryForm.reset({
                                                     id: String(category.id),
@@ -1081,7 +1085,11 @@ export default function GlobalStockMasters() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan
                             </Button>
                         </div>
@@ -1230,6 +1238,7 @@ export default function GlobalStockMasters() {
                                 Batal
                             </Button>
                             <Button
+                                variant="success"
                                 type="submit"
                                 loading={saving}
                                 disabled={!local || !linkTarget}

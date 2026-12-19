@@ -419,7 +419,7 @@ export default function ProductVariants() {
                 actions={
                     <>
                         {product && hasVariants ? (
-                            <Button variant="secondary" onClick={openGroups}>
+                            <Button variant="info" onClick={openGroups}>
                                 <Icon name="sliders-h" /> Atur Jenis Varian
                             </Button>
                         ) : null}
@@ -607,7 +607,7 @@ export default function ProductVariants() {
                                                 <td>
                                                     <div className="variant-row-actions">
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openVariant(
                                                                     variant,
@@ -618,7 +618,7 @@ export default function ProductVariants() {
                                                             Ubah
                                                         </Button>
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="warning"
                                                             disabled={
                                                                 !Number(
                                                                     variant.order_item_count,
@@ -801,7 +801,7 @@ export default function ProductVariants() {
                                 );
                             })}
                             {!hasVariants && optionRows.length < 8 ? (
-                                <Button variant="secondary" onClick={addOption}>
+                                <Button variant="info" onClick={addOption}>
                                     <Icon name="plus" /> Tambah Pilihan
                                 </Button>
                             ) : null}
@@ -907,7 +907,7 @@ export default function ProductVariants() {
                                     </Button>
                                 </div>
                             ))}
-                            <Button variant="secondary" onClick={addComponent}>
+                            <Button variant="info" onClick={addComponent}>
                                 <Icon name="plus" /> Tambah Komponen
                             </Button>
                         </div>
@@ -1114,7 +1114,7 @@ export default function ProductVariants() {
                             ))}
                         </datalist>
                         <Button
-                            variant="secondary"
+                            variant="info"
                             onClick={() => {
                                 const rows =
                                     groupsForm.getValues("rows") || groupRows;
@@ -1136,7 +1136,11 @@ export default function ProductVariants() {
                             <Icon name="plus" /> Tambah Jenis Varian
                         </Button>
                         <div className="variant-form-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Jenis Varian
                             </Button>
                             <Button

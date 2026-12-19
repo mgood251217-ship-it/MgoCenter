@@ -644,7 +644,7 @@ export default function GlobalProducts() {
                                                             <td>
                                                                 <div className="global-row-actions">
                                                                     <Button
-                                                                        variant="secondary"
+                                                                        variant="info"
                                                                         onClick={() =>
                                                                             showGlobalModal(
                                                                                 product.id,
@@ -685,7 +685,7 @@ export default function GlobalProducts() {
                                                                     </Button>
                                                                     {summary.variants ? (
                                                                         <Button
-                                                                            variant="secondary"
+                                                                            variant="info"
                                                                             onClick={() =>
                                                                                 showGlobalModal(
                                                                                     product.id,
@@ -876,7 +876,7 @@ export default function GlobalProducts() {
                             ) : null}
                             <div className="global-form-actions">
                                 <Button
-                                    variant="secondary"
+                                    variant="info"
                                     onClick={() => setActiveModal("match")}
                                 >
                                     <Icon name="link" /> Hubungkan Nama yang
@@ -1253,6 +1253,7 @@ export default function GlobalProducts() {
                         ) : null}
                         <div className="global-form-actions">
                             <Button
+                                variant="success"
                                 type="submit"
                                 loading={saving}
                                 disabled={
@@ -1391,7 +1392,11 @@ export default function GlobalProducts() {
                             </>
                         ) : null}
                         <div className="global-form-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Harga
                             </Button>
                             <Button
@@ -1486,7 +1491,11 @@ export default function GlobalProducts() {
                             </p>
                         )}
                         <div className="global-form-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 <Icon name="check" /> Simpan Hubungan
                             </Button>
                             <Button
@@ -1655,7 +1664,7 @@ export default function GlobalProducts() {
                                                                     variant.options_json,
                                                                 )}{" "}
                                                                 <Button
-                                                                    variant="secondary"
+                                                                    variant="info"
                                                                     onClick={() => {
                                                                         setProvideMode(
                                                                             "edit",
@@ -1846,7 +1855,7 @@ export default function GlobalProducts() {
                                                                         ),
                                                                     )}
                                                                     <Button
-                                                                        variant="secondary"
+                                                                        variant="info"
                                                                         disabled={
                                                                             !selected
                                                                         }
@@ -1938,7 +1947,7 @@ export default function GlobalProducts() {
                                         </div>
                                     ))}
                                     <Button
-                                        variant="secondary"
+                                        variant="info"
                                         onClick={addOptionRow}
                                         disabled={variantOptions.length >= 8}
                                     >
@@ -2462,7 +2471,7 @@ function RecipeEditor({ rows, setRows, title }) {
                 </div>
             ))}
             <Button
-                variant="secondary"
+                variant="info"
                 onClick={() => setRows((current) => [...current, newRecipe()])}
             >
                 <Icon name="plus" /> Tambah Nama Meteran

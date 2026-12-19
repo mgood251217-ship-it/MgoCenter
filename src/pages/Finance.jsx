@@ -331,7 +331,7 @@ export default function Finance() {
                                             <td>
                                                 <div className="finance-actions">
                                                     <Button
-                                                        variant="secondary"
+                                                        variant="info"
                                                         className="finance-icon-button"
                                                         onClick={() =>
                                                             openEdit(
@@ -419,7 +419,7 @@ export default function Finance() {
                                             <td>
                                                 <div className="finance-actions">
                                                     <Button
-                                                        variant="secondary"
+                                                        variant="info"
                                                         className="finance-icon-button"
                                                         onClick={() =>
                                                             openEdit(
@@ -551,7 +551,11 @@ export default function Finance() {
                             placeholder="Tuliskan catatan kenapa data ini diubah..."
                         />
                         <div className="finance-modal-actions">
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 Simpan Perubahan
                             </Button>
                             <Button

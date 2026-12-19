@@ -238,7 +238,7 @@ export default function Stores() {
                                     <td>
                                         <div className="store-row-actions">
                                             <Button
-                                                variant="secondary"
+                                                variant="info"
                                                 onClick={() => openEdit(store)}
                                             >
                                                 Edit

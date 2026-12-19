@@ -149,7 +149,7 @@ export default function ChecklistMaster() {
         return (
             <div className="checklist-master-actions">
                 <Button
-                    variant="secondary"
+                    variant="info"
                     title={
                         hiddenCount
                             ? `Disembunyikan di ${hiddenCount} cabang`
@@ -178,7 +178,7 @@ export default function ChecklistMaster() {
                 </Button>
                 {canAdd ? (
                     <Button
-                        variant="secondary"
+                        variant="success"
                         title={`Tambah ${entityTitles[{ table: "category", category: "group", group: "item" }[type]]}`}
                         aria-label="Tambah bagian"
                         onClick={() =>
@@ -322,7 +322,11 @@ export default function ChecklistMaster() {
                             {...entityForm.register("name", { required: true })}
                         />
                         <div className="checklist-master-modal-actions">
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 Simpan
                             </Button>
                             <Button
@@ -378,7 +382,11 @@ export default function ChecklistMaster() {
                             ) : null}
                         </div>
                         <div className="checklist-master-modal-actions">
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 Simpan
                             </Button>
                             <Button

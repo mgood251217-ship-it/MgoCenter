@@ -181,7 +181,11 @@ export default function AdministratorAccess() {
                                 </fieldset>
                             ),
                         )}
-                        <Button type="submit" loading={saving}>
+                        <Button
+                            variant="success"
+                            type="submit"
+                            loading={saving}
+                        >
                             <Icon name="save" />
                             Simpan Akses
                         </Button>

@@ -247,7 +247,7 @@ export default function Helpdesk() {
                                                 </span>
                                                 <Button
                                                     className="helpdesk-status-button"
-                                                    variant="secondary"
+                                                    variant="warning"
                                                     onClick={() => {
                                                         setError("");
                                                         statusForm.reset({
@@ -312,7 +312,11 @@ export default function Helpdesk() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 <Icon name="save" />
                                 Simpan Jawaban
                             </Button>
@@ -357,7 +361,11 @@ export default function Helpdesk() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={busy}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={busy}
+                            >
                                 <Icon name="save" />
                                 Simpan Status
                             </Button>

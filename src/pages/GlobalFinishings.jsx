@@ -347,7 +347,7 @@ export default function GlobalFinishings() {
                                                         <td>
                                                             <div className="gf-row-actions">
                                                                 <Button
-                                                                    variant="secondary"
+                                                                    variant="info"
                                                                     onClick={() =>
                                                                         openMaster(
                                                                             item,
@@ -577,7 +577,7 @@ export default function GlobalFinishings() {
                                                     local.global_finishing_id,
                                                 ) ? (
                                                     <Button
-                                                        variant="secondary"
+                                                        variant="danger"
                                                         onClick={() =>
                                                             setModal("unlink")
                                                         }
@@ -597,7 +597,7 @@ export default function GlobalFinishings() {
                             </section>
                             <div className="gf-toolbar">
                                 <Button
-                                    variant="secondary"
+                                    variant="info"
                                     onClick={() => setModal("match")}
                                 >
                                     <Icon name="link" size={14} />
@@ -761,7 +761,11 @@ export default function GlobalFinishings() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 <Icon name="save" size={14} />
                                 Simpan Data Finishing
                             </Button>
@@ -832,7 +836,11 @@ export default function GlobalFinishings() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Harga
                             </Button>
                         </div>
@@ -868,7 +876,11 @@ export default function GlobalFinishings() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Hubungan
                             </Button>
                         </div>

@@ -773,16 +773,13 @@ export default function Products() {
                     <>
                         {allAccess ? (
                             <>
-                                <Button
-                                    variant="secondary"
-                                    onClick={refreshCache}
-                                >
+                                <Button variant="info" onClick={refreshCache}>
                                     <Icon name="sync-alt" /> Update Cache Semua
                                     Cabang
                                 </Button>
                                 {storeId ? (
                                     <Button
-                                        variant="secondary"
+                                        variant="info"
                                         onClick={refreshStoreCache}
                                     >
                                         <Icon name="sync-alt" /> Update Cache
@@ -1166,7 +1163,11 @@ export default function Products() {
                             required
                         />
                         <div className="product-form-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Kategori
                             </Button>
                             <Button
@@ -1227,7 +1228,7 @@ export default function Products() {
                                 </select>
                                 <Button
                                     type="submit"
-                                    variant="secondary"
+                                    variant="warning"
                                     disabled={
                                         saving ||
                                         !selectedProductIds.length ||
@@ -1248,7 +1249,7 @@ export default function Products() {
                                 </Button>
                                 <Button
                                     type="button"
-                                    variant="secondary"
+                                    variant="info"
                                     disabled={
                                         saving || !selectedProductIds.length
                                     }
@@ -1417,7 +1418,7 @@ export default function Products() {
                                                 <td>
                                                     <div className="product-row-actions">
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openProduct(row)
                                                             }
@@ -1444,7 +1445,7 @@ export default function Products() {
                                                             Edit Varian
                                                         </Link>
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openCopy(
                                                                     "product",
@@ -1460,7 +1461,7 @@ export default function Products() {
                                                         {allAccess &&
                                                         data.global_products_ready ? (
                                                             <Button
-                                                                variant="secondary"
+                                                                variant="info"
                                                                 onClick={() =>
                                                                     openGlobalLink(
                                                                         row,
@@ -1474,7 +1475,7 @@ export default function Products() {
                                                             </Button>
                                                         ) : null}
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="warning"
                                                             disabled={
                                                                 !Number(
                                                                     row.order_item_count,
@@ -1498,7 +1499,7 @@ export default function Products() {
                                                         </Button>
                                                         {data.finishing_settings_ready ? (
                                                             <Button
-                                                                variant="secondary"
+                                                                variant="info"
                                                                 onClick={() =>
                                                                     openProductFinishings(
                                                                         row,
@@ -1701,7 +1702,7 @@ export default function Products() {
                                                 <td>
                                                     <div className="product-row-actions">
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openFinishing(
                                                                     row,
@@ -1724,7 +1725,7 @@ export default function Products() {
                                                             Hapus
                                                         </Button>
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 openCopy(
                                                                     "finishing",
@@ -1738,7 +1739,7 @@ export default function Products() {
                                                             Salin
                                                         </Button>
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="warning"
                                                             onClick={() => {
                                                                 setError("");
                                                                 setFinishingMigrationId(
@@ -1810,7 +1811,7 @@ export default function Products() {
                                                 <td>
                                                     <div className="product-row-actions">
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="info"
                                                             onClick={() =>
                                                                 updateFilters(
                                                                     (
@@ -2024,7 +2025,11 @@ export default function Products() {
                             ) : null}
                         </fieldset>
                         <div className="product-form-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan
                             </Button>
                             <Button
@@ -2111,7 +2116,11 @@ export default function Products() {
                             transaksi akan diarahkan ke pilihan ini.
                         </p>
                         <div className="product-form-actions">
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                type="submit"
+                                variant="warning"
+                                loading={saving}
+                            >
                                 Migrasikan
                             </Button>
                             <Button
@@ -2383,6 +2392,7 @@ export default function Products() {
                         ) : null}
                         <div className="product-form-actions">
                             <Button
+                                variant="success"
                                 type="submit"
                                 loading={globalLinkSaving}
                                 disabled={
@@ -2576,6 +2586,7 @@ export default function Products() {
                         <div className="product-form-actions">
                             <Button
                                 type="submit"
+                                variant="warning"
                                 loading={saving}
                                 disabled={
                                     migrationLoading ||

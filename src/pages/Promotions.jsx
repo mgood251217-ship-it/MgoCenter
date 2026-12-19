@@ -358,7 +358,7 @@ export default function Promotions() {
                                                         <div className="promotion-row-actions">
                                                             {product ? (
                                                                 <Button
-                                                                    variant="secondary"
+                                                                    variant="info"
                                                                     onClick={() =>
                                                                         openEditor(
                                                                             product,
@@ -586,6 +586,7 @@ export default function Promotions() {
                         </details>
                         <div className="promotion-form-actions">
                             <Button
+                                variant="success"
                                 type="submit"
                                 loading={saving}
                                 disabled={!eligible}

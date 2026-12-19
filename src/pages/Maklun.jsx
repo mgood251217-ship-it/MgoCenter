@@ -324,7 +324,7 @@ export default function Maklun() {
                                             {!incoming ? (
                                                 <td>
                                                     <Button
-                                                        variant="secondary"
+                                                        variant="info"
                                                         onClick={() =>
                                                             openAssign(row)
                                                         }
@@ -434,7 +434,11 @@ export default function Maklun() {
                             >
                                 Batal
                             </Button>
-                            <Button type="submit" loading={saving}>
+                            <Button
+                                variant="success"
+                                type="submit"
+                                loading={saving}
+                            >
                                 Simpan Maklun
                             </Button>
                         </div>

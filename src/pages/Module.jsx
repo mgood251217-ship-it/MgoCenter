@@ -47,7 +47,7 @@ export default function Module({ title, description, endpoint, actions = [] }) {
                 actions={
                     endpoint ? (
                         <Button
-                            variant="secondary"
+                            variant="info"
                             onClick={() => setReloadKey((key) => key + 1)}
                         >
                             Muat ulang
