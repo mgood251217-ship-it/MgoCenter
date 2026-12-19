@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -381,16 +382,8 @@ export default function BranchCheck() {
                     </>
                 }
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
 
             <form
                 className="branch-check-filter"

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
+import Alert from "../components/Alert/Alert";
 import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
@@ -145,16 +146,8 @@ export default function Orders() {
                 title="Data Pesanan"
                 description="Cari, tinjau, dan kelola pesanan dari toko yang dipilih."
             />
-            {notice ? (
-                <p className="page-success" role="status">
-                    {notice}
-                </p>
-            ) : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            <Alert type="success" message={notice} />
+            <Alert type="error" message={error} />
 
             <form
                 className="orders-filter-card"
@@ -431,11 +424,7 @@ export default function Orders() {
                                 menjadi 0.
                             </p>
                         )}
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <div className="orders-confirm-actions">
                             <Button
                                 variant="secondary"

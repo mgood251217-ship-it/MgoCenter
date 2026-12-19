@@ -4,6 +4,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
 import useAuth from "../auth/useAuth";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -499,16 +500,8 @@ export default function GlobalProducts() {
                 className="global-products-header"
                 title="Master Produk"
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
             {loading ? (
                 <p className="page-loading">Memuat Master Produk...</p>
             ) : null}
@@ -1076,11 +1069,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="global-editor-form"
                         onSubmit={masterForm.handleSubmit(saveMaster)}
@@ -1263,11 +1252,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="extra-large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="global-editor-form"
                         onSubmit={pricesForm.handleSubmit(savePrices)}
@@ -1397,11 +1382,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="global-editor-form"
                         onSubmit={linkForm.handleSubmit(saveLink)}
@@ -1488,11 +1469,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="extra-large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="global-editor-form"
                         onSubmit={provisionForm.handleSubmit(saveProvision)}
@@ -2099,11 +2076,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="global-editor-form"
                         onSubmit={saleForm.handleSubmit(saveVariantSales)}
@@ -2258,11 +2231,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <p>
                         Lepaskan hubungan produk <strong>{local?.name}</strong>{" "}
                         dari master global?
@@ -2291,11 +2260,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <p>
                         Produk yang belum terhubung dicocokkan berdasarkan nama,
                         kategori, dan satuan. Varian yang sama ikut dihubungkan.
@@ -2330,11 +2295,7 @@ export default function GlobalProducts() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <p>
                         <strong>{data.importSource.name}</strong>
                     </p>

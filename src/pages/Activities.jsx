@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -123,11 +124,7 @@ export default function Activities() {
                 title="Aktivitas"
                 description="Riwayat perubahan dan order yang dihapus pada toko."
             />
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
 
             <form
                 className="activities-filter-card"

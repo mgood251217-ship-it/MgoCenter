@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -511,10 +512,10 @@ export default function Order() {
         return (
             <div>
                 <PageHeader title="Detail Order" />
-                <p className="page-error" role="alert">
+                <Alert type="error">
                     Parameter toko dan order diperlukan. Buka order dari daftar
                     pesanan.
-                </p>
+                </Alert>
             </div>
         );
     }
@@ -544,16 +545,8 @@ export default function Order() {
                     </Link>
                 }
             />
-            {notice ? (
-                <p className="page-success" role="status">
-                    {notice}
-                </p>
-            ) : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {notice ? <Alert type="success">{notice}</Alert> : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
             {loading ? (
                 <p className="page-loading">Memuat detail order...</p>
             ) : null}

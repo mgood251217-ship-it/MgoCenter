@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/axios";
 import Button from "../components/Button/Button";
+import Alert from "../components/Alert/Alert";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Drive.css";
@@ -65,11 +66,7 @@ export default function Drive() {
                     </div>
                 </div>
 
-                {error ? (
-                    <p className="page-error" role="alert">
-                        {error}
-                    </p>
-                ) : null}
+                {error ? <Alert type="error">{error}</Alert> : null}
                 {loading ? (
                     <p className="drive-muted">Memuat status koneksi...</p>
                 ) : null}

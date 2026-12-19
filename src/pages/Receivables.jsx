@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Receivables.css";
@@ -96,11 +97,7 @@ export default function Receivables() {
                 title="Daftar Piutang Customer"
                 description="Pantau tagihan order yang belum lunas."
             />
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
 
             <form
                 className="receivables-filter-card"

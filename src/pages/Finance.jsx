@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -176,15 +177,9 @@ export default function Finance() {
                 title="Keuangan (Finance)"
                 description="Ringkasan omset, saldo, transfer, pemasukan, dan pengeluaran."
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
             {error && !editing && !deleting ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
+                <Alert type="error">{error}</Alert>
             ) : null}
 
             <form
@@ -466,11 +461,7 @@ export default function Finance() {
                         className="finance-modal-form"
                         onSubmit={editForm.handleSubmit(handleEdit)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         {editing.type === "expenditure" ? (
                             <>
                                 <label htmlFor="finance-category">
@@ -564,11 +555,7 @@ export default function Finance() {
                         className="finance-modal-form"
                         onSubmit={deleteForm.handleSubmit(handleDelete)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             Masukkan alasan atau keterangan penghapusan data
                             ini.

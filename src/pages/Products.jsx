@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import useAuth from "../auth/useAuth";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -842,12 +843,8 @@ export default function Products() {
                     </>
                 }
             />
-            {message ? <p className="page-success">{message}</p> : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
 
             <section className="product-filter-card">
                 <form onSubmit={filterEditor.handleSubmit(submitSearch)}>
@@ -953,11 +950,7 @@ export default function Products() {
                     onClose={() => setProductFormVisible(false)}
                     closeDisabled={saving}
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         onSubmit={productEditor.handleSubmit(submitProductForm)}
                     >
@@ -1050,11 +1043,7 @@ export default function Products() {
                     onClose={() => setFinishingFormVisible(false)}
                     closeDisabled={saving}
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         onSubmit={finishingEditor.handleSubmit(
                             submitFinishingForm,
@@ -1145,11 +1134,7 @@ export default function Products() {
                     onClose={() => setCategoryFormVisible(false)}
                     closeDisabled={saving}
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         onSubmit={categoryEditor.handleSubmit(
                             submitCategoryForm,
@@ -1849,11 +1834,7 @@ export default function Products() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form onSubmit={copyEditor.handleSubmit(submitCopy)}>
                         <fieldset className="copy-store-list">
                             <legend>Pilih cabang tujuan</legend>
@@ -1929,11 +1910,7 @@ export default function Products() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         onSubmit={productFinishingsEditor.handleSubmit(
                             submitProductFinishings,
@@ -2024,11 +2001,7 @@ export default function Products() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         onSubmit={finishingMigrationEditor.handleSubmit(
                             submitFinishingMigration,
@@ -2119,9 +2092,7 @@ export default function Products() {
                     size="large"
                 >
                     {globalLinkError ? (
-                        <p className="page-error" role="alert">
-                            {globalLinkError}
-                        </p>
+                        <Alert type="error">{globalLinkError}</Alert>
                     ) : null}
                     <form
                         className="global-product-link-form"
@@ -2390,11 +2361,7 @@ export default function Products() {
                     closeDisabled={saving}
                     size="large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         onSubmit={productMigrationEditor.handleSubmit(
                             submitProductMigration,

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Button from "../components/Button/Button";
+import Alert from "../components/Alert/Alert";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -213,15 +214,9 @@ export default function ChecklistMaster() {
                     </Button>
                 }
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
             {error && !editor && !visibility ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
+                <Alert type="error">{error}</Alert>
             ) : null}
             {!data.tables.length && !loading ? (
                 <div className="checklist-master-empty">
@@ -307,11 +302,7 @@ export default function ChecklistMaster() {
                         className="checklist-master-modal-form"
                         onSubmit={entityForm.handleSubmit(saveEntity)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="checklist-entity-name">
                             Nama {entityTitles[editor.type]}
                         </label>
@@ -353,11 +344,7 @@ export default function ChecklistMaster() {
                         className="checklist-master-modal-form"
                         onSubmit={visibilityForm.handleSubmit(saveVisibility)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p className="checklist-visibility-description">
                             <strong>{visibility.node.name}</strong>
                             <br />

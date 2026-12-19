@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -430,19 +431,13 @@ export default function ProductVariants() {
                     </>
                 }
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
             {error &&
             !variantModal &&
             !groupsModal &&
             !deleteVariant &&
             !migrationVariant ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
+                <Alert type="error">{error}</Alert>
             ) : null}
 
             <section className="variant-filter-card">
@@ -678,11 +673,7 @@ export default function ProductVariants() {
                     closeDisabled={saving}
                     size="extra-large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="variant-editor-form"
                         onSubmit={variantForm.handleSubmit(submitVariant)}
@@ -927,11 +918,7 @@ export default function ProductVariants() {
                     closeDisabled={saving}
                     size="extra-large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="groups-form"
                         onSubmit={groupsForm.handleSubmit(submitGroups)}
@@ -1140,11 +1127,7 @@ export default function ProductVariants() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <p>
                         Hapus varian{" "}
                         <strong>{variantLabel(deleteVariant)}</strong>?
@@ -1174,11 +1157,7 @@ export default function ProductVariants() {
                     closeDisabled={saving}
                     size="large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <p>
                         <strong>{product?.name}</strong>
                         <br />

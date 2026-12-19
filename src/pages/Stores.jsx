@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -126,12 +127,8 @@ export default function Stores() {
                 description="Kelola cabang, manager, logo, dan akses MgoDesktop."
                 actions={<Button onClick={openCreate}>Tambah Toko</Button>}
             />
-            {message ? <p className="page-success">{message}</p> : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
             {showForm ? (
                 <Modal
                     title={editingId ? "Edit Cabang" : "Tambah Toko Baru"}

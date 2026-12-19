@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
 import Button from "../components/Button/Button";
+import Alert from "../components/Alert/Alert";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -702,16 +703,8 @@ export default function GlobalStocks() {
                     </div>
                 }
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
             <form
                 className="global-stocks-filter"
                 onSubmit={filterForm.handleSubmit((values) =>
@@ -1043,7 +1036,7 @@ export default function GlobalStocks() {
                         className="gs-modal-form"
                         onSubmit={itemForm.handleSubmit(saveItem)}
                     >
-                        {error ? <p className="page-error">{error}</p> : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="gs-item-name">Nama Barang</label>
                         <input
                             id="gs-item-name"
@@ -1120,11 +1113,7 @@ export default function GlobalStocks() {
                     closeDisabled={saving}
                 >
                     <div className="gs-category-manager">
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <form
                             className="gs-category-create"
                             onSubmit={categoryForm.handleSubmit(saveCategory)}
@@ -1190,11 +1179,7 @@ export default function GlobalStocks() {
                         className="gs-modal-form"
                         onSubmit={categoryForm.handleSubmit(saveCategory)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="gs-category-name">Nama Kategori</label>
                         <input
                             id="gs-category-name"
@@ -1234,11 +1219,7 @@ export default function GlobalStocks() {
                     closeDisabled={saving}
                 >
                     <div className="gs-modal-form">
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             {deleteTarget?.type === "category"
                                 ? `Hapus kategori “${deleteTarget.row.name}” beserta seluruh barang di dalamnya?`
@@ -1274,7 +1255,7 @@ export default function GlobalStocks() {
                         className="gs-modal-form"
                         onSubmit={importForm.handleSubmit(importCsv)}
                     >
-                        {error ? <p className="page-error">{error}</p> : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             Toko: <strong>{data?.storeName}</strong>
                         </p>
@@ -1318,7 +1299,7 @@ export default function GlobalStocks() {
                         className="gs-modal-form"
                         onSubmit={migrationForm.handleSubmit(migrate)}
                     >
-                        {error ? <p className="page-error">{error}</p> : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             Seluruh stok dan riwayat semua tanggal digabung ke
                             barang tujuan. Barang sumber dihapus setelah
@@ -1456,7 +1437,7 @@ export default function GlobalStocks() {
                         className="gs-modal-form"
                         onSubmit={linkForm.handleSubmit(saveLink)}
                     >
-                        {error ? <p className="page-error">{error}</p> : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             {data?.storeName} —{" "}
                             <strong>

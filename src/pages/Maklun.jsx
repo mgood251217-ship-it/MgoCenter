@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -165,16 +166,8 @@ export default function Maklun() {
                 title="Kelola Maklun"
                 description="Pantau pesanan maklun masuk dan atur pengiriman maklun keluar."
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
-            {error && !targetItem ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
+            {error && !targetItem ? <Alert type="error">{error}</Alert> : null}
 
             <form
                 className="maklun-filter-card"
@@ -378,11 +371,7 @@ export default function Maklun() {
                         className="maklun-modal-form"
                         onSubmit={assignment.handleSubmit(saveAssignment)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             {targetItem.judul}
                             {targetItem.variant

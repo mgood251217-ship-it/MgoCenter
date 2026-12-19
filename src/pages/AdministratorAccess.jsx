@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { useSearchParams } from "react-router-dom";
 import { api } from "../api/axios";
 import Button from "../components/Button/Button";
+import Alert from "../components/Alert/Alert";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./AdministratorAccess.css";
@@ -82,16 +83,8 @@ export default function AdministratorAccess() {
                 title="Akses Administrator"
                 description="Atur izin tindakan di Center. Akses toko tetap mengikuti pengaturan administrator yang sudah ada. Akun ALL selalu memiliki akses penuh."
             />
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
             {!data.ready ? (
                 <div className="administrator-access-warning" role="status">
                     Jalankan{" "}

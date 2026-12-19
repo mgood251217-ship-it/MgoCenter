@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -222,15 +223,9 @@ export default function Transactions() {
                     </Button>
                 }
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
             {error && !showForm && !editing && !deleting ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
+                <Alert type="error">{error}</Alert>
             ) : null}
 
             <form
@@ -460,11 +455,7 @@ export default function Transactions() {
                         className="transaction-modal-form"
                         onSubmit={createForm.handleSubmit(handleCreate)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="payment-order">Order ID</label>
                         <input
                             id="payment-order"
@@ -533,11 +524,7 @@ export default function Transactions() {
                         className="transaction-modal-form"
                         onSubmit={editForm.handleSubmit(handleEdit)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="edit-payment-nominal">
                             Nominal Pembayaran (Rp)
                         </label>
@@ -613,11 +600,7 @@ export default function Transactions() {
                         className="transaction-modal-form"
                         onSubmit={deleteForm.handleSubmit(handleDelete)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             Pembayaran {rupiah(deleting.nominal)} untuk order #
                             {deleting.order_id} akan dihapus.

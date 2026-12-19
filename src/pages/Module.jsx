@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/axios";
 import ApiAction from "../components/ApiAction/ApiAction";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import DataPreview from "../components/DataPreview/DataPreview";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -66,11 +67,7 @@ export default function Module({ title, description, endpoint, actions = [] }) {
                 </section>
             ) : (
                 <section className="module-card">
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     {!data && !error ? (
                         <p className="page-loading">Memuat data...</p>
                     ) : null}

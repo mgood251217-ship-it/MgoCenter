@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -100,16 +101,8 @@ export default function Helpdesk() {
                 title="Help Desk"
                 description="Daftar laporan dan permintaan bantuan dari pengguna."
             />
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
 
             <section className="helpdesk-summary">
                 <article>
@@ -284,11 +277,7 @@ export default function Helpdesk() {
                         className="helpdesk-modal-form"
                         onSubmit={answerForm.handleSubmit(saveAnswer)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="helpdesk-answer">Jawaban</label>
                         <textarea
                             id="helpdesk-answer"
@@ -329,11 +318,7 @@ export default function Helpdesk() {
                         className="helpdesk-modal-form"
                         onSubmit={statusForm.handleSubmit(saveStatus)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="helpdesk-status">Pilih status</label>
                         <select
                             id="helpdesk-status"

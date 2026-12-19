@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -236,16 +237,8 @@ export default function Users() {
                 description="Kelola akun, peran, toko, dan order karyawan."
                 actions={<Button onClick={openCreate}>Tambah User</Button>}
             />
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
-            {error ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
+            {error ? <Alert type="error">{error}</Alert> : null}
 
             {groups.length ? (
                 groups.map(([storeName, users]) => (
@@ -487,11 +480,7 @@ export default function Users() {
                         className="user-modal-form"
                         onSubmit={form.handleSubmit(handleSubmit)}
                     >
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="user-name">Nama Lengkap</label>
                         <input
                             id="user-name"
@@ -616,11 +605,7 @@ export default function Users() {
                     closeDisabled={busy}
                 >
                     <div className="migration-modal-content">
-                        {error ? (
-                            <p className="page-error" role="alert">
-                                {error}
-                            </p>
-                        ) : null}
+                        {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             User asal:{" "}
                             <strong>

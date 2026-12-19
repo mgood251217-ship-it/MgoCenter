@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
 import Table from "../components/Table/Table";
+import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
@@ -422,19 +423,13 @@ export default function PackagePrices() {
                     Gabungan Produk
                 </button>
             </nav>
-            {message ? (
-                <p className="page-success" role="status">
-                    {message}
-                </p>
-            ) : null}
+            {message ? <Alert type="success">{message}</Alert> : null}
             {error &&
             !packageModalOpen &&
             !deletePackage &&
             !bundleModalOpen &&
             !deleteBundle ? (
-                <p className="page-error" role="alert">
-                    {error}
-                </p>
+                <Alert type="error">{error}</Alert>
             ) : null}
 
             {data ? (
@@ -704,11 +699,7 @@ export default function PackagePrices() {
                     closeDisabled={saving}
                     size="large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="package-editor-form"
                         onSubmit={packageForm.handleSubmit(submitPackage)}
@@ -923,11 +914,7 @@ export default function PackagePrices() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <p>
                         Hapus paket{" "}
                         <strong>
@@ -971,11 +958,7 @@ export default function PackagePrices() {
                     closeDisabled={saving}
                     size="extra-large"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <form
                         className="bundle-editor-form"
                         onSubmit={bundleForm.handleSubmit(submitBundle)}
@@ -1306,11 +1289,7 @@ export default function PackagePrices() {
                     closeDisabled={saving}
                     size="small"
                 >
-                    {error ? (
-                        <p className="page-error" role="alert">
-                            {error}
-                        </p>
-                    ) : null}
+                    {error ? <Alert type="error">{error}</Alert> : null}
                     <p>
                         Hapus pengaturan paket{" "}
                         <strong>

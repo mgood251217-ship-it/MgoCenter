@@ -47,16 +47,6 @@
     --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.2);
 }
 
-:root[data-theme="dark"] .page-error {
-    color: #fda4af;
-    background: #451f2b;
-}
-
-:root[data-theme="dark"] .page-success {
-    color: #6ee7b7;
-    background: #12392f;
-}
-
 * {
     box-sizing: border-box;
 }
