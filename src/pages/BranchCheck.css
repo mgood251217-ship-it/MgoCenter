@@ -48,12 +48,71 @@
     padding: 15px 18px;
     border-bottom: 1px solid var(--color-border);
 }
+.branch-history-card > header > div {
+    display: grid;
+    gap: 5px;
+}
+.branch-history-card > header h2 {
+    margin: 0;
+}
+.branch-history-card > header input {
+    width: min(100%, 300px);
+}
 .branch-history-card > header span {
     padding: 4px 9px;
     color: var(--color-primary);
     background: color-mix(in srgb, var(--color-primary) 12%, transparent);
     border-radius: 999px;
     font-size: 0.75rem;
+}
+.branch-history-list {
+    display: grid;
+}
+.branch-history-item {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(190px, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--color-border);
+}
+.branch-history-item:last-child {
+    border-bottom: 0;
+}
+.branch-history-item.is-current {
+    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+.branch-history-item-main,
+.branch-history-counts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-width: 0;
+}
+.branch-history-item-main span {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+.branch-history-counts > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    background: var(--color-surface-muted);
+    border-radius: 7px;
+    font-size: 0.76rem;
+}
+.branch-history-counts .is-ok strong {
+    color: #10b981;
+}
+.branch-history-counts .is-not-ok strong {
+    color: #ef4444;
+}
+.branch-history-empty {
+    margin: 0;
+    padding: 16px 18px;
+    color: var(--color-text-muted);
 }
 .branch-check-note {
     min-height: 36px;
@@ -266,6 +325,22 @@
     .branch-history-card > header {
         align-items: flex-start;
         flex-direction: column;
+    }
+    .branch-history-card > header input {
+        width: 100%;
+    }
+    .branch-history-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 9px 12px;
+        padding: 12px;
+    }
+    .branch-history-item-main,
+    .branch-history-counts {
+        grid-column: 1;
+    }
+    .branch-history-item > .button {
+        grid-column: 2;
+        grid-row: 1 / span 2;
     }
 }
 @media (max-width: 640px) {

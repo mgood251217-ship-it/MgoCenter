@@ -68,6 +68,7 @@ export default function BranchCheck() {
     const [includePhotos, setIncludePhotos] = useState(true);
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
+    const [historyQuery, setHistoryQuery] = useState("");
     const filterForm = useForm({
         defaultValues: { store_id: "", check_date: "" },
     });
@@ -154,6 +155,11 @@ export default function BranchCheck() {
 
     const problemRows = leafRows.filter(
         (row) => checks[row.key]?.status === "not_ok",
+    );
+    const visibleHistory = data.history.filter((row) =>
+        `${dayLabel(row.check_date)} ${row.checked_by_name || ""}`
+            .toLowerCase()
+            .includes(historyQuery.trim().toLowerCase()),
     );
     const branchCheckId = data.branch_check?.id;
 
@@ -447,53 +453,45 @@ export default function BranchCheck() {
             {data.history_count > 0 ? (
                 <section className="branch-check-card branch-history-card">
                     <header>
-                        <h2>Riwayat Pengecekan Cabang Ini</h2>
-                        <span>{data.history_count} pengecekan tercatat</span>
+                        <div>
+                            <h2>Riwayat Pengecekan Cabang Ini</h2>
+                            <span>{data.history_count} pengecekan tercatat</span>
+                        </div>
+                        <Input
+                            type="search"
+                            value={historyQuery}
+                            onChange={(event) => setHistoryQuery(event.target.value)}
+                            placeholder="Cari tanggal atau pemeriksa..."
+                            aria-label="Cari riwayat pengecekan"
+                        />
                     </header>
-                    <Table scrollable={false} className="branch-history-table">
-                        <thead>
-                            <tr>
-                                <th>Tanggal</th>
-                                <th>Diperiksa Oleh</th>
-                                <th>Sesuai</th>
-                                <th>Tidak Sesuai</th>
-                                <th>Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.history.map((row) => (
-                                <tr
-                                    className={
-                                        row.check_date === checkDate
-                                            ? "is-current"
-                                            : ""
-                                    }
-                                    key={row.id}
+                    <div className="branch-history-list">
+                        {visibleHistory.map((row) => (
+                            <article
+                                className={`branch-history-item ${row.check_date === checkDate ? "is-current" : ""}`}
+                                key={row.id}
+                            >
+                                <div className="branch-history-item-main">
+                                    <strong>{dayLabel(row.check_date)}</strong>
+                                    <span>Diperiksa oleh {row.checked_by_name || "-"}</span>
+                                </div>
+                                <div className="branch-history-counts">
+                                    <span className="is-ok">Sesuai <strong>{row.total_ok}</strong></span>
+                                    <span className="is-not-ok">Tidak sesuai <strong>{row.total_not_ok}</strong></span>
+                                </div>
+                                <Button
+                                    variant={row.check_date === checkDate ? "secondary" : "info"}
+                                    onClick={() => loadCheck(storeId, row.check_date)}
                                 >
-                                    <td>{dayLabel(row.check_date)}</td>
-                                    <td>{row.checked_by_name || "-"}</td>
-                                    <td>{row.total_ok}</td>
-                                    <td>{row.total_not_ok}</td>
-                                    <td>
-                                        <Button
-                                            variant="info"
-                                            title="Buka riwayat"
-                                            aria-label="Buka riwayat"
-                                            onClick={() => {
-                                                setCheckDate(row.check_date);
-                                                loadCheck(
-                                                    storeId,
-                                                    row.check_date,
-                                                );
-                                            }}
-                                        >
-                                            <Icon name="folder-open" />
-                                        </Button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </Table>
+                                    <Icon name="folder-open" />
+                                    {row.check_date === checkDate ? "Sedang dibuka" : "Buka"}
+                                </Button>
+                            </article>
+                        ))}
+                        {!visibleHistory.length ? (
+                            <p className="branch-history-empty">Riwayat tidak ditemukan.</p>
+                        ) : null}
+                    </div>
                 </section>
             ) : null}
 
