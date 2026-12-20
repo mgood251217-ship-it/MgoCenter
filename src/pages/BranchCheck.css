@@ -1,6 +1,9 @@
 .branch-check-page {
     min-width: 0;
 }
+.branch-print-header {
+    display: none;
+}
 .branch-check-filter,
 .branch-check-card {
     background: var(--color-surface);
@@ -415,32 +418,123 @@
     .branch-summary-table th:nth-child(4) { width: 36%; }
 }
 @media print {
+    @page {
+        size: A4 portrait;
+        margin: 12mm;
+    }
     .branch-check-page {
         color: #111;
+        font-family: Arial, sans-serif;
     }
-    .branch-check-page > :not(.branch-check-card) {
+    .sidebar,
+    .navbar,
+    .app-footer {
         display: none !important;
+    }
+    .app-shell,
+    .app-main,
+    .app-content {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+    .branch-check-page > :not(.branch-check-card):not(.branch-print-header) {
+        display: none !important;
+    }
+    .branch-print-header {
+        display: block;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #222;
+    }
+    .branch-print-header h1 {
+        margin: 0 0 8px;
+        color: #111;
+        font-size: 18pt;
+    }
+    .branch-print-header > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 10pt;
+    }
+    .branch-print-header p {
+        margin: 8px 0 0;
+        font-size: 10pt;
+        font-weight: 700;
     }
     .branch-check-filter,
     .branch-history-card,
-    .branch-summary-card > button,
+    .branch-check-page button,
     .branch-photo-upload,
     .branch-photo-remove,
     .branch-photo-download,
     .branch-pdf-photo-option {
         display: none !important;
     }
+    .branch-global-photos.no-photos,
+    .branch-progress {
+        display: none !important;
+    }
     .branch-check-card {
-        break-inside: avoid;
         margin: 0 0 12px;
         box-shadow: none;
+        border: 1px solid #999;
+        border-radius: 0;
+        background: #fff;
+        break-inside: auto;
+    }
+    .branch-check-card > h2,
+    .branch-summary-card > h2 {
+        color: #111;
+    }
+    .branch-check-page .table-scroll {
+        overflow: visible;
+    }
+    .branch-check-page .table-component {
+        width: 100%;
+        color: #111;
+        font-size: 9pt;
+    }
+    .branch-check-page .table-component th,
+    .branch-check-page .table-component td {
+        padding: 6px;
         border: 1px solid #bbb;
+        color: #111;
+        background: #fff;
+    }
+    .branch-check-page .table-component tr {
+        break-inside: avoid;
+    }
+    .branch-check-page .branch-category-row td,
+    .branch-check-page .branch-group-row td {
+        background: #eee;
+    }
+    .branch-check-page .branch-check-choice input {
+        width: 13px;
+        height: 13px;
+        accent-color: #111;
     }
     .branch-check-note {
+        width: 100%;
         min-height: 0;
         padding: 0;
         border: 0;
         background: transparent;
+        color: #111;
+        font-size: 9pt;
+    }
+    .branch-summary-card textarea {
+        width: 100%;
+        padding: 4px 0;
+        border: 0;
+        color: #111;
+        background: transparent;
+        font-size: 9pt;
+        resize: none;
     }
     .branch-summary-card textarea {
         resize: none;

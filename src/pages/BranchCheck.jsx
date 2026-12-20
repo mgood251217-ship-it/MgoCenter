@@ -373,6 +373,18 @@ export default function BranchCheck() {
         <div
             className={`branch-check-page ${includePhotos ? "include-photos" : "omit-photos"}`}
         >
+            <header className="branch-print-header">
+                <h1>Laporan Pengecekan Cabang</h1>
+                <div>
+                    <span>
+                        Cabang: {data.stores.find((store) => String(store.store_id) === String(storeId))?.name || "-"}
+                    </span>
+                    <span>Tanggal pengecekan: {dayLabel(checkDate)}</span>
+                </div>
+                <p>
+                    Hasil: {summary.ok} sesuai · {summary.not_ok} tidak sesuai · {summary.total - summary.checked} belum diperiksa
+                </p>
+            </header>
             <PageHeader
                 title="Checklist Pengecekan Cabang"
                 description="Catat kondisi cabang, tindak lanjut, dan dokumentasi foto."
@@ -724,7 +736,7 @@ export default function BranchCheck() {
                 </Button>
             </section>
 
-            <section className="branch-check-card branch-summary-card branch-global-photos">
+            <section className={`branch-check-card branch-summary-card branch-global-photos ${data.photos.length ? "has-photos" : "no-photos"}`}>
                 <h2>Foto Pengecekan (Opsional)</h2>
                 {!branchCheckId ? (
                     <p className="branch-check-empty-note">
