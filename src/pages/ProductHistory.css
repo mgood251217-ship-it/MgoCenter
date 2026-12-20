@@ -2,9 +2,6 @@
     min-width: 0;
 }
 .product-history-filter {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 14px;
     padding: 16px;
 }
@@ -47,9 +44,6 @@
     color: var(--color-text);
 }
 @media (max-width: 760px) {
-    .product-history-filter {
-        flex-wrap: wrap;
-    }
     .product-history-field {
         flex: 1 1 220px;
     }

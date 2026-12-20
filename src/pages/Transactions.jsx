@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Pagination from "../components/Pagination/Pagination";
 import Textarea from "../components/Textarea/Textarea";
@@ -233,7 +234,7 @@ export default function Transactions() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <form
+            <Filter as="form"
                 className="transactions-filter-card"
                 onSubmit={filterForm.handleSubmit(submitFilters)}
             >
@@ -300,7 +301,7 @@ export default function Transactions() {
                     <Icon name="search" />
                     Cari
                 </Button>
-            </form>
+            </Filter>
 
             <section className="table-card">
                 <Table>

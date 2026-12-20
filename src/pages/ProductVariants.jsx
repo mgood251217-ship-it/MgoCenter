@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -443,7 +444,7 @@ export default function ProductVariants() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <section className="variant-filter-card">
+            <Filter as="section" layout="none" className="variant-filter-card">
                 <div className="variant-filter-field">
                     <label htmlFor="variant-store">Toko</label>
                     <Select
@@ -512,7 +513,7 @@ export default function ProductVariants() {
                         ))}
                     </Select>
                 </div>
-            </section>
+            </Filter>
 
             {loading ? (
                 <p className="page-loading">Memuat varian produk...</p>

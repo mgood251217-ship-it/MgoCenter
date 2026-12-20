@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -262,7 +263,7 @@ export default function LaserConversions() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <section className="laser-filter-card">
+            <Filter as="section" className="laser-filter-card">
                 <div>
                     <label htmlFor="laser-store">Toko</label>
                     <Select
@@ -277,7 +278,7 @@ export default function LaserConversions() {
                         ))}
                     </Select>
                 </div>
-            </section>
+            </Filter>
 
             {loading ? (
                 <p className="page-loading">Memuat konversi laser...</p>

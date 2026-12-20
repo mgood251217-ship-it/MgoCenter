@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -238,7 +239,7 @@ export default function Promotions() {
             ) : null}
 
             {data ? (
-                <section className="promotion-filter-card">
+                <Filter as="section" className="promotion-filter-card">
                     <div className="promotion-filter-field">
                         <label htmlFor="promotion-store">Toko</label>
                         <Select
@@ -285,7 +286,7 @@ export default function Promotions() {
                             ))}
                         </Select>
                     </div>
-                </section>
+                </Filter>
             ) : null}
 
             {loading ? <p className="page-loading">Memuat promo...</p> : null}

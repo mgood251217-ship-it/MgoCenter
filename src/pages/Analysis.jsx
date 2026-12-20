@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Input from "../components/Input/Input";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -84,7 +85,7 @@ export default function Analysis() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <form
+            <Filter as="form"
                 className="analysis-filter-card"
                 onSubmit={handleSubmit(submit)}
             >
@@ -114,7 +115,7 @@ export default function Analysis() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </form>
+            </Filter>
 
             <section className="table-card">
                 <Table>

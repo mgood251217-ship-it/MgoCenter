@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -130,7 +131,7 @@ export default function Activities() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <form
+            <Filter as="form"
                 className="activities-filter-card"
                 onSubmit={handleSubmit(submitFilters)}
             >
@@ -185,7 +186,7 @@ export default function Activities() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </form>
+            </Filter>
 
             <p className="activities-total">
                 {Number(data.total || 0).toLocaleString("id-ID")} aktivitas dan

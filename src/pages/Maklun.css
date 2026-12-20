@@ -2,9 +2,6 @@
     min-width: 0;
 }
 .maklun-filter-card {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 14px;
     padding: 16px;
 }
@@ -18,9 +15,6 @@
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
-}
-.maklun-filter-card > button {
-    flex: 0 0 auto;
 }
 .maklun-tabs {
     display: flex;
@@ -73,9 +67,6 @@
     text-align: center;
 }
 @media (max-width: 760px) {
-    .maklun-filter-card {
-        flex-wrap: wrap;
-    }
     .maklun-filter-field {
         flex: 1 1 200px;
     }

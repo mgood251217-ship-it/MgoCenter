@@ -17,9 +17,6 @@
     box-shadow: var(--shadow-card);
 }
 .global-stocks-filter {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 14px;
     padding: 16px;
 }
@@ -374,9 +371,6 @@
 }
 
 @media (max-width: 1000px) {
-    .global-stocks-filter {
-        flex-wrap: wrap;
-    }
     .gs-filter-field {
         flex: 1 1 175px;
     }

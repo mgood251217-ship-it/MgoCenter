@@ -9,12 +9,6 @@
     gap: 8px;
     margin-bottom: 18px;
 }
-.global-filter-card {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 16px;
-}
 .global-filter-grid {
     display: grid;
     width: 100%;

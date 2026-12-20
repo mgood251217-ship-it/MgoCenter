@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Pagination from "../components/Pagination/Pagination";
 import Input from "../components/Input/Input";
@@ -850,8 +851,12 @@ export default function Products() {
             {message ? <Alert type="success">{message}</Alert> : null}
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <section className="product-filter-card">
-                <form onSubmit={filterEditor.handleSubmit(submitSearch)}>
+            <Filter as="section" layout="none" className="product-filter-card">
+                <Filter
+                    as="form"
+                    layout="grid"
+                    onSubmit={filterEditor.handleSubmit(submitSearch)}
+                >
                     <div className="product-filter-field">
                         <label htmlFor="product-store">Pilih Toko</label>
                         <Select
@@ -943,8 +948,8 @@ export default function Products() {
                     <Button type="submit">
                         <Icon name="search" /> Cari
                     </Button>
-                </form>
-            </section>
+                </Filter>
+            </Filter>
 
             {productFormVisible ? (
                 <Modal

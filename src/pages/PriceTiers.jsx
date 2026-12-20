@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -379,7 +380,7 @@ export default function PriceTiers() {
             ) : null}
 
             {data ? (
-                <section className="tier-filter-card">
+                <Filter as="section" className="tier-filter-card">
                     <div className="tier-filter-field">
                         <label htmlFor="tiers-store">Toko</label>
                         <Select
@@ -428,7 +429,7 @@ export default function PriceTiers() {
                             ))}
                         </Select>
                     </div>
-                </section>
+                </Filter>
             ) : null}
 
             {loading ? (

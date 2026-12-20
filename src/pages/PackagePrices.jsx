@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -438,7 +439,7 @@ export default function PackagePrices() {
             ) : null}
 
             {data ? (
-                <section className="package-filter-card">
+                <Filter as="section" className="package-filter-card">
                     <div className="package-filter-field">
                         <label htmlFor="package-store">Toko</label>
                         <Select
@@ -482,7 +483,7 @@ export default function PackagePrices() {
                             </Select>
                         </div>
                     ) : null}
-                </section>
+                </Filter>
             ) : null}
 
             {loading ? (

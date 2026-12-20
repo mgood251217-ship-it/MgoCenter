@@ -1,7 +1,4 @@
 .orders-filter-card {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 20px;
     padding: 18px;
 }
@@ -30,10 +27,6 @@
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
-}
-
-.orders-filter-card > button {
-    flex: 0 0 auto;
 }
 .orders-muted {
     display: block;
@@ -125,9 +118,6 @@
 }
 
 @media (max-width: 900px) {
-    .orders-filter-card {
-        flex-wrap: wrap;
-    }
     .orders-filter-field:has(#orders-store),
     .orders-filter-field:has(#orders-search) {
         flex-basis: 220px;

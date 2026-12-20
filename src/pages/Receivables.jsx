@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -101,7 +102,7 @@ export default function Receivables() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <form
+            <Filter as="form"
                 className="receivables-filter-card"
                 onSubmit={handleSubmit(submitFilters)}
             >
@@ -132,7 +133,7 @@ export default function Receivables() {
                         )}
                     </Select>
                 </FormField>
-            </form>
+            </Filter>
 
             <section className="receivables-total-card">
                 <span>Total Piutang Berjalan</span>

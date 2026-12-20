@@ -2,9 +2,6 @@
     min-width: 0;
 }
 .transactions-filter-card {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 20px;
     padding: 18px;
 }
@@ -30,9 +27,6 @@
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
-}
-.transactions-filter-card > button {
-    flex: 0 0 auto;
 }
 .transactions-muted {
     display: block;
@@ -92,9 +86,6 @@
     gap: 10px;
 }
 @media (max-width: 1050px) {
-    .transactions-filter-card {
-        flex-wrap: wrap;
-    }
     .transactions-filter-field {
         flex: 1 1 150px;
     }

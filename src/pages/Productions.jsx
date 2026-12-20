@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -94,7 +95,7 @@ export default function Productions() {
                 description="Rekap jumlah barang terjual dan omset berdasarkan rentang tanggal."
             />
             {error ? <Alert type="error">{error}</Alert> : null}
-            <form
+            <Filter as="form"
                 className="production-filter-card"
                 onSubmit={handleSubmit(loadReport)}
             >
@@ -138,7 +139,7 @@ export default function Productions() {
                     <Icon name="search" />
                     Terapkan
                 </Button>
-            </form>
+            </Filter>
 
             <section className="table-card">
                 <Table>

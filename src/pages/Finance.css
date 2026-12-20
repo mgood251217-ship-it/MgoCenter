@@ -9,9 +9,6 @@
     box-shadow: var(--shadow-card);
 }
 .finance-filter-card {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 18px;
     padding: 18px;
 }
@@ -31,9 +28,6 @@
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
-}
-.finance-filter-card > button {
-    flex: 0 0 auto;
 }
 .finance-stats-grid {
     display: grid;
@@ -118,9 +112,6 @@
 }
 
 @media (max-width: 1000px) {
-    .finance-filter-card {
-        flex-wrap: wrap;
-    }
     .finance-filter-field {
         flex: 1 1 190px;
     }

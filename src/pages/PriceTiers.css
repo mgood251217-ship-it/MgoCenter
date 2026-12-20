@@ -7,12 +7,6 @@
     flex-wrap: wrap;
     justify-content: flex-end;
 }
-.tier-filter-card {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 16px;
-}
 .tier-filter-field,
 .tier-field {
     display: grid;

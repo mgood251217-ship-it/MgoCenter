@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -388,7 +389,7 @@ export default function BranchCheck() {
             {message ? <Alert type="success">{message}</Alert> : null}
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <form
+            <Filter as="form"
                 className="branch-check-filter"
                 onSubmit={filterForm.handleSubmit(({ store_id, check_date }) =>
                     loadCheck(store_id, check_date),
@@ -441,7 +442,7 @@ export default function BranchCheck() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </form>
+            </Filter>
 
             {data.history_count > 0 ? (
                 <section className="branch-check-card branch-history-card">

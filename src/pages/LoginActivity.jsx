@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -115,7 +116,7 @@ export default function LoginActivity() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <form
+            <Filter as="form"
                 className="login-activity-filter"
                 onSubmit={handleSubmit(submitFilters)}
             >
@@ -174,7 +175,7 @@ export default function LoginActivity() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </form>
+            </Filter>
 
             <p className="login-activity-total">
                 {Number(data.total || 0).toLocaleString("id-ID")} login

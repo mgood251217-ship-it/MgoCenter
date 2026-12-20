@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -708,7 +709,7 @@ export default function GlobalStocks() {
             />
             {message ? <Alert type="success">{message}</Alert> : null}
             {error ? <Alert type="error">{error}</Alert> : null}
-            <form
+            <Filter as="form"
                 className="global-stocks-filter"
                 onSubmit={filterForm.handleSubmit((values) =>
                     updateQuery({ ...values, category_id: "0" }),
@@ -775,7 +776,7 @@ export default function GlobalStocks() {
                 >
                     Tampilkan
                 </Button>
-            </form>
+            </Filter>
 
             <nav className="global-stock-tabs" aria-label="Laporan stok opname">
                 <Button

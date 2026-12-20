@@ -14,13 +14,6 @@
     gap: 8px;
     margin: 0 0 18px;
 }
-
-.package-filter-card {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 16px;
-}
 .package-filter-field,
 .package-field {
     display: grid;

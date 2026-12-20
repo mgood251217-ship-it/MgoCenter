@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -95,7 +96,7 @@ export default function AdministratorAccess() {
                 </div>
             ) : null}
 
-            <form
+            <Filter as="form" layout="none"
                 className="administrator-access-filter"
                 onSubmit={(event) => event.preventDefault()}
             >
@@ -125,7 +126,7 @@ export default function AdministratorAccess() {
                         </option>
                     ))}
                 </Select>
-            </form>
+            </Filter>
 
             {data.selected?.access === "ALL" ? (
                 <div className="administrator-access-info">

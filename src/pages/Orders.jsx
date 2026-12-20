@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -153,7 +154,7 @@ export default function Orders() {
             <Alert type="success" message={notice} />
             <Alert type="error" message={error} />
 
-            <form
+            <Filter as="form"
                 className="orders-filter-card"
                 onSubmit={handleSubmit(submitFilters)}
             >
@@ -224,7 +225,7 @@ export default function Orders() {
                     <Icon name="search" size={14} />
                     Cari
                 </Button>
-            </form>
+            </Filter>
 
             <section className="table-card">
                 <Table>

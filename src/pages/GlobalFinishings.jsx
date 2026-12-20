@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -247,7 +248,7 @@ export default function GlobalFinishings() {
 
                     {tab === "prices" ? (
                         <>
-                            <section className="gf-card gf-filter-card">
+                            <Filter as="section" className="gf-card gf-filter-card">
                                 <div className="gf-field">
                                     <label htmlFor="gf-category">
                                         Kategori
@@ -276,7 +277,7 @@ export default function GlobalFinishings() {
                                         )}
                                     </Select>
                                 </div>
-                            </section>
+                            </Filter>
                             <div className="gf-toolbar">
                                 <Button onClick={() => openMaster(null)}>
                                     <Icon name="plus" size={14} />
@@ -381,7 +382,7 @@ export default function GlobalFinishings() {
                         </>
                     ) : (
                         <>
-                            <section className="gf-card gf-filter-card gf-link-filters">
+                            <Filter as="section" className="gf-card gf-filter-card gf-link-filters">
                                 <div className="gf-field">
                                     <label htmlFor="gf-link-category">
                                         Kategori Master
@@ -495,7 +496,7 @@ export default function GlobalFinishings() {
                                         ))}
                                     </Select>
                                 </div>
-                            </section>
+                            </Filter>
                             <section className="gf-card gf-link-summary">
                                 <div className="gf-link-counts">
                                     <strong>

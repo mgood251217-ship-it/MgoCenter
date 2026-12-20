@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
@@ -186,7 +187,7 @@ export default function Finance() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <form
+            <Filter as="form"
                 className="finance-filter-card"
                 onSubmit={filterForm.handleSubmit((values) => {
                     setMessage("");
@@ -227,7 +228,7 @@ export default function Finance() {
                     <Icon name="search" />
                     Terapkan
                 </Button>
-            </form>
+            </Filter>
 
             <section className="finance-stats-grid">
                 {summary.map(([label, value]) => (

@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -534,7 +535,7 @@ export default function GlobalProducts() {
                     </nav>
 
                     {tab !== "import" ? (
-                        <section className="global-filter-card">
+                        <Filter as="section" className="global-filter-card">
                             <div className="global-field">
                                 <label htmlFor="global-category-filter">
                                     Kategori Master
@@ -588,7 +589,7 @@ export default function GlobalProducts() {
                                     </Select>
                                 </div>
                             ) : null}
-                        </section>
+                        </Filter>
                     ) : null}
 
                     {tab === "prices" ? (
@@ -711,7 +712,7 @@ export default function GlobalProducts() {
                     ) : null}
 
                     {tab === "links" ? (
-                        <section className="global-filter-card global-link-card">
+                        <Filter as="section" className="global-filter-card global-link-card">
                             <div className="global-filter-grid">
                                 <div className="global-field">
                                     <label htmlFor="link-store">Toko</label>
@@ -870,12 +871,12 @@ export default function GlobalProducts() {
                                     Sama
                                 </Button>
                             </FormActions>
-                        </section>
+                        </Filter>
                     ) : null}
 
                     {tab === "import" ? (
                         <>
-                            <section className="global-filter-card">
+                            <Filter as="section" className="global-filter-card">
                                 <div className="global-filter-grid">
                                     <div className="global-field">
                                         <label htmlFor="import-store">
@@ -973,9 +974,9 @@ export default function GlobalProducts() {
                                         </Select>
                                     </div>
                                 </div>
-                            </section>
+                            </Filter>
                             {data.importSource ? (
-                                <section className="global-filter-card">
+                                <Filter as="section" className="global-filter-card">
                                     <h2>{data.importSource.name}</h2>
                                     <p>
                                         {data.importSource.category ||
@@ -1055,7 +1056,7 @@ export default function GlobalProducts() {
                                             Produk dan Varian ke Global
                                         </Button>
                                     )}
-                                </section>
+                                </Filter>
                             ) : null}
                         </>
                     ) : null}

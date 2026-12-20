@@ -2,9 +2,6 @@
     min-width: 0;
 }
 .analysis-filter-card {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 16px;
     padding: 16px;
 }
@@ -14,9 +11,6 @@
     max-width: 280px;
     min-width: 0;
     gap: 7px;
-}
-.analysis-filter-card > button {
-    flex: 0 0 auto;
 }
 .analysis-count {
     display: inline-flex;

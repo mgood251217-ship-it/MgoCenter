@@ -2,9 +2,6 @@
     min-width: 0;
 }
 .login-activity-filter {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
     margin-bottom: 14px;
     padding: 16px;
 }
@@ -49,9 +46,6 @@
     text-align: center;
 }
 @media (max-width: 900px) {
-    .login-activity-filter {
-        flex-wrap: wrap;
-    }
     .login-activity-field {
         flex: 1 1 180px;
     }

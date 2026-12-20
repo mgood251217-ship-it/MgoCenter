@@ -1,3 +1,4 @@
+import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -358,7 +359,7 @@ export default function GlobalStockMasters() {
                             Hubungkan Barang Cabang
                         </Button>
                     </div>
-                    <form
+                    <Filter as="form"
                         className="gsm-filter"
                         onSubmit={searchForm.handleSubmit(({ search: value }) =>
                             updateQuery({ search: value }),
@@ -408,7 +409,7 @@ export default function GlobalStockMasters() {
                             <Icon name="search" size={14} />
                             Tampilkan
                         </Button>
-                    </form>
+                    </Filter>
                     <div className="gsm-toolbar">
                         {tab === "master" ? (
                             <>
