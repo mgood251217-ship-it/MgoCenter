@@ -7,6 +7,7 @@ import { api } from "../api/axios";
 import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
+import FormField from "../components/FormField/FormField";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./ProductHistory.css";
@@ -123,8 +124,11 @@ export default function ProductHistory() {
                         className="product-history-filter"
                         onSubmit={handleSubmit(submitFilters)}
                     >
-                        <div className="product-history-field product-history-store">
-                            <label htmlFor="product-history-store">Toko</label>
+                        <FormField
+                            className="product-history-field product-history-store"
+                            label="Toko"
+                            htmlFor="product-history-store"
+                        >
                             <Select
                                 id="product-history-store"
                                 {...register("store_id")}
@@ -139,11 +143,12 @@ export default function ProductHistory() {
                                     </option>
                                 ))}
                             </Select>
-                        </div>
-                        <div className="product-history-field product-history-search">
-                            <label htmlFor="product-history-search">
-                                Cari produk atau pembuat
-                            </label>
+                        </FormField>
+                        <FormField
+                            className="product-history-field product-history-search"
+                            label="Cari produk atau pembuat"
+                            htmlFor="product-history-search"
+                        >
                             <Input
                                 id="product-history-search"
                                 type="search"
@@ -151,7 +156,7 @@ export default function ProductHistory() {
                                 {...register("search")}
                                 placeholder="Nama / ID produk, nama pembuat, atau username"
                             />
-                        </div>
+                        </FormField>
                         <Button type="submit" loading={loading}>
                             <Icon name="search" />
                             Tampilkan

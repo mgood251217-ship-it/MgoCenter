@@ -7,6 +7,7 @@ import { api } from "../api/axios";
 import Alert from "../components/Alert/Alert";
 import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
+import FormField from "../components/FormField/FormField";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -155,8 +156,11 @@ export default function Orders() {
                 className="orders-filter-card"
                 onSubmit={handleSubmit(submitFilters)}
             >
-                <div className="orders-filter-field">
-                    <label htmlFor="orders-store">Pilih Toko</label>
+                <FormField
+                    className="orders-filter-field"
+                    label="Pilih Toko"
+                    htmlFor="orders-store"
+                >
                     <Select id="orders-store" {...register("store_id")}>
                         {!data.stores.length ? (
                             <option value="">Tidak ada toko tersedia</option>
@@ -167,36 +171,46 @@ export default function Orders() {
                             </option>
                         ))}
                     </Select>
-                </div>
-                <div className="orders-filter-field">
-                    <label htmlFor="orders-start">Dari Tanggal</label>
+                </FormField>
+                <FormField
+                    className="orders-filter-field"
+                    label="Dari Tanggal"
+                    htmlFor="orders-start"
+                >
                     <Input
                         id="orders-start"
                         type="date"
                         {...register("start_date")}
                     />
-                </div>
-                <div className="orders-filter-field">
-                    <label htmlFor="orders-end">Sampai Tanggal</label>
+                </FormField>
+                <FormField
+                    className="orders-filter-field"
+                    label="Sampai Tanggal"
+                    htmlFor="orders-end"
+                >
                     <Input
                         id="orders-end"
                         type="date"
                         {...register("end_date")}
                     />
-                </div>
-                <div className="orders-filter-field">
-                    <label htmlFor="orders-search">
-                        Cari Nomorator / Customer
-                    </label>
+                </FormField>
+                <FormField
+                    className="orders-filter-field"
+                    label="Cari Nomorator / Customer"
+                    htmlFor="orders-search"
+                >
                     <Input
                         id="orders-search"
                         type="search"
                         {...register("search")}
                         placeholder="Ketik pencarian..."
                     />
-                </div>
-                <div className="orders-filter-field">
-                    <label htmlFor="orders-limit">Tampilkan</label>
+                </FormField>
+                <FormField
+                    className="orders-filter-field"
+                    label="Tampilkan"
+                    htmlFor="orders-limit"
+                >
                     <Select id="orders-limit" {...register("limit")}>
                         {[25, 50, 100].map((limit) => (
                             <option key={limit} value={limit}>
@@ -204,7 +218,7 @@ export default function Orders() {
                             </option>
                         ))}
                     </Select>
-                </div>
+                </FormField>
                 <Button type="submit" disabled={!data.current_store_id}>
                     <Icon name="search" size={14} />
                     Cari

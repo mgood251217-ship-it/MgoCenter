@@ -7,6 +7,7 @@ import { api } from "../api/axios";
 import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
+import FormField from "../components/FormField/FormField";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Activities.css";
@@ -132,8 +133,11 @@ export default function Activities() {
                 className="activities-filter-card"
                 onSubmit={handleSubmit(submitFilters)}
             >
-                <div className="activities-filter-field activities-store-field">
-                    <label htmlFor="activity-store">Toko</label>
+                <FormField
+                    className="activities-filter-field activities-store-field"
+                    label="Toko"
+                    htmlFor="activity-store"
+                >
                     <Select
                         id="activity-store"
                         {...register("store_id")}
@@ -153,23 +157,29 @@ export default function Activities() {
                             <option value="">Tidak ada toko</option>
                         )}
                     </Select>
-                </div>
-                <div className="activities-filter-field">
-                    <label htmlFor="activity-start">Dari tanggal</label>
+                </FormField>
+                <FormField
+                    className="activities-filter-field"
+                    label="Dari tanggal"
+                    htmlFor="activity-start"
+                >
                     <Input
                         id="activity-start"
                         type="date"
                         {...register("start_date", { required: true })}
                     />
-                </div>
-                <div className="activities-filter-field">
-                    <label htmlFor="activity-end">Sampai tanggal</label>
+                </FormField>
+                <FormField
+                    className="activities-filter-field"
+                    label="Sampai tanggal"
+                    htmlFor="activity-end"
+                >
                     <Input
                         id="activity-end"
                         type="date"
                         {...register("end_date", { required: true })}
                     />
-                </div>
+                </FormField>
                 <Button type="submit" loading={loading}>
                     <Icon name="search" />
                     Tampilkan

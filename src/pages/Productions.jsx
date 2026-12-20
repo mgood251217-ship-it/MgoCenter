@@ -6,6 +6,7 @@ import { api } from "../api/axios";
 import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
+import FormField from "../components/FormField/FormField";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Productions.css";
@@ -97,8 +98,11 @@ export default function Productions() {
                 className="production-filter-card"
                 onSubmit={handleSubmit(loadReport)}
             >
-                <div className="production-filter-field production-store-field">
-                    <label htmlFor="production-store">Pilih Toko</label>
+                <FormField
+                    className="production-filter-field production-store-field"
+                    label="Pilih Toko"
+                    htmlFor="production-store"
+                >
                     <Select id="production-store" {...register("store_id")}>
                         <option value="">-- Semua Toko (Global) --</option>
                         {data.stores.map((store) => (
@@ -107,23 +111,29 @@ export default function Productions() {
                             </option>
                         ))}
                     </Select>
-                </div>
-                <div className="production-filter-field">
-                    <label htmlFor="production-start">Dari Tanggal</label>
+                </FormField>
+                <FormField
+                    className="production-filter-field"
+                    label="Dari Tanggal"
+                    htmlFor="production-start"
+                >
                     <Input
                         id="production-start"
                         type="date"
                         {...register("start_date")}
                     />
-                </div>
-                <div className="production-filter-field">
-                    <label htmlFor="production-end">Sampai Tanggal</label>
+                </FormField>
+                <FormField
+                    className="production-filter-field"
+                    label="Sampai Tanggal"
+                    htmlFor="production-end"
+                >
                     <Input
                         id="production-end"
                         type="date"
                         {...register("end_date")}
                     />
-                </div>
+                </FormField>
                 <Button type="submit" loading={loading}>
                     <Icon name="search" />
                     Terapkan

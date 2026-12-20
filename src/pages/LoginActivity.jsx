@@ -7,6 +7,7 @@ import { api } from "../api/axios";
 import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
+import FormField from "../components/FormField/FormField";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./LoginActivity.css";
@@ -117,8 +118,11 @@ export default function LoginActivity() {
                 className="login-activity-filter"
                 onSubmit={handleSubmit(submitFilters)}
             >
-                <div className="login-activity-field login-activity-store">
-                    <label htmlFor="login-activity-store">Toko</label>
+                <FormField
+                    className="login-activity-field login-activity-store"
+                    label="Toko"
+                    htmlFor="login-activity-store"
+                >
                     <Select id="login-activity-store" {...register("store_id")}>
                         <option value="0">Semua toko</option>
                         {data.stores.map((store) => (
@@ -128,25 +132,34 @@ export default function LoginActivity() {
                             </option>
                         ))}
                     </Select>
-                </div>
-                <div className="login-activity-field">
-                    <label htmlFor="login-activity-start">Dari tanggal</label>
+                </FormField>
+                <FormField
+                    className="login-activity-field"
+                    label="Dari tanggal"
+                    htmlFor="login-activity-start"
+                >
                     <Input
                         id="login-activity-start"
                         type="date"
                         {...register("start_date", { required: true })}
                     />
-                </div>
-                <div className="login-activity-field">
-                    <label htmlFor="login-activity-end">Sampai tanggal</label>
+                </FormField>
+                <FormField
+                    className="login-activity-field"
+                    label="Sampai tanggal"
+                    htmlFor="login-activity-end"
+                >
                     <Input
                         id="login-activity-end"
                         type="date"
                         {...register("end_date", { required: true })}
                     />
-                </div>
-                <div className="login-activity-field login-activity-source">
-                    <label htmlFor="login-activity-source">Sumber login</label>
+                </FormField>
+                <FormField
+                    className="login-activity-field login-activity-source"
+                    label="Sumber login"
+                    htmlFor="login-activity-source"
+                >
                     <Select id="login-activity-source" {...register("source")}>
                         <option value="">Semua sumber</option>
                         {Object.entries(sources).map(([value, label]) => (
@@ -155,7 +168,7 @@ export default function LoginActivity() {
                             </option>
                         ))}
                     </Select>
-                </div>
+                </FormField>
                 <Button type="submit" loading={loading}>
                     <Icon name="search" />
                     Tampilkan

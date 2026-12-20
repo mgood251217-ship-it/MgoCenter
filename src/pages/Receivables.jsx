@@ -7,6 +7,7 @@ import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
+import FormField from "../components/FormField/FormField";
 import "./Receivables.css";
 
 function rupiah(value) {
@@ -104,8 +105,11 @@ export default function Receivables() {
                 className="receivables-filter-card"
                 onSubmit={handleSubmit(submitFilters)}
             >
-                <div className="receivables-filter-field">
-                    <label htmlFor="receivables-store">Pilih Toko</label>
+                <FormField
+                    className="receivables-filter-field"
+                    label="Pilih Toko"
+                    htmlFor="receivables-store"
+                >
                     <Select
                         id="receivables-store"
                         {...register("store_id", {
@@ -127,7 +131,7 @@ export default function Receivables() {
                             <option value="">Tidak ada toko tersedia</option>
                         )}
                     </Select>
-                </div>
+                </FormField>
             </form>
 
             <section className="receivables-total-card">

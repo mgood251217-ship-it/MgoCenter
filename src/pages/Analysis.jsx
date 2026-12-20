@@ -6,6 +6,7 @@ import { api } from "../api/axios";
 import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
+import FormField from "../components/FormField/FormField";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Analysis.css";
@@ -87,22 +88,28 @@ export default function Analysis() {
                 className="analysis-filter-card"
                 onSubmit={handleSubmit(submit)}
             >
-                <div className="analysis-filter-field">
-                    <label htmlFor="analysis-start">Dari Tanggal</label>
+                <FormField
+                    className="analysis-filter-field"
+                    label="Dari Tanggal"
+                    htmlFor="analysis-start"
+                >
                     <Input
                         id="analysis-start"
                         type="date"
                         {...register("start_date", { required: true })}
                     />
-                </div>
-                <div className="analysis-filter-field">
-                    <label htmlFor="analysis-end">Sampai Tanggal</label>
+                </FormField>
+                <FormField
+                    className="analysis-filter-field"
+                    label="Sampai Tanggal"
+                    htmlFor="analysis-end"
+                >
                     <Input
                         id="analysis-end"
                         type="date"
                         {...register("end_date", { required: true })}
                     />
-                </div>
+                </FormField>
                 <Button type="submit" loading={loading}>
                     <Icon name="search" />
                     Tampilkan

@@ -17,11 +17,6 @@
 .production-store-field {
     flex: 1.35 1 230px;
 }
-.production-filter-field label {
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-}
 .production-filter-card > button {
     flex: 0 0 auto;
 }

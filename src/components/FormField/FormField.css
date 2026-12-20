@@ -1,0 +1,24 @@
+.form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 6px;
+}
+
+.form-field-label {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.form-field-hint {
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
+
+.form-field-error {
+    color: var(--color-danger, #dc2626);
+    font-size: 0.76rem;
+    line-height: 1.45;
+}
