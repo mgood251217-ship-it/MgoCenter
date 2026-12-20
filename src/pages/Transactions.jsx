@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import Pagination from "../components/Pagination/Pagination";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -399,53 +400,25 @@ export default function Transactions() {
                         )}
                     </tbody>
                 </Table>
-                <div className="transactions-pagination">
-                    <span>
-                        Menampilkan total{" "}
-                        {new Intl.NumberFormat("id-ID").format(
-                            Number(data.total_items) || 0,
-                        )}{" "}
-                        pembayaran
-                    </span>
-                    {Number(data.total_pages) > 1 ? (
-                        <div className="transactions-page-buttons">
-                            <Button
-                                variant="secondary"
-                                disabled={
-                                    Number(data.current_page) <= 1 || loading
-                                }
-                                onClick={() =>
-                                    loadPayments({
-                                        ...filters,
-                                        page: Number(data.current_page) - 1,
-                                    })
-                                }
-                            >
-                                <Icon name="arrow-left" />
-                                Sebelumnya
-                            </Button>
-                            <span>
-                                Halaman {data.current_page} / {data.total_pages}
-                            </span>
-                            <Button
-                                variant="secondary"
-                                disabled={
-                                    Number(data.current_page) >=
-                                        Number(data.total_pages) || loading
-                                }
-                                onClick={() =>
-                                    loadPayments({
-                                        ...filters,
-                                        page: Number(data.current_page) + 1,
-                                    })
-                                }
-                            >
-                                Berikutnya
-                                <Icon name="arrow-right" />
-                            </Button>
-                        </div>
-                    ) : null}
-                </div>
+                <Pagination
+                    page={data.current_page}
+                    totalPages={data.total_pages}
+                    loading={loading}
+                    ariaLabel="Halaman transaksi"
+                    showWhenSinglePage
+                    summary={
+                        <>
+                            Menampilkan total{" "}
+                            {new Intl.NumberFormat("id-ID").format(
+                                Number(data.total_items) || 0,
+                            )}{" "}
+                            pembayaran
+                        </>
+                    }
+                    onPageChange={(page) =>
+                        loadPayments({ ...filters, page })
+                    }
+                />
             </section>
 
             {showForm ? (

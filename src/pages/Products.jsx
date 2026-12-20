@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import Pagination from "../components/Pagination/Pagination";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -1503,83 +1504,24 @@ export default function Products() {
                                 )}
                             </tbody>
                         </Table>
-                        {data.total_pages > 1 ? (
-                            <div className="product-pagination">
-                                <span>
+                        <Pagination
+                            page={data.current_page}
+                            totalPages={data.total_pages}
+                            ariaLabel="Halaman produk"
+                            showNumbers
+                            summary={
+                                <>
                                     Menampilkan total{" "}
                                     {formatNumber(data.total_items)} produk
-                                </span>
-                                <div>
-                                    <Button
-                                        variant="secondary"
-                                        disabled={
-                                            Number(data.current_page) <= 1
-                                        }
-                                        onClick={() =>
-                                            updateFilters((current) => ({
-                                                ...current,
-                                                page: String(
-                                                    Number(current.page) - 1,
-                                                ),
-                                            }))
-                                        }
-                                    >
-                                        ‹
-                                    </Button>
-                                    {Array.from(
-                                        { length: data.total_pages },
-                                        (_, index) => index + 1,
-                                    )
-                                        .filter(
-                                            (page) =>
-                                                page >=
-                                                    Number(data.current_page) -
-                                                        2 &&
-                                                page <=
-                                                    Number(data.current_page) +
-                                                        2,
-                                        )
-                                        .map((page) => (
-                                            <Button
-                                                key={page}
-                                                variant={
-                                                    page ===
-                                                    Number(data.current_page)
-                                                        ? "primary"
-                                                        : "secondary"
-                                                }
-                                                onClick={() =>
-                                                    updateFilters(
-                                                        (current) => ({
-                                                            ...current,
-                                                            page: String(page),
-                                                        }),
-                                                    )
-                                                }
-                                            >
-                                                {page}
-                                            </Button>
-                                        ))}
-                                    <Button
-                                        variant="secondary"
-                                        disabled={
-                                            Number(data.current_page) >=
-                                            data.total_pages
-                                        }
-                                        onClick={() =>
-                                            updateFilters((current) => ({
-                                                ...current,
-                                                page: String(
-                                                    Number(current.page) + 1,
-                                                ),
-                                            }))
-                                        }
-                                    >
-                                        ›
-                                    </Button>
-                                </div>
-                            </div>
-                        ) : null}
+                                </>
+                            }
+                            onPageChange={(page) =>
+                                updateFilters((current) => ({
+                                    ...current,
+                                    page: String(page),
+                                }))
+                            }
+                        />
                     </section>
 
                     <section className="table-card">

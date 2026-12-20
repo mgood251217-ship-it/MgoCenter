@@ -8,6 +8,7 @@ import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import FormField from "../components/FormField/FormField";
+import Pagination from "../components/Pagination/Pagination";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Activities.css";
@@ -376,47 +377,19 @@ export default function Activities() {
                 )}
             </section>
 
-            {Number(data.totalPages) > 1 ? (
-                <nav
-                    className="activities-pagination"
-                    aria-label="Halaman aktivitas"
-                >
-                    <Button
-                        variant="secondary"
-                        disabled={Number(data.page) <= 1 || loading}
-                        onClick={() =>
-                            setParams((current) => {
-                                const next = new URLSearchParams(current);
-                                next.set("page", String(Number(data.page) - 1));
-                                return next;
-                            })
-                        }
-                    >
-                        <Icon name="arrow-left" />
-                        Sebelumnya
-                    </Button>
-                    <span>
-                        Halaman {data.page} dari {data.totalPages}
-                    </span>
-                    <Button
-                        variant="secondary"
-                        disabled={
-                            Number(data.page) >= Number(data.totalPages) ||
-                            loading
-                        }
-                        onClick={() =>
-                            setParams((current) => {
-                                const next = new URLSearchParams(current);
-                                next.set("page", String(Number(data.page) + 1));
-                                return next;
-                            })
-                        }
-                    >
-                        Berikutnya
-                        <Icon name="arrow-right" />
-                    </Button>
-                </nav>
-            ) : null}
+            <Pagination
+                page={data.page}
+                totalPages={data.totalPages}
+                loading={loading}
+                ariaLabel="Halaman aktivitas"
+                onPageChange={(page) =>
+                    setParams((current) => {
+                        const next = new URLSearchParams(current);
+                        next.set("page", String(page));
+                        return next;
+                    })
+                }
+            />
         </div>
     );
 }

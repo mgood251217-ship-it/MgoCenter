@@ -92,15 +92,6 @@
     color: var(--color-text-muted);
     text-align: center;
 }
-.transactions-pagination {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 14px 16px;
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-}
 .transactions-page-buttons {
     display: flex;
     align-items: center;
@@ -146,10 +137,6 @@
     }
     .transactions-filter-card > button {
         width: 100%;
-    }
-    .transactions-pagination {
-        align-items: flex-start;
-        flex-direction: column;
     }
     .transactions-page-buttons {
         width: 100%;

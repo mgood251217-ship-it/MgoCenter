@@ -9,6 +9,7 @@ import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import Icon from "../components/Icon/Icon";
+import Pagination from "../components/Pagination/Pagination";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Maklun.css";
@@ -339,29 +340,15 @@ export default function Maklun() {
                 </Table>
             </section>
 
-            {Number(data.totalPages) > 1 ? (
-                <nav className="maklun-pagination" aria-label="Halaman maklun">
-                    <Button
-                        variant="secondary"
-                        disabled={page <= 1 || loading}
-                        onClick={() => updateQuery({ page: String(page - 1) })}
-                    >
-                        <Icon name="arrow-left" />
-                        Sebelumnya
-                    </Button>
-                    <span>
-                        Halaman {data.page} dari {data.totalPages}
-                    </span>
-                    <Button
-                        variant="secondary"
-                        disabled={page >= Number(data.totalPages) || loading}
-                        onClick={() => updateQuery({ page: String(page + 1) })}
-                    >
-                        Berikutnya
-                        <Icon name="arrow-right" />
-                    </Button>
-                </nav>
-            ) : null}
+            <Pagination
+                page={page}
+                totalPages={data.totalPages}
+                loading={loading}
+                ariaLabel="Halaman maklun"
+                onPageChange={(nextPage) =>
+                    updateQuery({ page: String(nextPage) })
+                }
+            />
 
             {targetItem ? (
                 <Modal

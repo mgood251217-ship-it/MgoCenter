@@ -8,6 +8,7 @@ import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import FormField from "../components/FormField/FormField";
+import Pagination from "../components/Pagination/Pagination";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./ProductHistory.css";
@@ -249,39 +250,13 @@ export default function ProductHistory() {
                         </Table>
                     </section>
 
-                    {Number(data.totalPages) > 1 ? (
-                        <nav
-                            className="product-history-pagination"
-                            aria-label="Halaman riwayat produk"
-                        >
-                            <Button
-                                variant="secondary"
-                                disabled={Number(data.page) <= 1 || loading}
-                                onClick={() =>
-                                    changePage(Number(data.page) - 1)
-                                }
-                            >
-                                <Icon name="arrow-left" />
-                                Sebelumnya
-                            </Button>
-                            <span>
-                                Halaman {data.page} dari {data.totalPages}
-                            </span>
-                            <Button
-                                variant="secondary"
-                                disabled={
-                                    Number(data.page) >=
-                                        Number(data.totalPages) || loading
-                                }
-                                onClick={() =>
-                                    changePage(Number(data.page) + 1)
-                                }
-                            >
-                                Berikutnya
-                                <Icon name="arrow-right" />
-                            </Button>
-                        </nav>
-                    ) : null}
+                    <Pagination
+                        page={data.page}
+                        totalPages={data.totalPages}
+                        loading={loading}
+                        ariaLabel="Halaman riwayat produk"
+                        onPageChange={changePage}
+                    />
                 </>
             )}
         </div>

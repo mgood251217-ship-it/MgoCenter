@@ -48,16 +48,6 @@
     color: var(--color-text-muted);
     text-align: center;
 }
-.login-activity-pagination {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 14px;
-}
-.login-activity-pagination span {
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-}
 @media (max-width: 900px) {
     .login-activity-filter {
         flex-wrap: wrap;
@@ -79,9 +69,5 @@
     .login-activity-filter > button {
         grid-column: 1 / -1;
         width: 100%;
-    }
-    .login-activity-pagination {
-        justify-content: space-between;
-        flex-wrap: wrap;
     }
 }

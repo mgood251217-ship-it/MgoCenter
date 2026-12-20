@@ -91,16 +91,6 @@
     color: var(--color-text-muted);
     text-align: center;
 }
-.maklun-pagination {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 14px;
-}
-.maklun-pagination span {
-    color: var(--color-text-muted);
-    font-size: 0.84rem;
-}
 .maklun-modal-form {
     display: grid;
     grid-template-columns: 1fr;

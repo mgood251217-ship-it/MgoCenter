@@ -46,16 +46,6 @@
 .product-history-not-ready code {
     color: var(--color-text);
 }
-.product-history-pagination {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 14px;
-}
-.product-history-pagination span {
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-}
 @media (max-width: 760px) {
     .product-history-filter {
         flex-wrap: wrap;
@@ -72,9 +62,5 @@
     }
     .product-history-filter > button {
         width: 100%;
-    }
-    .product-history-pagination {
-        justify-content: space-between;
-        flex-wrap: wrap;
     }
 }

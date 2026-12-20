@@ -8,6 +8,7 @@ import Alert from "../components/Alert/Alert";
 import Table from "../components/Table/Table";
 import Button from "../components/Button/Button";
 import FormField from "../components/FormField/FormField";
+import Pagination from "../components/Pagination/Pagination";
 import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
@@ -348,52 +349,24 @@ export default function Orders() {
                     </tbody>
                 </Table>
 
-                {data.total_pages > 1 ? (
-                    <div className="orders-pagination">
-                        <span>
+                <Pagination
+                    page={data.current_page}
+                    totalPages={data.total_pages}
+                    loading={loading}
+                    ariaLabel="Halaman pesanan"
+                    summary={
+                        <>
                             Menampilkan total{" "}
                             {new Intl.NumberFormat("id-ID").format(
                                 data.total_items,
                             )}{" "}
                             pesanan
-                        </span>
-                        <div className="orders-pagination-controls">
-                            <Button
-                                variant="secondary"
-                                disabled={loading || data.current_page <= 1}
-                                onClick={() =>
-                                    loadOrders({
-                                        ...filters,
-                                        page: Number(data.current_page) - 1,
-                                    })
-                                }
-                            >
-                                <Icon name="arrow-left" size={14} />
-                                Sebelumnya
-                            </Button>
-                            <span>
-                                Halaman {data.current_page} dari{" "}
-                                {data.total_pages}
-                            </span>
-                            <Button
-                                variant="secondary"
-                                disabled={
-                                    loading ||
-                                    data.current_page >= data.total_pages
-                                }
-                                onClick={() =>
-                                    loadOrders({
-                                        ...filters,
-                                        page: Number(data.current_page) + 1,
-                                    })
-                                }
-                            >
-                                Berikutnya
-                                <Icon name="arrow-right" size={14} />
-                            </Button>
-                        </div>
-                    </div>
-                ) : null}
+                        </>
+                    }
+                    onPageChange={(page) =>
+                        loadOrders({ ...filters, page })
+                    }
+                />
             </section>
 
             {activeOrder ? (
