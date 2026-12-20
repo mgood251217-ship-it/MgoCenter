@@ -80,7 +80,7 @@ export default function Login() {
             </div>
             <section className="login-card">
                 <header className="login-card-header">
-                    <span className="login-mark">M</span>
+                    <img src="/logo.png" alt="MGO Center" className="login-mark" />
                     <h1>App Center</h1>
                     <p>Masuk untuk mengelola MGO Center.</p>
                 </header>

@@ -35,15 +35,12 @@
 }
 
 .login-mark {
-    display: grid;
     width: 52px;
     height: 52px;
     margin: 0 auto 14px;
-    place-items: center;
+    object-fit: contain;
     border-radius: 14px;
     background: rgba(255, 255, 255, 0.16);
-    font-size: 1.45rem;
-    font-weight: 800;
 }
 
 .login-card-header h1 {

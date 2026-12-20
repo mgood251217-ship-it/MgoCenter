@@ -203,10 +203,10 @@ export default function Sidebar() {
             aria-label="Menu utama Center"
         >
             <div className="sidebar-brand">
-                <Icon
-                    name="layer-group"
+                <img
+                    src="/logo.png"
+                    alt=""
                     className="sidebar-brand-icon"
-                    size={20}
                 />
                 <span>App Center</span>
             </div>

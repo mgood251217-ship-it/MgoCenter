@@ -12,11 +12,19 @@
 }
 
 .navbar-title {
-    display: grid;
-    gap: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-logo {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
 }
 
 .navbar strong {
+    display: block;
     font-size: 1rem;
 }
 

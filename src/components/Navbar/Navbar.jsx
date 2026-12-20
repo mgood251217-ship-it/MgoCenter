@@ -16,10 +16,13 @@ export default function Navbar() {
     return (
         <header className="navbar">
             <div className="navbar-title">
-                <strong>App Center</strong>
-                <span className="navbar-user">
-                    {administrator?.name || administrator?.username}
-                </span>
+                <img src="/logo.png" alt="" className="navbar-logo" />
+                <div>
+                    <strong>App Center</strong>
+                    <span className="navbar-user">
+                        {administrator?.name || administrator?.username}
+                    </span>
+                </div>
             </div>
             <div className="navbar-actions">
                 <ThemeToggle />

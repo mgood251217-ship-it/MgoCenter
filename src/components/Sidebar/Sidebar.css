@@ -28,12 +28,10 @@
 }
 
 .sidebar-brand-icon {
-    display: grid;
     flex: 0 0 28px;
     width: 28px;
-    place-items: center;
-    color: var(--color-primary, #3b82f6);
-    font-size: 1.5rem;
+    height: 28px;
+    object-fit: contain;
 }
 
 .sidebar-brand > span:last-child,
