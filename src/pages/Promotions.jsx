@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useMemo, useState } from "react";
@@ -569,7 +570,7 @@ export default function Promotions() {
                                 </p>
                             </div>
                         </details>
-                        <div className="promotion-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -584,7 +585,7 @@ export default function Promotions() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -604,7 +605,7 @@ export default function Promotions() {
                         Aturan pada nota yang sudah tersimpan tetap
                         dipertahankan.
                     </p>
-                    <div className="promotion-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button
                             variant="danger"
                             loading={saving}
@@ -618,7 +619,7 @@ export default function Promotions() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
         </div>

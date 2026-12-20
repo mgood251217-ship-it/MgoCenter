@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import PasswordInput from "../components/PasswordInput/PasswordInput";
@@ -578,7 +579,7 @@ export default function Users() {
                                 setPicture(event.target.files?.[0] || null)
                             }
                         />
-                        <div className="user-form-actions">
+                        <FormActions marginTop={8}>
                             <Button type="submit" loading={busy}>
                                 {editingUser
                                     ? "Simpan Perubahan"
@@ -592,7 +593,7 @@ export default function Users() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -646,7 +647,7 @@ export default function Users() {
                             Semua order user asal pada toko ini akan dipindahkan
                             ke user tujuan. Akun user asal tetap tersimpan.
                         </p>
-                        <div className="user-form-actions">
+                        <FormActions marginTop={4}>
                             <Button
                                 onClick={handleMigrate}
                                 disabled={!targetUserId || busy}
@@ -664,7 +665,7 @@ export default function Users() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </div>
                 </Modal>
             ) : null}

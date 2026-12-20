@@ -111,12 +111,6 @@
     color: var(--color-text-muted);
     font-size: 0.86rem;
 }
-.maklun-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 8px;
-}
 @media (max-width: 760px) {
     .maklun-filter-card {
         flex-wrap: wrap;
@@ -135,12 +129,6 @@
         padding: 14px;
     }
     .maklun-filter-card > button {
-        width: 100%;
-    }
-    .maklun-modal-actions {
-        flex-direction: column-reverse;
-    }
-    .maklun-modal-actions .button {
         width: 100%;
     }
 }

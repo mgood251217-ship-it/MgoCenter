@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -732,7 +733,7 @@ export default function GlobalFinishings() {
                                 ) : null}
                             </fieldset>
                         ) : null}
-                        <div className="gf-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -748,7 +749,7 @@ export default function GlobalFinishings() {
                                 <Icon name="save" size={14} />
                                 Simpan Data Finishing
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -807,7 +808,7 @@ export default function GlobalFinishings() {
                                 })}
                             />
                         </div>
-                        <div className="gf-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -822,7 +823,7 @@ export default function GlobalFinishings() {
                             >
                                 Simpan Harga
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -846,7 +847,7 @@ export default function GlobalFinishings() {
                         <p className="gf-muted">
                             Satuan lokal dan master harus sama.
                         </p>
-                        <div className="gf-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -862,7 +863,7 @@ export default function GlobalFinishings() {
                             >
                                 Simpan Hubungan
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -879,7 +880,7 @@ export default function GlobalFinishings() {
                             Lepaskan hubungan finishing{" "}
                             <strong>{local.name}</strong> dari master global?
                         </p>
-                        <div className="gf-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -904,7 +905,7 @@ export default function GlobalFinishings() {
                             >
                                 Lepaskan Hubungan
                             </Button>
-                        </div>
+                        </FormActions>
                     </div>
                 </Modal>
             ) : null}
@@ -932,7 +933,7 @@ export default function GlobalFinishings() {
                             />{" "}
                             Terapkan ke semua cabang
                         </label>
-                        <div className="gf-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -955,7 +956,7 @@ export default function GlobalFinishings() {
                             >
                                 Hubungkan
                             </Button>
-                        </div>
+                        </FormActions>
                     </div>
                 </Modal>
             ) : null}

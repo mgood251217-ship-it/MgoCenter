@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -1018,7 +1019,7 @@ export default function Products() {
                             />
                             Kelola stok
                         </label>
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button type="submit" loading={saving}>
                                 {editingProductId
                                     ? "Simpan Perubahan"
@@ -1030,7 +1031,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1113,7 +1114,7 @@ export default function Products() {
                             />
                             Kelola stok
                         </label>
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button type="submit" loading={saving}>
                                 {editingFinishingId
                                     ? "Simpan Perubahan"
@@ -1125,7 +1126,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1150,7 +1151,7 @@ export default function Products() {
                             })}
                             required
                         />
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1164,7 +1165,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1887,7 +1888,7 @@ export default function Products() {
                                 </p>
                             ) : null}
                         </fieldset>
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 type="submit"
                                 loading={saving}
@@ -1901,7 +1902,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1978,7 +1979,7 @@ export default function Products() {
                                 </p>
                             ) : null}
                         </fieldset>
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1992,7 +1993,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -2065,7 +2066,7 @@ export default function Products() {
                             Semua referensi finishing asal pada produk dan
                             transaksi akan diarahkan ke pilihan ini.
                         </p>
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 type="submit"
                                 variant="warning"
@@ -2079,7 +2080,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -2333,7 +2334,7 @@ export default function Products() {
                                 ) : null}
                             </>
                         ) : null}
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -2352,7 +2353,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -2522,7 +2523,7 @@ export default function Products() {
                             kategori yang sama. Konfigurasi paket dan konversi
                             laser dikelola melalui halamannya sendiri.
                         </p>
-                        <div className="product-form-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 type="submit"
                                 variant="warning"
@@ -2544,7 +2545,7 @@ export default function Products() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

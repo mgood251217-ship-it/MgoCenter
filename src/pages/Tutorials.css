@@ -230,22 +230,9 @@
     color: var(--color-text-muted);
     font-size: 0.76rem;
 }
-.tutorial-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
-}
 @media (max-width: 600px) {
     .tutorial-grid {
         grid-template-columns: 1fr;
         padding: 12px;
-    }
-    .tutorial-form-actions {
-        flex-direction: column-reverse;
-    }
-    .tutorial-form-actions .button {
-        width: 100%;
     }
 }

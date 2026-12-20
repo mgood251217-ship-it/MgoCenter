@@ -147,17 +147,6 @@
 .gsm-form p strong {
     color: var(--color-text);
 }
-.gsm-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 10px;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-border);
-}
-.modal-body > .gsm-form > .gsm-form-actions {
-    grid-column: 1 / -1;
-}
 .gsm-scope {
     display: grid;
     gap: 11px;

@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -892,7 +893,7 @@ export default function PackagePrices() {
                             Perubahan pengaturan tidak mengubah item dan harga
                             pada nota lama.
                         </p>
-                        <div className="package-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button type="submit" loading={saving}>
                                 {editingPackage
                                     ? "Simpan Perubahan"
@@ -904,7 +905,7 @@ export default function PackagePrices() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -931,7 +932,7 @@ export default function PackagePrices() {
                     <p className="package-help-text">
                         Item dan harga pada nota lama tetap tersimpan.
                     </p>
-                    <div className="package-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button
                             variant="danger"
                             loading={saving}
@@ -945,7 +946,7 @@ export default function PackagePrices() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
 
@@ -1265,7 +1266,7 @@ export default function PackagePrices() {
                                 maksimal 30
                             </span>
                         </div>
-                        <div className="package-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1279,7 +1280,7 @@ export default function PackagePrices() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1303,7 +1304,7 @@ export default function PackagePrices() {
                     <p className="package-help-text">
                         Produk, stok, dan nota lama tetap tersimpan.
                     </p>
-                    <div className="package-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button
                             variant="danger"
                             loading={saving}
@@ -1317,7 +1318,7 @@ export default function PackagePrices() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
         </div>

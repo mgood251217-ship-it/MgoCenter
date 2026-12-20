@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -495,7 +496,7 @@ export default function Transactions() {
                             <option value="TF">Pelunasan TRANSFER</option>
                             <option value="CASH">Pelunasan CASH</option>
                         </Select>
-                        <div className="transaction-modal-actions">
+                        <FormActions marginTop={8}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -511,7 +512,7 @@ export default function Transactions() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -571,7 +572,7 @@ export default function Transactions() {
                             {...editForm.register("keterangan")}
                             placeholder="Catatan perubahan..."
                         />
-                        <div className="transaction-modal-actions">
+                        <FormActions marginTop={8}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -587,7 +588,7 @@ export default function Transactions() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -619,7 +620,7 @@ export default function Transactions() {
                             })}
                             placeholder="Masukkan keterangan..."
                         />
-                        <div className="transaction-modal-actions">
+                        <FormActions marginTop={8}>
                             <Button
                                 type="submit"
                                 variant="danger"
@@ -635,7 +636,7 @@ export default function Transactions() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

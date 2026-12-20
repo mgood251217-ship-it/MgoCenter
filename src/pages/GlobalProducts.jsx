@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useMemo, useState } from "react";
@@ -829,7 +830,7 @@ export default function GlobalProducts() {
                                         ) : null}
                                     </p>
                                     {global ? (
-                                        <div className="global-form-actions">
+                                        <FormActions fullRow separated paddingTop={14}>
                                             <Button
                                                 onClick={() =>
                                                     setActiveModal("link")
@@ -838,14 +839,14 @@ export default function GlobalProducts() {
                                                 <Icon name="link" /> Atur
                                                 Hubungan
                                             </Button>
-                                        </div>
+                                        </FormActions>
                                     ) : (
                                         <p>
                                             Pilih master produk tujuan di atas.
                                         </p>
                                     )}
                                     {localLinked ? (
-                                        <div className="global-form-actions">
+                                        <FormActions fullRow separated paddingTop={14}>
                                             <Button
                                                 variant="danger"
                                                 onClick={() =>
@@ -855,11 +856,11 @@ export default function GlobalProducts() {
                                                 <Icon name="exchange-alt" />{" "}
                                                 Lepaskan Hubungan
                                             </Button>
-                                        </div>
+                                        </FormActions>
                                     ) : null}
                                 </div>
                             ) : null}
-                            <div className="global-form-actions">
+                            <FormActions fullRow separated paddingTop={14}>
                                 <Button
                                     variant="info"
                                     onClick={() => setActiveModal("match")}
@@ -867,7 +868,7 @@ export default function GlobalProducts() {
                                     <Icon name="link" /> Hubungkan Nama yang
                                     Sama
                                 </Button>
-                            </div>
+                            </FormActions>
                         </section>
                     ) : null}
 
@@ -1224,7 +1225,7 @@ export default function GlobalProducts() {
                                 ) : null}
                             </>
                         ) : null}
-                        <div className="global-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1242,7 +1243,7 @@ export default function GlobalProducts() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1358,7 +1359,7 @@ export default function GlobalProducts() {
                                 </Table>
                             </>
                         ) : null}
-                        <div className="global-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1372,7 +1373,7 @@ export default function GlobalProducts() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1445,7 +1446,7 @@ export default function GlobalProducts() {
                                 produknya yang akan disimpan.
                             </p>
                         )}
-                        <div className="global-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1459,7 +1460,7 @@ export default function GlobalProducts() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -2041,7 +2042,7 @@ export default function GlobalProducts() {
                                 </div>
                             </>
                         ) : null}
-                        <div className="global-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button
                                 type="submit"
                                 loading={saving}
@@ -2066,7 +2067,7 @@ export default function GlobalProducts() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -2211,7 +2212,7 @@ export default function GlobalProducts() {
                                 })}
                             </tbody>
                         </Table>
-                        <div className="global-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button type="submit" loading={saving}>
                                 Terapkan Harga ke Semua Cabang
                             </Button>
@@ -2221,7 +2222,7 @@ export default function GlobalProducts() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -2238,7 +2239,7 @@ export default function GlobalProducts() {
                         Lepaskan hubungan produk <strong>{local?.name}</strong>{" "}
                         dari master global?
                     </p>
-                    <div className="global-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button
                             variant="danger"
                             loading={saving}
@@ -2252,7 +2253,7 @@ export default function GlobalProducts() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
             {activeModal === "match" ? (
@@ -2277,7 +2278,7 @@ export default function GlobalProducts() {
                         />{" "}
                         Terapkan ke semua cabang
                     </label>
-                    <div className="global-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button onClick={matchProducts} loading={saving}>
                             Hubungkan
                         </Button>
@@ -2287,7 +2288,7 @@ export default function GlobalProducts() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
             {activeModal === "import" && data?.importSource ? (
@@ -2305,7 +2306,7 @@ export default function GlobalProducts() {
                         Produk dan variannya akan ditambahkan ke master global.
                         Tarif maklun dan kegagalan dimulai dari 0.
                     </p>
-                    <div className="global-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button onClick={importProduct} loading={saving}>
                             Tambahkan ke Global
                         </Button>
@@ -2315,7 +2316,7 @@ export default function GlobalProducts() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
         </div>

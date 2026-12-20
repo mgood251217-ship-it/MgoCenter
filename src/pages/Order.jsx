@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -1562,7 +1563,7 @@ export default function Order() {
                                 </option>
                             ))}
                         </Select>
-                        <div className="order-payment-modal-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -1578,7 +1579,7 @@ export default function Order() {
                                 <Icon name="plus" size={14} />
                                 Simpan Pembayaran
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1659,7 +1660,7 @@ export default function Order() {
                                     </option>
                                 ))}
                         </Select>
-                        <div className="order-payment-modal-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -1675,7 +1676,7 @@ export default function Order() {
                                 <Icon name="save" size={14} />
                                 Simpan Maklun
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1740,7 +1741,7 @@ export default function Order() {
                             })}
                             placeholder="Contoh: Koreksi metode pembayaran"
                         />
-                        <div className="order-payment-modal-actions">
+                        <FormActions fullRow marginTop={8}>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -1755,7 +1756,7 @@ export default function Order() {
                             >
                                 Simpan Perubahan
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

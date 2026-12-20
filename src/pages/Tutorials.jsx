@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -546,7 +547,7 @@ export default function Tutorials() {
                                 <p>{progress.label}</p>
                             </div>
                         ) : null}
-                        <div className="tutorial-form-actions">
+                        <FormActions marginTop={4} stackOnMobile fullWidthOnMobile>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -563,7 +564,7 @@ export default function Tutorials() {
                                 <Icon name="save" />
                                 Simpan Tutorial
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -896,7 +897,7 @@ export default function ProductVariants() {
                                 <Icon name="plus" /> Tambah Komponen
                             </Button>
                         </div>
-                        <div className="variant-form-actions">
+                        <FormActions fullRow separated>
                             <Button type="submit" loading={saving}>
                                 {editingVariant
                                     ? "Simpan Perubahan"
@@ -908,7 +909,7 @@ export default function ProductVariants() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1103,7 +1104,7 @@ export default function ProductVariants() {
                         >
                             <Icon name="plus" /> Tambah Jenis Varian
                         </Button>
-                        <div className="variant-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1117,7 +1118,7 @@ export default function ProductVariants() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1134,7 +1135,7 @@ export default function ProductVariants() {
                         Hapus varian{" "}
                         <strong>{variantLabel(deleteVariant)}</strong>?
                     </p>
-                    <div className="variant-form-actions">
+                    <FormActions fullRow separated>
                         <Button
                             variant="danger"
                             loading={saving}
@@ -1148,7 +1149,7 @@ export default function ProductVariants() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
 
@@ -1246,7 +1247,7 @@ export default function ProductVariants() {
                                 produk ini.
                             </small>
                         ) : null}
-                        <div className="variant-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 type="submit"
                                 loading={saving}
@@ -1268,7 +1269,7 @@ export default function ProductVariants() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -287,7 +288,7 @@ export default function Helpdesk() {
                             {...answerForm.register("answer")}
                             placeholder="Tulis jawaban untuk tiket ini..."
                         />
-                        <div className="helpdesk-modal-actions">
+                        <FormActions marginTop={6} stackOnMobile fullWidthOnMobile>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -304,7 +305,7 @@ export default function Helpdesk() {
                                 <Icon name="save" />
                                 Simpan Jawaban
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -332,7 +333,7 @@ export default function Helpdesk() {
                                 </option>
                             ))}
                         </Select>
-                        <div className="helpdesk-modal-actions">
+                        <FormActions marginTop={6} stackOnMobile fullWidthOnMobile>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -349,7 +350,7 @@ export default function Helpdesk() {
                                 <Icon name="save" />
                                 Simpan Status
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

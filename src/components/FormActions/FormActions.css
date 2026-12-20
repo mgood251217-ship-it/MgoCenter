@@ -1,0 +1,31 @@
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-actions > * {
+    flex: 0 0 auto;
+}
+
+.form-actions-full-row {
+    grid-column: 1 / -1;
+}
+
+.form-actions-separated {
+    padding-top: var(--form-actions-padding-top, 12px);
+    border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+    .form-actions-stack-mobile {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions-full-width-mobile > .button {
+        width: 100%;
+    }
+}

@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -406,7 +407,7 @@ export default function Maklun() {
                                     </option>
                                 ))}
                         </Select>
-                        <div className="maklun-modal-actions">
+                        <FormActions marginTop={8} stackOnMobile fullWidthOnMobile>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -422,7 +423,7 @@ export default function Maklun() {
                             >
                                 Simpan Maklun
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

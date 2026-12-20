@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -526,7 +527,7 @@ export default function Finance() {
                             {...editForm.register("keterangan")}
                             placeholder="Tuliskan catatan kenapa data ini diubah..."
                         />
-                        <div className="finance-modal-actions">
+                        <FormActions marginTop={8}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -542,7 +543,7 @@ export default function Finance() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -574,7 +575,7 @@ export default function Finance() {
                             })}
                             placeholder="Keterangan..."
                         />
-                        <div className="finance-modal-actions">
+                        <FormActions marginTop={8}>
                             <Button
                                 type="submit"
                                 variant="danger"
@@ -590,7 +591,7 @@ export default function Finance() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

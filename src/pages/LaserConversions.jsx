@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -639,7 +640,7 @@ export default function LaserConversions() {
                                 dan stok pada nota tetap sama.
                             </p>
                         </details>
-                        <div className="laser-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button type="submit" loading={saving}>
                                 {form.id
                                     ? "Simpan Perubahan"
@@ -651,7 +652,7 @@ export default function LaserConversions() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -680,7 +681,7 @@ export default function LaserConversions() {
                         Perhitungan bawaan produk akan berlaku kembali jika
                         tersedia.
                     </p>
-                    <div className="laser-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button
                             variant="danger"
                             loading={saving}
@@ -694,7 +695,7 @@ export default function LaserConversions() {
                         >
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
         </div>

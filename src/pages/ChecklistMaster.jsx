@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -313,7 +314,7 @@ export default function ChecklistMaster() {
                             maxLength="255"
                             {...entityForm.register("name", { required: true })}
                         />
-                        <div className="checklist-master-modal-actions">
+                        <FormActions marginTop={6}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -329,7 +330,7 @@ export default function ChecklistMaster() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -369,7 +370,7 @@ export default function ChecklistMaster() {
                                 <span>Belum ada cabang.</span>
                             ) : null}
                         </div>
-                        <div className="checklist-master-modal-actions">
+                        <FormActions marginTop={6}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -385,7 +386,7 @@ export default function ChecklistMaster() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

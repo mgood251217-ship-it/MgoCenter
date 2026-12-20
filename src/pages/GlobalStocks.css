@@ -366,15 +366,6 @@
     color: var(--color-text-muted);
     line-height: 1.5;
 }
-.gs-modal-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 7px;
-}
-.gs-modal-actions > * {
-    flex: 1 1 auto;
-}
 .gs-category-manager {
     display: grid;
     gap: 12px;

@@ -10,20 +10,10 @@
     font-weight: 600;
 }
 
-.store-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 6px;
-}
-
 .store-row-actions {
     display: flex;
     gap: 8px;
 }
 
 @media (max-width: 760px) {
-    .store-form-actions > * {
-        flex: 1 1 auto;
-    }
 }

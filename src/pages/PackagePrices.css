@@ -91,14 +91,6 @@
 .modal-body > .package-editor-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.package-editor-form > .package-edit-summary,
-.package-editor-form > .package-product-picker,
-.package-editor-form > .package-field,
-.package-editor-form > .package-dimensions,
-.package-editor-form > .package-help-text,
-.package-editor-form > .package-form-actions {
-    grid-column: 1 / -1;
-}
 .package-edit-summary {
     margin: 0;
     padding: 12px 14px;
@@ -137,13 +129,6 @@
     margin: 0;
     color: var(--color-text-muted);
     font-size: 0.83rem;
-}
-.package-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 14px;
-    border-top: 1px solid var(--color-border);
 }
 
 .bundle-editor-form {

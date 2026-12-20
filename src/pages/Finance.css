@@ -131,15 +131,6 @@
     margin: 0;
     color: var(--color-text-muted);
 }
-.finance-modal-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 8px;
-}
-.finance-modal-actions > * {
-    flex: 1 1 auto;
-}
 
 @media (max-width: 1000px) {
     .finance-filter-card {

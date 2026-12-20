@@ -136,23 +136,12 @@
     padding-top: 8px;
     border-top: 1px solid var(--color-border);
 }
-.variant-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-border);
-}
 .group-row-actions .button {
     min-width: 42px;
     padding: 0 10px;
 }
 .migration-form {
     align-items: center;
-}
-.migration-form > .variant-form-actions,
-.migration-form > .variant-warning {
-    grid-column: 1 / -1;
 }
 .migration-form > label {
     color: var(--color-text-muted);
@@ -205,9 +194,5 @@
     .migration-form,
     .modal-body > .migration-form {
         grid-template-columns: 1fr;
-    }
-    .migration-form > .variant-form-actions,
-    .migration-form > .variant-warning {
-        grid-column: auto;
     }
 }

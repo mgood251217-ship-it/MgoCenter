@@ -94,12 +94,6 @@
 .user-modal-form small {
     color: var(--color-text-muted);
 }
-.user-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 8px;
-}
 .migration-modal-content {
     display: flex;
     flex-direction: column;
@@ -112,15 +106,9 @@
 .migration-modal-content p:first-child {
     color: var(--color-text);
 }
-.migration-modal-content .user-form-actions {
-    margin-top: 4px;
-}
 
 @media (max-width: 720px) {
     .user-row-actions {
         align-items: stretch;
-    }
-    .user-form-actions > * {
-        flex: 1 1 auto;
     }
 }

@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -187,7 +188,7 @@ export default function Stores() {
                                 setLogo(event.target.files?.[0] || null)
                             }
                         />
-                        <div className="store-form-actions">
+                        <FormActions marginTop={6}>
                             <Button type="submit" loading={loading}>
                                 {editingId ? "Simpan Perubahan" : "Simpan Toko"}
                             </Button>
@@ -199,7 +200,7 @@ export default function Stores() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

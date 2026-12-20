@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -949,7 +950,7 @@ export default function GlobalStockMasters() {
                                 ) : null}
                             </fieldset>
                         ) : null}
-                        <div className="gsm-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 disabled={saving}
@@ -965,7 +966,7 @@ export default function GlobalStockMasters() {
                                 <Icon name="save" size={14} />
                                 Simpan Barang Master
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1058,7 +1059,7 @@ export default function GlobalStockMasters() {
                                 })}
                             />
                         </div>
-                        <div className="gsm-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 onClick={() => setModal("categories")}
@@ -1072,7 +1073,7 @@ export default function GlobalStockMasters() {
                             >
                                 Simpan
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1090,7 +1091,7 @@ export default function GlobalStockMasters() {
                             beserta barang master di dalamnya? Hubungan barang
                             cabang akan dilepas.
                         </p>
-                        <div className="gsm-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 onClick={() => setModal("categories")}
@@ -1113,7 +1114,7 @@ export default function GlobalStockMasters() {
                             >
                                 Hapus Kategori
                             </Button>
-                        </div>
+                        </FormActions>
                     </div>
                 </Modal>
             ) : null}
@@ -1210,7 +1211,7 @@ export default function GlobalStockMasters() {
                                 ? "Pilih barang master dengan satuan yang sama. Jika master sudah dipakai barang lain, gabungkan barang melalui Migrasi di Stok Opname."
                                 : "Pilih barang cabang terlebih dahulu."}
                         </p>
-                        <div className="gsm-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 onClick={() => setModal("")}
@@ -1225,7 +1226,7 @@ export default function GlobalStockMasters() {
                             >
                                 Simpan Hubungan
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1277,7 +1278,7 @@ export default function GlobalStockMasters() {
                                     ))}
                             </Select>
                         </div>
-                        <div className="gsm-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 onClick={() => setModal("")}
@@ -1287,7 +1288,7 @@ export default function GlobalStockMasters() {
                             <Button type="submit" loading={saving}>
                                 Tambahkan ke Toko
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1374,7 +1375,7 @@ export default function GlobalStockMasters() {
                                 ) : null}
                             </fieldset>
                         ) : null}
-                        <div className="gsm-form-actions">
+                        <FormActions fullRow separated>
                             <Button
                                 variant="secondary"
                                 onClick={() => setModal("")}
@@ -1401,7 +1402,7 @@ export default function GlobalStockMasters() {
                                       ? "Hubungkan"
                                       : "Tambahkan"}
                             </Button>
-                        </div>
+                        </FormActions>
                     </div>
                 </Modal>
             ) : null}
@@ -1425,11 +1426,11 @@ export default function GlobalStockMasters() {
                         ) : (
                             <p>Belum ada cabang yang terhubung.</p>
                         )}
-                        <div className="gsm-form-actions">
+                        <FormActions fullRow separated>
                             <Button onClick={() => setShowStoresFor(null)}>
                                 Tutup
                             </Button>
-                        </div>
+                        </FormActions>
                     </div>
                 </Modal>
             ) : null}

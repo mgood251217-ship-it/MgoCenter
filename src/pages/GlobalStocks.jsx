@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { Fragment, useEffect, useMemo, useState } from "react";
@@ -1087,7 +1088,7 @@ export default function GlobalStocks() {
                             step="0.01"
                             {...itemForm.register("price", { required: true })}
                         />
-                        <div className="gs-modal-actions">
+                        <FormActions marginTop={7}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1102,7 +1103,7 @@ export default function GlobalStocks() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1189,7 +1190,7 @@ export default function GlobalStocks() {
                                 required: true,
                             })}
                         />
-                        <div className="gs-modal-actions">
+                        <FormActions marginTop={7}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -1204,7 +1205,7 @@ export default function GlobalStocks() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1227,7 +1228,7 @@ export default function GlobalStocks() {
                                 ? `Hapus kategori “${deleteTarget.row.name}” beserta seluruh barang di dalamnya?`
                                 : `Hapus barang “${deleteTarget?.row.name}”? Barang yang memiliki riwayat stok atau pengiriman tidak dapat dihapus.`}
                         </p>
-                        <div className="gs-modal-actions">
+                        <FormActions marginTop={7}>
                             <Button
                                 variant="secondary"
                                 onClick={() => setModal("")}
@@ -1241,7 +1242,7 @@ export default function GlobalStocks() {
                             >
                                 Hapus
                             </Button>
-                        </div>
+                        </FormActions>
                     </div>
                 </Modal>
             ) : null}
@@ -1274,7 +1275,7 @@ export default function GlobalStocks() {
                             accept=".csv,text/csv"
                             {...importForm.register("file", { required: true })}
                         />
-                        <div className="gs-modal-actions">
+                        <FormActions marginTop={7}>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -1285,7 +1286,7 @@ export default function GlobalStocks() {
                             <Button type="submit" loading={saving}>
                                 Impor
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1402,7 +1403,7 @@ export default function GlobalStocks() {
                                   );
                               })()
                             : null}
-                        <div className="gs-modal-actions">
+                        <FormActions marginTop={7}>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -1423,7 +1424,7 @@ export default function GlobalStocks() {
                             >
                                 Gabungkan dan Hapus Sumber
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -1481,7 +1482,7 @@ export default function GlobalStocks() {
                             sudah dipakai barang lain di cabang ini tidak dapat
                             dipilih.
                         </p>
-                        <div className="gs-modal-actions">
+                        <FormActions marginTop={7}>
                             <Button
                                 type="button"
                                 variant="secondary"
@@ -1496,7 +1497,7 @@ export default function GlobalStocks() {
                             >
                                 Simpan Hubungan
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}

@@ -110,9 +110,6 @@
 .modal-body > .gf-form > * {
     min-width: 0;
 }
-.modal-body > .gf-form > .gf-form-actions {
-    grid-column: 1 / -1;
-}
 .gf-form > p {
     margin: 0;
     color: var(--color-text-muted);
@@ -181,14 +178,6 @@
 }
 .gf-linked-fields .gf-help {
     font-size: 0.75rem;
-}
-.gf-form-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 10px;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-border);
 }
 .gf-check {
     padding: 4px 0;

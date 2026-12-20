@@ -1,3 +1,4 @@
+import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useMemo, useState } from "react";
@@ -876,7 +877,7 @@ export default function PriceTiers() {
                                 )}
                             </>
                         ) : null}
-                        <div className="tier-form-actions">
+                        <FormActions fullRow separated paddingTop={14}>
                             <Button
                                 variant="success"
                                 type="submit"
@@ -893,7 +894,7 @@ export default function PriceTiers() {
                             >
                                 Batal
                             </Button>
-                        </div>
+                        </FormActions>
                     </form>
                 </Modal>
             ) : null}
@@ -914,7 +915,7 @@ export default function PriceTiers() {
                         Aturan pada nota yang sudah tersimpan tetap
                         dipertahankan.
                     </p>
-                    <div className="tier-form-actions">
+                    <FormActions fullRow separated paddingTop={14}>
                         <Button
                             variant="danger"
                             loading={saving}
@@ -925,7 +926,7 @@ export default function PriceTiers() {
                         <Button variant="secondary" onClick={cancelDelete}>
                             Batal
                         </Button>
-                    </div>
+                    </FormActions>
                 </Modal>
             ) : null}
         </div>
