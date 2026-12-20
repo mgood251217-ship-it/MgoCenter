@@ -19,6 +19,18 @@
         transform 0.2s ease;
 }
 
+.button-size-small {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 0.82rem;
+}
+
+.button-size-compact {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+}
+
 .button:hover:not(:disabled) {
     transform: translateY(-1px);
 }

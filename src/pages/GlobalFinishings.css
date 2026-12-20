@@ -146,11 +146,6 @@
     color: var(--color-text);
     font-size: 0.86rem;
 }
-.gf-scope-fieldset input[type="checkbox"],
-.gf-scope-fieldset input[type="radio"],
-.gf-check input {
-    accent-color: #2563eb;
-}
 .gf-linked-fields {
     display: grid;
     gap: 12px;

@@ -77,20 +77,6 @@
     text-decoration: none;
 }
 
-.table-component input:not([type="checkbox"]):not([type="radio"]),
-.table-component select,
-.table-component textarea {
-    width: 100%;
-    min-width: 0;
-    min-height: 38px;
-    padding: 7px 9px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 7px;
-    font: inherit;
-}
-
 .table-component td.login-activity-address {
     max-width: 240px;
     white-space: normal;

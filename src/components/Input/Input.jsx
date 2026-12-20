@@ -15,13 +15,14 @@ const Input = forwardRef(function Input({ className = "", ...props }, ref) {
         "image",
         "hidden",
     ];
-    const inputClass = unstyledTypes.includes(inputType)
-        ? className
-        : `center-input ${className}`.trim();
+    let inputClass = `center-input ${className}`.trim();
+    if (["checkbox", "radio"].includes(inputType))
+        inputClass = `center-input-check ${className}`.trim();
+    else if (inputType === "file")
+        inputClass = `center-input-file ${className}`.trim();
+    else if (unstyledTypes.includes(inputType)) inputClass = className;
 
-    return (
-        <input ref={ref} className={inputClass} {...props} />
-    );
+    return <input ref={ref} className={inputClass} {...props} />;
 });
 
 export default Input;

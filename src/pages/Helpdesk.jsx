@@ -277,7 +277,7 @@ export default function Helpdesk() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="helpdesk-modal-form"
+                        className="modal-form-stack modal-form-stack-spacious helpdesk-modal-form"
                         onSubmit={answerForm.handleSubmit(saveAnswer)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -318,7 +318,7 @@ export default function Helpdesk() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="helpdesk-modal-form"
+                        className="modal-form-stack modal-form-stack-spacious helpdesk-modal-form"
                         onSubmit={statusForm.handleSubmit(saveStatus)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}

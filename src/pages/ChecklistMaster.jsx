@@ -301,7 +301,7 @@ export default function ChecklistMaster() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="checklist-master-modal-form"
+                        className="modal-form-stack modal-form-stack-spacious checklist-master-modal-form"
                         onSubmit={entityForm.handleSubmit(saveEntity)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -343,7 +343,7 @@ export default function ChecklistMaster() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="checklist-master-modal-form"
+                        className="modal-form-stack modal-form-stack-spacious checklist-master-modal-form"
                         onSubmit={visibilityForm.handleSubmit(saveVisibility)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}

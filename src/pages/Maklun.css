@@ -14,8 +14,7 @@
     min-width: 0;
     gap: 7px;
 }
-.maklun-filter-field label,
-.maklun-modal-form label {
+.maklun-filter-field label {
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
@@ -28,24 +27,6 @@
     flex-wrap: wrap;
     gap: 8px;
     margin: 12px 0;
-}
-.maklun-tabs button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 38px;
-    padding: 0 13px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-    cursor: pointer;
-}
-.maklun-tabs button.active {
-    color: #fff;
-    background: var(--color-primary);
-    border-color: var(--color-primary);
 }
 .maklun-tabs span {
     opacity: 0.78;
@@ -90,16 +71,6 @@
     padding: 24px !important;
     color: var(--color-text-muted);
     text-align: center;
-}
-.maklun-modal-form {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-}
-.maklun-modal-form > p {
-    margin: 0 0 4px;
-    color: var(--color-text-muted);
-    font-size: 0.86rem;
 }
 @media (max-width: 760px) {
     .maklun-filter-card {

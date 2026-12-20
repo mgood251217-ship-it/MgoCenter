@@ -89,12 +89,6 @@
     color: var(--color-text);
     font-size: 0.86rem;
 }
-.laser-finishing-list input {
-    width: 17px;
-    height: 17px;
-    margin: 0;
-    accent-color: var(--color-primary);
-}
 .laser-finishing-list small {
     color: #b45309;
 }

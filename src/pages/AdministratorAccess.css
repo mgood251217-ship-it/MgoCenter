@@ -70,13 +70,6 @@
     font-size: 0.84rem;
     cursor: pointer;
 }
-.administrator-access-option input {
-    flex: 0 0 19px;
-    width: 19px;
-    height: 19px;
-    margin: 0;
-    accent-color: var(--color-primary);
-}
 .administrator-access-form > .button {
     justify-self: start;
 }

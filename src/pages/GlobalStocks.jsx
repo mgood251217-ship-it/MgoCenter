@@ -778,42 +778,46 @@ export default function GlobalStocks() {
             </form>
 
             <nav className="global-stock-tabs" aria-label="Laporan stok opname">
-                <button
+                <Button
+                    size="small"
                     type="button"
-                    className={isStock ? "active" : ""}
+                    variant={isStock ? "primary" : "secondary"}
                     onClick={() => updateQuery({ tab: "stok" })}
                 >
                     Stok Harian
-                </button>
-                <button
+                </Button>
+                <Button
+                    size="small"
                     type="button"
-                    className={!isStock ? "active" : ""}
+                    variant={!isStock ? "primary" : "secondary"}
                     onClick={() =>
                         updateQuery({ tab: "pengiriman", category_id: "0" })
                     }
                 >
                     Riwayat Pengiriman
-                </button>
+                </Button>
             </nav>
             {isStock && data?.categories?.length ? (
                 <nav
                     className="global-stock-tabs global-stock-category-tabs"
                     aria-label="Kategori stok"
                 >
-                    <button
+                    <Button
+                        size="small"
                         type="button"
-                        className={!selectedCategory ? "active" : ""}
+                        variant={!selectedCategory ? "primary" : "secondary"}
                         onClick={() => updateQuery({ category_id: "0" })}
                     >
                         Semua kategori
-                    </button>
+                    </Button>
                     {data.categories.map((category) => (
-                        <button
+                        <Button
+                            size="small"
                             type="button"
-                            className={
+                            variant={
                                 Number(category.id) === selectedCategory
-                                    ? "active"
-                                    : ""
+                                    ? "primary"
+                                    : "secondary"
                             }
                             key={category.id}
                             onClick={() =>
@@ -826,7 +830,7 @@ export default function GlobalStocks() {
                             {categoryCounts.get(category.name) > 1
                                 ? ` (#${category.id})`
                                 : ""}
-                        </button>
+                        </Button>
                     ))}
                 </nav>
             ) : null}
@@ -1036,7 +1040,7 @@ export default function GlobalStocks() {
                     closeDisabled={saving}
                 >
                     <form
-                        className="gs-modal-form"
+                        className="modal-form-stack gs-modal-form"
                         onSubmit={itemForm.handleSubmit(saveItem)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -1179,7 +1183,7 @@ export default function GlobalStocks() {
                     closeDisabled={saving}
                 >
                     <form
-                        className="gs-modal-form"
+                        className="modal-form-stack gs-modal-form"
                         onSubmit={categoryForm.handleSubmit(saveCategory)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -1221,7 +1225,7 @@ export default function GlobalStocks() {
                     onClose={() => setModal("")}
                     closeDisabled={saving}
                 >
-                    <div className="gs-modal-form">
+                    <div className="modal-form-stack gs-modal-form">
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             {deleteTarget?.type === "category"
@@ -1255,7 +1259,7 @@ export default function GlobalStocks() {
                     closeDisabled={saving}
                 >
                     <form
-                        className="gs-modal-form"
+                        className="modal-form-stack gs-modal-form"
                         onSubmit={importForm.handleSubmit(importCsv)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -1299,7 +1303,7 @@ export default function GlobalStocks() {
                     closeDisabled={saving}
                 >
                     <form
-                        className="gs-modal-form"
+                        className="modal-form-stack gs-modal-form"
                         onSubmit={migrationForm.handleSubmit(migrate)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -1437,7 +1441,7 @@ export default function GlobalStocks() {
                     closeDisabled={saving}
                 >
                     <form
-                        className="gs-modal-form"
+                        className="modal-form-stack gs-modal-form"
                         onSubmit={linkForm.handleSubmit(saveLink)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}

@@ -94,11 +94,6 @@
     width: 42px;
     text-align: center !important;
 }
-.product-select-column input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--color-primary);
-}
 
 .copy-store-list {
     display: grid;
@@ -123,11 +118,6 @@
     align-items: center;
     gap: 9px;
     color: var(--color-text);
-}
-.copy-store-list input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--color-primary);
 }
 
 .modal-help-text {

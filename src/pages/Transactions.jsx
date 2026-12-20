@@ -429,7 +429,7 @@ export default function Transactions() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="transaction-modal-form"
+                        className="modal-form-stack transaction-modal-form"
                         onSubmit={createForm.handleSubmit(handleCreate)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -498,7 +498,7 @@ export default function Transactions() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="transaction-modal-form"
+                        className="modal-form-stack transaction-modal-form"
                         onSubmit={editForm.handleSubmit(handleEdit)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -574,7 +574,7 @@ export default function Transactions() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="transaction-modal-form"
+                        className="modal-form-stack transaction-modal-form"
                         onSubmit={deleteForm.handleSubmit(handleDelete)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}

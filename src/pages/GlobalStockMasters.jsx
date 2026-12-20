@@ -453,21 +453,23 @@ export default function GlobalStockMasters() {
                         className="gsm-category-tabs"
                         aria-label="Kategori master stok opname"
                     >
-                        <button
+                        <Button
+                            size="small"
                             type="button"
-                            className={!categoryId ? "active" : ""}
+                            variant={!categoryId ? "primary" : "secondary"}
                             onClick={() => updateQuery({ category_id: "0" })}
                         >
                             Semua kategori
-                        </button>
+                        </Button>
                         {(data.categories || []).map((category) => (
-                            <button
+                            <Button
+                                size="small"
                                 type="button"
                                 key={category.id}
-                                className={
+                                variant={
                                     Number(category.id) === categoryId
-                                        ? "active"
-                                        : ""
+                                        ? "primary"
+                                        : "secondary"
                                 }
                                 onClick={() =>
                                     updateQuery({
@@ -476,7 +478,7 @@ export default function GlobalStockMasters() {
                                 }
                             >
                                 {category.name}
-                            </button>
+                            </Button>
                         ))}
                     </nav>
 

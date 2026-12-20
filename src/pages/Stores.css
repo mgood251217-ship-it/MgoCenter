@@ -1,19 +1,4 @@
-.store-modal-form {
-    display: flex !important;
-    flex-direction: column;
-    gap: 8px !important;
-}
-
-.store-modal-form label {
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-}
-
 .store-row-actions {
     display: flex;
     gap: 8px;
-}
-
-@media (max-width: 760px) {
 }

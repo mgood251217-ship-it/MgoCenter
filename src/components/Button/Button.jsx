@@ -3,6 +3,7 @@ import "./Button.css";
 export default function Button({
     children,
     variant = "primary",
+    size = "medium",
     type = "button",
     loading = false,
     disabled = false,
@@ -12,7 +13,7 @@ export default function Button({
     return (
         <button
             type={type}
-            className={`button button-${variant} ${className}`.trim()}
+            className={`button button-${variant} button-size-${size} ${className}`.trim()}
             disabled={disabled || loading}
             {...props}
         >

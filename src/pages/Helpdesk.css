@@ -111,15 +111,3 @@
     color: var(--color-text-muted);
     text-align: center;
 }
-.helpdesk-modal-form {
-    display: flex !important;
-    flex-direction: column;
-    gap: 9px !important;
-}
-.helpdesk-modal-form label {
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-}
-@media (max-width: 600px) {
-}

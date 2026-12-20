@@ -36,7 +36,6 @@
     flex: 1.35 1 210px;
 }
 .gs-filter-field label,
-.gs-modal-form label,
 .gs-category-create label {
     color: var(--color-text-muted);
     font-size: 0.78rem;
@@ -50,22 +49,6 @@
     flex-wrap: wrap;
     gap: 8px;
     margin: 12px 0;
-}
-.global-stock-tabs button {
-    min-height: 38px;
-    padding: 0 13px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-    font-size: 0.82rem;
-    cursor: pointer;
-}
-.global-stock-tabs button.active {
-    color: #fff;
-    background: var(--color-primary);
-    border-color: var(--color-primary);
 }
 .global-stock-category-tabs {
     margin-top: 2px;
@@ -103,13 +86,6 @@
     align-items: center;
     gap: 8px;
     font-size: 0.82rem;
-}
-.global-stock-bulk input,
-.global-stock-number input {
-    width: 16px;
-    height: 16px;
-    margin: 0 0 0 6px;
-    accent-color: var(--color-primary);
 }
 .global-stock-bulk > span {
     margin-left: auto;
@@ -241,11 +217,6 @@
     padding: 0 7px;
     font-size: 0.68rem;
 }
-.global-stock-row-actions .button-danger {
-    color: #fff;
-    background: #dc2626;
-    border-color: #dc2626;
-}
 .global-stock-balance {
     font-weight: 700;
 }
@@ -356,16 +327,6 @@
 .global-stock-deliveries tbody tr:last-child td {
     border-bottom: 0;
 }
-.gs-modal-form {
-    display: flex !important;
-    flex-direction: column;
-    gap: 8px !important;
-}
-.gs-modal-form p {
-    margin: 0;
-    color: var(--color-text-muted);
-    line-height: 1.5;
-}
 .gs-category-manager {
     display: grid;
     gap: 12px;
@@ -393,11 +354,6 @@
     min-height: 34px;
     padding: 0 10px;
     font-size: 0.78rem;
-}
-.gs-category-row .button-danger {
-    color: #fff;
-    background: #dc2626;
-    border-color: #dc2626;
 }
 .gs-migration-list {
     display: grid;

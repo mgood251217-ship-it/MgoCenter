@@ -258,9 +258,6 @@
     font-size: 0.82rem;
     cursor: pointer;
 }
-.branch-pdf-photo-option input {
-    accent-color: var(--color-primary);
-}
 
 @media (max-width: 720px) {
     .branch-check-filter {

@@ -141,7 +141,7 @@ export default function Stores() {
                     closeDisabled={loading}
                 >
                     <form
-                        className="store-modal-form"
+                        className="modal-form-stack store-modal-form"
                         onSubmit={form.handleSubmit(handleSubmit)}
                     >
                         <label htmlFor="store-name">Nama Toko</label>

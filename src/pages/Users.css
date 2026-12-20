@@ -75,38 +75,6 @@
     border: 1px solid var(--color-border);
     border-radius: 12px;
 }
-
-.user-modal-form {
-    display: flex !important;
-    flex-direction: column;
-    gap: 8px !important;
-}
-.user-modal-form label,
-.migration-modal-content label {
-    margin-top: 3px;
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
-}
-.user-modal-form input[type="file"] {
-    min-height: auto;
-}
-.user-modal-form small {
-    color: var(--color-text-muted);
-}
-.migration-modal-content {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.migration-modal-content p {
-    margin: 0;
-    color: var(--color-text-muted);
-}
-.migration-modal-content p:first-child {
-    color: var(--color-text);
-}
-
 @media (max-width: 720px) {
     .user-row-actions {
         align-items: stretch;

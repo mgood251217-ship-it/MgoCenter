@@ -411,20 +411,22 @@ export default function PackagePrices() {
                 }
             />
             <nav className="package-tabs" aria-label="Jenis harga paket">
-                <button
+                <Button
+                    size="small"
                     type="button"
-                    className={tab === "packages" ? "active" : ""}
+                    variant={tab === "packages" ? "primary" : "secondary"}
                     onClick={() => switchTab("packages")}
                 >
                     Produk + Finishing
-                </button>
-                <button
+                </Button>
+                <Button
+                    size="small"
                     type="button"
-                    className={tab === "bundles" ? "active" : ""}
+                    variant={tab === "bundles" ? "primary" : "secondary"}
                     onClick={() => switchTab("bundles")}
                 >
                     Gabungan Produk
-                </button>
+                </Button>
             </nav>
             {message ? <Alert type="success">{message}</Alert> : null}
             {error &&

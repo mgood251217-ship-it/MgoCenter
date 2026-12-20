@@ -8,6 +8,7 @@ import { api } from "../api/axios";
 import Table from "../components/Table/Table";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
+import FormField from "../components/FormField/FormField";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Users.css";
@@ -481,7 +482,7 @@ export default function Users() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="user-modal-form"
+                        className="modal-form-stack user-modal-form"
                         onSubmit={form.handleSubmit(handleSubmit)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -608,7 +609,7 @@ export default function Users() {
                     }}
                     closeDisabled={busy}
                 >
-                    <div className="migration-modal-content">
+                    <div className="modal-content-stack">
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <p>
                             User asal:{" "}
@@ -620,29 +621,34 @@ export default function Users() {
                             {countLabel(migration.order_count)} order pada toko
                             ini.
                         </p>
-                        <label htmlFor="migration-target">
-                            User tujuan (toko yang sama)
-                        </label>
-                        <Select
-                            id="migration-target"
-                            value={targetUserId}
-                            onChange={(event) =>
-                                setTargetUserId(event.target.value)
-                            }
-                            required
+                        <FormField
+                            label="User tujuan (toko yang sama)"
+                            htmlFor="migration-target"
                         >
-                            <option value="">
-                                {eligibleTargets.length
-                                    ? "Pilih user tujuan"
-                                    : "Tidak ada user tujuan aktif di toko ini"}
-                            </option>
-                            {eligibleTargets.map((user) => (
-                                <option key={user.user_id} value={user.user_id}>
-                                    {user.name} ({user.username}) #
-                                    {user.user_id}
+                            <Select
+                                id="migration-target"
+                                value={targetUserId}
+                                onChange={(event) =>
+                                    setTargetUserId(event.target.value)
+                                }
+                                required
+                            >
+                                <option value="">
+                                    {eligibleTargets.length
+                                        ? "Pilih user tujuan"
+                                        : "Tidak ada user tujuan aktif di toko ini"}
                                 </option>
-                            ))}
-                        </Select>
+                                {eligibleTargets.map((user) => (
+                                    <option
+                                        key={user.user_id}
+                                        value={user.user_id}
+                                    >
+                                        {user.name} ({user.username}) #
+                                        {user.user_id}
+                                    </option>
+                                ))}
+                            </Select>
+                        </FormField>
                         <p>
                             Semua order user asal pada toko ini akan dipindahkan
                             ke user tujuan. Akun user asal tetap tersimpan.

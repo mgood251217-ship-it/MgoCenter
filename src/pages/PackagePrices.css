@@ -14,23 +14,6 @@
     gap: 8px;
     margin: 0 0 18px;
 }
-.package-tabs button {
-    min-height: 40px;
-    padding: 0 15px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-.package-tabs button.active {
-    color: #fff;
-    background: #2563eb;
-    border-color: #2563eb;
-}
 
 .package-filter-card {
     display: flex;
@@ -177,9 +160,5 @@
     .package-tabs {
         display: grid;
         grid-template-columns: 1fr 1fr;
-    }
-    .package-tabs button {
-        padding: 0 8px;
-        font-size: 0.78rem;
     }
 }

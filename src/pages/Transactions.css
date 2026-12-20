@@ -26,8 +26,7 @@
 .transactions-limit-field {
     flex: 0.5 1 95px;
 }
-.transactions-filter-field label,
-.transaction-modal-form label {
+.transactions-filter-field label {
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
@@ -82,11 +81,6 @@
     color: var(--color-primary);
     border-color: var(--color-primary);
 }
-.transactions-actions .button-danger {
-    color: #fff;
-    background: #dc2626;
-    border-color: #dc2626;
-}
 .transactions-empty {
     padding: 32px 16px !important;
     color: var(--color-text-muted);
@@ -97,23 +91,6 @@
     align-items: center;
     gap: 10px;
 }
-.transactions-page-buttons .button {
-    min-height: 36px;
-    padding: 0 10px;
-    font-size: 0.78rem;
-}
-
-.transaction-modal-form {
-    display: flex !important;
-    flex-direction: column;
-    gap: 8px !important;
-}
-.transaction-modal-form > p {
-    margin: 0;
-    color: var(--color-text-muted);
-    white-space: normal;
-}
-
 @media (max-width: 1050px) {
     .transactions-filter-card {
         flex-wrap: wrap;

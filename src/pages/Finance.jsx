@@ -462,7 +462,7 @@ export default function Finance() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="finance-modal-form"
+                        className="modal-form-stack finance-modal-form"
                         onSubmit={editForm.handleSubmit(handleEdit)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
@@ -556,7 +556,7 @@ export default function Finance() {
                     closeDisabled={busy}
                 >
                     <form
-                        className="finance-modal-form"
+                        className="modal-form-stack finance-modal-form"
                         onSubmit={deleteForm.handleSubmit(handleDelete)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}

@@ -521,14 +521,15 @@ export default function GlobalProducts() {
                         aria-label="Pengelolaan master produk"
                     >
                         {tabs.map(([value, title]) => (
-                            <button
+                            <Button
+                                size="small"
                                 type="button"
                                 key={value}
-                                className={tab === value ? "active" : ""}
+                                variant={tab === value ? "primary" : "secondary"}
                                 onClick={() => switchTab(value)}
                             >
                                 {title}
-                            </button>
+                            </Button>
                         ))}
                     </nav>
 

@@ -76,10 +76,40 @@
     padding: 20px;
 }
 
+.modal-content-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.modal-content-stack > p {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+.modal-content-stack > p:first-of-type {
+    color: var(--color-text);
+}
+
 .modal-body > form {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px 16px;
+}
+
+.modal-body > .modal-form-stack {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px !important;
+}
+
+.modal-body > .modal-form-stack-compact {
+    gap: 6px !important;
+}
+
+.modal-body > .modal-form-stack-spacious {
+    gap: 10px !important;
 }
 
 .modal-body > form > label:not(.product-checkbox) {
@@ -93,29 +123,6 @@
     align-items: center;
     grid-column: 1 / -1;
     gap: 8px;
-}
-
-.modal-body > form > .product-checkbox input {
-    width: 18px;
-    height: 18px;
-    margin: 0;
-    accent-color: var(--color-primary);
-}
-
-.modal-body > form > .product-form-actions {
-    grid-column: 1 / -1;
-}
-
-.modal-body > form > input,
-.modal-body > form > select {
-    width: 100%;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
 }
 
 @media (max-width: 600px) {
@@ -137,8 +144,7 @@
     .modal-body > form {
         grid-template-columns: 1fr;
     }
-    .modal-body > form > .product-checkbox,
-    .modal-body > form > .product-form-actions {
+    .modal-body > form > .product-checkbox {
         grid-column: auto;
     }
 }

@@ -219,20 +219,22 @@ export default function Maklun() {
             </form>
 
             <nav className="maklun-tabs" aria-label="Jenis Maklun">
-                <button
+                <Button
+                    size="small"
                     type="button"
-                    className={incoming ? "active" : ""}
+                    variant={incoming ? "primary" : "secondary"}
                     onClick={() => updateQuery({ tab: "masuk", page: "1" })}
                 >
                     Maklun Masuk <span>{data.counts?.masuk || 0}</span>
-                </button>
-                <button
+                </Button>
+                <Button
+                    size="small"
                     type="button"
-                    className={!incoming ? "active" : ""}
+                    variant={!incoming ? "primary" : "secondary"}
                     onClick={() => updateQuery({ tab: "keluar", page: "1" })}
                 >
                     Maklun Keluar <span>{data.counts?.keluar || 0}</span>
-                </button>
+                </Button>
             </nav>
 
             <div className="maklun-total">
@@ -358,7 +360,7 @@ export default function Maklun() {
                     closeDisabled={saving}
                 >
                     <form
-                        className="maklun-modal-form"
+                        className="modal-form-stack modal-form-stack-spacious maklun-modal-form"
                         onSubmit={assignment.handleSubmit(saveAssignment)}
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
