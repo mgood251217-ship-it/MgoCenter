@@ -510,93 +510,19 @@ export default function PackagePrices() {
                         </Button>
                     </div>
                     <section className="table-card">
-                        <Table>
-                            <thead>
-                                <tr>
-                                    <th>Kategori / Bahan</th>
-                                    <th>Finishing</th>
-                                    <th>Ukuran (m)</th>
-                                    <th>Harga Final / Set</th>
-                                    <th>Jumlah Item Order</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {visibleRules.length ? (
-                                    visibleRules.map((rule) => (
-                                        <tr key={rule.id}>
-                                            <td>
-                                                <small>
-                                                    {rule.category ||
-                                                        "Tanpa Kategori"}
-                                                </small>
-                                                <br />
-                                                {rule.product_name ||
-                                                    `Bahan tidak tersedia (#${rule.product_id})`}
-                                                {!rule.valid ? (
-                                                    <small className="package-invalid">
-                                                        Bahan / finishing perlu
-                                                        diperiksa.
-                                                    </small>
-                                                ) : null}
-                                            </td>
-                                            <td>
-                                                {rule.finishing_name ||
-                                                    `Finishing tidak tersedia (#${rule.finishing_id})`}
-                                            </td>
-                                            <td>
-                                                {rule.requires_size
-                                                    ? `${Number(rule.panjang)} × ${Number(rule.lebar)}`
-                                                    : "Tanpa Ukuran"}
-                                            </td>
-                                            <td>{formatRupiah(rule.price)}</td>
-                                            <td>
-                                                {Number(
-                                                    rule.order_item_count || 0,
-                                                ).toLocaleString("id-ID")}
-                                            </td>
-                                            <td>
-                                                <div className="package-row-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            openPackage(rule)
-                                                        }
-                                                    >
-                                                        <Icon name="pen" /> Ubah
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        onClick={() => {
-                                                            setError("");
-                                                            setDeletePackage(
-                                                                rule,
-                                                            );
-                                                        }}
-                                                    >
-                                                        <Icon name="trash" />{" "}
-                                                        Hapus
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            colSpan="6"
-                                            className="package-empty"
-                                        >
-                                            Belum ada paket
-                                            {categoryId
-                                                ? " pada kategori ini"
-                                                : " untuk toko ini"}
-                                            .
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </Table>
+                        <Table
+                            rows={visibleRules}
+                            rowKey="id"
+                            emptyMessage={`Belum ada paket${categoryId ? " pada kategori ini" : " untuk toko ini"}.`}
+                            columns={[
+                                { key: "product_name", title: "Kategori / Bahan", render: (rule) => <><small>{rule.category || "Tanpa Kategori"}</small><br />{rule.product_name || `Bahan tidak tersedia (#${rule.product_id})`}{!rule.valid ? <small className="package-invalid">Bahan / finishing perlu diperiksa.</small> : null}</> },
+                                { key: "finishing_name", title: "Finishing", render: (rule) => rule.finishing_name || `Finishing tidak tersedia (#${rule.finishing_id})` },
+                                { key: "size", title: "Ukuran (m)", render: (rule) => rule.requires_size ? `${Number(rule.panjang)} × ${Number(rule.lebar)}` : "Tanpa Ukuran" },
+                                { key: "price", title: "Harga Final / Set", render: (rule) => formatRupiah(rule.price) },
+                                { key: "order_item_count", title: "Jumlah Item Order", render: (rule) => Number(rule.order_item_count || 0).toLocaleString("id-ID") },
+                            ]}
+                            actions={(rule) => <div className="package-row-actions"><Button variant="info" onClick={() => openPackage(rule)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeletePackage(rule); }}><Icon name="trash" /> Hapus</Button></div>}
+                        />
                     </section>
                 </>
             ) : null}
@@ -617,83 +543,17 @@ export default function PackagePrices() {
                         </Button>
                     </div>
                     <section className="table-card">
-                        <Table>
-                            <thead>
-                                <tr>
-                                    <th>Paket</th>
-                                    <th>Harga</th>
-                                    <th>Isi</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {data.bundles?.length ? (
-                                    data.bundles.map((bundle) => (
-                                        <tr key={bundle.id}>
-                                            <td>
-                                                {bundle.name ||
-                                                    "Produk tidak tersedia"}
-                                                {bundle.error ? (
-                                                    <small className="package-invalid">
-                                                        {bundle.error}
-                                                    </small>
-                                                ) : null}
-                                            </td>
-                                            <td>
-                                                {formatRupiah(bundle.price)}
-                                            </td>
-                                            <td>
-                                                {(
-                                                    bundle.display_items ||
-                                                    bundle.contents ||
-                                                    []
-                                                ).map((item, index) => (
-                                                    <div
-                                                        key={`${bundle.id}-${index}`}
-                                                    >
-                                                        {Number(item.quantity)}{" "}
-                                                        × {item.label}
-                                                    </div>
-                                                ))}
-                                            </td>
-                                            <td>
-                                                <div className="package-row-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            openBundle(bundle)
-                                                        }
-                                                    >
-                                                        <Icon name="pen" /> Ubah
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        onClick={() => {
-                                                            setError("");
-                                                            setDeleteBundle(
-                                                                bundle,
-                                                            );
-                                                        }}
-                                                    >
-                                                        <Icon name="trash" />{" "}
-                                                        Hapus
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            colSpan="4"
-                                            className="package-empty"
-                                        >
-                                            Belum ada paket gabungan.
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </Table>
+                        <Table
+                            rows={data.bundles || []}
+                            rowKey="id"
+                            emptyMessage="Belum ada paket gabungan."
+                            columns={[
+                                { key: "name", title: "Paket", render: (bundle) => <>{bundle.name || "Produk tidak tersedia"}{bundle.error ? <small className="package-invalid">{bundle.error}</small> : null}</> },
+                                { key: "price", title: "Harga", render: (bundle) => formatRupiah(bundle.price) },
+                                { key: "display_items", title: "Isi", render: (bundle) => (bundle.display_items || bundle.contents || []).map((item, index) => <div key={`${bundle.id}-${index}`}>{Number(item.quantity)} × {item.label}</div>) },
+                            ]}
+                            actions={(bundle) => <div className="package-row-actions"><Button variant="info" onClick={() => openBundle(bundle)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeleteBundle(bundle); }}><Icon name="trash" /> Hapus</Button></div>}
+                        />
                     </section>
                 </>
             ) : null}

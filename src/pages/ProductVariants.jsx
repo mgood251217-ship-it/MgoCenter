@@ -544,128 +544,18 @@ export default function ProductVariants() {
                             <h2>Daftar Varian</h2>
                             <span>{data.variants.length} varian</span>
                         </header>
-                        <Table>
-                            <thead>
-                                <tr>
-                                    <th>Varian</th>
-                                    <th>Harga Dasar</th>
-                                    <th>Komponen Produksi</th>
-                                    <th>Item Order</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {data.variants.length ? (
-                                    data.variants.map((variant) => (
-                                        <tr key={variant.id}>
-                                            <td>
-                                                {Object.entries(
-                                                    variant.options || {},
-                                                ).map(([name, value]) => (
-                                                    <div key={name}>
-                                                        {name}:{" "}
-                                                        <strong>{value}</strong>
-                                                    </div>
-                                                ))}
-                                            </td>
-                                            <td>
-                                                {formatRupiah(variant.price)}
-                                            </td>
-                                            <td>
-                                                {variant.components?.length
-                                                    ? variant.components.map(
-                                                          (component) => (
-                                                              <div
-                                                                  key={
-                                                                      component.recipe_id ||
-                                                                      `${component.name}-${component.quantity}`
-                                                                  }
-                                                              >
-                                                                  {
-                                                                      component.name
-                                                                  }
-                                                                  :{" "}
-                                                                  {
-                                                                      component.quantity
-                                                                  }
-                                                              </div>
-                                                          ),
-                                                      )
-                                                    : "—"}
-                                            </td>
-                                            <td>
-                                                {Number(
-                                                    variant.order_item_count ||
-                                                        0,
-                                                ).toLocaleString("id-ID")}
-                                            </td>
-                                            <td>
-                                                <div className="variant-row-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            openVariant(variant)
-                                                        }
-                                                    >
-                                                        <Icon name="pen" /> Ubah
-                                                    </Button>
-                                                    <Button
-                                                        variant="warning"
-                                                        disabled={
-                                                            !Number(
-                                                                variant.order_item_count,
-                                                            )
-                                                        }
-                                                        onClick={() =>
-                                                            openMigration(
-                                                                variant,
-                                                            )
-                                                        }
-                                                        title={
-                                                            !Number(
-                                                                variant.order_item_count,
-                                                            )
-                                                                ? "Varian ini belum dipakai pada item order"
-                                                                : "Migrasikan item order ke varian lain"
-                                                        }
-                                                    >
-                                                        <Icon name="exchange-alt" />{" "}
-                                                        Migrasi
-                                                    </Button>
-                                                    <Link
-                                                        className="button button-secondary"
-                                                        to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}
-                                                    >
-                                                        Harga Bertingkat
-                                                    </Link>
-                                                    <Button
-                                                        variant="danger"
-                                                        onClick={() =>
-                                                            setDeleteVariant(
-                                                                variant,
-                                                            )
-                                                        }
-                                                    >
-                                                        <Icon name="trash" />{" "}
-                                                        Hapus
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            colSpan="5"
-                                            className="variant-empty"
-                                        >
-                                            Belum ada varian. Produk ini masih
-                                            mengikuti harga biasa.
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </Table>
+                        <Table
+                            rows={data.variants}
+                            rowKey="id"
+                            emptyMessage="Belum ada varian. Produk ini masih mengikuti harga biasa."
+                            columns={[
+                                { key: "options", title: "Varian", render: (variant) => Object.entries(variant.options || {}).map(([name, value]) => <div key={name}>{name}: <strong>{value}</strong></div>) },
+                                { key: "price", title: "Harga Dasar", render: (variant) => formatRupiah(variant.price) },
+                                { key: "components", title: "Komponen Produksi", render: (variant) => variant.components?.length ? variant.components.map((component) => <div key={component.recipe_id || `${component.name}-${component.quantity}`}>{component.name}: {component.quantity}</div>) : "—" },
+                                { key: "order_item_count", title: "Item Order", render: (variant) => Number(variant.order_item_count || 0).toLocaleString("id-ID") },
+                            ]}
+                            actions={(variant) => <div className="variant-row-actions"><Button variant="info" onClick={() => openVariant(variant)}><Icon name="pen" /> Ubah</Button><Button variant="warning" disabled={!Number(variant.order_item_count)} onClick={() => openMigration(variant)} title={!Number(variant.order_item_count) ? "Varian ini belum dipakai pada item order" : "Migrasikan item order ke varian lain"}><Icon name="exchange-alt" /> Migrasi</Button><Link className="button button-secondary" to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}>Harga Bertingkat</Link><Button variant="danger" onClick={() => setDeleteVariant(variant)}><Icon name="trash" /> Hapus</Button></div>}
+                        />
                     </section>
                 </>
             ) : null}

@@ -243,104 +243,23 @@ export default function Maklun() {
                 <strong>{rupiah(data.total)}</strong>
             </div>
             <section className="table-card">
-                <Table>
-                    <thead>
-                        <tr>
-                            <th>Order</th>
-                            <th>Item</th>
-                            <th>Qty</th>
-                            <th>Tarif</th>
-                            <th>Jumlah</th>
-                            <th>{incoming ? "Dari Cabang" : "Ke Cabang"}</th>
-                            <th>Tanggal Order</th>
-                            <th>Deadline</th>
-                            <th>Proses</th>
-                            {!incoming ? <th>Aksi</th> : null}
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.rows.length ? (
-                            data.rows.map((row) => {
-                                const sourceStore = incoming
-                                    ? String(row.store_id)
-                                    : String(data.store || selectedStore);
-                                const orderHref = `/order?store_id=${encodeURIComponent(sourceStore)}&id=${encodeURIComponent(row.order_id)}`;
-                                return (
-                                    <tr key={row.order_item_id}>
-                                        <td>
-                                            {accessibleStoreIds.has(
-                                                sourceStore,
-                                            ) ? (
-                                                <Link to={orderHref}>
-                                                    #{row.order_id}
-                                                </Link>
-                                            ) : (
-                                                <strong>#{row.order_id}</strong>
-                                            )}
-                                        </td>
-                                        <td className="maklun-item-cell">
-                                            <strong>{row.judul}</strong>
-                                            {row.variant ? (
-                                                <small>
-                                                    Varian: {row.variant.label}
-                                                </small>
-                                            ) : null}
-                                            <small>
-                                                Ukuran: {row.size || "-"}
-                                            </small>
-                                            <small>
-                                                Finishing:{" "}
-                                                {row.finishing_names || "-"}
-                                            </small>
-                                        </td>
-                                        <td>{stockNumber(row.quantity)}</td>
-                                        <td>{rupiah(row.harga_satuan_calc)}</td>
-                                        <td>
-                                            <strong>
-                                                {rupiah(row.jumlah_harga_calc)}
-                                            </strong>
-                                        </td>
-                                        <td>{row.branch_name || "-"}</td>
-                                        <td>{dateLabel(row.date)}</td>
-                                        <td>{dateLabel(row.deadline)}</td>
-                                        <td>
-                                            <span
-                                                className={`maklun-status ${String(row.maklun_process || "").toUpperCase() === "SELESAI" ? "is-complete" : String(row.maklun_process || "").toUpperCase() === "DIPROSES" ? "is-progress" : ""}`}
-                                            >
-                                                {statusLabel(
-                                                    row.maklun_process,
-                                                )}
-                                            </span>
-                                        </td>
-                                        {!incoming ? (
-                                            <td>
-                                                <Button
-                                                    variant="info"
-                                                    onClick={() =>
-                                                        openAssign(row)
-                                                    }
-                                                >
-                                                    Atur Maklun
-                                                </Button>
-                                            </td>
-                                        ) : null}
-                                    </tr>
-                                );
-                            })
-                        ) : (
-                            <tr>
-                                <td
-                                    className="maklun-empty"
-                                    colSpan={incoming ? 9 : 10}
-                                >
-                                    {loading
-                                        ? "Memuat data maklun..."
-                                        : "Tidak ada maklun pada rentang tanggal ini."}
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </Table>
+                <Table
+                    rows={data.rows}
+                    rowKey="order_item_id"
+                    emptyMessage={loading ? "Memuat data maklun..." : "Tidak ada maklun pada rentang tanggal ini."}
+                    columns={[
+                        { key: "order_id", title: "Order", render: (row) => { const sourceStore = incoming ? String(row.store_id) : String(data.store || selectedStore); return accessibleStoreIds.has(sourceStore) ? <Link to={`/order?store_id=${encodeURIComponent(sourceStore)}&id=${encodeURIComponent(row.order_id)}`}>#{row.order_id}</Link> : <strong>#{row.order_id}</strong>; } },
+                        { key: "judul", title: "Item", className: "maklun-item-cell", render: (row) => <><strong>{row.judul}</strong>{row.variant ? <small>Varian: {row.variant.label}</small> : null}<small>Ukuran: {row.size || "-"}</small><small>Finishing: {row.finishing_names || "-"}</small></> },
+                        { key: "quantity", title: "Qty", render: (row) => stockNumber(row.quantity) },
+                        { key: "harga_satuan_calc", title: "Tarif", render: (row) => rupiah(row.harga_satuan_calc) },
+                        { key: "jumlah_harga_calc", title: "Jumlah", render: (row) => <strong>{rupiah(row.jumlah_harga_calc)}</strong> },
+                        { key: "branch_name", title: incoming ? "Dari Cabang" : "Ke Cabang", render: (row) => row.branch_name || "-" },
+                        { key: "date", title: "Tanggal Order", render: (row) => dateLabel(row.date) },
+                        { key: "deadline", title: "Deadline", render: (row) => dateLabel(row.deadline) },
+                        { key: "maklun_process", title: "Proses", render: (row) => <span className={`maklun-status ${String(row.maklun_process || "").toUpperCase() === "SELESAI" ? "is-complete" : String(row.maklun_process || "").toUpperCase() === "DIPROSES" ? "is-progress" : ""}`}>{statusLabel(row.maklun_process)}</span> },
+                    ]}
+                    actions={!incoming ? (row) => <Button variant="info" onClick={() => openAssign(row)}>Atur Maklun</Button> : undefined}
+                />
             </section>
 
             <Pagination

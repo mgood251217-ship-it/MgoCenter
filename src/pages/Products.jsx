@@ -1259,256 +1259,25 @@ export default function Products() {
                                 </small>
                             </form>
                         ) : null}
-                        <Table>
-                            <thead>
-                                <tr>
-                                    <th className="product-select-column">
-                                        <Input
-                                            type="checkbox"
-                                            checked={
-                                                data.products.length > 0 &&
-                                                data.products.every((row) =>
-                                                    selectedProductIds.includes(
-                                                        String(row.product_id),
-                                                    ),
-                                                )
-                                            }
-                                            onChange={(event) =>
-                                                togglePageSelection(
-                                                    event.target.checked,
-                                                )
-                                            }
-                                            aria-label="Pilih semua produk pada halaman ini"
-                                        />
-                                    </th>
-                                    <th>No</th>
-                                    <th>ID Produk</th>
-                                    <th>Kategori</th>
-                                    <th>Nama Produk</th>
-                                    <th>Master Produk</th>
-                                    <th>Harga</th>
-                                    <th>Stok</th>
-                                    <th>Varian</th>
-                                    <th>Item Order</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {data.products.length ? (
-                                    data.products.map((row, index) => (
-                                        <tr key={row.product_id}>
-                                            <td className="product-select-column">
-                                                <Input
-                                                    type="checkbox"
-                                                    checked={selectedProductIds.includes(
-                                                        String(row.product_id),
-                                                    )}
-                                                    onChange={() =>
-                                                        toggleProductSelection(
-                                                            row.product_id,
-                                                        )
-                                                    }
-                                                    aria-label={`Pilih produk ${row.name}`}
-                                                />
-                                            </td>
-                                            <td>
-                                                {(Number(data.current_page) -
-                                                    1) *
-                                                    Number(data.limit) +
-                                                    index +
-                                                    1}
-                                            </td>
-                                            <td>{row.product_id}</td>
-                                            <td>
-                                                <span className="category-badge">
-                                                    {row.category ||
-                                                        "Tanpa Kategori"}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <strong>{row.name}</strong>
-                                                {row.unit_type &&
-                                                row.unit_type !== "~" ? (
-                                                    <small>
-                                                        {" "}
-                                                        ({row.unit_type})
-                                                    </small>
-                                                ) : null}
-                                            </td>
-                                            <td>
-                                                {row.global_product ? (
-                                                    <>
-                                                        <strong>
-                                                            {allAccess ? (
-                                                                <Link
-                                                                    to={`/global-products?tab=prices&global_id=${row.global_product.global_product_id}&store_id=${storeId}`}
-                                                                >
-                                                                    {
-                                                                        row
-                                                                            .global_product
-                                                                            .global_name
-                                                                    }
-                                                                </Link>
-                                                            ) : (
-                                                                row
-                                                                    .global_product
-                                                                    .global_name
-                                                            )}
-                                                        </strong>
-                                                        <small>
-                                                            Maklun:{" "}
-                                                            {formatRupiah(
-                                                                row
-                                                                    .global_product
-                                                                    .reasonable_price,
-                                                            )}
-                                                            <br />
-                                                            Kegagalan:{" "}
-                                                            {data.global_failure_prices_ready
-                                                                ? formatRupiah(
-                                                                      row
-                                                                          .global_product
-                                                                          .failed_price,
-                                                                  )
-                                                                : "Belum disiapkan"}
-                                                        </small>
-                                                    </>
-                                                ) : (
-                                                    <small className="product-warning">
-                                                        {!data.global_products_ready
-                                                            ? "Belum disiapkan"
-                                                            : row.global_product_id
-                                                              ? "Master tidak tersedia"
-                                                              : "Belum terhubung"}
-                                                    </small>
-                                                )}
-                                            </td>
-                                            <td>{formatRupiah(row.price)}</td>
-                                            <td>
-                                                {tracksStock(row)
-                                                    ? formatNumber(row.stock)
-                                                    : "Tanpa batas"}
-                                            </td>
-                                            <td>
-                                                {formatNumber(
-                                                    row.variant_count,
-                                                )}
-                                            </td>
-                                            <td>
-                                                {formatNumber(
-                                                    row.order_item_count,
-                                                )}
-                                            </td>
-                                            <td>
-                                                <div className="product-row-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            openProduct(row)
-                                                        }
-                                                    >
-                                                        <Icon name="pen" /> Edit
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        onClick={() =>
-                                                            deleteItem(
-                                                                "product",
-                                                                row.product_id,
-                                                            )
-                                                        }
-                                                    >
-                                                        <Icon name="trash" />{" "}
-                                                        Hapus
-                                                    </Button>
-                                                    <Link
-                                                        className="button button-secondary"
-                                                        to={`/product-variants?store_id=${storeId}&category_id=${row.category_id || 0}&product_id=${row.product_id}`}
-                                                    >
-                                                        Edit Varian
-                                                    </Link>
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            openCopy(
-                                                                "product",
-                                                                [
-                                                                    row.product_id,
-                                                                ],
-                                                            )
-                                                        }
-                                                    >
-                                                        <Icon name="copy" />{" "}
-                                                        Salin
-                                                    </Button>
-                                                    {allAccess &&
-                                                    data.global_products_ready ? (
-                                                        <Button
-                                                            variant="info"
-                                                            onClick={() =>
-                                                                openGlobalLink(
-                                                                    row,
-                                                                )
-                                                            }
-                                                        >
-                                                            <Icon name="link" />{" "}
-                                                            {row.global_product
-                                                                ? "Ubah Hubungan"
-                                                                : "Hubungkan Master"}
-                                                        </Button>
-                                                    ) : null}
-                                                    <Button
-                                                        variant="warning"
-                                                        disabled={
-                                                            !Number(
-                                                                row.order_item_count,
-                                                            )
-                                                        }
-                                                        onClick={() =>
-                                                            openProductMigration(
-                                                                row,
-                                                            )
-                                                        }
-                                                        title={
-                                                            !Number(
-                                                                row.order_item_count,
-                                                            )
-                                                                ? "Tidak ada item order untuk dimigrasikan"
-                                                                : "Pindahkan item order ke produk lain"
-                                                        }
-                                                    >
-                                                        <Icon name="exchange-alt" />{" "}
-                                                        Migrasi
-                                                    </Button>
-                                                    {data.finishing_settings_ready ? (
-                                                        <Button
-                                                            variant="info"
-                                                            onClick={() =>
-                                                                openProductFinishings(
-                                                                    row,
-                                                                )
-                                                            }
-                                                        >
-                                                            <Icon name="layer-group" />{" "}
-                                                            Atur Finishing
-                                                        </Button>
-                                                    ) : null}
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            colSpan="11"
-                                            className="product-empty"
-                                        >
-                                            Tidak ada produk ditemukan
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </Table>
+                        <Table
+                            rows={data.products}
+                            rowKey="product_id"
+                            showNumber
+                            numberOffset={(Number(data.current_page) - 1) * Number(data.limit)}
+                            emptyMessage="Tidak ada produk ditemukan"
+                            columns={[
+                                { key: "selected", title: "", className: "product-select-column", headerRender: () => <Input type="checkbox" checked={data.products.length > 0 && data.products.every((row) => selectedProductIds.includes(String(row.product_id)))} onChange={(event) => togglePageSelection(event.target.checked)} aria-label="Pilih semua produk pada halaman ini" />, render: (row) => <Input type="checkbox" checked={selectedProductIds.includes(String(row.product_id))} onChange={() => toggleProductSelection(row.product_id)} aria-label={`Pilih produk ${row.name}`} /> },
+                                { key: "product_id", title: "ID Produk" },
+                                { key: "category", title: "Kategori", render: (row) => <span className="category-badge">{row.category || "Tanpa Kategori"}</span> },
+                                { key: "name", title: "Nama Produk", render: (row) => <><strong>{row.name}</strong>{row.unit_type && row.unit_type !== "~" ? <small> ({row.unit_type})</small> : null}</> },
+                                { key: "global_product", title: "Master Produk", render: (row) => row.global_product ? <><strong>{allAccess ? <Link to={`/global-products?tab=prices&global_id=${row.global_product.global_product_id}&store_id=${storeId}`}>{row.global_product.global_name}</Link> : row.global_product.global_name}</strong><small>Maklun: {formatRupiah(row.global_product.reasonable_price)}<br />Kegagalan: {data.global_failure_prices_ready ? formatRupiah(row.global_product.failed_price) : "Belum disiapkan"}</small></> : <small className="product-warning">{!data.global_products_ready ? "Belum disiapkan" : row.global_product_id ? "Master tidak tersedia" : "Belum terhubung"}</small> },
+                                { key: "price", title: "Harga", render: (row) => formatRupiah(row.price) },
+                                { key: "stock", title: "Stok", render: (row) => tracksStock(row) ? formatNumber(row.stock) : "Tanpa batas" },
+                                { key: "variant_count", title: "Varian", render: (row) => formatNumber(row.variant_count) },
+                                { key: "order_item_count", title: "Item Order", render: (row) => formatNumber(row.order_item_count) },
+                            ]}
+                            actions={(row) => <div className="product-row-actions"><Button variant="info" onClick={() => openProduct(row)}><Icon name="pen" /> Edit</Button><Button variant="danger" onClick={() => deleteItem("product", row.product_id)}><Icon name="trash" /> Hapus</Button><Link className="button button-secondary" to={`/product-variants?store_id=${storeId}&category_id=${row.category_id || 0}&product_id=${row.product_id}`}>Edit Varian</Link><Button variant="info" onClick={() => openCopy("product", [row.product_id])}><Icon name="copy" /> Salin</Button>{allAccess && data.global_products_ready ? <Button variant="info" onClick={() => openGlobalLink(row)}><Icon name="link" /> {row.global_product ? "Ubah Hubungan" : "Hubungkan Master"}</Button> : null}<Button variant="warning" disabled={!Number(row.order_item_count)} onClick={() => openProductMigration(row)} title={!Number(row.order_item_count) ? "Tidak ada item order untuk dimigrasikan" : "Pindahkan item order ke produk lain"}><Icon name="exchange-alt" /> Migrasi</Button>{data.finishing_settings_ready ? <Button variant="info" onClick={() => openProductFinishings(row)}><Icon name="layer-group" /> Atur Finishing</Button> : null}</div>}
+                        />
                         <Pagination
                             page={data.current_page}
                             totalPages={data.total_pages}
@@ -1536,154 +1305,21 @@ export default function Products() {
                             </h2>
                             <span>{data.finishings.length} finishing</span>
                         </header>
-                        <Table>
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Kategori</th>
-                                    <th>Nama Finishing</th>
-                                    <th>Master Finishing</th>
-                                    <th>Harga</th>
-                                    <th>Stok</th>
-                                    <th>Jumlah Item Order</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {data.finishings.length ? (
-                                    data.finishings.map((row, index) => (
-                                        <tr key={row.finishing_id}>
-                                            <td>{index + 1}</td>
-                                            <td>
-                                                <span className="category-badge">
-                                                    {row.category ||
-                                                        "Tanpa Kategori"}
-                                                </span>
-                                            </td>
-                                            <td>
-                                                <strong>{row.name}</strong>
-                                                {row.unit_type &&
-                                                row.unit_type !== "~" ? (
-                                                    <small>
-                                                        {" "}
-                                                        ({row.unit_type})
-                                                    </small>
-                                                ) : null}
-                                            </td>
-                                            <td>
-                                                {row.global_finishing ? (
-                                                    <>
-                                                        <strong>
-                                                            {
-                                                                row
-                                                                    .global_finishing
-                                                                    .global_name
-                                                            }
-                                                        </strong>
-                                                        <small>
-                                                            Maklun:{" "}
-                                                            {formatRupiah(
-                                                                row
-                                                                    .global_finishing
-                                                                    .reasonable_price,
-                                                            )}
-                                                            <br />
-                                                            Kegagalan:{" "}
-                                                            {formatRupiah(
-                                                                row
-                                                                    .global_finishing
-                                                                    .failed_price,
-                                                            )}
-                                                        </small>
-                                                    </>
-                                                ) : (
-                                                    <small className="product-warning">
-                                                        {!data.global_finishings_ready
-                                                            ? "Belum disiapkan"
-                                                            : row.global_finishing_id
-                                                              ? "Master tidak tersedia"
-                                                              : "Belum terhubung"}
-                                                    </small>
-                                                )}
-                                            </td>
-                                            <td>{formatRupiah(row.price)}</td>
-                                            <td>
-                                                {tracksStock(row)
-                                                    ? formatNumber(row.stock)
-                                                    : "Tanpa batas"}
-                                            </td>
-                                            <td>
-                                                {formatNumber(
-                                                    row.order_item_count,
-                                                )}
-                                            </td>
-                                            <td>
-                                                <div className="product-row-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            openFinishing(row)
-                                                        }
-                                                    >
-                                                        <Icon name="pen" /> Edit
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        onClick={() =>
-                                                            deleteItem(
-                                                                "finishing",
-                                                                row.finishing_id,
-                                                            )
-                                                        }
-                                                    >
-                                                        <Icon name="trash" />{" "}
-                                                        Hapus
-                                                    </Button>
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            openCopy(
-                                                                "finishing",
-                                                                [
-                                                                    row.finishing_id,
-                                                                ],
-                                                            )
-                                                        }
-                                                    >
-                                                        <Icon name="copy" />{" "}
-                                                        Salin
-                                                    </Button>
-                                                    <Button
-                                                        variant="warning"
-                                                        onClick={() => {
-                                                            setError("");
-                                                            setFinishingMigrationId(
-                                                                row.finishing_id,
-                                                            );
-                                                            setTargetFinishingId(
-                                                                "",
-                                                            );
-                                                        }}
-                                                    >
-                                                        <Icon name="exchange-alt" />{" "}
-                                                        Migrasi
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            colSpan="8"
-                                            className="product-empty"
-                                        >
-                                            Tidak ada finishing ditemukan
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </Table>
+                        <Table
+                            rows={data.finishings}
+                            rowKey="finishing_id"
+                            emptyMessage="Tidak ada finishing ditemukan"
+                            showNumber
+                            columns={[
+                                { key: "category", title: "Kategori", render: (row) => <span className="category-badge">{row.category || "Tanpa Kategori"}</span> },
+                                { key: "name", title: "Nama Finishing", render: (row) => <><strong>{row.name}</strong>{row.unit_type && row.unit_type !== "~" ? <small> ({row.unit_type})</small> : null}</> },
+                                { key: "global_finishing", title: "Master Finishing", render: (row) => row.global_finishing ? <><strong>{row.global_finishing.global_name}</strong><small>Maklun: {formatRupiah(row.global_finishing.reasonable_price)}<br />Kegagalan: {formatRupiah(row.global_finishing.failed_price)}</small></> : <small className="product-warning">{!data.global_finishings_ready ? "Belum disiapkan" : row.global_finishing_id ? "Master tidak tersedia" : "Belum terhubung"}</small> },
+                                { key: "price", title: "Harga", render: (row) => formatRupiah(row.price) },
+                                { key: "stock", title: "Stok", render: (row) => tracksStock(row) ? formatNumber(row.stock) : "Tanpa batas" },
+                                { key: "order_item_count", title: "Jumlah Item Order", render: (row) => formatNumber(row.order_item_count) },
+                            ]}
+                            actions={(row) => <div className="product-row-actions"><Button variant="info" onClick={() => openFinishing(row)}><Icon name="pen" /> Edit</Button><Button variant="danger" onClick={() => deleteItem("finishing", row.finishing_id)}><Icon name="trash" /> Hapus</Button><Button variant="info" onClick={() => openCopy("finishing", [row.finishing_id])}><Icon name="copy" /> Salin</Button><Button variant="warning" onClick={() => { setError(""); setFinishingMigrationId(row.finishing_id); setTargetFinishingId(""); }}><Icon name="exchange-alt" /> Migrasi</Button></div>}
+                        />
                     </section>
 
                     <section className="table-card">
@@ -1693,87 +1329,19 @@ export default function Products() {
                             </h2>
                             <span>{data.categories.length} kategori</span>
                         </header>
-                        <Table>
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Category ID</th>
-                                    <th>Nama Kategori</th>
-                                    <th>Jumlah Produk</th>
-                                    <th>Jumlah Finishing</th>
-                                    <th>Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {data.categories.length ? (
-                                    data.categories.map((row, index) => (
-                                        <tr key={row.category_id}>
-                                            <td>{index + 1}</td>
-                                            <td>{row.category_id}</td>
-                                            <td>{row.name}</td>
-                                            <td>
-                                                {formatNumber(
-                                                    row.product_count,
-                                                )}
-                                            </td>
-                                            <td>
-                                                {formatNumber(
-                                                    row.finishing_count,
-                                                )}
-                                            </td>
-                                            <td>
-                                                <div className="product-row-actions">
-                                                    <Button
-                                                        variant="info"
-                                                        onClick={() =>
-                                                            updateFilters(
-                                                                (current) => ({
-                                                                    ...current,
-                                                                    category_id:
-                                                                        String(
-                                                                            row.category_id,
-                                                                        ),
-                                                                    page: "1",
-                                                                }),
-                                                            )
-                                                        }
-                                                    >
-                                                        Lihat Produk
-                                                    </Button>
-                                                    <Button
-                                                        variant="danger"
-                                                        disabled={
-                                                            Number(
-                                                                row.product_count,
-                                                            ) > 0 ||
-                                                            Number(
-                                                                row.finishing_count,
-                                                            ) > 0
-                                                        }
-                                                        onClick={() =>
-                                                            deleteCategoryItem(
-                                                                row.category_id,
-                                                            )
-                                                        }
-                                                    >
-                                                        Hapus
-                                                    </Button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    ))
-                                ) : (
-                                    <tr>
-                                        <td
-                                            colSpan="6"
-                                            className="product-empty"
-                                        >
-                                            Tidak ada kategori pada toko ini
-                                        </td>
-                                    </tr>
-                                )}
-                            </tbody>
-                        </Table>
+                        <Table
+                            rows={data.categories}
+                            rowKey="category_id"
+                            showNumber
+                            emptyMessage="Tidak ada kategori pada toko ini"
+                            columns={[
+                                { key: "category_id", title: "Category ID" },
+                                { key: "name", title: "Nama Kategori" },
+                                { key: "product_count", title: "Jumlah Produk", render: (row) => formatNumber(row.product_count) },
+                                { key: "finishing_count", title: "Jumlah Finishing", render: (row) => formatNumber(row.finishing_count) },
+                            ]}
+                            actions={(row) => <div className="product-row-actions"><Button variant="info" onClick={() => updateFilters((current) => ({ ...current, category_id: String(row.category_id), page: "1" }))}>Lihat Produk</Button><Button variant="danger" disabled={Number(row.product_count) > 0 || Number(row.finishing_count) > 0} onClick={() => deleteCategoryItem(row.category_id)}>Hapus</Button></div>}
+                        />
                     </section>
                 </>
             ) : null}

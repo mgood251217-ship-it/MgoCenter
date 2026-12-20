@@ -304,103 +304,28 @@ export default function Transactions() {
             </Filter>
 
             <section className="table-card">
-                <Table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>ID / Ref</th>
-                            <th>Customer</th>
-                            <th>Metode</th>
-                            <th>Nominal</th>
-                            <th>Status</th>
-                            <th>Tanggal</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.payments.length ? (
-                            data.payments.map((row, index) => (
-                                <tr key={row.payment_id}>
-                                    <td>
-                                        {(Number(data.current_page || 1) - 1) *
-                                            Number(data.limit || 25) +
-                                            index +
-                                            1}
-                                    </td>
-                                    <td>
-                                        <strong>#{row.payment_id}</strong>
-                                        <span className="transactions-muted">
-                                            {row.nomorator}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <strong>{row.customer_name}</strong>
-                                    </td>
-                                    <td>
-                                        <strong>
-                                            {row.payment_method === "TF"
-                                                ? "TRANSFER"
-                                                : row.payment_method}
-                                        </strong>
-                                    </td>
-                                    <td>{rupiah(row.nominal)}</td>
-                                    <td>
-                                        <span
-                                            className={`transactions-status ${row.status === "LUNAS" ? "is-paid" : "is-dp"}`}
-                                        >
-                                            {row.status}
-                                        </span>
-                                    </td>
-                                    <td>{dateLabel(row.date)}</td>
-                                    <td>
-                                        <div className="transactions-actions">
-                                            <Link
-                                                className="transactions-icon-button"
-                                                to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`}
-                                                title="Buka Order"
-                                                aria-label="Buka Order"
-                                            >
-                                                <Icon name="folder-open" />
-                                            </Link>
-                                            <Button
-                                                variant="info"
-                                                className="transactions-icon-button"
-                                                onClick={() => openEdit(row)}
-                                                title="Edit Pembayaran"
-                                                aria-label="Edit Pembayaran"
-                                            >
-                                                <Icon name="pen" />
-                                            </Button>
-                                            <Button
-                                                variant="danger"
-                                                className="transactions-icon-button"
-                                                onClick={() => {
-                                                    setDeleting(row);
-                                                    deleteForm.reset({
-                                                        keterangan_hapus: "",
-                                                    });
-                                                    setError("");
-                                                }}
-                                                title="Hapus Pembayaran"
-                                                aria-label="Hapus Pembayaran"
-                                            >
-                                                <Icon name="trash" />
-                                            </Button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td className="transactions-empty" colSpan="8">
-                                    {loading
-                                        ? "Memuat pembayaran..."
-                                        : "Tidak ada pembayaran ditemukan."}
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </Table>
+                <Table
+                    rows={data.payments}
+                    rowKey="payment_id"
+                    showNumber
+                    numberOffset={(Number(data.current_page || 1) - 1) * Number(data.limit || 25)}
+                    emptyMessage={loading ? "Memuat pembayaran..." : "Tidak ada pembayaran ditemukan."}
+                    columns={[
+                        { key: "payment_id", title: "ID / Ref", render: (row) => <><strong>#{row.payment_id}</strong><span className="transactions-muted">{row.nomorator}</span></> },
+                        { key: "customer_name", title: "Customer", render: (row) => <strong>{row.customer_name}</strong> },
+                        { key: "payment_method", title: "Metode", render: (row) => <strong>{row.payment_method === "TF" ? "TRANSFER" : row.payment_method}</strong> },
+                        { key: "nominal", title: "Nominal", render: (row) => rupiah(row.nominal) },
+                        { key: "status", title: "Status", render: (row) => <span className={`transactions-status ${row.status === "LUNAS" ? "is-paid" : "is-dp"}`}>{row.status}</span> },
+                        { key: "date", title: "Tanggal", render: (row) => dateLabel(row.date) },
+                    ]}
+                    actions={(row) => (
+                        <div className="transactions-actions">
+                            <Link className="transactions-icon-button" to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`} title="Buka Order" aria-label="Buka Order"><Icon name="folder-open" /></Link>
+                            <Button variant="info" className="transactions-icon-button" onClick={() => openEdit(row)} title="Edit Pembayaran" aria-label="Edit Pembayaran"><Icon name="pen" /></Button>
+                            <Button variant="danger" className="transactions-icon-button" onClick={() => { setDeleting(row); deleteForm.reset({ keterangan_hapus: "" }); setError(""); }} title="Hapus Pembayaran" aria-label="Hapus Pembayaran"><Icon name="trash" /></Button>
+                        </div>
+                    )}
+                />
                 <Pagination
                     page={data.current_page}
                     totalPages={data.total_pages}

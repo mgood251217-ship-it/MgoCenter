@@ -600,113 +600,21 @@ export default function GlobalProducts() {
                                 </Button>
                             </div>
                             <section className="table-card">
-                                <Table>
-                                    <thead>
-                                        <tr>
-                                            <th>Nama Produk</th>
-                                            <th>Satuan</th>
-                                            <th>Varian</th>
-                                            <th>Cabang Terhubung</th>
-                                            <th>Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {selectedGlobalOptions.map(
-                                            (product) => {
-                                                const summary = data
-                                                    .catalogSummary?.[
-                                                    product.id
-                                                ] || {
-                                                    variants: 0,
-                                                    stores: 0,
-                                                };
-                                                return (
-                                                    <tr key={product.id}>
-                                                        <td>{product.name}</td>
-                                                        <td>
-                                                            {product.unit_type}
-                                                        </td>
-                                                        <td>
-                                                            {summary.variants}
-                                                        </td>
-                                                        <td>
-                                                            {summary.stores}{" "}
-                                                            cabang
-                                                        </td>
-                                                        <td>
-                                                            <div className="global-row-actions">
-                                                                <Button
-                                                                    variant="info"
-                                                                    onClick={() =>
-                                                                        showGlobalModal(
-                                                                            product.id,
-                                                                            "master",
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Icon name="pen" />{" "}
-                                                                    Edit Produk
-                                                                </Button>
-                                                                <Button
-                                                                    onClick={() =>
-                                                                        showGlobalModal(
-                                                                            product.id,
-                                                                            "prices",
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Icon name="tags" />{" "}
-                                                                    Maklun &amp;
-                                                                    Kegagalan
-                                                                </Button>
-                                                                <Button
-                                                                    onClick={() =>
-                                                                        showGlobalModal(
-                                                                            product.id,
-                                                                            "provision",
-                                                                        )
-                                                                    }
-                                                                >
-                                                                    <Icon name="plus" />{" "}
-                                                                    Varian /
-                                                                    Tambah ke
-                                                                    Cabang
-                                                                </Button>
-                                                                {summary.variants ? (
-                                                                    <Button
-                                                                        variant="info"
-                                                                        onClick={() =>
-                                                                            showGlobalModal(
-                                                                                product.id,
-                                                                                "variant-sale",
-                                                                            )
-                                                                        }
-                                                                    >
-                                                                        <Icon name="tags" />{" "}
-                                                                        Harga
-                                                                        Jual
-                                                                        Varian
-                                                                    </Button>
-                                                                ) : null}
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                );
-                                            },
-                                        )}
-                                        {!selectedGlobalOptions.length ? (
-                                            <tr>
-                                                <td
-                                                    colSpan="5"
-                                                    className="global-empty"
-                                                >
-                                                    Belum ada produk pada
-                                                    kategori ini.
-                                                </td>
-                                            </tr>
-                                        ) : null}
-                                    </tbody>
-                                </Table>
+                                <Table
+                                    rows={selectedGlobalOptions}
+                                    rowKey="id"
+                                    emptyMessage="Belum ada produk pada kategori ini."
+                                    columns={[
+                                        { key: "name", title: "Nama Produk" },
+                                        { key: "unit_type", title: "Satuan" },
+                                        { key: "variants", title: "Varian", render: (product) => data.catalogSummary?.[product.id]?.variants || 0 },
+                                        { key: "stores", title: "Cabang Terhubung", render: (product) => `${data.catalogSummary?.[product.id]?.stores || 0} cabang` },
+                                    ]}
+                                    actions={(product) => {
+                                        const summary = data.catalogSummary?.[product.id] || { variants: 0 };
+                                        return <div className="global-row-actions"><Button variant="info" onClick={() => showGlobalModal(product.id, "master")}><Icon name="pen" /> Edit Produk</Button><Button onClick={() => showGlobalModal(product.id, "prices")}><Icon name="tags" /> Maklun &amp; Kegagalan</Button><Button onClick={() => showGlobalModal(product.id, "provision")}><Icon name="plus" /> Varian / Tambah ke Cabang</Button>{summary.variants ? <Button variant="info" onClick={() => showGlobalModal(product.id, "variant-sale")}><Icon name="tags" /> Harga Jual Varian</Button> : null}</div>;
+                                    }}
+                                />
                             </section>
                         </>
                     ) : null}

@@ -1253,111 +1253,22 @@ export default function Order() {
                                     </h2>
                                     <span>{items.length} item</span>
                                 </header>
-                                <Table>
-                                    <thead>
-                                        <tr>
-                                            <th>Judul</th>
-                                            <th>Finishing</th>
-                                            <th>Ukuran</th>
-                                            <th>Qty</th>
-                                            <th>Sat</th>
-                                            <th>Jumlah</th>
-                                            <th>Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {items.map((item) => (
-                                            <tr key={item.order_item_id}>
-                                                <td>
-                                                    <strong>
-                                                        {item.judul ||
-                                                            item.product_name ||
-                                                            "-"}
-                                                    </strong>
-                                                    {item.variant_options_json ? (
-                                                        <span className="order-item-subtitle">
-                                                            Varian produk
-                                                        </span>
-                                                    ) : null}
-                                                </td>
-                                                <td>
-                                                    {item.finishing_names ||
-                                                        item.finishing ||
-                                                        "-"}
-                                                </td>
-                                                <td>{itemSize(item)}</td>
-                                                <td>{item.quantity ?? "-"}</td>
-                                                <td>
-                                                    {Number(
-                                                        item.unit || 0,
-                                                    ).toLocaleString("id-ID")}
-                                                </td>
-                                                <td>{rupiah(item.amount)}</td>
-                                                <td>
-                                                    <div className="order-item-actions">
-                                                        <button
-                                                            type="button"
-                                                            className="order-maklun-item"
-                                                            title="Atur Maklun"
-                                                            onClick={() => {
-                                                                maklunForm.reset(
-                                                                    {
-                                                                        store_id:
-                                                                            String(
-                                                                                item.maklun ||
-                                                                                    "0",
-                                                                            ),
-                                                                    },
-                                                                );
-                                                                setEditingMaklun(
-                                                                    item,
-                                                                );
-                                                            }}
-                                                        >
-                                                            <Icon
-                                                                name="handshake"
-                                                                size={14}
-                                                            />
-                                                            {item.maklun_store ||
-                                                                "Maklun"}
-                                                        </button>
-                                                        <button
-                                                            type="button"
-                                                            className="order-delete-item"
-                                                            title="Hapus Item"
-                                                            aria-label={`Hapus item ${item.judul || item.product_name || ""}`}
-                                                            onClick={() =>
-                                                                setDeletingItem(
-                                                                    item,
-                                                                )
-                                                            }
-                                                        >
-                                                            <Icon name="trash" />
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        ))}
-                                        {!items.length ? (
-                                            <tr>
-                                                <td
-                                                    className="order-empty"
-                                                    colSpan="7"
-                                                >
-                                                    Belum ada item pada order
-                                                    ini.
-                                                </td>
-                                            </tr>
-                                        ) : null}
-                                    </tbody>
-                                    <tfoot>
-                                        <tr>
-                                            <th colSpan="5">TOTAL:</th>
-                                            <th>{rupiah(total)}</th>
-                                            <th />
-                                        </tr>
-                                    </tfoot>
-                                </Table>
+                                <Table
+                                    rows={items}
+                                    rowKey="order_item_id"
+                                    emptyMessage="Belum ada item pada order ini."
+                                    columns={[
+                                        { key: "judul", title: "Judul", render: (item) => <><strong>{item.judul || item.product_name || "-"}</strong>{item.variant_options_json ? <span className="order-item-subtitle">Varian produk</span> : null}</> },
+                                        { key: "finishing_names", title: "Finishing", render: (item) => item.finishing_names || item.finishing || "-" },
+                                        { key: "size", title: "Ukuran", render: (item) => itemSize(item) },
+                                        { key: "quantity", title: "Qty", render: (item) => item.quantity ?? "-" },
+                                        { key: "unit", title: "Sat", render: (item) => Number(item.unit || 0).toLocaleString("id-ID") },
+                                        { key: "amount", title: "Jumlah", render: (item) => rupiah(item.amount) },
+                                    ]}
+                                    actions={(item) => <div className="order-item-actions"><button type="button" className="order-maklun-item" title="Atur Maklun" onClick={() => { maklunForm.reset({ store_id: String(item.maklun || "0") }); setEditingMaklun(item); }}><Icon name="handshake" size={14} />{item.maklun_store || "Maklun"}</button><button type="button" className="order-delete-item" title="Hapus Item" aria-label={`Hapus item ${item.judul || item.product_name || ""}`} onClick={() => setDeletingItem(item)}><Icon name="trash" /></button></div>}
+                                    footerRows={[{ className: "order-total-row", cells: [{ content: "TOTAL:", colSpan: 5 }, { content: rupiah(total) }, { content: "" }] }]}
+                                    footerPlacement="tfoot"
+                                />
                             </section>
                             <div className="order-bottom-grid">
                                 <section className="order-panel">

@@ -212,57 +212,27 @@ export default function Stores() {
                     <h2>Daftar Toko</h2>
                     <span>{data.stores.length} toko</span>
                 </header>
-                <Table>
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Nama</th>
-                            <th>Cabang</th>
-                            <th>Alamat</th>
-                            <th>Nomor</th>
-                            <th>Email</th>
-                            <th>Manager</th>
-                            <th>Karyawan</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.stores.map((store, index) => (
-                            <tr key={store.store_id}>
-                                <td>{index + 1}</td>
-                                <td>
-                                    <strong>{store.name}</strong>
-                                </td>
-                                <td>{store.branch}</td>
-                                <td>{store.address}</td>
-                                <td>{store.nomor}</td>
-                                <td>{store.email}</td>
-                                <td>{store.owner_name || "-"}</td>
-                                <td>{store.total_karyawan || 0} Orang</td>
-                                <td>
-                                    <div className="store-row-actions">
-                                        <Button
-                                            variant="info"
-                                            onClick={() => openEdit(store)}
-                                        >
-                                            Edit
-                                        </Button>
-                                        <Button
-                                            variant="danger"
-                                            onClick={() =>
-                                                handleDesktopLogin(
-                                                    store.store_id,
-                                                )
-                                            }
-                                        >
-                                            Kelola
-                                        </Button>
-                                    </div>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </Table>
+                <Table
+                    rows={data.stores}
+                    rowKey="store_id"
+                    showNumber
+                    emptyMessage="Belum ada toko."
+                    columns={[
+                        { key: "name", title: "Nama", render: (store) => <strong>{store.name}</strong> },
+                        { key: "branch", title: "Cabang" },
+                        { key: "address", title: "Alamat" },
+                        { key: "nomor", title: "Nomor" },
+                        { key: "email", title: "Email" },
+                        { key: "owner_name", title: "Manager", render: (store) => store.owner_name || "-" },
+                        { key: "total_karyawan", title: "Karyawan", render: (store) => `${store.total_karyawan || 0} Orang` },
+                    ]}
+                    actions={(store) => (
+                        <div className="store-row-actions">
+                            <Button variant="info" onClick={() => openEdit(store)}>Edit</Button>
+                            <Button variant="danger" onClick={() => handleDesktopLogin(store.store_id)}>Kelola</Button>
+                        </div>
+                    )}
+                />
             </section>
         </div>
     );

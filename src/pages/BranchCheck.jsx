@@ -655,26 +655,18 @@ export default function BranchCheck() {
                     Rincian Item Bermasalah
                 </h2>
                 {problemRows.length ? (
-                    <Table scrollable={false} className="branch-summary-table">
-                        <thead>
-                            <tr>
-                                <th>No.</th>
-                                <th>Tabel</th>
-                                <th>List Check</th>
-                                <th>Keterangan</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {problemRows.map((row) => (
-                                <tr key={row.key}>
-                                    <td>{row.number}</td>
-                                    <td>{row.table}</td>
-                                    <td>{row.name}</td>
-                                    <td>{checks[row.key]?.notes || "-"}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </Table>
+                    <Table
+                        scrollable={false}
+                        className="branch-summary-table"
+                        rows={problemRows}
+                        rowKey="key"
+                        columns={[
+                            { key: "number", title: "No." },
+                            { key: "table", title: "Tabel" },
+                            { key: "name", title: "List Check" },
+                            { key: "notes", title: "Keterangan", render: (row) => checks[row.key]?.notes || "-" },
+                        ]}
+                    />
                 ) : (
                     <p className="branch-check-empty-note">
                         Tidak ada item bermasalah.

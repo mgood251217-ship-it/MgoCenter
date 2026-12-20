@@ -77,6 +77,18 @@ export default function Analysis() {
         setParams(values);
     }
 
+    const tableRows = data.storesData;
+    const tableColumns = [
+        { key: "name", title: "Nama Toko", render: (store) => <strong>{store.name}</strong> },
+        { key: "branch", title: "Cabang" },
+        { key: "jumlahPesanan", title: "Jumlah Pesanan", render: (store) => <span className="analysis-count is-primary">{store.jumlahPesanan}</span> },
+        { key: "belumBayar", title: "Belum Bayar", render: (store) => <span className="analysis-count is-danger">{store.belumBayar}</span> },
+        { key: "dp", title: "DP", render: (store) => <span className="analysis-count is-warning">{store.dp}</span> },
+        { key: "lunas", title: "Lunas", render: (store) => <span className="analysis-count is-success">{store.lunas}</span> },
+        { key: "totalNominal", title: "Total Nominal", render: (store) => rupiah(store.totalNominal) },
+        { key: "pendapatan", title: "Pendapatan", render: (store) => <strong>{rupiah(store.pendapatan)}</strong> },
+    ];
+
     return (
         <div className="analysis-page">
             <PageHeader
@@ -118,70 +130,13 @@ export default function Analysis() {
             </Filter>
 
             <section className="table-card">
-                <Table>
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Nama Toko</th>
-                            <th>Cabang</th>
-                            <th>Jumlah Pesanan</th>
-                            <th>Belum Bayar</th>
-                            <th>DP</th>
-                            <th>Lunas</th>
-                            <th>Total Nominal</th>
-                            <th>Pendapatan</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.storesData.length ? (
-                            data.storesData.map((store, index) => (
-                                <tr
-                                    key={`${store.name}-${store.branch}-${index}`}
-                                >
-                                    <td>{index + 1}</td>
-                                    <td>
-                                        <strong>{store.name}</strong>
-                                    </td>
-                                    <td>{store.branch}</td>
-                                    <td>
-                                        <span className="analysis-count is-primary">
-                                            {store.jumlahPesanan}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span className="analysis-count is-danger">
-                                            {store.belumBayar}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span className="analysis-count is-warning">
-                                            {store.dp}
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <span className="analysis-count is-success">
-                                            {store.lunas}
-                                        </span>
-                                    </td>
-                                    <td>{rupiah(store.totalNominal)}</td>
-                                    <td>
-                                        <strong>
-                                            {rupiah(store.pendapatan)}
-                                        </strong>
-                                    </td>
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td className="analysis-empty" colSpan="9">
-                                    {loading
-                                        ? "Memuat ringkasan pesanan..."
-                                        : "Tidak ada data ditemukan."}
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </Table>
+                <Table
+                    rows={tableRows}
+                    rowKey={(store, index) => `${store.name}-${store.branch}-${index}`}
+                    showNumber
+                    emptyMessage={loading ? "Memuat ringkasan pesanan..." : "Tidak ada data ditemukan."}
+                    columns={tableColumns}
+                />
             </section>
         </div>
     );

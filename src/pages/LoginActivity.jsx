@@ -182,75 +182,60 @@ export default function LoginActivity() {
                 berhasil, diurutkan dari yang terbaru.
             </p>
             <section className="table-card">
-                <Table>
-                    <thead>
-                        <tr>
-                            <th>Waktu</th>
-                            <th>User</th>
-                            <th>Toko</th>
-                            <th>Sumber</th>
-                            <th>Alamat IP</th>
-                            <th>Administrator melalui Center</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.rows.length ? (
-                            data.rows.map((row, index) => (
-                                <tr key={`${row.user_id}-${row.date}-${index}`}>
-                                    <td>{dateLabel(row.date)}</td>
-                                    <td>
-                                        <strong>
-                                            {row.user_name || "User dihapus"}
-                                        </strong>
-                                        <small>
-                                            {row.username || ""} (#
-                                            {row.user_id})
-                                        </small>
-                                    </td>
-                                    <td>
-                                        {row.store_id == null ? (
-                                            "Belum tercatat"
-                                        ) : (
-                                            <>
-                                                {row.store_name ||
-                                                    "Toko dihapus"}
-                                                {row.branch
-                                                    ? ` - ${row.branch}`
-                                                    : ""}
-                                                <small>(#{row.store_id})</small>
-                                            </>
-                                        )}
-                                    </td>
-                                    <td>
-                                        <span className="login-activity-source-badge">
-                                            {sources[row.source] ||
-                                                "Belum tercatat"}
-                                        </span>
-                                    </td>
-                                    <td className="login-activity-address">
-                                        {row.address || "-"}
-                                    </td>
-                                    <td>
-                                        {row.administrator_id == null
-                                            ? "-"
-                                            : `${row.administrator_name || "Akun dihapus"} (#${row.administrator_id})`}
-                                    </td>
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td
-                                    className="login-activity-empty"
-                                    colSpan="6"
-                                >
-                                    {loading
-                                        ? "Memuat aktivitas login..."
-                                        : "Tidak ada aktivitas login yang sesuai."}
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </Table>
+                <Table
+                    rows={data.rows}
+                    rowKey={(row, index) => `${row.user_id}-${row.date}-${index}`}
+                    emptyMessage={
+                        loading
+                            ? "Memuat aktivitas login..."
+                            : "Tidak ada aktivitas login yang sesuai."
+                    }
+                    columns={[
+                        { key: "date", title: "Waktu", render: (row) => dateLabel(row.date) },
+                        {
+                            key: "user_name",
+                            title: "User",
+                            render: (row) => (
+                                <>
+                                    <strong>{row.user_name || "User dihapus"}</strong>
+                                    <small>{row.username || ""} (#{row.user_id})</small>
+                                </>
+                            ),
+                        },
+                        {
+                            key: "store_name",
+                            title: "Toko",
+                            render: (row) =>
+                                row.store_id == null ? (
+                                    "Belum tercatat"
+                                ) : (
+                                    <>
+                                        {row.store_name || "Toko dihapus"}
+                                        {row.branch ? ` - ${row.branch}` : ""}
+                                        <small>(#{row.store_id})</small>
+                                    </>
+                                ),
+                        },
+                        {
+                            key: "source",
+                            title: "Sumber",
+                            render: (row) => (
+                                <span className="login-activity-source-badge">
+                                    {sources[row.source] || "Belum tercatat"}
+                                </span>
+                            ),
+                        },
+                        { key: "address", title: "Alamat IP", className: "login-activity-address", render: (row) => row.address || "-" },
+                        {
+                            key: "administrator_name",
+                            title: "Administrator melalui Center",
+                            render: (row) =>
+                                row.administrator_id == null
+                                    ? "-"
+                                    : `${row.administrator_name || "Akun dihapus"} (#${row.administrator_id})`,
+                        },
+                    ]}
+                />
             </section>
 
             <Pagination

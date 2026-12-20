@@ -142,54 +142,19 @@ export default function Productions() {
             </Filter>
 
             <section className="table-card">
-                <Table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nama Barang / Produk</th>
-                            <th>Satuan</th>
-                            <th>Total Terjual</th>
-                            <th>Total Omset</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {data.productions.length ? (
-                            <>
-                                {data.productions.map((row, index) => (
-                                    <tr
-                                        key={`${row.nama_barang}-${row.satuan}`}
-                                    >
-                                        <td>{index + 1}</td>
-                                        <td>
-                                            <strong>{row.nama_barang}</strong>
-                                        </td>
-                                        <td>
-                                            <span className="production-unit-badge">
-                                                {row.satuan}
-                                            </span>
-                                        </td>
-                                        <td>{quantity(row.total_terjual)}</td>
-                                        <td className="production-money">
-                                            {rupiah(row.total_omset)}
-                                        </td>
-                                    </tr>
-                                ))}
-                                <tr className="production-grand-total">
-                                    <td colSpan="4">GRAND TOTAL OMSET</td>
-                                    <td>{rupiah(total)}</td>
-                                </tr>
-                            </>
-                        ) : (
-                            <tr>
-                                <td className="production-empty" colSpan="5">
-                                    {loading
-                                        ? "Memuat data produksi..."
-                                        : "Tidak ada data produksi ditemukan."}
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </Table>
+                <Table
+                    rows={data.productions}
+                    rowKey={(row) => `${row.nama_barang}-${row.satuan}`}
+                    showNumber
+                    emptyMessage={loading ? "Memuat data produksi..." : "Tidak ada data produksi ditemukan."}
+                    columns={[
+                        { key: "nama_barang", title: "Nama Barang / Produk", render: (row) => <strong>{row.nama_barang}</strong> },
+                        { key: "satuan", title: "Satuan", render: (row) => <span className="production-unit-badge">{row.satuan}</span> },
+                        { key: "total_terjual", title: "Total Terjual", render: (row) => quantity(row.total_terjual) },
+                        { key: "total_omset", title: "Total Omset", className: "production-money", render: (row) => rupiah(row.total_omset) },
+                    ]}
+                    footerRows={data.productions.length ? [{ className: "production-grand-total", cells: [{ content: "GRAND TOTAL OMSET", colSpan: 4 }, { content: rupiah(total) }] }] : []}
+                />
             </section>
         </div>
     );

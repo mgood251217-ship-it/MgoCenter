@@ -122,6 +122,16 @@ export default function Activities() {
     const displayedArchives = selectedArchive
         ? [selectedArchive, ...archives]
         : archives;
+    const activityTableRows = activities;
+    const activityTableColumns = [
+        { key: "event_date", title: "Waktu", render: (row) => activityDate(row.event_date) },
+        { key: "title", title: "Judul", render: (row) => textValue(row.title) },
+        { key: "message", title: "Pesan", className: "activities-long-text", render: (row) => textValue(row.message) },
+        { key: "information", title: "Keterangan", className: "activities-long-text", render: (row) => textValue(row.information) },
+        { key: "administrator_name", title: "Administrator", render: (row) => row.administrator_name || (row.administrator_id ? `Akun dihapus (#${row.administrator_id})` : "-") },
+        { key: "order_id", title: "Order", render: (row) => row.live_order_id ? <Link to={`/order?store_id=${encodeURIComponent(data.store)}&id=${encodeURIComponent(row.live_order_id)}`}>#{row.order_id}</Link> : row.archived_order_id ? <Link to={pageUrl(data.page) + `&archive_order_id=${row.archived_order_id}#archive-order-${row.archived_order_id}`}>#{row.order_id} (arsip)</Link> : row.order_id ? `#${row.order_id} (tidak tersedia)` : "-" },
+        { key: "order_date", title: "Tanggal Order", render: (row) => activityDate(row.order_date) },
+    ];
 
     return (
         <div className="activities-page">
@@ -194,72 +204,12 @@ export default function Activities() {
             </p>
             <section className="activities-section">
                 <h2>Aktivitas</h2>
-                <Table>
-                    <thead>
-                        <tr>
-                            <th>Waktu</th>
-                            <th>Judul</th>
-                            <th>Pesan</th>
-                            <th>Keterangan</th>
-                            <th>Administrator</th>
-                            <th>Order</th>
-                            <th>Tanggal Order</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {activities.length ? (
-                            activities.map((row) => (
-                                <tr key={`activity-${row.activity_id}`}>
-                                    <td>{activityDate(row.event_date)}</td>
-                                    <td>{textValue(row.title)}</td>
-                                    <td className="activities-long-text">
-                                        {textValue(row.message)}
-                                    </td>
-                                    <td className="activities-long-text">
-                                        {textValue(row.information)}
-                                    </td>
-                                    <td>
-                                        {row.administrator_name ||
-                                            (row.administrator_id
-                                                ? `Akun dihapus (#${row.administrator_id})`
-                                                : "-")}
-                                    </td>
-                                    <td>
-                                        {row.live_order_id ? (
-                                            <Link
-                                                to={`/order?store_id=${encodeURIComponent(data.store)}&id=${encodeURIComponent(row.live_order_id)}`}
-                                            >
-                                                #{row.order_id}
-                                            </Link>
-                                        ) : row.archived_order_id ? (
-                                            <Link
-                                                to={
-                                                    pageUrl(data.page) +
-                                                    `&archive_order_id=${row.archived_order_id}#archive-order-${row.archived_order_id}`
-                                                }
-                                            >
-                                                #{row.order_id} (arsip)
-                                            </Link>
-                                        ) : row.order_id ? (
-                                            `#${row.order_id} (tidak tersedia)`
-                                        ) : (
-                                            "-"
-                                        )}
-                                    </td>
-                                    <td>{activityDate(row.order_date)}</td>
-                                </tr>
-                            ))
-                        ) : (
-                            <tr>
-                                <td className="activities-empty" colSpan="7">
-                                    {loading
-                                        ? "Memuat aktivitas..."
-                                        : "Tidak ada aktivitas pada halaman ini."}
-                                </td>
-                            </tr>
-                        )}
-                    </tbody>
-                </Table>
+                <Table
+                    rows={activityTableRows}
+                    rowKey={(row) => `activity-${row.activity_id}`}
+                    emptyMessage={loading ? "Memuat aktivitas..." : "Tidak ada aktivitas pada halaman ini."}
+                    columns={activityTableColumns}
+                />
             </section>
 
             <section className="activities-archives">
@@ -302,66 +252,18 @@ export default function Activities() {
                                 </div>
                             </div>
                             {row.items?.length ? (
-                                <Table>
-                                    <thead>
-                                        <tr>
-                                            <th>Produk</th>
-                                            <th>Finishing</th>
-                                            <th>Ukuran</th>
-                                            <th>Qty</th>
-                                            <th>Harga</th>
-                                            <th>Jumlah</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {row.items.map((item, index) => (
-                                            <tr
-                                                key={`${row.order_id}-${item.order_item_id || index}`}
-                                            >
-                                                <td>
-                                                    <strong>
-                                                        {textValue(
-                                                            item.judul ||
-                                                                item.product_name,
-                                                        )}
-                                                    </strong>
-                                                    {item.variant ? (
-                                                        <small>
-                                                            Varian:{" "}
-                                                            {item.variant.label}
-                                                        </small>
-                                                    ) : null}
-                                                    {item.laser_material_name ? (
-                                                        <small>
-                                                            Bahan:{" "}
-                                                            {
-                                                                item.laser_material_name
-                                                            }
-                                                        </small>
-                                                    ) : null}
-                                                    {item.product_id ? (
-                                                        <small>
-                                                            Produk #
-                                                            {item.product_id}
-                                                        </small>
-                                                    ) : null}
-                                                </td>
-                                                <td>
-                                                    {textValue(
-                                                        item.finishing_names ||
-                                                            item.finishing,
-                                                    )}
-                                                </td>
-                                                <td>{textValue(item.size)}</td>
-                                                <td>
-                                                    {textValue(item.quantity)}
-                                                </td>
-                                                <td>{rupiah(item.unit)}</td>
-                                                <td>{rupiah(item.amount)}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </Table>
+                                <Table
+                                    rows={row.items}
+                                    rowKey={(item, index) => `${row.order_id}-${item.order_item_id || index}`}
+                                    columns={[
+                                        { key: "judul", title: "Produk", render: (item) => <><strong>{textValue(item.judul || item.product_name)}</strong>{item.variant ? <small>Varian: {item.variant.label}</small> : null}{item.laser_material_name ? <small>Bahan: {item.laser_material_name}</small> : null}{item.product_id ? <small>Produk #{item.product_id}</small> : null}</> },
+                                        { key: "finishing_names", title: "Finishing", render: (item) => textValue(item.finishing_names || item.finishing) },
+                                        { key: "size", title: "Ukuran", render: (item) => textValue(item.size) },
+                                        { key: "quantity", title: "Qty", render: (item) => textValue(item.quantity) },
+                                        { key: "unit", title: "Harga", render: (item) => rupiah(item.unit) },
+                                        { key: "amount", title: "Jumlah", render: (item) => rupiah(item.amount) },
+                                    ]}
+                                />
                             ) : (
                                 <p className="activities-no-items">
                                     Tidak ada item yang diarsipkan.
