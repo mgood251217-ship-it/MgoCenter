@@ -61,12 +61,6 @@
     font-size: 0.78rem;
     white-space: nowrap;
 }
-.user-row-actions select,
-.user-modal-form input,
-.user-modal-form select,
-.migration-modal-content select {
-    width: 100%;
-}
 .user-row-actions select {
     width: auto;
     min-width: 100px;

@@ -1,3 +1,4 @@
+import Textarea from "../Textarea/Textarea";
 import Input from "../Input/Input";
 import { useState } from "react";
 import { api } from "../../api/axios";
@@ -43,7 +44,7 @@ export default function ApiAction({ label, method = "POST", path, onSuccess }) {
                 required
             />
             <label htmlFor={`body-${label}`}>JSON body</label>
-            <textarea
+            <Textarea
                 id={`body-${label}`}
                 rows="6"
                 value={body}

@@ -64,9 +64,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.checklist-master-modal-form > input {
-    width: 100%;
-}
 .checklist-master-modal-form > p {
     margin: 0;
     color: var(--color-text-muted);

@@ -23,10 +23,6 @@
     font-size: 0.8rem;
     font-weight: 600;
 }
-.administrator-access-filter select {
-    width: 100%;
-    min-width: 0;
-}
 .administrator-access-warning {
     margin-bottom: 16px;
     padding: 14px 16px;

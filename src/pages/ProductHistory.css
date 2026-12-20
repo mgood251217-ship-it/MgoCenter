@@ -24,11 +24,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.product-history-field input,
-.product-history-field select {
-    width: 100%;
-    min-width: 0;
-}
 .product-history-filter > button {
     flex: 0 0 auto;
 }

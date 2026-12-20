@@ -1,3 +1,4 @@
+import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -1374,7 +1375,7 @@ export default function Order() {
                                             saveNote,
                                         )}
                                     >
-                                        <textarea
+                                        <Textarea
                                             {...noteForm.register("note")}
                                             rows="4"
                                             placeholder="Ketik catatan khusus untuk order ini..."

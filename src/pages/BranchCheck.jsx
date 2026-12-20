@@ -1,3 +1,4 @@
+import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { Fragment, useEffect, useMemo, useState } from "react";
@@ -706,7 +707,7 @@ export default function BranchCheck() {
                 >
                     Catatan Umum
                 </label>
-                <textarea
+                <Textarea
                     id="branch-summary-note"
                     rows="3"
                     value={summaryNote}

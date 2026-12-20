@@ -29,12 +29,6 @@
     font-size: 0.82rem;
     font-weight: 600;
 }
-.promotion-filter-field select,
-.promotion-field input,
-.promotion-field select {
-    width: 100%;
-    min-width: 0;
-}
 .promotion-notice {
     margin-bottom: 20px;
     padding: 14px 16px;

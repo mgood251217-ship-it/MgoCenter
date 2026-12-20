@@ -1,3 +1,4 @@
+import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -155,7 +156,7 @@ export default function Stores() {
                             required
                         />
                         <label htmlFor="store-address">Alamat</label>
-                        <textarea
+                        <Textarea
                             id="store-address"
                             rows="4"
                             {...form.register("address")}

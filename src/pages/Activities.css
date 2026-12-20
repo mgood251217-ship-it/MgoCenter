@@ -31,11 +31,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.activities-filter-field input,
-.activities-filter-field select {
-    width: 100%;
-    min-width: 0;
-}
 .activities-filter-card > button {
     flex: 0 0 auto;
 }

@@ -15,9 +15,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.receivables-filter-field select {
-    width: 100%;
-}
 .receivables-total-card {
     display: grid;
     gap: 8px;

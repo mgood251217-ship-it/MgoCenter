@@ -54,14 +54,6 @@
     font-size: 0.82rem;
     font-weight: 600;
 }
-.package-filter-field select,
-.package-field input,
-.package-field select,
-.package-product-picker select,
-.package-dimensions input {
-    width: 100%;
-    min-width: 0;
-}
 
 .package-notice {
     margin-bottom: 20px;

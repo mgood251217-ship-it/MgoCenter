@@ -1,3 +1,4 @@
+import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -564,7 +565,7 @@ export default function Transactions() {
                         <label htmlFor="edit-payment-note">
                             Keterangan Perubahan
                         </label>
-                        <textarea
+                        <Textarea
                             id="edit-payment-note"
                             rows="2"
                             {...editForm.register("keterangan")}
@@ -610,7 +611,7 @@ export default function Transactions() {
                         <label htmlFor="delete-payment-reason">
                             Alasan / Keterangan Hapus
                         </label>
-                        <textarea
+                        <Textarea
                             id="delete-payment-reason"
                             rows="3"
                             {...deleteForm.register("keterangan_hapus", {

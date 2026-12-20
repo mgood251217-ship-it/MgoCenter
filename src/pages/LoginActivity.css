@@ -25,11 +25,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.login-activity-field input,
-.login-activity-field select {
-    width: 100%;
-    min-width: 0;
-}
 .login-activity-filter > button {
     flex: 0 0 auto;
 }

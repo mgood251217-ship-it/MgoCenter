@@ -19,11 +19,6 @@
     font-size: 0.82rem;
     font-weight: 600;
 }
-.laser-filter-card select,
-.laser-field input,
-.laser-field select {
-    width: 100%;
-}
 
 .laser-notice {
     margin-bottom: 20px;

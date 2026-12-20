@@ -205,25 +205,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.tutorial-field textarea {
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-}
-.tutorial-field input {
-    width: 100%;
-    min-width: 0;
-}
-.tutorial-field textarea {
-    min-height: 150px;
-    resize: vertical;
-}
 .tutorial-field input[type="file"] {
     padding: 7px 9px;
 }

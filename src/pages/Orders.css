@@ -33,13 +33,6 @@
     font-weight: 600;
 }
 
-.orders-filter-card input,
-.orders-filter-card select,
-.orders-confirm-content input {
-    width: 100%;
-    min-width: 0;
-}
-
 .orders-filter-card > button {
     flex: 0 0 auto;
 }

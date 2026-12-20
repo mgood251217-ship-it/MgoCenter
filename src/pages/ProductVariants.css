@@ -28,15 +28,6 @@
     font-size: 0.82rem;
     font-weight: 600;
 }
-.variant-filter-field select,
-.variant-editor-form input,
-.variant-editor-form select,
-.groups-form input,
-.migration-form input,
-.migration-form select {
-    width: 100%;
-    min-width: 0;
-}
 
 .variant-product-summary {
     display: flex;

@@ -20,10 +20,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.analysis-filter-field input {
-    width: 100%;
-    min-width: 0;
-}
 .analysis-filter-card > button {
     flex: 0 0 auto;
 }

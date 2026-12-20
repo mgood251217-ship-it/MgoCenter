@@ -10,22 +10,6 @@
     font-weight: 600;
 }
 
-.store-modal-form textarea {
-    width: 100%;
-    min-height: 42px;
-    padding: 9px 11px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-}
-
-.store-modal-form input,
-.store-modal-form select {
-    width: 100%;
-}
-
 .store-form-actions {
     display: flex;
     flex-wrap: wrap;

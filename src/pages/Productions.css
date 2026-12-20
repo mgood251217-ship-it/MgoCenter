@@ -22,11 +22,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.production-filter-field input,
-.production-filter-field select {
-    width: 100%;
-    min-width: 0;
-}
 .production-filter-card > button {
     flex: 0 0 auto;
 }

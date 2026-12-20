@@ -43,15 +43,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.gf-field input,
-.gf-field select,
-.gf-linked-fields > input,
-.gf-form-grid input,
-.gf-form-grid select,
-.gf-form > input {
-    width: 100%;
-    min-width: 0;
-}
 .gf-muted {
     margin-top: 4px;
     color: var(--color-text-muted);

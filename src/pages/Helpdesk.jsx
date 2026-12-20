@@ -1,3 +1,4 @@
+import Textarea from "../components/Textarea/Textarea";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -280,7 +281,7 @@ export default function Helpdesk() {
                     >
                         {error ? <Alert type="error">{error}</Alert> : null}
                         <label htmlFor="helpdesk-answer">Jawaban</label>
-                        <textarea
+                        <Textarea
                             id="helpdesk-answer"
                             rows="6"
                             {...answerForm.register("answer")}

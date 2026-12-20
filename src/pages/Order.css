@@ -117,15 +117,6 @@
     font-size: 0.78rem;
     font-weight: 600;
 }
-.order-add-item-form > input,
-.order-add-item-form > select,
-.order-item-dimensions input,
-.order-item-dimensions select,
-.order-form-field > input,
-.order-form-field > select {
-    width: 100%;
-    min-width: 0;
-}
 .order-form-field {
     display: grid;
     gap: 7px;
@@ -229,25 +220,6 @@
     gap: 10px;
     padding: 16px 18px 18px;
 }
-.order-note-form textarea {
-    width: 100%;
-    min-width: 0;
-    padding: 10px 12px;
-    color: var(--color-text);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border-strong);
-    border-radius: 8px;
-    font: inherit;
-}
-.order-payment-form input,
-.order-payment-form select {
-    width: 100%;
-    min-width: 0;
-}
-.order-note-form textarea {
-    min-height: 100px;
-    resize: vertical;
-}
 .order-note-form button,
 .order-payment-form button {
     justify-self: start;
@@ -339,9 +311,6 @@
     justify-content: flex-end;
     gap: 10px;
 }
-.order-delete-confirm > input {
-    width: 100%;
-}
 .order-delete-item {
     display: inline-grid;
     width: 32px;
@@ -401,9 +370,6 @@
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
-}
-.order-maklun-form select {
-    width: 100%;
 }
 
 @media (max-width: 1000px) {

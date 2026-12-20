@@ -1,3 +1,4 @@
+import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -484,7 +485,7 @@ export default function Tutorials() {
                             <label htmlFor="tutorial-content">
                                 Isi tutorial
                             </label>
-                            <textarea
+                            <Textarea
                                 id="tutorial-content"
                                 rows="7"
                                 {...register("content", { required: true })}
