@@ -32,6 +32,10 @@
     overscroll-behavior-x: contain;
 }
 
+.table-scroll-contained {
+    overflow-x: hidden;
+}
+
 .table-component {
     width: 100%;
     min-width: 0;

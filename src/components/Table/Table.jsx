@@ -9,11 +9,24 @@ function formatValue(value) {
     return String(value);
 }
 
-export default function Table({ title, rows = [], children, ...props }) {
+export default function Table({
+    title,
+    rows = [],
+    children,
+    className = "",
+    wrapperClassName = "",
+    scrollable = true,
+    ...props
+}) {
     if (children !== undefined) {
         return (
-            <div className="table-scroll">
-                <table className="table-component" {...props}>
+            <div
+                className={`table-scroll ${scrollable ? "" : "table-scroll-contained"} ${wrapperClassName}`.trim()}
+            >
+                <table
+                    className={`table-component ${className}`.trim()}
+                    {...props}
+                >
                     {children}
                 </table>
             </div>

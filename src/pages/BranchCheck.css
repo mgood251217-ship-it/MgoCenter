@@ -268,6 +268,77 @@
         flex-direction: column;
     }
 }
+@media (max-width: 640px) {
+    .branch-check-card .table-scroll {
+        overflow-x: hidden;
+    }
+    .branch-check-card .table-component {
+        width: 100%;
+        table-layout: fixed;
+        font-size: 0.72rem;
+    }
+    .branch-check-card .table-component th,
+    .branch-check-card .table-component td {
+        min-width: 0;
+        padding: 7px 4px;
+        overflow-wrap: anywhere;
+    }
+    .branch-check-table th:nth-child(1),
+    .branch-check-table td:nth-child(1) {
+        width: 7%;
+        text-align: center;
+    }
+    .branch-check-table th:nth-child(2),
+    .branch-check-table td:nth-child(2) {
+        width: 27%;
+    }
+    .branch-check-table th:nth-child(3),
+    .branch-check-table th:nth-child(4),
+    .branch-check-table td:nth-child(3),
+    .branch-check-table td:nth-child(4) {
+        width: 12%;
+        text-align: center;
+    }
+    .branch-check-table th:nth-child(5),
+    .branch-check-table td:nth-child(5) {
+        width: 22%;
+    }
+    .branch-check-table th:nth-child(6),
+    .branch-check-table td:nth-child(6) {
+        width: 20%;
+    }
+    .branch-check-table .branch-check-choice small {
+        font-size: 0.58rem;
+        line-height: 1.2;
+    }
+    .branch-check-table .branch-photo-cell {
+        min-width: 0;
+    }
+    .branch-check-table .branch-photo-grid {
+        gap: 4px;
+    }
+    .branch-check-table .branch-photo-thumb {
+        width: 34px;
+        height: 34px;
+    }
+    .branch-check-table .branch-check-note {
+        padding: 5px;
+        font-size: 0.68rem;
+    }
+    .branch-history-table th,
+    .branch-history-table td {
+        padding: 8px 5px;
+    }
+    .branch-history-table th:nth-child(1) { width: 24%; }
+    .branch-history-table th:nth-child(2) { width: 29%; }
+    .branch-history-table th:nth-child(3),
+    .branch-history-table th:nth-child(4) { width: 15%; }
+    .branch-history-table th:nth-child(5) { width: 17%; }
+    .branch-summary-table th:nth-child(1) { width: 9%; }
+    .branch-summary-table th:nth-child(2) { width: 20%; }
+    .branch-summary-table th:nth-child(3) { width: 35%; }
+    .branch-summary-table th:nth-child(4) { width: 36%; }
+}
 @media print {
     .branch-check-page {
         color: #111;

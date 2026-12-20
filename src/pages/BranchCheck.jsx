@@ -450,7 +450,7 @@ export default function BranchCheck() {
                         <h2>Riwayat Pengecekan Cabang Ini</h2>
                         <span>{data.history_count} pengecekan tercatat</span>
                     </header>
-                    <Table>
+                    <Table scrollable={false} className="branch-history-table">
                         <thead>
                             <tr>
                                 <th>Tanggal</th>
@@ -519,7 +519,7 @@ export default function BranchCheck() {
                     key={table.id}
                 >
                     <h2>{table.name}</h2>
-                    <Table>
+                    <Table scrollable={false} className="branch-check-table">
                         <thead>
                             <tr>
                                 <th>No.</th>
@@ -645,7 +645,7 @@ export default function BranchCheck() {
                     Rincian Item Bermasalah
                 </h2>
                 {problemRows.length ? (
-                    <Table>
+                    <Table scrollable={false} className="branch-summary-table">
                         <thead>
                             <tr>
                                 <th>No.</th>
