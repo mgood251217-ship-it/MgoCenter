@@ -52,8 +52,9 @@
 .user-row-actions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 7px;
-    min-width: 360px;
+    min-width: 0;
 }
 .user-row-actions .button {
     min-height: 36px;
@@ -117,8 +118,7 @@
 
 @media (max-width: 720px) {
     .user-row-actions {
-        min-width: 320px;
-        flex-wrap: wrap;
+        align-items: stretch;
     }
     .user-form-actions > * {
         flex: 1 1 auto;
