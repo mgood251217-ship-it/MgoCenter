@@ -13,14 +13,22 @@ export class ApiError extends Error {
 }
 
 export function getToken() {
-    return sessionStorage.getItem("mgo-center-token") || "";
+    const persistentToken = localStorage.getItem("mgo-center-token");
+    if (persistentToken) return persistentToken;
+
+    // Migrate a token created by older versions that used sessionStorage.
+    const legacyToken = sessionStorage.getItem("mgo-center-token");
+    if (legacyToken) localStorage.setItem("mgo-center-token", legacyToken);
+    return legacyToken || "";
 }
 
 export function setToken(token) {
-    sessionStorage.setItem("mgo-center-token", token);
+    localStorage.setItem("mgo-center-token", token);
+    sessionStorage.removeItem("mgo-center-token");
 }
 
 export function clearToken() {
+    localStorage.removeItem("mgo-center-token");
     sessionStorage.removeItem("mgo-center-token");
 }
 
