@@ -204,6 +204,14 @@
     text-align: center;
 }
 
+@media (max-width: 640px) {
+    .table-scroll:not(.table-scroll-contained) .table-component {
+        width: max-content;
+        min-width: 100%;
+        table-layout: auto;
+    }
+}
+
 @media (max-width: 620px) {
     .data-table-header {
         align-items: stretch;
