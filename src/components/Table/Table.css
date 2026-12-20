@@ -87,6 +87,11 @@
     user-select: none;
 }
 
+.table-component th.is-sortable:hover {
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-muted));
+}
+
 .table-component th,
 .table-component td {
     padding: 12px 14px;

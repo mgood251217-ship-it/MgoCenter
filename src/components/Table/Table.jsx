@@ -30,7 +30,7 @@ export default function Table({
     rowKey = "id",
     showNumber = false,
     numberOffset = 0,
-    sortable = false,
+    sortable = true,
     actions,
     footerRows = [],
     footerPlacement = "body",
@@ -42,14 +42,23 @@ export default function Table({
 
     const visibleRows = useMemo(() => {
         if (!sortable || !sort.key) return rows;
+        const activeColumn = columns?.find((column) => column.key === sort.key);
         return [...rows].sort((left, right) => {
-            const a = sortValue(left?.[sort.key]);
-            const b = sortValue(right?.[sort.key]);
+            const a = sortValue(
+                activeColumn?.sortValue
+                    ? activeColumn.sortValue(left)
+                    : left?.[activeColumn?.sortKey || sort.key],
+            );
+            const b = sortValue(
+                activeColumn?.sortValue
+                    ? activeColumn.sortValue(right)
+                    : right?.[activeColumn?.sortKey || sort.key],
+            );
             if (a < b) return sort.direction === "asc" ? -1 : 1;
             if (a > b) return sort.direction === "asc" ? 1 : -1;
             return 0;
         });
-    }, [rows, sortable, sort]);
+    }, [rows, columns, sortable, sort]);
 
     function toggleSort(key) {
         if (!sortable || !key) return;
@@ -99,28 +108,36 @@ export default function Table({
                     <tr>
                         {showNumber ? <th className="table-number">No.</th> : null}
                         {resolvedColumns.map((column) => (
+                            (() => {
+                                const canSort = sortable && column.sortable !== false;
+                                const isSorted = sort.key === column.key;
+                                return (
                             <th
                                 key={column.key}
-                                className={column.headerClassName || ""}
+                                className={`${column.headerClassName || ""} ${canSort ? "is-sortable" : ""}`.trim()}
                                 style={column.width ? { width: column.width } : undefined}
-                                onClick={() => toggleSort(column.key)}
+                                onClick={() => canSort && toggleSort(column.key)}
                                 aria-sort={
-                                    sort.key === column.key
+                                    isSorted
                                         ? sort.direction === "asc"
                                             ? "ascending"
                                             : "descending"
-                                        : undefined
+                                        : canSort
+                                          ? "none"
+                                          : undefined
                                 }
                             >
                                 {column.headerRender
                                     ? column.headerRender()
                                     : column.title ?? column.label ?? column.key}
-                                {sortable && sort.key === column.key ? (
+                                {isSorted ? (
                                     <span className="table-sort-indicator">
                                         {sort.direction === "asc" ? " ▲" : " ▼"}
                                     </span>
                                 ) : null}
                             </th>
+                                );
+                            })()
                         ))}
                         {actions ? <th className="table-actions-heading">Aksi</th> : null}
                     </tr>
