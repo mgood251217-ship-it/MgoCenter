@@ -5,7 +5,6 @@
     border-radius: 12px;
     box-shadow: var(--shadow-card);
 }
-
 .module-card h2 {
     margin: 0 0 10px;
     font-size: 1.05rem;
@@ -27,25 +26,4 @@
     border-radius: 8px;
     font-size: 0.78rem;
     line-height: 1.6;
-}
-
-.module-actions {
-    margin-top: 18px;
-}
-
-.module-actions h2 {
-    margin: 0 0 12px;
-    font-size: 1.05rem;
-}
-
-.module-actions > div {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-@media (max-width: 760px) {
-    .module-actions > div {
-        grid-template-columns: 1fr;
-    }
 }

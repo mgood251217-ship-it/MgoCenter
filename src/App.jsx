@@ -151,7 +151,6 @@ function AppRoutes() {
                                         title={module.title}
                                         description={module.description}
                                         endpoint={module.endpoint}
-                                        actions={module.actions}
                                     />
                                 }
                             />

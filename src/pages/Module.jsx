@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/axios";
-import ApiAction from "../components/ApiAction/ApiAction";
 import Alert from "../components/Alert/Alert";
 import Button from "../components/Button/Button";
 import DataPreview from "../components/DataPreview/DataPreview";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Module.css";
 
-export default function Module({ title, description, endpoint, actions = [] }) {
+export default function Module({ title, description, endpoint }) {
     const [result, setResult] = useState({
         endpoint: "",
         data: null,
@@ -74,20 +73,6 @@ export default function Module({ title, description, endpoint, actions = [] }) {
                     {data ? <DataPreview data={data} /> : null}
                 </section>
             )}
-            {actions.length ? (
-                <section className="module-actions">
-                    <h2>Aksi API</h2>
-                    <div>
-                        {actions.map((action) => (
-                            <ApiAction
-                                key={`${action.method || "POST"}-${action.path}-${action.label}`}
-                                {...action}
-                                onSuccess={() => setReloadKey((key) => key + 1)}
-                            />
-                        ))}
-                    </div>
-                </section>
-            ) : null}
         </div>
     );
 }
