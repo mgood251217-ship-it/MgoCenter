@@ -2,7 +2,7 @@ import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
 import { api } from "../api/axios";
@@ -53,6 +53,9 @@ export default function GlobalProducts() {
     const [message, setMessage] = useState("");
     const [activeModal, setActiveModal] = useState("");
     const [pendingModal, setPendingModal] = useState("");
+    const [priceModalData, setPriceModalData] = useState(null);
+    const [priceModalLoading, setPriceModalLoading] = useState(false);
+    const priceModalRequest = useRef(0);
     const masterForm = useForm({
         defaultValues: {
             id: "0",
@@ -294,6 +297,59 @@ export default function GlobalProducts() {
     }
 
     function showGlobalModal(id, which) {
+        if (which === "prices") {
+            const requestId = ++priceModalRequest.current;
+            const targetStore = storeId || String(data?.store || "");
+            setPriceModalLoading(true);
+            setError("");
+            setActiveModal("prices-loading");
+            const params = new URLSearchParams({
+                tab: "prices",
+                global_id: String(id),
+                store_id: targetStore,
+            });
+            api.get(`/global-products?${params}`)
+                .then((result) => {
+                    if (requestId !== priceModalRequest.current) return;
+                    if (Number(result.selected?.id) !== Number(id))
+                        throw new Error("Data harga master produk tidak sesuai.");
+                    const selectedVariants = result.variants || [];
+                    setPriceModalData({
+                        product: result.selected,
+                        variants: selectedVariants,
+                        failureReady: result.failureReady,
+                        variantFailureReady: result.variantFailureReady,
+                    });
+                    pricesForm.reset({
+                        maklun_price: String(result.selected.maklun_price ?? 0),
+                        failed_price: String(result.selected.failed_price ?? 0),
+                        variant_prices: Object.fromEntries(
+                            selectedVariants.map((variant) => [
+                                variant.id,
+                                variant.maklun_price ?? "",
+                            ]),
+                        ),
+                        variant_failure_prices: Object.fromEntries(
+                            selectedVariants.map((variant) => [
+                                variant.id,
+                                variant.failed_price ?? "",
+                            ]),
+                        ),
+                    });
+                    setActiveModal("prices");
+                })
+                .catch((cause) => {
+                    if (requestId === priceModalRequest.current) {
+                        setActiveModal("");
+                        setError(cause.message || "Gagal memuat harga master produk.");
+                    }
+                })
+                .finally(() => {
+                    if (requestId === priceModalRequest.current)
+                        setPriceModalLoading(false);
+                });
+            return;
+        }
         if (Number(global?.id) === Number(id)) {
             prepareGlobalModal(which, global);
             setActiveModal(which);
@@ -369,14 +425,15 @@ export default function GlobalProducts() {
     }
 
     function savePrices(values) {
+        if (!priceModalData?.product) return;
         const body = {
-            global_id: globalId,
-            store_id: storeId,
+            global_id: priceModalData.product.id,
+            store_id: storeId || data?.store,
             maklun_price: values.maklun_price,
             variant_prices: values.variant_prices,
         };
-        if (data?.failureReady) body.failed_price = values.failed_price;
-        if (data?.variantFailureReady)
+        if (priceModalData.failureReady) body.failed_price = values.failed_price;
+        if (priceModalData.variantFailureReady)
             body.variant_failure_prices = values.variant_failure_prices;
         submitGlobal("prices", body);
     }
@@ -1158,10 +1215,14 @@ export default function GlobalProducts() {
                 </Modal>
             ) : null}
 
-            {activeModal === "prices" && global ? (
+            {activeModal === "prices" && priceModalData?.product ? (
                 <Modal
-                    title={`Tarif Maklun & Kegagalan / ${global.name}`}
-                    onClose={() => setActiveModal("")}
+                    title={`Tarif Maklun & Kegagalan / ${priceModalData.product.name}`}
+                    onClose={() => {
+                        priceModalRequest.current += 1;
+                        setPriceModalLoading(false);
+                        setActiveModal("");
+                    }}
                     closeDisabled={saving}
                     size="extra-large"
                 >
@@ -1173,7 +1234,7 @@ export default function GlobalProducts() {
                         <div className="global-grid-two">
                             <div className="global-field">
                                 <label htmlFor="global-maklun">
-                                    Harga Maklun per {global.unit_type}
+                                    Harga Maklun per {priceModalData.product.unit_type}
                                 </label>
                                 <Input
                                     id="global-maklun"
@@ -1186,10 +1247,10 @@ export default function GlobalProducts() {
                                     })}
                                 />
                             </div>
-                            {data.failureReady ? (
+                            {priceModalData.failureReady ? (
                                 <div className="global-field">
                                     <label htmlFor="global-failure">
-                                        Harga Kegagalan per {global.unit_type}
+                                        Harga Kegagalan per {priceModalData.product.unit_type}
                                     </label>
                                     <Input
                                         id="global-failure"
@@ -1205,17 +1266,17 @@ export default function GlobalProducts() {
                                 </div>
                             ) : null}
                         </div>
-                        {!data.failureReady ? (
+                        {!priceModalData.failureReady ? (
                             <p className="global-help">
                                 Siapkan tabel harga kegagalan global untuk
                                 mengelola biaya kegagalan.
                             </p>
-                        ) : !data.variantFailureReady && variants.length ? (
+                        ) : !priceModalData.variantFailureReady && priceModalData.variants.length ? (
                             <p className="global-help">
                                 Harga kegagalan khusus varian belum tersedia.
                             </p>
                         ) : null}
-                        {variants.length ? (
+                        {priceModalData.variants.length ? (
                             <>
                                 <p>
                                     Harga varian yang kosong mengikuti harga
@@ -1230,7 +1291,7 @@ export default function GlobalProducts() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {variants.map((variant) => (
+                                        {priceModalData.variants.map((variant) => (
                                             <tr key={variant.id}>
                                                 <td>
                                                     {labelVariant(
@@ -1249,7 +1310,7 @@ export default function GlobalProducts() {
                                                     />
                                                 </td>
                                                 <td>
-                                                    {data.variantFailureReady ? (
+                                                    {priceModalData.variantFailureReady ? (
                                                         <Input
                                                             type="number"
                                                             min="0"
@@ -1285,6 +1346,20 @@ export default function GlobalProducts() {
                             </Button>
                         </FormActions>
                     </form>
+                </Modal>
+            ) : null}
+
+            {activeModal === "prices-loading" && priceModalLoading ? (
+                <Modal
+                    title="Memuat Tarif Maklun & Kegagalan"
+                    onClose={() => {
+                        priceModalRequest.current += 1;
+                        setPriceModalLoading(false);
+                        setActiveModal("");
+                    }}
+                    size="small"
+                >
+                    <p role="status">Memuat harga produk yang dipilih...</p>
                 </Modal>
             ) : null}
 
