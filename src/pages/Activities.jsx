@@ -1,6 +1,7 @@
 import Filter from "../components/Filter/Filter";
 import { dateToday as localToday, dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
+import { titleCase } from "../utils/titleCase";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -106,7 +107,7 @@ export default function Activities() {
         { key: "title", title: "Judul", render: (row) => textValue(row.title) },
         { key: "message", title: "Pesan", className: "activities-long-text", render: (row) => textValue(row.message) },
         { key: "information", title: "Keterangan", className: "activities-long-text", render: (row) => textValue(row.information) },
-        { key: "administrator_name", title: "Administrator", render: (row) => row.administrator_name || (row.administrator_id ? `Akun dihapus (#${row.administrator_id})` : "-") },
+        { key: "administrator_name", title: "Administrator", render: (row) => titleCase(row.administrator_name || (row.administrator_id ? `Akun dihapus (#${row.administrator_id})` : "-")) },
         { key: "order_id", title: "Order", render: (row) => row.live_order_id ? <Link to={`/order?store_id=${encodeURIComponent(data.store)}&id=${encodeURIComponent(row.live_order_id)}`}>#{row.order_id}</Link> : row.archived_order_id ? <Link to={pageUrl(data.page) + `&archive_order_id=${row.archived_order_id}#archive-order-${row.archived_order_id}`}>#{row.order_id} (arsip)</Link> : row.order_id ? `#${row.order_id} (tidak tersedia)` : "-" },
         { key: "order_date", title: "Tanggal Order", render: (row) => dateLabel(row.order_date, { dateStyle: "medium", timeStyle: "short" }) },
     ];
@@ -223,10 +224,10 @@ export default function Activities() {
                                     <strong>{rupiah(row.total)}</strong>
                                     <small>
                                         Dihapus oleh:{" "}
-                                        {row.deleted_by_name ||
+                                        {titleCase(row.deleted_by_name ||
                                             (row.deleted_by
                                                 ? `Akun dihapus (#${row.deleted_by})`
-                                                : "-")}
+                                                : "-"))}
                                     </small>
                                 </div>
                             </div>

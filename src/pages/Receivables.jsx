@@ -1,6 +1,7 @@
 import Filter from "../components/Filter/Filter";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
+import { titleCase } from "../utils/titleCase";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -12,12 +13,6 @@ import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import FormField from "../components/FormField/FormField";
 import "./Receivables.css";
-
-function titleCase(value) {
-    return String(value || "-")
-        .toLocaleLowerCase("id-ID")
-        .replace(/(^|\s)\S/g, (letter) => letter.toLocaleUpperCase("id-ID"));
-}
 
 export default function Receivables() {
     const [stores, setStores] = useState([]);

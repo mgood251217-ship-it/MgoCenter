@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import { titleCase } from "../utils/titleCase";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -175,7 +176,7 @@ export default function Stores() {
                             <option value="">-- Pilih Manager --</option>
                             {data.all_users.map((user) => (
                                 <option key={user.user_id} value={user.user_id}>
-                                    {user.name} ({user.username})
+                                    {titleCase(user.name)} ({user.username})
                                 </option>
                             ))}
                         </Select>
@@ -223,7 +224,7 @@ export default function Stores() {
                         { key: "address", title: "Alamat" },
                         { key: "nomor", title: "Nomor" },
                         { key: "email", title: "Email" },
-                        { key: "owner_name", title: "Manager", render: (store) => store.owner_name || "-" },
+                        { key: "owner_name", title: "Manager", render: (store) => titleCase(store.owner_name) },
                         { key: "total_karyawan", title: "Karyawan", render: (store) => `${store.total_karyawan || 0} Orang` },
                     ]}
                     actions={(store) => (

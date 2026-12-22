@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { dateToday as localToday, dateLabel } from "../utils/date";
+import { titleCase } from "../utils/titleCase";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -179,7 +180,7 @@ export default function LoginActivity() {
                             title: "User",
                             render: (row) => (
                                 <>
-                                    <strong>{row.user_name || "User dihapus"}</strong>
+                                    <strong>{titleCase(row.user_name || "User dihapus")}</strong>
                                     <small>{row.username || ""} (#{row.user_id})</small>
                                 </>
                             ),
@@ -214,7 +215,7 @@ export default function LoginActivity() {
                             render: (row) =>
                                 row.administrator_id == null
                                     ? "-"
-                                    : `${row.administrator_name || "Akun dihapus"} (#${row.administrator_id})`,
+                                    : `${titleCase(row.administrator_name || "Akun dihapus")} (#${row.administrator_id})`,
                         },
                     ]}
                 />

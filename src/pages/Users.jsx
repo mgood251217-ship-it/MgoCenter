@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import { titleCase } from "../utils/titleCase";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import PasswordInput from "../components/PasswordInput/PasswordInput";
@@ -258,7 +259,7 @@ export default function Users() {
                                 showNumber
                                 columns={[
                                     { key: "picture_link", title: "Foto", render: (user) => user.picture_link ? <img className="user-avatar" src={user.picture_link} alt={`Foto ${user.name}`} loading="lazy" /> : <span className="user-avatar-placeholder">{(user.initial || user.name || "?").slice(0, 1)}</span> },
-                                    { key: "name", title: "Nama", render: (user) => <strong>{user.name}</strong> },
+                                    { key: "name", title: "Nama", render: (user) => <strong>{titleCase(user.name)}</strong> },
                                     { key: "username", title: "Username" },
                                     { key: "role", title: "Peran", render: (user) => <><span className="user-role-badge">{user.role}</span>{user.role === "PRODUKSI" ? <small className="production-label">{user.production_sections?.join(", ") || "OUTDOOR"}</small> : null}</> },
                                     { key: "order_count", title: "Jumlah Order", render: (user) => countLabel(user.order_count) },
@@ -287,7 +288,7 @@ export default function Users() {
                             rowKey="user_id"
                             showNumber
                             columns={[
-                                { key: "name", title: "Nama", render: (user) => <strong>{user.name}</strong> },
+                                { key: "name", title: "Nama", render: (user) => <strong>{titleCase(user.name)}</strong> },
                                 { key: "username", title: "Username" },
                                 { key: "store_name", title: "Toko Terakhir", render: (user) => user.store_name || "Tanpa Toko" },
                                 { key: "role", title: "Peran", render: (user) => <span className="user-role-badge">{user.role}</span> },
