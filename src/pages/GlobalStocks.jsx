@@ -1,7 +1,7 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as money } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
-import { dateToday, dateOnly, monthToday } from "../utils/date";
+import { dateOnly, monthToday } from "../utils/date";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -70,7 +70,6 @@ export default function GlobalStocks() {
         defaultValues: { category_id: "", target_id: "" },
     });
     const linkForm = useForm({ defaultValues: { master_id: "0" } });
-    const importForm = useForm({ defaultValues: { file: null } });
     const itemId = useWatch({ control: itemForm.control, name: "id" });
     const itemUnit = useWatch({ control: itemForm.control, name: "unit_type" });
     const migrationTarget = useWatch({
@@ -147,21 +146,15 @@ export default function GlobalStocks() {
         setParams(next);
     }
 
-    async function submit(command, path, body, successText, formData = false) {
+    async function submit(path, body, successText) {
         setSaving(true);
         setError("");
         setMessage("");
         try {
-            const result = formData
-                ? await api.postForm(path, body)
-                : await api.post(path, body);
+            await api.post(path, body);
             setModal("");
             setDeleteTarget(null);
-            setMessage(
-                result?.counts
-                    ? `Impor selesai: ${result.counts.imported} ditambahkan, ${result.counts.updated} diperbarui, ${result.counts.unchanged} tidak berubah.`
-                    : successText,
-            );
+            setMessage(successText);
             await reload(query);
         } catch (cause) {
             setError(cause.message);
@@ -192,7 +185,6 @@ export default function GlobalStocks() {
             ? `/stores/${storeId}/global-stocks/items/${values.id}/update`
             : `/stores/${storeId}/global-stocks/items`;
         submit(
-            "item",
             path,
             values,
             values.id
@@ -212,14 +204,12 @@ export default function GlobalStocks() {
     async function saveCategory(values) {
         if (modal === "edit-category") {
             await submit(
-                "category",
                 `/stores/${storeId}/global-stocks/categories/${values.id}/update`,
                 { name: values.name },
                 "Kategori berhasil diperbarui.",
             );
         } else {
             await submit(
-                "category",
                 `/stores/${storeId}/global-stocks/categories`,
                 { name: values.name },
                 "Kategori berhasil ditambahkan.",
@@ -240,43 +230,10 @@ export default function GlobalStocks() {
                 ? `/stores/${storeId}/global-stocks/categories/${row.id}/delete`
                 : `/stores/${storeId}/global-stocks/items/${row.id}/delete`;
         await submit(
-            "delete",
             path,
             {},
             `${type === "category" ? "Kategori" : "Barang"} berhasil dihapus.`,
         );
-    }
-
-    async function importCsv() {
-        const csvFile = importForm.getValues("file")?.[0];
-        if (!csvFile) return;
-        const body = new FormData();
-        body.append("csv_file", csvFile);
-        await submit(
-            "import",
-            `/stores/${storeId}/global-stocks/import`,
-            body,
-            "CSV berhasil diimpor.",
-            true,
-        );
-        importForm.reset({ file: null });
-    }
-
-    async function exportCsv() {
-        setError("");
-        try {
-            const blob = await api.download(
-                `/stores/${storeId}/global-stocks/export`,
-            );
-            const url = URL.createObjectURL(blob);
-            const anchor = document.createElement("a");
-            anchor.href = url;
-            anchor.download = `Master_Barang_${storeId}_${dateToday()}.csv`;
-            anchor.click();
-            URL.revokeObjectURL(url);
-        } catch (cause) {
-            setError(cause.message);
-        }
     }
 
     function openMigration(sourceIds = selectedIds) {
@@ -288,7 +245,6 @@ export default function GlobalStocks() {
 
     async function migrate(values) {
         await submit(
-            "migrate",
             `/stores/${storeId}/global-stocks/migrate`,
             { target_id: values.target_id, source_ids: migrationSources },
             "Barang dan riwayat stok berhasil digabungkan.",
@@ -306,7 +262,6 @@ export default function GlobalStocks() {
 
     async function saveLink(values) {
         await submit(
-            "link",
             "/global-stock-masters",
             {
                 command: "link",
@@ -570,8 +525,7 @@ export default function GlobalStocks() {
                                                             variant="danger"
                                                             onClick={() =>
                                                                 askDelete(
-                                                                    "item",
-                                                                    row,
+                                                                                                                            row,
                                                                 )
                                                             }
                                                         >
@@ -674,22 +628,6 @@ export default function GlobalStocks() {
                                 onClick={() => openCategory()}
                             >
                                 Kelola Kategori
-                            </Button>
-                        ) : null}
-                        {storeId && permissions.export_global_stock ? (
-                            <Button variant="info" onClick={exportCsv}>
-                                Ekspor CSV
-                            </Button>
-                        ) : null}
-                        {storeId && permissions.import_global_stock ? (
-                            <Button
-                                variant="info"
-                                onClick={() => {
-                                    importForm.reset({ file: null });
-                                    setModal("import");
-                                }}
-                            >
-                                Impor CSV
                             </Button>
                         ) : null}
                         <Button
@@ -1235,50 +1173,6 @@ export default function GlobalStocks() {
                             </Button>
                         </FormActions>
                     </div>
-                </Modal>
-            ) : null}
-
-            {modal === "import" ? (
-                <Modal
-                    title="Impor CSV Barang"
-                    size="small"
-                    onClose={() => setModal("")}
-                    closeDisabled={saving}
-                >
-                    <form
-                        className="modal-form-stack gs-modal-form"
-                        onSubmit={importForm.handleSubmit(importCsv)}
-                    >
-                        {error ? <Alert type="error">{error}</Alert> : null}
-                        <p>
-                            Toko: <strong>{data?.storeName}</strong>
-                        </p>
-                        <p>
-                            Format: Nama Kategori, Nama Barang, Varian, Satuan,
-                            Harga Dasar. Barang baru ditambahkan; harga barang
-                            yang sudah ada diperbarui jika harga CSV lebih dari
-                            0. Stok dan riwayat tetap.
-                        </p>
-                        <label htmlFor="gs-csv-file">File CSV (UTF-8)</label>
-                        <Input
-                            id="gs-csv-file"
-                            type="file"
-                            accept=".csv,text/csv"
-                            {...importForm.register("file", { required: true })}
-                        />
-                        <FormActions marginTop={7}>
-                            <Button
-                                type="button"
-                                variant="secondary"
-                                onClick={() => setModal("")}
-                            >
-                                Batal
-                            </Button>
-                            <Button type="submit" loading={saving}>
-                                Impor
-                            </Button>
-                        </FormActions>
-                    </form>
                 </Modal>
             ) : null}
 
