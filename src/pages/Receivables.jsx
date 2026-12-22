@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -11,19 +12,6 @@ import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import FormField from "../components/FormField/FormField";
 import "./Receivables.css";
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
-}
 
 function titleCase(value) {
     return String(value || "-")

@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateToday, dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
@@ -16,28 +17,10 @@ import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Maklun.css";
 
-const dateToday = () => {
-    const date = new Date();
-    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-    return date.toISOString().slice(0, 10);
-};
 const stockNumber = (value) =>
     new Intl.NumberFormat("id-ID", { maximumFractionDigits: 4 }).format(
         Number(value) || 0,
     );
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
-}
 
 function statusLabel(value) {
     if (value == null) return "Belum tersedia";

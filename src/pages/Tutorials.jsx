@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import { dateLabel } from "../utils/date";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -12,19 +13,6 @@ import PageHeader from "../components/PageHeader/PageHeader";
 import "./Tutorials.css";
 
 const blankForm = { title: "", category: "", content: "" };
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
-}
 
 function excerpt(value, max = 160) {
     const text = String(value || "")
@@ -384,7 +372,7 @@ export default function Tutorials() {
                                     <footer className="tutorial-card-footer">
                                         <time>
                                             <Icon name="calendar" />
-                                            {dateLabel(tutorial.created_at)}
+                                            {dateLabel(tutorial.created_at, { month: "2-digit" })}
                                         </time>
                                         <div className="tutorial-actions">
                                             <Button

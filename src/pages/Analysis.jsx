@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateToday as localToday } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Input from "../components/Input/Input";
 import { useEffect, useState } from "react";
@@ -12,12 +13,6 @@ import FormField from "../components/FormField/FormField";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Analysis.css";
-
-function localToday() {
-    const date = new Date();
-    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-    return date.toISOString().slice(0, 10);
-}
 
 export default function Analysis() {
     const [params, setParams] = useSearchParams();

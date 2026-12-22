@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
@@ -14,18 +15,6 @@ import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Order.css";
-
-function dateLabel(value, includeTime = true) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        ...(includeTime ? { hour: "2-digit", minute: "2-digit" } : {}),
-    }).format(date);
-}
 
 function itemSize(item) {
     if (item.size && item.size !== "-") return item.size;

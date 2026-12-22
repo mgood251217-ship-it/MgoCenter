@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as money } from "../utils/formatRupiah";
+import { dateToday, dateOnly, monthToday } from "../utils/date";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -26,7 +27,7 @@ const fold = (value) =>
         .toUpperCase();
 const itemLabel = (row) =>
     `${row.name}${row.variant ? ` (${row.variant})` : ""} / ${row.unit_type}`;
-const monthNow = () => new Date().toISOString().slice(0, 7);
+const monthNow = monthToday;
 
 function buildQuery(params) {
     return params.toString();
@@ -271,7 +272,7 @@ export default function GlobalStocks() {
             const url = URL.createObjectURL(blob);
             const anchor = document.createElement("a");
             anchor.href = url;
-            anchor.download = `Master_Barang_${storeId}_${new Date().toISOString().slice(0, 10)}.csv`;
+            anchor.download = `Master_Barang_${storeId}_${dateToday()}.csv`;
             anchor.click();
             URL.revokeObjectURL(url);
         } catch (cause) {
@@ -983,16 +984,7 @@ export default function GlobalStocks() {
                                         >
                                             <td>{index + 1}</td>
                                             <td>
-                                                {new Date(
-                                                    String(row.date).replace(
-                                                        " ",
-                                                        "T",
-                                                    ),
-                                                ).toLocaleDateString("id-ID", {
-                                                    day: "2-digit",
-                                                    month: "short",
-                                                    year: "numeric",
-                                                })}
+                                                {dateOnly(row.date)}
                                             </td>
                                             <td>
                                                 <span

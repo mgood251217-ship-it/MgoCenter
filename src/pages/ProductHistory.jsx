@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -14,16 +15,6 @@ import Pagination from "../components/Pagination/Pagination";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./ProductHistory.css";
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        dateStyle: "medium",
-        timeStyle: "short",
-    }).format(date);
-}
 
 export default function ProductHistory() {
     const [params, setParams] = useSearchParams();
@@ -168,7 +159,7 @@ export default function ProductHistory() {
                             rowKey="id"
                             emptyMessage={loading ? "Memuat riwayat produk..." : "Belum ada penambahan produk yang sesuai."}
                             columns={[
-                                { key: "created_at", title: "Waktu", render: (row) => dateLabel(row.created_at) },
+                                { key: "created_at", title: "Waktu", render: (row) => dateLabel(row.created_at, { dateStyle: "medium", timeStyle: "short" }) },
                                 { key: "administrator_name", title: "Ditambahkan oleh", render: (row) => <><strong>{row.administrator_name || "Akun dihapus"}</strong><small>{row.administrator_username || ""} (#{row.administrator_id})</small></> },
                                 { key: "store_name", title: "Toko", render: (row) => row.store_id == null ? "-" : <>{row.store_name || "Toko dihapus"} (#{row.store_id})</> },
                                 { key: "product_name", title: "Produk", render: (row) => <><strong>{row.product_name || "Produk dihapus"}</strong><small>(#{row.product_id})</small></> },

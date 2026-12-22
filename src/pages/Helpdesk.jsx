@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import { dateLabel } from "../utils/date";
 import Textarea from "../components/Textarea/Textarea";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -20,15 +21,6 @@ const statuses = [
     { value: "ACCEPT", label: "Accept" },
     { value: "FINISHED", label: "Finished" },
 ];
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        dateStyle: "medium",
-        timeStyle: "short",
-    }).format(date);
-}
 
 function normalizedStatus(value) {
     const status = String(value || "SENT").toUpperCase();
@@ -203,7 +195,7 @@ export default function Helpdesk() {
                 );
             },
         },
-        { key: "datetime", title: "Waktu", render: (ticket) => dateLabel(ticket.datetime) },
+        { key: "datetime", title: "Waktu", render: (ticket) => dateLabel(ticket.datetime, { dateStyle: "medium", timeStyle: "short" }) },
     ];
 
     return (

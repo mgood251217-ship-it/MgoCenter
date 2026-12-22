@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateSlash as dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Textarea from "../components/Textarea/Textarea";
@@ -24,13 +25,6 @@ function queryString(filters) {
             params.set(key, value);
     });
     return params.toString();
-}
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const raw = String(value).slice(0, 10);
-    const [year, month, day] = raw.split("-");
-    return year && month && day ? `${day}/${month}/${year}` : raw;
 }
 
 export default function Finance() {

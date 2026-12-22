@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateToday as localToday, dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -14,22 +15,6 @@ import Pagination from "../components/Pagination/Pagination";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Activities.css";
-
-function localToday() {
-    const date = new Date();
-    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-    return date.toISOString().slice(0, 10);
-}
-
-function activityDate(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        dateStyle: "medium",
-        timeStyle: "short",
-    }).format(date);
-}
 
 function textValue(value, fallback = "-") {
     return value == null || value === "" ? fallback : String(value);
@@ -117,13 +102,13 @@ export default function Activities() {
         : archives;
     const activityTableRows = activities;
     const activityTableColumns = [
-        { key: "event_date", title: "Waktu", render: (row) => activityDate(row.event_date) },
+        { key: "event_date", title: "Waktu", render: (row) => dateLabel(row.event_date, { dateStyle: "medium", timeStyle: "short" }) },
         { key: "title", title: "Judul", render: (row) => textValue(row.title) },
         { key: "message", title: "Pesan", className: "activities-long-text", render: (row) => textValue(row.message) },
         { key: "information", title: "Keterangan", className: "activities-long-text", render: (row) => textValue(row.information) },
         { key: "administrator_name", title: "Administrator", render: (row) => row.administrator_name || (row.administrator_id ? `Akun dihapus (#${row.administrator_id})` : "-") },
         { key: "order_id", title: "Order", render: (row) => row.live_order_id ? <Link to={`/order?store_id=${encodeURIComponent(data.store)}&id=${encodeURIComponent(row.live_order_id)}`}>#{row.order_id}</Link> : row.archived_order_id ? <Link to={pageUrl(data.page) + `&archive_order_id=${row.archived_order_id}#archive-order-${row.archived_order_id}`}>#{row.order_id} (arsip)</Link> : row.order_id ? `#${row.order_id} (tidak tersedia)` : "-" },
-        { key: "order_date", title: "Tanggal Order", render: (row) => activityDate(row.order_date) },
+        { key: "order_date", title: "Tanggal Order", render: (row) => dateLabel(row.order_date, { dateStyle: "medium", timeStyle: "short" }) },
     ];
 
     return (
@@ -217,8 +202,9 @@ export default function Activities() {
                             <div className="activities-archive-heading">
                                 <strong>Order Dihapus</strong>
                                 <time>
-                                    {activityDate(
+                                    {dateLabel(
                                         row.event_date || row.deleted_at,
+                                        { dateStyle: "medium", timeStyle: "short" },
                                     )}
                                 </time>
                             </div>
@@ -230,7 +216,7 @@ export default function Activities() {
                                     </strong>
                                     <span>{textValue(row.customer_name)}</span>
                                     <small>
-                                        Tanggal order: {activityDate(row.date)}
+                                        Tanggal order: {dateLabel(row.date, { dateStyle: "medium", timeStyle: "short" })}
                                     </small>
                                 </div>
                                 <div>

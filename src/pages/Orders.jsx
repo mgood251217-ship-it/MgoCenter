@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -39,19 +40,6 @@ function paymentStatus(order) {
     if (Number(order.total_paid) > 0)
         return { label: "DP", className: "has-downpayment" };
     return { label: "BELUM", className: "not-paid" };
-}
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return value;
-    return new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
 }
 
 export default function Orders() {
@@ -228,7 +216,7 @@ export default function Orders() {
                     numberOffset={(Number(data.current_page || 1) - 1) * Number(data.limit || 25)}
                     emptyMessage={loading ? "Memuat pesanan..." : "Tidak ada pesanan ditemukan"}
                     columns={[
-                        { key: "nomorator", title: "Nomorator", render: (order) => <><strong>{order.nomorator || "-"}</strong><span className="orders-muted">{dateLabel(order.date)}</span></> },
+                        { key: "nomorator", title: "Nomorator", render: (order) => <><strong>{order.nomorator || "-"}</strong><span className="orders-muted">{dateLabel(order.date, { month: "2-digit" })}</span></> },
                         { key: "customer_name", title: "Customer", render: (order) => <><strong>{order.customer_name || "-"}</strong><span className="orders-muted">OP: {order.op_initial || "-"}</span></> },
                         { key: "item_count", title: "Item", render: (order) => <span className="orders-item-badge">{Number(order.item_count) || 0} Item</span> },
                         { key: "total", title: "Total Biaya", render: (order) => rupiah(order.total) },

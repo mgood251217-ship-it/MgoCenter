@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateToday as localToday, dateLabel } from "../utils/date";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -13,25 +14,6 @@ import Pagination from "../components/Pagination/Pagination";
 import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./LoginActivity.css";
-
-function localToday() {
-    const date = new Date();
-    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
-    return date.toISOString().slice(0, 10);
-}
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
-}
 
 const sources = { WEB: "Web", DESKTOP: "Desktop", MOBILE: "Mobile" };
 

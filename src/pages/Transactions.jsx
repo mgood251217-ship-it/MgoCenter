@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Pagination from "../components/Pagination/Pagination";
@@ -39,19 +40,6 @@ function queryString(filters) {
             params.set(key, value);
     });
     return params.toString();
-}
-
-function dateLabel(value) {
-    if (!value) return "-";
-    const date = new Date(String(value).replace(" ", "T"));
-    if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat("id-ID", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
 }
 
 function localDateTime(value) {
@@ -309,7 +297,7 @@ export default function Transactions() {
                         { key: "payment_method", title: "Metode", render: (row) => <strong>{row.payment_method === "TF" ? "TRANSFER" : row.payment_method}</strong> },
                         { key: "nominal", title: "Nominal", render: (row) => rupiah(row.nominal) },
                         { key: "status", title: "Status", render: (row) => <span className={`transactions-status ${row.status === "LUNAS" ? "is-paid" : "is-dp"}`}>{row.status}</span> },
-                        { key: "date", title: "Tanggal", render: (row) => dateLabel(row.date) },
+                        { key: "date", title: "Tanggal", render: (row) => dateLabel(row.date, { month: "2-digit" }) },
                     ]}
                     actions={(row) => (
                         <div className="transactions-actions">
