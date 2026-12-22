@@ -1,6 +1,7 @@
 import FormActions from "../components/FormActions/FormActions";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -1244,7 +1245,7 @@ export default function Order() {
                                         { key: "finishing_names", title: "Finishing", render: (item) => item.finishing_names || item.finishing || "-" },
                                         { key: "size", title: "Ukuran", render: (item) => itemSize(item) },
                                         { key: "quantity", title: "Qty", render: (item) => item.quantity ?? "-" },
-                                        { key: "unit", title: "Sat", render: (item) => Number(item.unit || 0).toLocaleString("id-ID") },
+                                        { key: "unit", title: "Sat", render: (item) => formatNumber(item.unit) },
                                         { key: "amount", title: "Jumlah", render: (item) => rupiah(item.amount) },
                                     ]}
                                     actions={(item) => <div className="order-item-actions"><button type="button" className="order-maklun-item" title="Atur Maklun" onClick={() => { maklunForm.reset({ store_id: String(item.maklun || "0") }); setEditingMaklun(item); }}><Icon name="handshake" size={14} />{item.maklun_store || "Maklun"}</button><button type="button" className="order-delete-item" title="Hapus Item" aria-label={`Hapus item ${item.judul || item.product_name || ""}`} onClick={() => setDeletingItem(item)}><Icon name="trash" /></button></div>}

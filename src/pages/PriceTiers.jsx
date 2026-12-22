@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -75,10 +76,6 @@ function tracksStock(product) {
 
 function emptyTier() {
     return { quantity_above: "", price: "" };
-}
-
-function formatNumber(value) {
-    return Number(value).toLocaleString("id-ID", { maximumFractionDigits: 4 });
 }
 
 export default function PriceTiers() {
@@ -472,7 +469,7 @@ export default function PriceTiers() {
                                         const row = tiers[0];
                                         const product = productById.get(String(row.product_id));
                                         const tierUnit = product ? unitLabel(measureFor(product)) : unitLabel("pcs");
-                                        return tiers.map((tier, index) => <div key={`${row.product_id}-${index}`}>Lebih dari {formatNumber(tier.quantity_above)} {tierUnit}: <strong>{formatRupiah(tier.price, 2)}</strong></div>);
+                                        return tiers.map((tier, index) => <div key={`${row.product_id}-${index}`}>Lebih dari {formatNumber(tier.quantity_above, 4)} {tierUnit}: <strong>{formatRupiah(tier.price, 2)}</strong></div>);
                                     },
                                 },
                             ]}

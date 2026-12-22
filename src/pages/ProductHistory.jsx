@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { dateLabel } from "../utils/date";
+import { formatNumber } from "../utils/formatNumber";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -150,7 +151,7 @@ export default function ProductHistory() {
                     </Filter>
 
                     <p className="product-history-total">
-                        {Number(data.total || 0).toLocaleString("id-ID")}{" "}
+                        {formatNumber(data.total)}{" "}
                         penambahan produk
                     </p>
                     <section className="table-card">

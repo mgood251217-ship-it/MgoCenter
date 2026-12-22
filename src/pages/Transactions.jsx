@@ -1,6 +1,7 @@
 import Filter from "../components/Filter/Filter";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
 import Pagination from "../components/Pagination/Pagination";
 import Textarea from "../components/Textarea/Textarea";
@@ -316,9 +317,7 @@ export default function Transactions() {
                     summary={
                         <>
                             Menampilkan total{" "}
-                            {new Intl.NumberFormat("id-ID").format(
-                                Number(data.total_items) || 0,
-                            )}{" "}
+                            {formatNumber(data.total_items)}{" "}
                             pembayaran
                         </>
                     }

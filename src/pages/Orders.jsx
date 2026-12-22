@@ -1,6 +1,7 @@
 import Filter from "../components/Filter/Filter";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -240,9 +241,7 @@ export default function Orders() {
                     summary={
                         <>
                             Menampilkan total{" "}
-                            {new Intl.NumberFormat("id-ID").format(
-                                data.total_items,
-                            )}{" "}
+                            {formatNumber(data.total_items)}{" "}
                             pesanan
                         </>
                     }

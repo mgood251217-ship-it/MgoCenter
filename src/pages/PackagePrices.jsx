@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -512,7 +513,7 @@ export default function PackagePrices() {
                                 { key: "finishing_name", title: "Finishing", render: (rule) => rule.finishing_name || `Finishing tidak tersedia (#${rule.finishing_id})` },
                                 { key: "size", title: "Ukuran (m)", render: (rule) => rule.requires_size ? `${Number(rule.panjang)} × ${Number(rule.lebar)}` : "Tanpa Ukuran" },
                                 { key: "price", title: "Harga Final / Set", render: (rule) => formatRupiah(rule.price, 2) },
-                                { key: "order_item_count", title: "Jumlah Item Order", render: (rule) => Number(rule.order_item_count || 0).toLocaleString("id-ID") },
+                                { key: "order_item_count", title: "Jumlah Item Order", render: (rule) => formatNumber(rule.order_item_count) },
                             ]}
                             actions={(rule) => <div className="package-row-actions"><Button variant="info" onClick={() => openPackage(rule)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeletePackage(rule); }}><Icon name="trash" /> Hapus</Button></div>}
                         />

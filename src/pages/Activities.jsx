@@ -2,6 +2,7 @@ import Filter from "../components/Filter/Filter";
 import { dateToday as localToday, dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import { titleCase } from "../utils/titleCase";
+import { formatNumber } from "../utils/formatNumber";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -178,7 +179,7 @@ export default function Activities() {
             </Filter>
 
             <p className="activities-total">
-                {Number(data.total || 0).toLocaleString("id-ID")} aktivitas dan
+                {formatNumber(data.total)} aktivitas dan
                 arsip order, diurutkan dari yang terbaru.
             </p>
             <section className="activities-section">

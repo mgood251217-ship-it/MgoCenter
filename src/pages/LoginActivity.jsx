@@ -1,6 +1,7 @@
 import Filter from "../components/Filter/Filter";
 import { dateToday as localToday, dateLabel } from "../utils/date";
 import { titleCase } from "../utils/titleCase";
+import { formatNumber } from "../utils/formatNumber";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -161,7 +162,7 @@ export default function LoginActivity() {
             </Filter>
 
             <p className="login-activity-total">
-                {Number(data.total || 0).toLocaleString("id-ID")} login
+                {formatNumber(data.total)} login
                 berhasil, diurutkan dari yang terbaru.
             </p>
             <section className="table-card">

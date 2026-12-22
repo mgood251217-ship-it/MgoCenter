@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as money } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import { dateToday, dateOnly, monthToday } from "../utils/date";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
@@ -17,9 +18,7 @@ import "./GlobalStocks.css";
 
 const units = ["PCS", "ROLL", "RIM", "PAK", "BOX", "DUS", "BOTOL"];
 const stockNumber = (value) =>
-    new Intl.NumberFormat("id-ID", { maximumFractionDigits: 4 }).format(
-        Number(value) || 0,
-    );
+    formatNumber(value, 4);
 const fold = (value) =>
     String(value || "")
         .trim()

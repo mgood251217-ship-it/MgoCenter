@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -545,7 +546,7 @@ export default function ProductVariants() {
                                 { key: "options", title: "Varian", render: (variant) => Object.entries(variant.options || {}).map(([name, value]) => <div key={name}>{name}: <strong>{value}</strong></div>) },
                                 { key: "price", title: "Harga Dasar", render: (variant) => formatRupiah(variant.price, 2) },
                                 { key: "components", title: "Komponen Produksi", render: (variant) => variant.components?.length ? variant.components.map((component) => <div key={component.recipe_id || `${component.name}-${component.quantity}`}>{component.name}: {component.quantity}</div>) : "—" },
-                                { key: "order_item_count", title: "Item Order", render: (variant) => Number(variant.order_item_count || 0).toLocaleString("id-ID") },
+                                { key: "order_item_count", title: "Item Order", render: (variant) => formatNumber(variant.order_item_count) },
                             ]}
                             actions={(variant) => <div className="variant-row-actions"><Button variant="info" onClick={() => openVariant(variant)}><Icon name="pen" /> Ubah</Button><Button variant="warning" disabled={!Number(variant.order_item_count)} onClick={() => openMigration(variant)} title={!Number(variant.order_item_count) ? "Varian ini belum dipakai pada item order" : "Migrasikan item order ke varian lain"}><Icon name="exchange-alt" /> Migrasi</Button><Link className="button button-secondary" to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}>Harga Bertingkat</Link><Button variant="danger" onClick={() => setDeleteVariant(variant)}><Icon name="trash" /> Hapus</Button></div>}
                         />
@@ -1050,9 +1051,7 @@ export default function ProductVariants() {
                         <br />
                         {variantLabel(migrationVariant)} ·{" "}
                         {formatRupiah(migrationVariant.price, 2)} ·{" "}
-                        {Number(
-                            migrationVariant.order_item_count,
-                        ).toLocaleString("id-ID")}{" "}
+                        {formatNumber(migrationVariant.order_item_count)}{" "}
                         item order
                     </p>
                     <p className="variant-help-text">

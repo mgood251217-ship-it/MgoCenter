@@ -1,5 +1,6 @@
 import FormActions from "../components/FormActions/FormActions";
 import { titleCase } from "../utils/titleCase";
+import { formatNumber } from "../utils/formatNumber";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import PasswordInput from "../components/PasswordInput/PasswordInput";
@@ -30,7 +31,7 @@ function errorMessage(cause) {
 }
 
 function countLabel(value) {
-    return new Intl.NumberFormat("id-ID").format(Number(value) || 0);
+    return formatNumber(value);
 }
 
 export default function Users() {

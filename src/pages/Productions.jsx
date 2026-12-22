@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
@@ -26,9 +27,7 @@ function queryString(filters) {
 
 function quantity(value) {
     const amount = Number(value) || 0;
-    return new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(
-        amount,
-    );
+    return formatNumber(amount, 2);
 }
 
 export default function Productions() {

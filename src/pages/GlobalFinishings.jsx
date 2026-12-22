@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as currency } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -19,9 +20,7 @@ const units = ["PCS", "M", "CM"];
 const unitLabel = (unit) =>
     ({ M2: "M", CM2: "CM", "~": "PCS" })[unit] || unit || "PCS";
 const number = (value) =>
-    new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(
-        Number(value) || 0,
-    );
+    formatNumber(value, 2);
 
 export default function GlobalFinishings() {
     const [params, setParams] = useSearchParams();

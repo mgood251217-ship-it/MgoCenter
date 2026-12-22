@@ -1,5 +1,6 @@
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
 import Pagination from "../components/Pagination/Pagination";
 import Input from "../components/Input/Input";
@@ -62,10 +63,6 @@ function variantOptionsKey(options) {
     } catch {
         return "";
     }
-}
-
-function formatNumber(value) {
-    return new Intl.NumberFormat("id-ID").format(Number(value) || 0);
 }
 
 function tracksStock(row) {

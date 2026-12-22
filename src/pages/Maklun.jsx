@@ -1,6 +1,7 @@
 import Filter from "../components/Filter/Filter";
 import { dateToday, dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
+import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -17,10 +18,7 @@ import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Maklun.css";
 
-const stockNumber = (value) =>
-    new Intl.NumberFormat("id-ID", { maximumFractionDigits: 4 }).format(
-        Number(value) || 0,
-    );
+const stockNumber = (value) => formatNumber(value, 4);
 
 function statusLabel(value) {
     if (value == null) return "Belum tersedia";
