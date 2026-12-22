@@ -681,7 +681,7 @@ export default function Order() {
                                                 </Select>
                                             </>
                                         ) : null}
-                                        {showDimensions ? (
+                                        {showDimensions && !sublimTransfer ? (
                                             <div className="order-item-dimensions">
                                                 <div>
                                                     <label htmlFor="order-item-length">
@@ -1003,7 +1003,8 @@ export default function Order() {
                                                     </Select>
                                                 </div>
                                             </>
-                                        ) : sizeOptions.length > 0 ? (
+                                        ) : !sublimTransfer &&
+                                          sizeOptions.length > 0 ? (
                                             <div className="order-form-field">
                                                 <label htmlFor="order-item-size">
                                                     Variasi Ukuran
