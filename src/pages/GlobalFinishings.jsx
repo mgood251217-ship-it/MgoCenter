@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah as currency } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -21,12 +22,6 @@ const number = (value) =>
     new Intl.NumberFormat("id-ID", { maximumFractionDigits: 2 }).format(
         Number(value) || 0,
     );
-const currency = (value) =>
-    new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-    }).format(Number(value) || 0);
 
 export default function GlobalFinishings() {
     const [params, setParams] = useSearchParams();

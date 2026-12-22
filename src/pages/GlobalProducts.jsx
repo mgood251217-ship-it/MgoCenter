@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -978,8 +979,9 @@ export default function GlobalProducts() {
                                                                 )}
                                                             </td>
                                                             <td>
-                                                                {formatCurrency(
+                                                                {formatRupiah(
                                                                     variant.price,
+                                                                    2,
                                                                 )}
                                                             </td>
                                                         </tr>
@@ -2146,15 +2148,16 @@ export default function GlobalProducts() {
                                             </td>
                                             <td>
                                                 {sales
-                                                    ? formatCurrency(
+                                                    ? formatRupiah(
                                                           sales.min_price,
+                                                          2,
                                                       ) +
                                                       (Number(
                                                           sales.min_price,
                                                       ) ===
                                                       Number(sales.max_price)
                                                           ? ""
-                                                          : ` - ${formatCurrency(sales.max_price)}`)
+                                                          : ` - ${formatRupiah(sales.max_price, 2)}`)
                                                     : "-"}
                                             </td>
                                             <td>
@@ -2378,12 +2381,4 @@ function RecipeEditor({ rows, setRows, title }) {
             </Button>
         </section>
     );
-}
-
-function formatCurrency(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 2,
-    }).format(Number(value) || 0);
 }

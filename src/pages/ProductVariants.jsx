@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -13,14 +14,6 @@ import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./ProductVariants.css";
-
-function formatRupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 2,
-    }).format(Number(value) || 0);
-}
 
 function variantLabel(variant) {
     return (
@@ -550,7 +543,7 @@ export default function ProductVariants() {
                             emptyMessage="Belum ada varian. Produk ini masih mengikuti harga biasa."
                             columns={[
                                 { key: "options", title: "Varian", render: (variant) => Object.entries(variant.options || {}).map(([name, value]) => <div key={name}>{name}: <strong>{value}</strong></div>) },
-                                { key: "price", title: "Harga Dasar", render: (variant) => formatRupiah(variant.price) },
+                                { key: "price", title: "Harga Dasar", render: (variant) => formatRupiah(variant.price, 2) },
                                 { key: "components", title: "Komponen Produksi", render: (variant) => variant.components?.length ? variant.components.map((component) => <div key={component.recipe_id || `${component.name}-${component.quantity}`}>{component.name}: {component.quantity}</div>) : "—" },
                                 { key: "order_item_count", title: "Item Order", render: (variant) => Number(variant.order_item_count || 0).toLocaleString("id-ID") },
                             ]}
@@ -1056,7 +1049,7 @@ export default function ProductVariants() {
                         <strong>{product?.name}</strong>
                         <br />
                         {variantLabel(migrationVariant)} ·{" "}
-                        {formatRupiah(migrationVariant.price)} ·{" "}
+                        {formatRupiah(migrationVariant.price, 2)} ·{" "}
                         {Number(
                             migrationVariant.order_item_count,
                         ).toLocaleString("id-ID")}{" "}
@@ -1125,7 +1118,7 @@ export default function ProductVariants() {
                                 .map((variant) => (
                                     <option key={variant.id} value={variant.id}>
                                         {variantLabel(variant)} —{" "}
-                                        {formatRupiah(variant.price)}
+                                        {formatRupiah(variant.price, 2)}
                                     </option>
                                 ))}
                         </Select>

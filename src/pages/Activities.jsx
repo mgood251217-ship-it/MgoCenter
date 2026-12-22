@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
 import { useEffect, useState } from "react";
@@ -18,14 +19,6 @@ function localToday() {
     const date = new Date();
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
     return date.toISOString().slice(0, 10);
-}
-
-function rupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-    }).format(Number(value) || 0);
 }
 
 function activityDate(value) {

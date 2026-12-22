@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -13,14 +14,6 @@ import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./LaserConversions.css";
-
-function formatRupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 2,
-    }).format(Number(value) || 0);
-}
 
 function finishingIds(value) {
     if (Array.isArray(value)) return value.map(Number).filter((id) => id > 0);
@@ -317,7 +310,7 @@ export default function LaserConversions() {
                                 { key: "product_name", title: "Produk", render: (rule) => <>{rule.product_name || `Produk tidak tersedia (#${rule.product_id})`}{!rule.valid ? <small className="laser-invalid">Periksa produk, bahan print, dan finishing yang diizinkan.</small> : null}</> },
                                 { key: "size", title: "Ukuran", render: (rule) => rule.size || "Tanpa ukuran" },
                                 { key: "finishing_names", title: "Finishing", render: (rule) => rule.finishing_names || "Tanpa finishing" },
-                                { key: "price", title: "Harga Final / pcs", render: (rule) => formatRupiah(rule.price ?? rule.product_price) },
+                                { key: "price", title: "Harga Final / pcs", render: (rule) => formatRupiah(rule.price ?? rule.product_price, 2) },
                                 { key: "product_quantity", title: "Konversi", render: (rule) => <>{Number(rule.product_quantity)} produk = {Number(rule.print_quantity)} print</> },
                                 { key: "laser_name", title: "Bahan Print", render: (rule) => rule.laser_name || `Bahan tidak tersedia (#${rule.laser_product_id})` },
                             ]}

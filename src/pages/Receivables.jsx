@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Select from "../components/Select/Select";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
@@ -10,14 +11,6 @@ import Icon from "../components/Icon/Icon";
 import PageHeader from "../components/PageHeader/PageHeader";
 import FormField from "../components/FormField/FormField";
 import "./Receivables.css";
-
-function rupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-    }).format(Number(value) || 0);
-}
 
 function dateLabel(value) {
     if (!value) return "-";

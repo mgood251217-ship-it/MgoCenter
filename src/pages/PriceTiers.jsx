@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -74,14 +75,6 @@ function tracksStock(product) {
 
 function emptyTier() {
     return { quantity_above: "", price: "" };
-}
-
-function formatRupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 2,
-    }).format(Number(value) || 0);
 }
 
 function formatNumber(value) {
@@ -479,7 +472,7 @@ export default function PriceTiers() {
                                         const row = tiers[0];
                                         const product = productById.get(String(row.product_id));
                                         const tierUnit = product ? unitLabel(measureFor(product)) : unitLabel("pcs");
-                                        return tiers.map((tier, index) => <div key={`${row.product_id}-${index}`}>Lebih dari {formatNumber(tier.quantity_above)} {tierUnit}: <strong>{formatRupiah(tier.price)}</strong></div>);
+                                        return tiers.map((tier, index) => <div key={`${row.product_id}-${index}`}>Lebih dari {formatNumber(tier.quantity_above)} {tierUnit}: <strong>{formatRupiah(tier.price, 2)}</strong></div>);
                                     },
                                 },
                             ]}
@@ -641,7 +634,7 @@ export default function PriceTiers() {
                                         <div className="tier-base-price">
                                             Harga dasar normal:{" "}
                                             <strong>
-                                                {formatRupiah(basePrice)}/
+                                                {formatRupiah(basePrice, 2)}/
                                                 {selectedUnit}
                                             </strong>
                                         </div>

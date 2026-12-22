@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah as money } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -18,12 +19,6 @@ const fold = (value) =>
     String(value || "")
         .trim()
         .toUpperCase();
-const money = (value) =>
-    new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-    }).format(Number(value) || 0);
 const labelItem = (item) =>
     `${item.name}${item.variant ? ` (${item.variant})` : ""} / ${item.unit_type}`;
 

@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -13,14 +14,6 @@ import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./PackagePrices.css";
-
-function formatRupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 2,
-    }).format(Number(value) || 0);
-}
 
 function tracksStock(product) {
     return product.track_stock != null
@@ -518,7 +511,7 @@ export default function PackagePrices() {
                                 { key: "product_name", title: "Kategori / Bahan", render: (rule) => <><small>{rule.category || "Tanpa Kategori"}</small><br />{rule.product_name || `Bahan tidak tersedia (#${rule.product_id})`}{!rule.valid ? <small className="package-invalid">Bahan / finishing perlu diperiksa.</small> : null}</> },
                                 { key: "finishing_name", title: "Finishing", render: (rule) => rule.finishing_name || `Finishing tidak tersedia (#${rule.finishing_id})` },
                                 { key: "size", title: "Ukuran (m)", render: (rule) => rule.requires_size ? `${Number(rule.panjang)} × ${Number(rule.lebar)}` : "Tanpa Ukuran" },
-                                { key: "price", title: "Harga Final / Set", render: (rule) => formatRupiah(rule.price) },
+                                { key: "price", title: "Harga Final / Set", render: (rule) => formatRupiah(rule.price, 2) },
                                 { key: "order_item_count", title: "Jumlah Item Order", render: (rule) => Number(rule.order_item_count || 0).toLocaleString("id-ID") },
                             ]}
                             actions={(rule) => <div className="package-row-actions"><Button variant="info" onClick={() => openPackage(rule)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeletePackage(rule); }}><Icon name="trash" /> Hapus</Button></div>}
@@ -549,7 +542,7 @@ export default function PackagePrices() {
                             emptyMessage="Belum ada paket gabungan."
                             columns={[
                                 { key: "name", title: "Paket", render: (bundle) => <>{bundle.name || "Produk tidak tersedia"}{bundle.error ? <small className="package-invalid">{bundle.error}</small> : null}</> },
-                                { key: "price", title: "Harga", render: (bundle) => formatRupiah(bundle.price) },
+                                { key: "price", title: "Harga", render: (bundle) => formatRupiah(bundle.price, 2) },
                                 { key: "display_items", title: "Isi", render: (bundle) => (bundle.display_items || bundle.contents || []).map((item, index) => <div key={`${bundle.id}-${index}`}>{Number(item.quantity)} × {item.label}</div>) },
                             ]}
                             actions={(bundle) => <div className="package-row-actions"><Button variant="info" onClick={() => openBundle(bundle)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeleteBundle(bundle); }}><Icon name="trash" /> Hapus</Button></div>}

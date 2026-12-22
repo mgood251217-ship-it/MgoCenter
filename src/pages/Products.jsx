@@ -1,4 +1,5 @@
 import Filter from "../components/Filter/Filter";
+import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Pagination from "../components/Pagination/Pagination";
 import Input from "../components/Input/Input";
@@ -61,14 +62,6 @@ function variantOptionsKey(options) {
     } catch {
         return "";
     }
-}
-
-function formatRupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-    }).format(Number(value) || 0);
 }
 
 function formatNumber(value) {

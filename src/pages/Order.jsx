@@ -1,4 +1,5 @@
 import FormActions from "../components/FormActions/FormActions";
+import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -13,14 +14,6 @@ import Icon from "../components/Icon/Icon";
 import Modal from "../components/Modal/Modal";
 import PageHeader from "../components/PageHeader/PageHeader";
 import "./Order.css";
-
-function rupiah(value) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0,
-    }).format(Number(value) || 0);
-}
 
 function dateLabel(value, includeTime = true) {
     if (!value) return "-";
