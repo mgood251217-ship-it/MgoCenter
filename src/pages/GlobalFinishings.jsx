@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah as currency } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
@@ -243,7 +243,7 @@ export default function GlobalFinishings() {
 
                     {tab === "prices" ? (
                         <>
-                            <Filter as="section" className="gf-card gf-filter-card">
+                            <FilterBar as="section" className="gf-card gf-filter-card" variant="card">
                                 <div className="gf-field">
                                     <label htmlFor="gf-category">
                                         Kategori
@@ -272,7 +272,7 @@ export default function GlobalFinishings() {
                                         )}
                                     </Select>
                                 </div>
-                            </Filter>
+                            </FilterBar>
                             <div className="gf-toolbar">
                                 <Button onClick={() => openMaster(null)}>
                                     <Icon name="plus" size={14} />
@@ -298,7 +298,7 @@ export default function GlobalFinishings() {
                         </>
                     ) : (
                         <>
-                            <Filter as="section" className="gf-card gf-filter-card gf-link-filters">
+                            <FilterBar as="section" className="gf-card gf-filter-card gf-link-filters" variant="card">
                                 <div className="gf-field">
                                     <label htmlFor="gf-link-category">
                                         Kategori Master
@@ -412,7 +412,7 @@ export default function GlobalFinishings() {
                                         ))}
                                     </Select>
                                 </div>
-                            </Filter>
+                            </FilterBar>
                             <section className="gf-card gf-link-summary">
                                 <div className="gf-link-counts">
                                     <strong>

@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import { titleCase } from "../utils/titleCase";
@@ -98,10 +98,9 @@ export default function Receivables() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="receivables-filter-card"
-                onSubmit={handleSubmit(submitFilters)}
-            >
+                onSubmit={handleSubmit(submitFilters)} variant="card">
                 <FormField
                     className="receivables-filter-field"
                     label="Pilih Toko"
@@ -129,7 +128,7 @@ export default function Receivables() {
                         )}
                     </Select>
                 </FormField>
-            </Filter>
+            </FilterBar>
 
             <section className="receivables-total-card">
                 <span>Total Piutang Berjalan</span>

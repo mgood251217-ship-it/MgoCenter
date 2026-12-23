@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
@@ -439,7 +439,7 @@ export default function ProductVariants() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <Filter as="section" layout="none" className="variant-filter-card">
+            <FilterBar as="section" layout="none" className="variant-filter-card" variant="card">
                 <div className="variant-filter-field">
                     <label htmlFor="variant-store">Toko</label>
                     <Select
@@ -508,7 +508,7 @@ export default function ProductVariants() {
                         ))}
                     </Select>
                 </div>
-            </Filter>
+            </FilterBar>
 
             {loading ? (
                 <p className="page-loading">Memuat varian produk...</p>

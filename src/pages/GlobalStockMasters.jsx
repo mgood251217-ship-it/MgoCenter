@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah as money } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
@@ -355,11 +355,13 @@ export default function GlobalStockMasters() {
                             Hubungkan Barang Cabang
                         </Button>
                     </div>
-                    <Filter as="form"
+                    <FilterBar
+                        as="form"
                         className="gsm-filter"
                         onSubmit={searchForm.handleSubmit(({ search: value }) =>
                             updateQuery({ search: value }),
                         )}
+                        variant="card"
                     >
                         {tab === "links" ? (
                             <div className="gsm-field">
@@ -405,7 +407,7 @@ export default function GlobalStockMasters() {
                             <Icon name="search" size={14} />
                             Tampilkan
                         </Button>
-                    </Filter>
+                    </FilterBar>
                     <div className="gsm-toolbar">
                         {tab === "master" ? (
                             <>

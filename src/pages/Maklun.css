@@ -1,20 +1,9 @@
 .maklun-page {
     min-width: 0;
 }
-.maklun-filter-card {
-    margin-bottom: 14px;
-    padding: 16px;
-}
+
 .maklun-filter-field {
-    display: grid;
     flex: 1 1 180px;
-    min-width: 0;
-    gap: 7px;
-}
-.maklun-filter-field label {
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
 }
 .maklun-tabs {
     display: flex;
@@ -70,6 +59,7 @@
     .maklun-filter-field {
         flex: 1 1 200px;
     }
+
     .maklun-filter-card > button {
         margin-left: auto;
     }
@@ -78,8 +68,8 @@
     .maklun-filter-card {
         display: grid;
         grid-template-columns: 1fr;
-        padding: 14px;
     }
+
     .maklun-filter-card > button {
         width: 100%;
     }

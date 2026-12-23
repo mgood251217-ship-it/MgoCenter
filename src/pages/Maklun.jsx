@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateToday, dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -150,11 +150,12 @@ export default function Maklun() {
             {message ? <Alert type="success">{message}</Alert> : null}
             {error && !targetItem ? <Alert type="error">{error}</Alert> : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="maklun-filter-card"
                 onSubmit={filters.handleSubmit((values) =>
                     updateQuery({ ...values, page: "1" }),
                 )}
+                variant="card"
             >
                 <div className="maklun-filter-field">
                     <label htmlFor="maklun-store">Toko</label>
@@ -193,7 +194,7 @@ export default function Maklun() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </Filter>
+            </FilterBar>
 
             <nav className="maklun-tabs" aria-label="Jenis Maklun">
                 <Button

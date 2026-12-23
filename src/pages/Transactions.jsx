@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -217,10 +217,9 @@ export default function Transactions() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="transactions-filter-card"
-                onSubmit={filterForm.handleSubmit(submitFilters)}
-            >
+                onSubmit={filterForm.handleSubmit(submitFilters)} variant="card">
                 <div className="transactions-filter-field transactions-store-field">
                     <label htmlFor="payment-store">Pilih Toko</label>
                     <Select
@@ -284,7 +283,7 @@ export default function Transactions() {
                     <Icon name="search" />
                     Cari
                 </Button>
-            </Filter>
+            </FilterBar>
 
             <section className="table-card">
                 <Table

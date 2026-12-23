@@ -1,24 +1,16 @@
-.orders-filter-card {
-    margin-bottom: 20px;
-    padding: 18px;
-}
-
-.orders-filter-field {
-    display: grid;
-    min-width: 0;
-    gap: 7px;
-}
-
 .orders-filter-field:has(#orders-store) {
     flex: 1.2 1 190px;
 }
+
 .orders-filter-field:has(#orders-start),
 .orders-filter-field:has(#orders-end) {
     flex: 1 1 155px;
 }
+
 .orders-filter-field:has(#orders-search) {
     flex: 1.5 1 220px;
 }
+
 .orders-filter-field:has(#orders-limit) {
     flex: 0.55 1 105px;
 }
@@ -124,10 +116,12 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
     .orders-filter-field:has(#orders-store),
     .orders-filter-field:has(#orders-search) {
         grid-column: 1 / -1;
     }
+
     .orders-filter-card > button {
         grid-column: 1 / -1;
         justify-self: start;

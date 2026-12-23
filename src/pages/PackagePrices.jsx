@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
@@ -434,7 +434,7 @@ export default function PackagePrices() {
             ) : null}
 
             {data ? (
-                <Filter as="section" className="package-filter-card">
+                <FilterBar as="section" className="package-filter-card" variant="card">
                     <div className="package-filter-field">
                         <label htmlFor="package-store">Toko</label>
                         <Select
@@ -478,7 +478,7 @@ export default function PackagePrices() {
                             </Select>
                         </div>
                     ) : null}
-                </Filter>
+                </FilterBar>
             ) : null}
 
             {loading ? (

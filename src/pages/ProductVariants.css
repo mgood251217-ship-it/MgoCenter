@@ -16,17 +16,6 @@
         );
 }
 
-.variant-filter-field {
-    display: grid;
-    min-width: 0;
-    gap: 6px;
-}
-.variant-filter-field label {
-    color: var(--color-text-muted);
-    font-size: 0.82rem;
-    font-weight: 600;
-}
-
 .variant-product-summary {
     display: flex;
     align-items: center;
@@ -157,9 +146,9 @@
     .product-variants-header .page-header-actions {
         justify-content: flex-start;
     }
+
     .variant-filter-card {
         grid-template-columns: 1fr;
-        padding: 16px;
     }
     .variant-filter-product {
         grid-column: auto;

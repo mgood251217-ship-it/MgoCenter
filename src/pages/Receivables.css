@@ -1,14 +1,9 @@
 .receivables-page {
     min-width: 0;
 }
-.receivables-filter-card {
-    margin-bottom: 16px;
-    padding: 16px;
-}
+
 .receivables-filter-field {
-    display: grid;
     width: min(100%, 320px);
-    gap: 7px;
 }
 .receivables-total-card {
     display: grid;
@@ -61,9 +56,6 @@
 }
 
 @media (max-width: 640px) {
-    .receivables-filter-card {
-        padding: 14px;
-    }
     .receivables-total-card {
         padding: 16px;
     }

@@ -1,33 +1,20 @@
 .finance-page {
     min-width: 0;
 }
-.finance-filter-card,
+
 .finance-section {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 12px;
     box-shadow: var(--shadow-card);
 }
-.finance-filter-card {
-    margin-bottom: 18px;
-    padding: 18px;
-}
-.finance-filter-field {
-    display: grid;
-    min-width: 0;
-    gap: 7px;
-}
 .finance-store-field {
     flex: 1.25 1 210px;
 }
+
 .finance-filter-field:has(#finance-start),
 .finance-filter-field:has(#finance-end) {
     flex: 1 1 165px;
-}
-.finance-filter-field label {
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
 }
 .finance-stats-grid {
     display: grid;
@@ -118,11 +105,11 @@
     .finance-filter-card {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        padding: 14px;
     }
     .finance-store-field {
         grid-column: 1 / -1;
     }
+
     .finance-filter-card > button {
         width: 100%;
     }

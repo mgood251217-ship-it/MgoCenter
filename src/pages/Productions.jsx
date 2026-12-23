@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
 import Input from "../components/Input/Input";
@@ -87,10 +87,9 @@ export default function Productions() {
                 description="Rekap jumlah barang terjual dan omset berdasarkan rentang tanggal."
             />
             {error ? <Alert type="error">{error}</Alert> : null}
-            <Filter as="form"
+            <FilterBar as="form"
                 className="production-filter-card"
-                onSubmit={handleSubmit(loadReport)}
-            >
+                onSubmit={handleSubmit(loadReport)} variant="card">
                 <FormField
                     className="production-filter-field production-store-field"
                     label="Pilih Toko"
@@ -131,7 +130,7 @@ export default function Productions() {
                     <Icon name="search" />
                     Terapkan
                 </Button>
-            </Filter>
+            </FilterBar>
 
             <section className="table-card">
                 <Table

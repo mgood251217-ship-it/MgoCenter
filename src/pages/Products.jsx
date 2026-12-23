@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
 import FormActions from "../components/FormActions/FormActions";
@@ -842,12 +842,11 @@ export default function Products() {
             {message ? <Alert type="success">{message}</Alert> : null}
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <Filter as="section" layout="none" className="product-filter-card">
-                <Filter
+            <FilterBar as="section" layout="none" className="product-filter-card" variant="card">
+                <FilterBar
                     as="form"
                     layout="grid"
-                    onSubmit={filterEditor.handleSubmit(submitSearch)}
-                >
+                    onSubmit={filterEditor.handleSubmit(submitSearch)} variant="card">
                     <div className="product-filter-field">
                         <label htmlFor="product-store">Pilih Toko</label>
                         <Select
@@ -939,8 +938,8 @@ export default function Products() {
                     <Button type="submit">
                         <Icon name="search" /> Cari
                     </Button>
-                </Filter>
-            </Filter>
+                </FilterBar>
+            </FilterBar>
 
             {productFormVisible ? (
                 <Modal

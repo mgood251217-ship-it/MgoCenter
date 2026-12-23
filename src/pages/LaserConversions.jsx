@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
@@ -257,7 +257,7 @@ export default function LaserConversions() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <Filter as="section" className="laser-filter-card">
+            <FilterBar as="section" className="laser-filter-card" variant="card">
                 <div>
                     <label htmlFor="laser-store">Toko</label>
                     <Select
@@ -272,7 +272,7 @@ export default function LaserConversions() {
                         ))}
                     </Select>
                 </div>
-            </Filter>
+            </FilterBar>
 
             {loading ? (
                 <p className="page-loading">Memuat konversi laser...</p>

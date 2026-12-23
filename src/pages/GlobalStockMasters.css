@@ -20,18 +20,12 @@
     flex-wrap: wrap;
     gap: 10px;
 }
-.gsm-filter {
-    padding: 16px 18px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    box-shadow: var(--shadow-card);
-}
 .gsm-field {
     display: grid;
     min-width: 0;
     gap: 7px;
 }
+
 .gsm-filter .gsm-field {
     flex: 1 1 250px;
 }

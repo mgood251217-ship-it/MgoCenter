@@ -1,15 +1,8 @@
 .login-activity-page {
     min-width: 0;
 }
-.login-activity-filter {
-    margin-bottom: 14px;
-    padding: 16px;
-}
 .login-activity-field {
-    display: grid;
     flex: 1 1 150px;
-    min-width: 0;
-    gap: 7px;
 }
 .login-activity-store {
     flex: 1.3 1 195px;
@@ -17,6 +10,7 @@
 .login-activity-source {
     flex: 0.8 1 145px;
 }
+
 .login-activity-filter > button {
     flex: 0 0 auto;
 }
@@ -54,12 +48,12 @@
     .login-activity-filter {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        padding: 14px;
     }
     .login-activity-store,
     .login-activity-source {
         grid-column: 1 / -1;
     }
+
     .login-activity-filter > button {
         grid-column: 1 / -1;
         width: 100%;

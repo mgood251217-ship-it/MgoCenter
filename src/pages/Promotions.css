@@ -7,17 +7,18 @@
     flex-wrap: wrap;
     justify-content: flex-end;
 }
-.promotion-filter-field,
+
 .promotion-field {
     display: grid;
     min-width: 0;
     gap: 6px;
 }
+
 .promotion-filter-field {
     flex: 1 1 220px;
     max-width: 360px;
 }
-.promotion-filter-field label,
+
 .promotion-field label {
     color: var(--color-text-muted);
     font-size: 0.82rem;
@@ -103,9 +104,6 @@
     }
     .promotions-header .page-header-actions {
         justify-content: flex-start;
-    }
-    .promotion-filter-card {
-        padding: 16px;
     }
     .promotion-picker,
     .promotion-quantities {

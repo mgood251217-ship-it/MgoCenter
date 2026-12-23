@@ -1,10 +1,6 @@
 .product-history-page {
     min-width: 0;
 }
-.product-history-filter {
-    margin-bottom: 14px;
-    padding: 16px;
-}
 .product-history-field {
     display: grid;
     min-width: 0;
@@ -16,6 +12,7 @@
 .product-history-search {
     flex: 2 1 320px;
 }
+
 .product-history-filter > button {
     flex: 0 0 auto;
 }
@@ -52,8 +49,8 @@
     .product-history-filter {
         display: grid;
         grid-template-columns: 1fr;
-        padding: 14px;
     }
+
     .product-history-filter > button {
         width: 100%;
     }

@@ -151,9 +151,6 @@
 }
 
 @media (max-width: 760px) {
-    .global-filter-card {
-        padding: 16px;
-    }
     .global-filter-grid,
     .global-grid-two,
     .global-grid-three {

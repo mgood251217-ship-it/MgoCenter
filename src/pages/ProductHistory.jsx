@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateLabel } from "../utils/date";
 import { formatNumber } from "../utils/formatNumber";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
@@ -107,10 +107,9 @@ export default function ProductHistory() {
                 </div>
             ) : (
                 <>
-                    <Filter as="form"
+                    <FilterBar as="form"
                         className="product-history-filter"
-                        onSubmit={handleSubmit(submitFilters)}
-                    >
+                        onSubmit={handleSubmit(submitFilters)} variant="card">
                         <FormField
                             className="product-history-field product-history-store"
                             label="Toko"
@@ -148,7 +147,7 @@ export default function ProductHistory() {
                             <Icon name="search" />
                             Tampilkan
                         </Button>
-                    </Filter>
+                    </FilterBar>
 
                     <p className="product-history-total">
                         {formatNumber(data.total)}{" "}

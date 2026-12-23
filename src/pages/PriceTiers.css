@@ -7,17 +7,18 @@
     flex-wrap: wrap;
     justify-content: flex-end;
 }
-.tier-filter-field,
+
 .tier-field {
     display: grid;
     min-width: 0;
     gap: 6px;
 }
+
 .tier-filter-field {
     flex: 1 1 220px;
     max-width: 360px;
 }
-.tier-filter-field label,
+
 .tier-field label {
     color: var(--color-text-muted);
     font-size: 0.82rem;
@@ -98,9 +99,6 @@
     }
     .price-tiers-header .page-header-actions {
         justify-content: flex-start;
-    }
-    .tier-filter-card {
-        padding: 16px;
     }
     .tier-picker {
         grid-template-columns: 1fr;

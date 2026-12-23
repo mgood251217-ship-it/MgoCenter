@@ -14,17 +14,18 @@
     gap: 8px;
     margin: 0 0 18px;
 }
-.package-filter-field,
+
 .package-field {
     display: grid;
     min-width: 0;
     gap: 6px;
 }
+
 .package-filter-field {
     flex: 1 1 220px;
     max-width: 360px;
 }
-.package-filter-field label,
+
 .package-field label {
     color: var(--color-text-muted);
     font-size: 0.82rem;
@@ -127,9 +128,6 @@
     }
     .package-prices-header .page-header-actions {
         justify-content: flex-start;
-    }
-    .package-filter-card {
-        padding: 16px;
     }
     .modal-body > .package-editor-form {
         grid-template-columns: 1fr;

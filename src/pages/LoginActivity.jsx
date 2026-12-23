@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateToday as localToday, dateLabel } from "../utils/date";
 import { titleCase } from "../utils/titleCase";
 import { formatNumber } from "../utils/formatNumber";
@@ -100,10 +100,9 @@ export default function LoginActivity() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="login-activity-filter"
-                onSubmit={handleSubmit(submitFilters)}
-            >
+                onSubmit={handleSubmit(submitFilters)} variant="card">
                 <FormField
                     className="login-activity-field login-activity-store"
                     label="Toko"
@@ -159,7 +158,7 @@ export default function LoginActivity() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </Filter>
+            </FilterBar>
 
             <p className="login-activity-total">
                 {formatNumber(data.total)} login

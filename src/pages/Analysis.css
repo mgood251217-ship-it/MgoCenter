@@ -1,16 +1,10 @@
 .analysis-page {
     min-width: 0;
 }
-.analysis-filter-card {
-    margin-bottom: 16px;
-    padding: 16px;
-}
+
 .analysis-filter-field {
-    display: grid;
     flex: 1 1 190px;
     max-width: 280px;
-    min-width: 0;
-    gap: 7px;
 }
 .analysis-count {
     display: inline-flex;
@@ -48,11 +42,12 @@
     .analysis-filter-card {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        padding: 14px;
     }
+
     .analysis-filter-field {
         max-width: none;
     }
+
     .analysis-filter-card > button {
         grid-column: 1 / -1;
         width: 100%;

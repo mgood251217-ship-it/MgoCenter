@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
@@ -297,7 +297,7 @@ export default function Promotions() {
             ) : null}
 
             {data ? (
-                <Filter as="section" className="promotion-filter-card">
+                <FilterBar as="section" className="promotion-filter-card" variant="card">
                     <div className="promotion-filter-field">
                         <label htmlFor="promotion-store">Toko</label>
                         <Select
@@ -344,7 +344,7 @@ export default function Promotions() {
                             ))}
                         </Select>
                     </div>
-                </Filter>
+                </FilterBar>
             ) : null}
 
             {loading ? <p className="page-loading">Memuat promo...</p> : null}

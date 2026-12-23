@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateToday as localToday, dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import { titleCase } from "../utils/titleCase";
@@ -121,10 +121,9 @@ export default function Activities() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="activities-filter-card"
-                onSubmit={handleSubmit(submitFilters)}
-            >
+                onSubmit={handleSubmit(submitFilters)} variant="card">
                 <FormField
                     className="activities-filter-field activities-store-field"
                     label="Toko"
@@ -176,7 +175,7 @@ export default function Activities() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </Filter>
+            </FilterBar>
 
             <p className="activities-total">
                 {formatNumber(data.total)} aktivitas dan

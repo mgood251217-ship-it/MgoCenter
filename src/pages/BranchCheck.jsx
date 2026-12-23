@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
@@ -400,11 +400,12 @@ export default function BranchCheck() {
             {message ? <Alert type="success">{message}</Alert> : null}
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="branch-check-filter"
                 onSubmit={filterForm.handleSubmit(({ store_id, check_date }) =>
                     loadCheck(store_id, check_date),
                 )}
+                variant="card"
             >
                 <div className="branch-check-filter-field">
                     <label htmlFor="branch-check-store">Pilih Cabang</label>
@@ -453,7 +454,7 @@ export default function BranchCheck() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </Filter>
+            </FilterBar>
 
             {data.history_count > 0 ? (
                 <section className="branch-check-card branch-history-card">

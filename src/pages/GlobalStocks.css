@@ -7,7 +7,7 @@
     flex-wrap: wrap;
     gap: 8px;
 }
-.global-stocks-filter,
+
 .global-stock-category-report,
 .global-stock-deliveries-card,
 .global-stock-empty {
@@ -16,28 +16,24 @@
     border-radius: 12px;
     box-shadow: var(--shadow-card);
 }
-.global-stocks-filter {
-    margin-bottom: 14px;
-    padding: 16px;
-}
+
 .gs-filter-field {
-    display: grid;
     flex: 1 1 160px;
-    min-width: 0;
-    gap: 7px;
 }
+
 .gs-filter-field:first-child {
     flex: 1.2 1 190px;
 }
 .gs-search-field {
     flex: 1.35 1 210px;
 }
-.gs-filter-field label,
+
 .gs-category-create label {
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 600;
 }
+
 .global-stocks-filter > button {
     flex: 0 0 auto;
 }
@@ -374,15 +370,19 @@
     .global-stocks-toolbar {
         justify-content: flex-start;
     }
+
     .global-stocks-filter {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 13px;
     }
-    .gs-filter-field:first-child,
+
+    .gs-filter-field:first-child {
+        grid-column: 1 / -1;
+    }
     .gs-search-field {
         grid-column: 1 / -1;
     }
+
     .global-stocks-filter > button {
         width: 100%;
     }

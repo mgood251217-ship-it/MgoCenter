@@ -1,4 +1,4 @@
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateToday as localToday } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Input from "../components/Input/Input";
@@ -85,10 +85,9 @@ export default function Analysis() {
             />
             {error ? <Alert type="error">{error}</Alert> : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="analysis-filter-card"
-                onSubmit={handleSubmit(submit)}
-            >
+                onSubmit={handleSubmit(submit)} variant="card">
                 <FormField
                     className="analysis-filter-field"
                     label="Dari Tanggal"
@@ -115,7 +114,7 @@ export default function Analysis() {
                     <Icon name="search" />
                     Tampilkan
                 </Button>
-            </Filter>
+            </FilterBar>
 
             <section className="table-card">
                 <Table

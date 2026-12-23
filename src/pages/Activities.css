@@ -1,7 +1,7 @@
 .activities-page {
     min-width: 0;
 }
-.activities-filter-card,
+
 .activities-section,
 .activities-archive-card,
 .activities-no-archives {
@@ -10,15 +10,9 @@
     border-radius: 12px;
     box-shadow: var(--shadow-card);
 }
-.activities-filter-card {
-    margin-bottom: 16px;
-    padding: 16px;
-}
+
 .activities-filter-field {
-    display: grid;
     flex: 1 1 170px;
-    min-width: 0;
-    gap: 7px;
 }
 .activities-store-field {
     flex: 1.3 1 220px;
@@ -113,11 +107,11 @@
     .activities-filter-card {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        padding: 14px;
     }
     .activities-store-field {
         grid-column: 1 / -1;
     }
+
     .activities-filter-card > button {
         grid-column: 1 / -1;
         width: 100%;

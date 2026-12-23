@@ -1,5 +1,5 @@
 import ActionGroup from "../components/ActionGroup/ActionGroup";
-import Filter from "../components/Filter/Filter";
+import FilterBar from "../components/FilterBar/FilterBar";
 import { dateSlash as dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
@@ -175,12 +175,13 @@ export default function Finance() {
                 <Alert type="error">{error}</Alert>
             ) : null}
 
-            <Filter as="form"
+            <FilterBar as="form"
                 className="finance-filter-card"
                 onSubmit={filterForm.handleSubmit((values) => {
                     setMessage("");
                     loadFinance(values);
                 })}
+                variant="card"
             >
                 <div className="finance-filter-field finance-store-field">
                     <label htmlFor="finance-store">Pilih Toko</label>
@@ -216,7 +217,7 @@ export default function Finance() {
                     <Icon name="search" />
                     Terapkan
                 </Button>
-            </Filter>
+            </FilterBar>
 
             <section className="finance-stats-grid">
                 {summary.map(([label, value]) => (

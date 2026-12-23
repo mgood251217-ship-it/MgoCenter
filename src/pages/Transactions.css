@@ -1,18 +1,10 @@
 .transactions-page {
     min-width: 0;
 }
-.transactions-filter-card {
-    margin-bottom: 20px;
-    padding: 18px;
-}
-.transactions-filter-field {
-    display: grid;
-    min-width: 0;
-    gap: 7px;
-}
 .transactions-store-field {
     flex: 1.15 1 175px;
 }
+
 .transactions-filter-field:has(#payment-start),
 .transactions-filter-field:has(#payment-end) {
     flex: 1 1 145px;
@@ -22,11 +14,6 @@
 }
 .transactions-limit-field {
     flex: 0.5 1 95px;
-}
-.transactions-filter-field label {
-    color: var(--color-text-muted);
-    font-size: 0.78rem;
-    font-weight: 600;
 }
 .transactions-muted {
     display: block;
@@ -92,12 +79,12 @@
     .transactions-filter-card {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 14px;
     }
     .transactions-store-field,
     .transactions-search-field {
         grid-column: 1 / -1;
     }
+
     .transactions-filter-card > button {
         width: 100%;
     }
