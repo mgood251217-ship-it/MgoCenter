@@ -38,17 +38,18 @@ export default function Login() {
     });
 
     useEffect(() => {
-        if (
-            !recaptchaSiteKey ||
-            document.querySelector("#mgo-center-recaptcha")
-        )
-            return;
+        if (!recaptchaSiteKey || authenticated) return;
         const script = document.createElement("script");
         script.id = "mgo-center-recaptcha";
         script.src = `https://www.google.com/recaptcha/api.js?render=${recaptchaSiteKey}`;
         script.async = true;
         document.head.appendChild(script);
-    }, []);
+
+        return () => {
+            script.remove();
+            document.querySelectorAll(".grecaptcha-badge").forEach((badge) => badge.remove());
+        };
+    }, [authenticated]);
 
     async function submit({ usernames, password }) {
         setError("");
