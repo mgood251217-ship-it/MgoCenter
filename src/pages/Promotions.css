@@ -37,14 +37,6 @@
 .promotion-invalid {
     color: var(--color-text-muted);
 }
-.promotion-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.promotion-row-actions .button {
-    white-space: nowrap;
-}
 .promotion-empty {
     padding: 24px !important;
     color: var(--color-text-muted);

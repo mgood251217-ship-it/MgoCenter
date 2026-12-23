@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
@@ -691,7 +692,7 @@ export default function GlobalProducts() {
                                     ]}
                                     actions={(product) => {
                                         const summary = data.catalogSummary?.[product.id] || { variants: 0 };
-                                        return <div className="global-row-actions"><Button variant="info" onClick={() => showGlobalModal(product.id, "master")}><Icon name="pen" /> Edit Produk</Button><Button onClick={() => showGlobalModal(product.id, "prices")}><Icon name="tags" /> Maklun &amp; Kegagalan</Button><Button onClick={() => showGlobalModal(product.id, "provision")}><Icon name="plus" /> Varian / Tambah ke Cabang</Button>{summary.variants ? <Button variant="info" onClick={() => showGlobalModal(product.id, "variant-sale")}><Icon name="tags" /> Harga Jual Varian</Button> : null}</div>;
+                                        return <ActionGroup><Button variant="info" onClick={() => showGlobalModal(product.id, "master")}><Icon name="pen" /> Edit Produk</Button><Button onClick={() => showGlobalModal(product.id, "prices")}><Icon name="tags" /> Maklun &amp; Kegagalan</Button><Button onClick={() => showGlobalModal(product.id, "provision")}><Icon name="plus" /> Varian / Tambah ke Cabang</Button>{summary.variants ? <Button variant="info" onClick={() => showGlobalModal(product.id, "variant-sale")}><Icon name="tags" /> Harga Jual Varian</Button> : null}</ActionGroup>;
                                     }}
                                 />
                             </section>

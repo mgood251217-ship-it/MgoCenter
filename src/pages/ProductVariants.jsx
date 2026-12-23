@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -548,7 +549,7 @@ export default function ProductVariants() {
                                 { key: "components", title: "Komponen Produksi", render: (variant) => variant.components?.length ? variant.components.map((component) => <div key={component.recipe_id || `${component.name}-${component.quantity}`}>{component.name}: {component.quantity}</div>) : "—" },
                                 { key: "order_item_count", title: "Item Order", render: (variant) => formatNumber(variant.order_item_count) },
                             ]}
-                            actions={(variant) => <div className="variant-row-actions"><Button variant="info" onClick={() => openVariant(variant)}><Icon name="pen" /> Ubah</Button><Button variant="warning" disabled={!Number(variant.order_item_count)} onClick={() => openMigration(variant)} title={!Number(variant.order_item_count) ? "Varian ini belum dipakai pada item order" : "Migrasikan item order ke varian lain"}><Icon name="exchange-alt" /> Migrasi</Button><Link className="button button-secondary" to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}>Harga Bertingkat</Link><Button variant="danger" onClick={() => setDeleteVariant(variant)}><Icon name="trash" /> Hapus</Button></div>}
+                            actions={(variant) => <ActionGroup><Button variant="info" onClick={() => openVariant(variant)}><Icon name="pen" /> Ubah</Button><Button variant="warning" disabled={!Number(variant.order_item_count)} onClick={() => openMigration(variant)} title={!Number(variant.order_item_count) ? "Varian ini belum dipakai pada item order" : "Migrasikan item order ke varian lain"}><Icon name="exchange-alt" /> Migrasi</Button><Link className="button button-secondary" to={`/price-tiers?store_id=${storeId}&category_id=${categoryId}&product_id=${productId}&product_variant_id=${variant.id}`}>Harga Bertingkat</Link><Button variant="danger" onClick={() => setDeleteVariant(variant)}><Icon name="trash" /> Hapus</Button></ActionGroup>}
                         />
                     </section>
                 </>
@@ -903,7 +904,7 @@ export default function ProductVariants() {
                                             )}
                                         </td>
                                         <td>
-                                            <div className="group-row-actions">
+                                            <ActionGroup gap="compact" wrap={false}>
                                                 <Button
                                                     variant="secondary"
                                                     onClick={() =>
@@ -956,7 +957,7 @@ export default function ProductVariants() {
                                                 >
                                                     Hapus
                                                 </Button>
-                                            </div>
+                                            </ActionGroup>
                                         </td>
                                     </tr>
                                 ))}

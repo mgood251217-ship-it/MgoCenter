@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -480,7 +481,7 @@ export default function PriceTiers() {
                                 const product = productById.get(String(productId));
                                 const name = row.product_name || `Produk tidak tersedia (#${productId})`;
                                 const variantLabel = variantId ? String(row.variant_label || `Varian #${variantId}`).toUpperCase() : "Tanpa varian";
-                                return <div className="tier-row-actions">{product ? <Button variant="info" onClick={() => openEditor(product, variantId)}><Icon name="pen" /> Ubah</Button> : null}<Button variant="danger" onClick={() => openDelete({ product_id: productId, product_variant_id: variantId, name: `${name} / ${variantLabel}` })}><Icon name="trash" /> Hapus</Button></div>;
+                                return <ActionGroup>{product ? <Button variant="info" onClick={() => openEditor(product, variantId)}><Icon name="pen" /> Ubah</Button> : null}<Button variant="danger" onClick={() => openDelete({ product_id: productId, product_variant_id: variantId, name: `${name} / ${variantLabel}` })}><Icon name="trash" /> Hapus</Button></ActionGroup>;
                             }}
                         />
                     </section>

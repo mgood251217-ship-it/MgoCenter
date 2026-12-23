@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -515,7 +516,7 @@ export default function PackagePrices() {
                                 { key: "price", title: "Harga Final / Set", render: (rule) => formatRupiah(rule.price, 2) },
                                 { key: "order_item_count", title: "Jumlah Item Order", render: (rule) => formatNumber(rule.order_item_count) },
                             ]}
-                            actions={(rule) => <div className="package-row-actions"><Button variant="info" onClick={() => openPackage(rule)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeletePackage(rule); }}><Icon name="trash" /> Hapus</Button></div>}
+                            actions={(rule) => <ActionGroup><Button variant="info" onClick={() => openPackage(rule)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeletePackage(rule); }}><Icon name="trash" /> Hapus</Button></ActionGroup>}
                         />
                     </section>
                 </>
@@ -546,7 +547,7 @@ export default function PackagePrices() {
                                 { key: "price", title: "Harga", render: (bundle) => formatRupiah(bundle.price, 2) },
                                 { key: "display_items", title: "Isi", render: (bundle) => (bundle.display_items || bundle.contents || []).map((item, index) => <div key={`${bundle.id}-${index}`}>{Number(item.quantity)} × {item.label}</div>) },
                             ]}
-                            actions={(bundle) => <div className="package-row-actions"><Button variant="info" onClick={() => openBundle(bundle)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeleteBundle(bundle); }}><Icon name="trash" /> Hapus</Button></div>}
+                            actions={(bundle) => <ActionGroup><Button variant="info" onClick={() => openBundle(bundle)}><Icon name="pen" /> Ubah</Button><Button variant="danger" onClick={() => { setError(""); setDeleteBundle(bundle); }}><Icon name="trash" /> Hapus</Button></ActionGroup>}
                         />
                     </section>
                 </>

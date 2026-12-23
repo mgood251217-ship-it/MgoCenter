@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import FormActions from "../components/FormActions/FormActions";
 import { dateLabel } from "../utils/date";
 import Textarea from "../components/Textarea/Textarea";
@@ -374,7 +375,7 @@ export default function Tutorials() {
                                             <Icon name="calendar" />
                                             {dateLabel(tutorial.created_at, { month: "2-digit" })}
                                         </time>
-                                        <div className="tutorial-actions">
+                                        <ActionGroup className="action-group-compact" gap="compact" wrap={false}>
                                             <Button
                                                 variant="info"
                                                 onClick={() =>
@@ -393,7 +394,7 @@ export default function Tutorials() {
                                                 <Icon name="trash" />
                                                 Hapus
                                             </Button>
-                                        </div>
+                                        </ActionGroup>
                                     </footer>
                                 </article>
                             );

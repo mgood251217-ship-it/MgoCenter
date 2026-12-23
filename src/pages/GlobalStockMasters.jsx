@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as money } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
@@ -623,7 +624,7 @@ export default function GlobalStockMasters() {
                                                                             </Button>
                                                                         </td>
                                                                         <td>
-                                                                            <div className="gsm-row-actions">
+                                                                            <ActionGroup minWidth="275px" gap="compact">
                                                                                 <Button
                                                                                     variant="info"
                                                                                     onClick={() =>
@@ -678,7 +679,7 @@ export default function GlobalStockMasters() {
                                                                                     Semua
                                                                                     Cabang
                                                                                 </Button>
-                                                                            </div>
+                                                                            </ActionGroup>
                                                                         </td>
                                                                     </tr>
                                                                 ),

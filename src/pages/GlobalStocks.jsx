@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as money } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -492,7 +493,7 @@ export default function GlobalStocks() {
                                         <td rowSpan="2">{money(price)}</td>
                                         {showActions ? (
                                             <td rowSpan="2">
-                                                <div className="global-stock-row-actions">
+                                                <ActionGroup className="action-group-dense" justify="center" gap="tight">
                                                     {permissions.migrate_global_stock ? (
                                                         <Button
                                                             variant="warning"
@@ -532,7 +533,7 @@ export default function GlobalStocks() {
                                                             Hapus
                                                         </Button>
                                                     ) : null}
-                                                </div>
+                                                </ActionGroup>
                                             </td>
                                         ) : null}
                                         <td

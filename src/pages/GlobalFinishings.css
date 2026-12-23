@@ -44,15 +44,6 @@
     color: var(--color-text-muted);
     font-size: 0.75rem;
 }
-.gf-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.gf-row-actions .button {
-    min-height: 36px;
-    padding: 0 11px;
-}
 .gf-empty {
     padding: 30px !important;
     color: var(--color-text-muted);
@@ -189,8 +180,5 @@
     .gf-filter-card {
         display: grid;
         grid-template-columns: 1fr;
-    }
-    .gf-row-actions .button {
-        flex: 1;
     }
 }

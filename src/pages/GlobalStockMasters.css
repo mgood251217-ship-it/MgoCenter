@@ -97,17 +97,6 @@
     margin-top: 9px;
     font-size: 0.72rem;
 }
-.gsm-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    min-width: 275px;
-}
-.gsm-row-actions .button {
-    min-height: 34px;
-    padding: 0 9px;
-    font-size: 0.75rem;
-}
 .gsm-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

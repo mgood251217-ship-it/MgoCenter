@@ -203,17 +203,6 @@
     gap: 5px;
     font-size: 0.68rem;
 }
-.global-stock-row-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-.global-stock-row-actions .button {
-    min-height: 29px;
-    padding: 0 7px;
-    font-size: 0.68rem;
-}
 .global-stock-balance {
     font-weight: 700;
 }
@@ -234,12 +223,12 @@
     font-weight: 600;
     text-align: left;
 }
-.global-stock-daily-table .global-stock-row-actions {
+.global-stock-daily-table .action-group {
     flex-direction: column;
     align-items: center;
     gap: 3px;
 }
-.global-stock-daily-table .global-stock-row-actions .button {
+.global-stock-daily-table .action-group > .button {
     width: 100%;
     max-width: 64px;
     min-height: 24px;

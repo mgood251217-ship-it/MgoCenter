@@ -41,14 +41,6 @@
 .tier-page-actions {
     margin-bottom: 16px;
 }
-.tier-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.tier-row-actions .button {
-    white-space: nowrap;
-}
 .tier-empty {
     padding: 24px !important;
     color: var(--color-text-muted);

@@ -48,16 +48,6 @@
     color: var(--color-text-muted);
     font-size: 0.85rem;
 }
-.variant-row-actions,
-.group-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-}
-.variant-row-actions .button {
-    white-space: nowrap;
-}
 .variant-empty {
     padding: 24px !important;
     color: var(--color-text-muted);
@@ -133,10 +123,6 @@
 .variant-components-section {
     padding-top: 8px;
     border-top: 1px solid var(--color-border);
-}
-.group-row-actions .button {
-    min-width: 42px;
-    padding: 0 10px;
 }
 .migration-form {
     align-items: center;

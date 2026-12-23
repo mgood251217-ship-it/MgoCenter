@@ -51,11 +51,6 @@
     color: #b45309;
     background: rgba(245, 158, 11, 0.16);
 }
-.transactions-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
 .transactions-icon-button {
     display: inline-flex;
     align-items: center;

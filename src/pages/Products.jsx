@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -1266,7 +1267,7 @@ export default function Products() {
                                 { key: "variant_count", title: "Varian", render: (row) => formatNumber(row.variant_count) },
                                 { key: "order_item_count", title: "Item Order", render: (row) => formatNumber(row.order_item_count) },
                             ]}
-                            actions={(row) => <div className="product-row-actions"><Button variant="info" onClick={() => openProduct(row)}><Icon name="pen" /> Edit</Button><Button variant="danger" onClick={() => deleteItem("product", row.product_id)}><Icon name="trash" /> Hapus</Button><Link className="button button-secondary" to={`/product-variants?store_id=${storeId}&category_id=${row.category_id || 0}&product_id=${row.product_id}`}>Edit Varian</Link><Button variant="info" onClick={() => openCopy("product", [row.product_id])}><Icon name="copy" /> Salin</Button>{allAccess && data.global_products_ready ? <Button variant="info" onClick={() => openGlobalLink(row)}><Icon name="link" /> {row.global_product ? "Ubah Hubungan" : "Hubungkan Master"}</Button> : null}<Button variant="warning" disabled={!Number(row.order_item_count)} onClick={() => openProductMigration(row)} title={!Number(row.order_item_count) ? "Tidak ada item order untuk dimigrasikan" : "Pindahkan item order ke produk lain"}><Icon name="exchange-alt" /> Migrasi</Button>{data.finishing_settings_ready ? <Button variant="info" onClick={() => openProductFinishings(row)}><Icon name="layer-group" /> Atur Finishing</Button> : null}</div>}
+                            actions={(row) => <ActionGroup><Button variant="info" onClick={() => openProduct(row)}><Icon name="pen" /> Edit</Button><Button variant="danger" onClick={() => deleteItem("product", row.product_id)}><Icon name="trash" /> Hapus</Button><Link className="button button-secondary" to={`/product-variants?store_id=${storeId}&category_id=${row.category_id || 0}&product_id=${row.product_id}`}>Edit Varian</Link><Button variant="info" onClick={() => openCopy("product", [row.product_id])}><Icon name="copy" /> Salin</Button>{allAccess && data.global_products_ready ? <Button variant="info" onClick={() => openGlobalLink(row)}><Icon name="link" /> {row.global_product ? "Ubah Hubungan" : "Hubungkan Master"}</Button> : null}<Button variant="warning" disabled={!Number(row.order_item_count)} onClick={() => openProductMigration(row)} title={!Number(row.order_item_count) ? "Tidak ada item order untuk dimigrasikan" : "Pindahkan item order ke produk lain"}><Icon name="exchange-alt" /> Migrasi</Button>{data.finishing_settings_ready ? <Button variant="info" onClick={() => openProductFinishings(row)}><Icon name="layer-group" /> Atur Finishing</Button> : null}</ActionGroup>}
                         />
                         <Pagination
                             page={data.current_page}
@@ -1308,7 +1309,7 @@ export default function Products() {
                                 { key: "stock", title: "Stok", render: (row) => tracksStock(row) ? formatNumber(row.stock) : "Tanpa batas" },
                                 { key: "order_item_count", title: "Jumlah Item Order", render: (row) => formatNumber(row.order_item_count) },
                             ]}
-                            actions={(row) => <div className="product-row-actions"><Button variant="info" onClick={() => openFinishing(row)}><Icon name="pen" /> Edit</Button><Button variant="danger" onClick={() => deleteItem("finishing", row.finishing_id)}><Icon name="trash" /> Hapus</Button><Button variant="info" onClick={() => openCopy("finishing", [row.finishing_id])}><Icon name="copy" /> Salin</Button><Button variant="warning" onClick={() => { setError(""); setFinishingMigrationId(row.finishing_id); setTargetFinishingId(""); }}><Icon name="exchange-alt" /> Migrasi</Button></div>}
+                            actions={(row) => <ActionGroup><Button variant="info" onClick={() => openFinishing(row)}><Icon name="pen" /> Edit</Button><Button variant="danger" onClick={() => deleteItem("finishing", row.finishing_id)}><Icon name="trash" /> Hapus</Button><Button variant="info" onClick={() => openCopy("finishing", [row.finishing_id])}><Icon name="copy" /> Salin</Button><Button variant="warning" onClick={() => { setError(""); setFinishingMigrationId(row.finishing_id); setTargetFinishingId(""); }}><Icon name="exchange-alt" /> Migrasi</Button></ActionGroup>}
                         />
                     </section>
 
@@ -1330,7 +1331,7 @@ export default function Products() {
                                 { key: "product_count", title: "Jumlah Produk", render: (row) => formatNumber(row.product_count) },
                                 { key: "finishing_count", title: "Jumlah Finishing", render: (row) => formatNumber(row.finishing_count) },
                             ]}
-                            actions={(row) => <div className="product-row-actions"><Button variant="info" onClick={() => updateFilters((current) => ({ ...current, category_id: String(row.category_id), page: "1" }))}>Lihat Produk</Button><Button variant="danger" disabled={Number(row.product_count) > 0 || Number(row.finishing_count) > 0} onClick={() => deleteCategoryItem(row.category_id)}>Hapus</Button></div>}
+                            actions={(row) => <ActionGroup><Button variant="info" onClick={() => updateFilters((current) => ({ ...current, category_id: String(row.category_id), page: "1" }))}>Lihat Produk</Button><Button variant="danger" disabled={Number(row.product_count) > 0 || Number(row.finishing_count) > 0} onClick={() => deleteCategoryItem(row.category_id)}>Hapus</Button></ActionGroup>}
                         />
                     </section>
                 </>

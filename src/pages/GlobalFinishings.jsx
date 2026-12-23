@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah as currency } from "../utils/formatRupiah";
 import { formatNumber } from "../utils/formatNumber";
@@ -291,7 +292,7 @@ export default function GlobalFinishings() {
                                         { key: "failed_price", title: "Kegagalan", render: (item) => currency(item.failed_price) },
                                         { key: "stores", title: "Cabang Terhubung", render: (item) => `${Number(data.catalogSummary?.[item.id]?.stores || 0)} cabang` },
                                     ]}
-                                    actions={(item) => <div className="gf-row-actions"><Button variant="info" onClick={() => openMaster(item)}><Icon name="pen" size={14} /> Edit</Button><Button onClick={() => openPrices(item)}><Icon name="wallet" size={14} /> Maklun &amp; Kegagalan</Button></div>}
+                                    actions={(item) => <ActionGroup className="action-group-compact" gap="compact"><Button variant="info" onClick={() => openMaster(item)}><Icon name="pen" size={14} /> Edit</Button><Button onClick={() => openPrices(item)}><Icon name="wallet" size={14} /> Maklun &amp; Kegagalan</Button></ActionGroup>}
                                 />
                             </section>
                         </>
@@ -457,7 +458,7 @@ export default function GlobalFinishings() {
                                             ) : null}
                                         </p>
                                         {selected ? (
-                                            <div className="gf-row-actions">
+                                            <ActionGroup gap="compact">
                                                 <Button
                                                     onClick={() =>
                                                         setModal("link")
@@ -481,7 +482,7 @@ export default function GlobalFinishings() {
                                                         Lepaskan Hubungan
                                                     </Button>
                                                 ) : null}
-                                            </div>
+                                            </ActionGroup>
                                         ) : (
                                             <p>
                                                 Pilih master finishing tujuan di

@@ -49,24 +49,6 @@
     margin-top: 5px;
     color: var(--color-text-muted);
 }
-.user-row-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-    min-width: 0;
-}
-.user-row-actions .button {
-    min-height: 36px;
-    padding: 0 10px;
-    font-size: 0.78rem;
-    white-space: nowrap;
-}
-.user-row-actions select {
-    width: auto;
-    min-width: 100px;
-    max-width: 150px;
-}
 .user-empty-state {
     margin-top: 18px;
     padding: 22px;
@@ -74,9 +56,4 @@
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: 12px;
-}
-@media (max-width: 720px) {
-    .user-row-actions {
-        align-items: stretch;
-    }
 }

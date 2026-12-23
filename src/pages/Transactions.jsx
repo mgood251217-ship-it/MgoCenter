@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
@@ -301,11 +302,11 @@ export default function Transactions() {
                         { key: "date", title: "Tanggal", render: (row) => dateLabel(row.date, { month: "2-digit" }) },
                     ]}
                     actions={(row) => (
-                        <div className="transactions-actions">
+                        <ActionGroup gap="compact" wrap={false}>
                             <Link className="transactions-icon-button" to={`/order?store_id=${encodeURIComponent(row.store_id)}&id=${encodeURIComponent(row.order_id)}`} title="Buka Order" aria-label="Buka Order"><Icon name="folder-open" /></Link>
                             <Button variant="info" className="transactions-icon-button" onClick={() => openEdit(row)} title="Edit Pembayaran" aria-label="Edit Pembayaran"><Icon name="pen" /></Button>
                             <Button variant="danger" className="transactions-icon-button" onClick={() => { setDeleting(row); deleteForm.reset({ keterangan_hapus: "" }); setError(""); }} title="Hapus Pembayaran" aria-label="Hapus Pembayaran"><Icon name="trash" /></Button>
-                        </div>
+                        </ActionGroup>
                     )}
                 />
                 <Pagination

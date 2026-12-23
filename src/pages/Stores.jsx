@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import FormActions from "../components/FormActions/FormActions";
 import { titleCase } from "../utils/titleCase";
 import Textarea from "../components/Textarea/Textarea";
@@ -228,10 +229,10 @@ export default function Stores() {
                         { key: "total_karyawan", title: "Karyawan", render: (store) => `${store.total_karyawan || 0} Orang` },
                     ]}
                     actions={(store) => (
-                        <div className="store-row-actions">
+                        <ActionGroup gap="normal" wrap={false}>
                             <Button variant="info" onClick={() => openEdit(store)}>Edit</Button>
                             <Button variant="danger" onClick={() => handleDesktopLogin(store.store_id)}>Kelola</Button>
-                        </div>
+                        </ActionGroup>
                     )}
                 />
             </section>

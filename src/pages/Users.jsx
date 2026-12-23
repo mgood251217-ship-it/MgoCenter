@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import FormActions from "../components/FormActions/FormActions";
 import { titleCase } from "../utils/titleCase";
 import { formatNumber } from "../utils/formatNumber";
@@ -265,7 +266,7 @@ export default function Users() {
                                     { key: "role", title: "Peran", render: (user) => <><span className="user-role-badge">{user.role}</span>{user.role === "PRODUKSI" ? <small className="production-label">{user.production_sections?.join(", ") || "OUTDOOR"}</small> : null}</> },
                                     { key: "order_count", title: "Jumlah Order", render: (user) => countLabel(user.order_count) },
                                 ]}
-                                actions={(user) => <div className="user-row-actions">{canMigrate && Number(user.order_count) > 0 ? <Button variant="warning" onClick={() => { setMigration(user); setTargetUserId(""); }}>Migrasi Order</Button> : null}<Button variant="info" onClick={() => openEdit(user)}>Edit</Button><Button variant="danger" onClick={() => handleStatus(user, false)}>Hapus</Button><Select aria-label={`Pindahkan ${user.name}`} defaultValue="" onChange={(event) => handleMove(user, event.target.value)}><option value="">Pindah</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id} disabled={String(store.store_id) === String(user.store_id)}>{store.name}</option>)}</Select>{canManage ? <Button variant="danger" onClick={() => handleDesktopLogin(user)}>Kelola</Button> : null}</div>}
+                                actions={(user) => <ActionGroup className="action-group-compact">{canMigrate && Number(user.order_count) > 0 ? <Button variant="warning" onClick={() => { setMigration(user); setTargetUserId(""); }}>Migrasi Order</Button> : null}<Button variant="info" onClick={() => openEdit(user)}>Edit</Button><Button variant="danger" onClick={() => handleStatus(user, false)}>Hapus</Button><Select aria-label={`Pindahkan ${user.name}`} defaultValue="" onChange={(event) => handleMove(user, event.target.value)}><option value="">Pindah</option>{data.stores.map((store) => <option key={store.store_id} value={store.store_id} disabled={String(store.store_id) === String(user.store_id)}>{store.name}</option>)}</Select>{canManage ? <Button variant="danger" onClick={() => handleDesktopLogin(user)}>Kelola</Button> : null}</ActionGroup>}
                             />
                         </div>
                     </section>
@@ -295,7 +296,7 @@ export default function Users() {
                                 { key: "role", title: "Peran", render: (user) => <span className="user-role-badge">{user.role}</span> },
                                 { key: "order_count", title: "Jumlah Order", render: (user) => countLabel(user.order_count) },
                             ]}
-                            actions={(user) => <div className="user-row-actions">{canMigrate && Number(user.order_count) > 0 ? <Button variant="warning" onClick={() => { setMigration(user); setTargetUserId(""); }}>Migrasi Order</Button> : null}<Button variant="success" onClick={() => handleStatus(user, true)}>Pulihkan</Button></div>}
+                            actions={(user) => <ActionGroup className="action-group-compact">{canMigrate && Number(user.order_count) > 0 ? <Button variant="warning" onClick={() => { setMigration(user); setTargetUserId(""); }}>Migrasi Order</Button> : null}<Button variant="success" onClick={() => handleStatus(user, true)}>Pulihkan</Button></ActionGroup>}
                         />
                     </div>
                 </section>

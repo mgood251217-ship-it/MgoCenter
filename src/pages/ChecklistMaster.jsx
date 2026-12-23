@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
 import { useCallback, useEffect, useState } from "react";
@@ -150,7 +151,7 @@ export default function ChecklistMaster() {
     ) {
         const hiddenCount = node.hidden_stores?.length || 0;
         return (
-            <div className="checklist-master-actions">
+            <ActionGroup className="action-group-icon-buttons" gap="compact" wrap={false}>
                 <Button
                     variant="info"
                     title={
@@ -200,7 +201,7 @@ export default function ChecklistMaster() {
                         <Icon name="plus" />
                     </Button>
                 ) : null}
-            </div>
+            </ActionGroup>
         );
     }
 

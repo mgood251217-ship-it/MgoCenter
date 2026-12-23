@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { formatRupiah } from "../utils/formatRupiah";
 import FormActions from "../components/FormActions/FormActions";
@@ -315,10 +316,10 @@ export default function LaserConversions() {
                                 { key: "laser_name", title: "Bahan Print", render: (rule) => rule.laser_name || `Bahan tidak tersedia (#${rule.laser_product_id})` },
                             ]}
                             actions={(rule) => (
-                                <div className="laser-row-actions">
+                                <ActionGroup>
                                     <Button variant="info" onClick={() => openEditor(rule)}><Icon name="pen" /> Ubah</Button>
                                     <Button variant="danger" onClick={() => { setError(""); setDeleteRule(rule); }}><Icon name="trash" /> Hapus</Button>
-                                </div>
+                                </ActionGroup>
                             )}
                         />
                     </section>

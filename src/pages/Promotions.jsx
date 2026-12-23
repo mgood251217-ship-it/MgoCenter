@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import FormActions from "../components/FormActions/FormActions";
 import Input from "../components/Input/Input";
@@ -260,7 +261,7 @@ export default function Promotions() {
         );
         const name = rule.product_name || `Produk tidak tersedia (#${rule.product_id})`;
         return (
-            <div className="promotion-row-actions">
+            <ActionGroup>
                 {product ? (
                     <Button variant="info" onClick={() => openEditor(product)}>
                         <Icon name="pen" /> Ubah
@@ -275,7 +276,7 @@ export default function Promotions() {
                 >
                     <Icon name="trash" /> Hapus
                 </Button>
-            </div>
+            </ActionGroup>
         );
     };
 

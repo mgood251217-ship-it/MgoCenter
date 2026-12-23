@@ -1,0 +1,90 @@
+.action-group {
+    display: flex;
+    min-width: 0;
+}
+
+.action-group-row {
+    flex-direction: row;
+}
+
+.action-group-column {
+    flex-direction: column;
+}
+
+.action-group-gap-tight {
+    gap: 4px;
+}
+
+.action-group-gap-compact {
+    gap: 6px;
+}
+
+.action-group-gap-normal {
+    gap: 8px;
+}
+
+.action-group-gap-loose {
+    gap: 12px;
+}
+
+.action-group-align-start {
+    align-items: flex-start;
+}
+
+.action-group-align-center {
+    align-items: center;
+}
+
+.action-group-align-stretch {
+    align-items: stretch;
+}
+
+.action-group-justify-start {
+    justify-content: flex-start;
+}
+
+.action-group-justify-center {
+    justify-content: center;
+}
+
+.action-group-justify-end {
+    justify-content: flex-end;
+}
+
+.action-group-wrap {
+    flex-wrap: wrap;
+}
+
+.action-group > .button {
+    white-space: nowrap;
+}
+
+.action-group > .center-select {
+    width: auto;
+    min-width: 100px;
+    max-width: 150px;
+}
+
+.action-group-compact > .button {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 0.78rem;
+}
+
+.action-group-dense > .button {
+    min-height: 29px;
+    padding: 0 7px;
+    font-size: 0.68rem;
+}
+
+.action-group-icon-buttons > .button {
+    width: 34px;
+    min-width: 34px;
+    min-height: 34px;
+    height: 34px;
+    padding: 0;
+}
+
+.action-group-stretch > .button {
+    flex: 1;
+}

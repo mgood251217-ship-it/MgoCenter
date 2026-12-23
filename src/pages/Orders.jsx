@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
@@ -225,11 +226,11 @@ export default function Orders() {
                         { key: "payment_status", title: "Pembayaran", render: (order) => { const status = paymentStatus(order); return <span className={`orders-payment-badge ${status.className}`}>{status.label}</span>; } },
                     ]}
                     actions={(order) => (
-                        <div className="orders-actions">
+                        <ActionGroup gap="compact" wrap={false}>
                             <Link className="orders-icon-button open-order" to={`/order?store_id=${encodeURIComponent(storeId)}&id=${encodeURIComponent(order.order_id)}`} title="Buka Order" aria-label={`Buka order ${order.nomorator}`}><Icon name="folder-open" /></Link>
                             <button type="button" className="orders-icon-button clear-order" title="Kosongkan Item Order" aria-label={`Kosongkan item order ${order.nomorator}`} onClick={() => setActiveOrder({ order, action: "clear" })}><Icon name="eraser" /></button>
                             <button type="button" className="orders-icon-button delete-order" title="Hapus Order" aria-label={`Hapus order ${order.nomorator}`} onClick={() => { setReason(""); setActiveOrder({ order, action: "delete" }); }}><Icon name="trash" /></button>
-                        </div>
+                        </ActionGroup>
                     )}
                 />
 

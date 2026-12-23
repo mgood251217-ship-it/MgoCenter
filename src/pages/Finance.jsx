@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import Filter from "../components/Filter/Filter";
 import { dateSlash as dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
@@ -260,10 +261,10 @@ export default function Finance() {
                             { key: "date", title: "Tanggal", render: (row) => dateLabel(row.date) },
                         ]}
                         actions={(row) => (
-                            <div className="finance-actions">
+                            <ActionGroup gap="compact" wrap={false}>
                                 <Button variant="info" className="finance-icon-button" onClick={() => openEdit("expenditure", row)} title="Edit Pengeluaran" aria-label="Edit Pengeluaran"><Icon name="pen" /></Button>
                                 <Button variant="danger" className="finance-icon-button" onClick={() => { setDeleting({ type: "expenditure", row }); deleteForm.reset({ keterangan_hapus: "" }); setError(""); }} title="Hapus Pengeluaran" aria-label="Hapus Pengeluaran"><Icon name="trash" /></Button>
-                            </div>
+                            </ActionGroup>
                         )}
                     />
                 </section>
@@ -284,10 +285,10 @@ export default function Finance() {
                             { key: "date", title: "Tanggal", render: (row) => dateLabel(row.date) },
                         ]}
                         actions={(row) => (
-                            <div className="finance-actions">
+                            <ActionGroup gap="compact" wrap={false}>
                                 <Button variant="info" className="finance-icon-button" onClick={() => openEdit("income", row)} title="Edit Pemasukan" aria-label="Edit Pemasukan"><Icon name="pen" /></Button>
                                 <Button variant="danger" className="finance-icon-button finance-delete-button" onClick={() => { setDeleting({ type: "income", row }); deleteForm.reset({ keterangan_hapus: "" }); setError(""); }} title="Hapus Pemasukan" aria-label="Hapus Pemasukan"><Icon name="trash" /></Button>
-                            </div>
+                            </ActionGroup>
                         )}
                     />
                 </section>

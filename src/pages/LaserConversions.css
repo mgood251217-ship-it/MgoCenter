@@ -34,14 +34,6 @@
 .laser-invalid {
     color: #b91c1c;
 }
-.laser-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.laser-row-actions .button {
-    white-space: nowrap;
-}
 .laser-empty {
     padding: 24px !important;
     color: var(--color-text-muted);

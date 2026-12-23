@@ -155,19 +155,6 @@
     color: #b45309 !important;
 }
 
-.product-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.product-row-actions .button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    white-space: nowrap;
-}
-
 .product-empty {
     padding: 24px !important;
     color: var(--color-text-muted);

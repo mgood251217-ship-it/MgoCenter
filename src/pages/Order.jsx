@@ -1,3 +1,4 @@
+import ActionGroup from "../components/ActionGroup/ActionGroup";
 import FormActions from "../components/FormActions/FormActions";
 import { dateLabel } from "../utils/date";
 import { formatRupiah as rupiah } from "../utils/formatRupiah";
@@ -1249,7 +1250,7 @@ export default function Order() {
                                         { key: "unit", title: "Sat", render: (item) => formatNumber(item.unit) },
                                         { key: "amount", title: "Jumlah", render: (item) => rupiah(item.amount) },
                                     ]}
-                                    actions={(item) => <div className="order-item-actions"><button type="button" className="order-maklun-item" title="Atur Maklun" onClick={() => { maklunForm.reset({ store_id: String(item.maklun || "0") }); setEditingMaklun(item); }}><Icon name="handshake" size={14} />{item.maklun_store || "Maklun"}</button><button type="button" className="order-delete-item" title="Hapus Item" aria-label={`Hapus item ${item.judul || item.product_name || ""}`} onClick={() => setDeletingItem(item)}><Icon name="trash" /></button></div>}
+                                    actions={(item) => <ActionGroup gap="compact" wrap={false}><button type="button" className="order-maklun-item" title="Atur Maklun" onClick={() => { maklunForm.reset({ store_id: String(item.maklun || "0") }); setEditingMaklun(item); }}><Icon name="handshake" size={14} />{item.maklun_store || "Maklun"}</button><button type="button" className="order-delete-item" title="Hapus Item" aria-label={`Hapus item ${item.judul || item.product_name || ""}`} onClick={() => setDeletingItem(item)}><Icon name="trash" /></button></ActionGroup>}
                                     footerRows={[{ className: "order-total-row", cells: [{ content: "TOTAL:", colSpan: 5 }, { content: rupiah(total) }, { content: "" }] }]}
                                     footerPlacement="tfoot"
                                 />

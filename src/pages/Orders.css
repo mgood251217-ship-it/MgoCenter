@@ -68,11 +68,6 @@
     background: rgba(239, 68, 68, 0.13);
 }
 
-.orders-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
 .orders-icon-button {
     display: inline-grid;
     width: 34px;

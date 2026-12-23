@@ -39,14 +39,6 @@
 .global-page-actions {
     margin-bottom: 16px;
 }
-.global-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.global-row-actions .button {
-    white-space: nowrap;
-}
 .global-empty {
     padding: 24px !important;
     color: var(--color-text-muted);
@@ -172,9 +164,6 @@
     }
     .global-option-row {
         grid-template-columns: 1fr;
-    }
-    .global-products-page .global-row-actions {
-        align-items: flex-start;
     }
 }
 

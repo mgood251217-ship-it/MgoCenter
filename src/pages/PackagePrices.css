@@ -45,14 +45,6 @@
 .package-invalid {
     color: #b91c1c;
 }
-.package-row-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.package-row-actions .button {
-    white-space: nowrap;
-}
 .package-empty {
     padding: 24px !important;
     color: var(--color-text-muted);
