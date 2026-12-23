@@ -80,6 +80,8 @@ export default function GlobalProducts() {
     const [editVariantId, setEditVariantId] = useState("");
     const [variantSaveScope, setVariantSaveScope] = useState("global");
     const [addToStores, setAddToStores] = useState(true);
+    const [provisionTargetScope, setProvisionTargetScope] = useState("all");
+    const [provisionTargetStoreIds, setProvisionTargetStoreIds] = useState([]);
     const pricesForm = useForm({
         defaultValues: {
             maklun_price: "",
@@ -201,7 +203,11 @@ export default function GlobalProducts() {
 
     function prepareGlobalModal(which, product = global) {
         if (!product) return;
-        if (which === "master")
+        if (which === "master") {
+            const linkedProduct = (data?.products || []).find(
+                (row) =>
+                    Number(row.global_product_id) === Number(product.id),
+            );
             masterForm.reset({
                 id: String(product.id || 0),
                 name: product.name || "",
@@ -210,8 +216,9 @@ export default function GlobalProducts() {
                 track_stock: String(product.track_stock ?? 1),
                 save_scope: "global",
                 linked_fields: [],
-                linked_price: "",
+                linked_price: String(linkedProduct?.price ?? 0),
             });
+        }
         if (which === "prices")
             pricesForm.reset({
                 maklun_price: String(product.maklun_price ?? 0),
@@ -235,6 +242,8 @@ export default function GlobalProducts() {
                 new_variant_price: "",
             });
             setProvideMode("existing");
+            setProvisionTargetScope("all");
+            setProvisionTargetStoreIds([]);
             setSelectedVariantIds(
                 variants.map((variant) => String(variant.id)),
             );
@@ -284,6 +293,10 @@ export default function GlobalProducts() {
 
     function openMaster(product = null) {
         setError("");
+        const linkedProduct = (data?.products || []).find(
+            (row) =>
+                Number(row.global_product_id) === Number(product?.id),
+        );
         masterForm.reset({
             id: String(product?.id || 0),
             name: product?.name || "",
@@ -292,7 +305,7 @@ export default function GlobalProducts() {
             track_stock: String(product?.track_stock ?? 1),
             save_scope: "global",
             linked_fields: [],
-            linked_price: "",
+            linked_price: String(linkedProduct?.price ?? 0),
         });
         setActiveModal("master");
     }
@@ -407,11 +420,13 @@ export default function GlobalProducts() {
             maklun_price: values.id === "0" ? 0 : (global?.maklun_price ?? 0),
         };
         if (!data?.globalStockTrackingReady) delete body.track_stock;
-        if (
-            values.save_scope === "linked" &&
-            values.linked_fields.includes("price")
-        )
+        if (values.id !== "0") {
+            body.save_scope = "linked";
+            body.linked_fields = [
+                ...new Set([...values.linked_fields, "price"]),
+            ];
             body.linked_price = values.linked_price;
+        }
         submitGlobal("save", body);
     }
 
@@ -469,6 +484,9 @@ export default function GlobalProducts() {
                 provide_variant_ids: selectedVariantIds,
                 provide_variant_prices: variantPrices,
                 provide_recipes: recipes,
+                ...(provisionTargetScope === "selected"
+                    ? { target_store_ids: provisionTargetStoreIds }
+                    : {}),
             });
         } else if (provideMode === "new") {
             submitGlobal("add_variant", {
@@ -477,6 +495,9 @@ export default function GlobalProducts() {
                 variant_option_names: optionPairs().map((row) => row.name),
                 variant_option_values: optionPairs().map((row) => row.value),
                 add_to_stores: addToStores ? "1" : "0",
+                ...(provisionTargetScope === "selected"
+                    ? { target_store_ids: provisionTargetStoreIds }
+                    : {}),
                 provide_new_price: values.new_variant_price,
                 provide_new_recipes: newVariantRecipes,
             });
@@ -1101,6 +1122,26 @@ export default function GlobalProducts() {
                                 </Select>
                             </div>
                         </div>
+                        {masterValues.id !== "0" ? (
+                            <div className="global-field">
+                                <label htmlFor="linked-price">
+                                    Harga Jual
+                                </label>
+                                <Input
+                                    id="linked-price"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    {...masterForm.register("linked_price", {
+                                        required: true,
+                                    })}
+                                />
+                                <small>
+                                    Saat disimpan, harga ini otomatis diterapkan
+                                    ke semua produk yang terhubung.
+                                </small>
+                            </div>
+                        ) : null}
                         {!data?.globalStockTrackingReady ? (
                             <p className="global-help">
                                 Pengaturan kelola stok global belum tersedia di
@@ -1143,7 +1184,6 @@ export default function GlobalProducts() {
                                             ["category", "Kategori"],
                                             ["unit_type", "Satuan"],
                                             ["track_stock", "Kelola Stok"],
-                                            ["price", "Harga Jual"],
                                         ].map(([field, title]) => (
                                             <label key={field}>
                                                 <Input
@@ -1155,8 +1195,7 @@ export default function GlobalProducts() {
                                                         toggleMasterField(field)
                                                     }
                                                     disabled={
-                                                        field ===
-                                                            "track_stock" &&
+                                                        field === "track_stock" &&
                                                         (!data?.stockTrackingReady ||
                                                             !data?.globalStockTrackingReady)
                                                     }
@@ -1164,26 +1203,6 @@ export default function GlobalProducts() {
                                                 {title}
                                             </label>
                                         ))}
-                                        {masterValues.linked_fields.includes(
-                                            "price",
-                                        ) ? (
-                                            <div className="global-field">
-                                                <label htmlFor="linked-price">
-                                                    Harga jual untuk produk
-                                                    terhubung
-                                                </label>
-                                                <Input
-                                                    id="linked-price"
-                                                    type="number"
-                                                    min="0"
-                                                    step="0.01"
-                                                    {...masterForm.register(
-                                                        "linked_price",
-                                                        { required: true },
-                                                    )}
-                                                />
-                                            </div>
-                                        ) : null}
                                         <p className="global-help">
                                             Kategori yang belum ada di cabang
                                             akan dibuat. Produk yang terhubung:{" "}
@@ -1514,11 +1533,74 @@ export default function GlobalProducts() {
                                 </label>
                             ) : null}
                         </div>
+                        {provideMode !== "edit" &&
+                        (provideMode !== "new" || addToStores) ? (
+                            <fieldset className="global-scope-fieldset">
+                                <legend>Cabang tujuan</legend>
+                                <label>
+                                    <Input
+                                        type="radio"
+                                        name="provision-target-scope"
+                                        checked={provisionTargetScope === "all"}
+                                        onChange={() =>
+                                            setProvisionTargetScope("all")
+                                        }
+                                    />{" "}
+                                    Semua cabang
+                                </label>
+                                <label>
+                                    <Input
+                                        type="radio"
+                                        name="provision-target-scope"
+                                        checked={provisionTargetScope === "selected"}
+                                        onChange={() =>
+                                            setProvisionTargetScope("selected")
+                                        }
+                                    />{" "}
+                                    Cabang tertentu
+                                </label>
+                                {provisionTargetScope === "selected" ? (
+                                    <div className="global-store-list">
+                                        {(data?.stores || []).map((store) => (
+                                            <label key={store.store_id}>
+                                                <Input
+                                                    type="checkbox"
+                                                    checked={provisionTargetStoreIds.includes(
+                                                        String(store.store_id),
+                                                    )}
+                                                    onChange={(event) =>
+                                                        setProvisionTargetStoreIds(
+                                                            (current) =>
+                                                                event.target
+                                                                    .checked
+                                                                    ? [
+                                                                          ...current,
+                                                                          String(
+                                                                              store.store_id,
+                                                                          ),
+                                                                      ]
+                                                                    : current.filter(
+                                                                          (id) =>
+                                                                              id !==
+                                                                              String(
+                                                                                  store.store_id,
+                                                                              ),
+                                                                      ),
+                                                        )
+                                                    }
+                                                />{" "}
+                                                {store.name}
+                                            </label>
+                                        ))}
+                                    </div>
+                                ) : null}
+                            </fieldset>
+                        ) : null}
                         {provideMode === "existing" ? (
                             <>
                                 <div className="global-field">
                                     <label htmlFor="provide-price">
-                                        Harga Jual Produk Baru
+                                        Harga Jual Produk
                                     </label>
                                     <Input
                                         id="provide-price"
@@ -1532,8 +1614,9 @@ export default function GlobalProducts() {
                                         )}
                                     />
                                     <small>
-                                        Produk yang memakai varian menggunakan
-                                        harga jual tiap varian di bawah.
+                                        Harga ini diterapkan ke produk di
+                                        cabang terpilih. Produk dengan varian
+                                        menggunakan harga jual varian di bawah.
                                     </small>
                                 </div>
                                 {variants.length ? (
@@ -2037,6 +2120,9 @@ export default function GlobalProducts() {
                                     (provideMode === "existing" &&
                                         variants.length > 0 &&
                                         !selectedVariantIds.length) ||
+                                    (provideMode !== "edit" &&
+                                        provisionTargetScope === "selected" &&
+                                        !provisionTargetStoreIds.length) ||
                                     (provideMode === "edit" && !editVariantId)
                                 }
                             >
@@ -2044,9 +2130,13 @@ export default function GlobalProducts() {
                                     ? "Simpan Perubahan Varian"
                                     : provideMode === "new"
                                       ? addToStores
-                                          ? "Tambah Varian ke Global dan Semua Cabang"
+                                          ? provisionTargetScope === "selected"
+                                              ? "Tambah Varian ke Cabang Terpilih"
+                                              : "Tambah Varian ke Global dan Semua Cabang"
                                           : "Tambah Varian Global"
-                                      : "Tambahkan ke Semua Cabang"}
+                                      : provisionTargetScope === "selected"
+                                        ? "Tambahkan ke Cabang Terpilih"
+                                        : "Tambahkan ke Semua Cabang"}
                             </Button>
                             <Button
                                 variant="secondary"
