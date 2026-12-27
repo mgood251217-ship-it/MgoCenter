@@ -379,10 +379,7 @@ export default function PackagePrices() {
         setError("");
         setMessage("");
         try {
-            await api.post(
-                `/stores/${storeId}/product-bundles/${deleteBundle.id}/delete`,
-                {},
-            );
+            await api.delete(`/stores/${storeId}/product-bundles/${deleteBundle.id}`);
             setDeleteBundle(null);
             setMessage("Paket gabungan berhasil dihapus.");
             await loadData();

@@ -107,8 +107,8 @@ export default function Finance() {
         try {
             const { type, row } = editing;
             const path = type === "expenditure" ? "expenditures" : "income";
-            await api.post(
-                `/stores/${row.store_id}/${path}/${row[type === "expenditure" ? "expenditure_id" : "income_id"]}/update`,
+            await api.put(
+                `/stores/${row.store_id}/${path}/${row[type === "expenditure" ? "expenditure_id" : "income_id"]}`,
                 {
                     ...values,
                     expenditure_category_id: Number(
@@ -137,7 +137,7 @@ export default function Finance() {
             const path = type === "expenditure" ? "expenditures" : "income";
             const id =
                 row[type === "expenditure" ? "expenditure_id" : "income_id"];
-            await api.post(`/stores/${row.store_id}/${path}/${id}/delete`, {
+            await api.delete(`/stores/${row.store_id}/${path}/${id}`, {
                 keterangan_hapus: values.keterangan_hapus.trim(),
             });
             setDeleting(null);

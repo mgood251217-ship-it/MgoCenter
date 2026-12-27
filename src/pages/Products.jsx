@@ -270,14 +270,14 @@ export default function Products() {
         setError("");
         setMessage("");
         try {
-            const path = editingProductId
-                ? `/stores/${storeId}/products/${editingProductId}/update`
-                : `/stores/${storeId}/products`;
-            await api.post(path, {
+            const payload = {
                 ...values,
                 category_id: values.category_id || null,
                 track_stock: values.track_stock ? 1 : 0,
-            });
+            };
+            if (editingProductId)
+                await api.put(`/stores/${storeId}/products/${editingProductId}`, payload);
+            else await api.post(`/stores/${storeId}/products`, payload);
             setMessage(
                 editingProductId
                     ? "Produk berhasil diperbarui."
@@ -297,14 +297,14 @@ export default function Products() {
         setError("");
         setMessage("");
         try {
-            const path = editingFinishingId
-                ? `/stores/${storeId}/finishings/${editingFinishingId}/update`
-                : `/stores/${storeId}/finishings`;
-            await api.post(path, {
+            const payload = {
                 ...values,
                 category_id: values.category_id || null,
                 track_stock: values.track_stock ? 1 : 0,
-            });
+            };
+            if (editingFinishingId)
+                await api.put(`/stores/${storeId}/finishings/${editingFinishingId}`, payload);
+            else await api.post(`/stores/${storeId}/finishings`, payload);
             setMessage(
                 editingFinishingId
                     ? "Finishing berhasil diperbarui."
@@ -341,7 +341,7 @@ export default function Products() {
         setError("");
         setMessage("");
         try {
-            await api.post(`/stores/${storeId}/${type}s/${id}/delete`, {});
+            await api.delete(`/stores/${storeId}/${type}s/${id}`);
             setMessage(
                 `${type === "product" ? "Produk" : "Finishing"} berhasil dihapus.`,
             );
@@ -356,10 +356,7 @@ export default function Products() {
         setError("");
         setMessage("");
         try {
-            await api.post(
-                `/stores/${storeId}/categories/${categoryId}/delete`,
-                {},
-            );
+            await api.delete(`/stores/${storeId}/categories/${categoryId}`);
             setMessage("Kategori berhasil dihapus.");
             await loadProducts();
         } catch (cause) {

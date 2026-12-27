@@ -225,11 +225,13 @@ export default function Tutorials() {
                     ? "Mengupload video: 0%"
                     : "Mengirim tutorial…",
             });
-            const path =
-                editor.mode === "edit"
-                    ? `/tutorials/${editor.tutorial.id}/update`
-                    : "/tutorials";
-            await api.postFormWithProgress(path, payload, (percent) => {
+            const save = editor.mode === "edit"
+                ? api.putFormWithProgress
+                : api.postFormWithProgress;
+            const path = editor.mode === "edit"
+                ? `/tutorials/${editor.tutorial.id}`
+                : "/tutorials";
+            await save(path, payload, (percent) => {
                 if (mountedRef.current)
                     setProgress({
                         percent,
@@ -268,7 +270,7 @@ export default function Tutorials() {
         setError("");
         setMessage("");
         try {
-            await api.post(`/tutorials/${tutorial.id}/delete`, {});
+            await api.delete(`/tutorials/${tutorial.id}`);
             setMessage("Tutorial berhasil dihapus.");
             await loadTutorials();
         } catch (cause) {

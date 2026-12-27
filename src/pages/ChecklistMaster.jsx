@@ -74,12 +74,10 @@ export default function ChecklistMaster() {
         setError("");
         try {
             const { type, node, parentId, parentType } = editor;
-            const path = node
-                ? `${updatePaths[type]}/${node.id}/update`
-                : createPaths[type];
             const body = { name: values.name.trim() };
             if (!node && parentId) body[`${parentType}_id`] = parentId;
-            await api.post(path, body);
+            if (node) await api.put(`${updatePaths[type]}/${node.id}`, body);
+            else await api.post(createPaths[type], body);
             setEditor(null);
             setMessage(
                 `${entityTitles[type]} berhasil ${node ? "diperbarui" : "ditambahkan"}.`,
@@ -101,10 +99,7 @@ export default function ChecklistMaster() {
             return;
         setError("");
         try {
-            await api.post(
-                `/checklist-master/${deletePaths[type]}/${node.id}/delete`,
-                {},
-            );
+            await api.delete(`/checklist-master/${deletePaths[type]}/${node.id}`);
             setMessage(`${entityTitles[type]} berhasil dihapus.`);
             await loadData();
         } catch (cause) {
@@ -127,7 +122,7 @@ export default function ChecklistMaster() {
         setBusy(true);
         setError("");
         try {
-            await api.post("/checklist-master/visibility", {
+            await api.put("/checklist-master/visibility", {
                 entity_type: visibility.type,
                 entity_id: visibility.node.id,
                 store_ids: values.store_ids || [],

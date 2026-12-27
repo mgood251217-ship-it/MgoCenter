@@ -383,10 +383,14 @@ export default function GlobalProducts() {
         setError("");
         setMessage("");
         try {
-            const result = await api.post("/global-products", {
+            const payload = {
                 command,
                 ...body,
-            });
+            };
+            const result =
+                command === "save" && Number(body.global_id) > 0
+                    ? await api.put(`/global-products/${body.global_id}`, payload)
+                    : await api.post("/global-products", payload);
             setActiveModal("");
             setPendingModal("");
             const counts = result.counts

@@ -65,7 +65,7 @@ export default function AdministratorAccess() {
         setError("");
         setMessage("");
         try {
-            await api.post("/administrator-access", {
+            await api.put("/administrator-access", {
                 administrator_id: data.selectedId,
                 permissions,
             });

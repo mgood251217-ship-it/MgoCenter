@@ -95,8 +95,8 @@ export default function Stores() {
                 formData.append(key, value),
             );
             if (logo) formData.append("logo", logo);
-            const path = editingId ? `/stores/${editingId}/update` : "/stores";
-            await api.postForm(path, formData);
+            if (editingId) await api.putForm(`/stores/${editingId}`, formData);
+            else await api.postForm("/stores", formData);
             setMessage(
                 editingId
                     ? "Toko berhasil diperbarui."

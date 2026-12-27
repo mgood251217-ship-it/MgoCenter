@@ -59,7 +59,7 @@ export default function Helpdesk() {
         setBusy(true);
         setError("");
         try {
-            await api.post(`/helpdesk/${answerTicket.id}/answer`, values);
+            await api.put(`/helpdesk/${answerTicket.id}/answer`, values);
             setMessage("Jawaban tiket berhasil diperbarui.");
             setAnswerTicket(null);
             await loadTickets();
@@ -75,7 +75,7 @@ export default function Helpdesk() {
         setBusy(true);
         setError("");
         try {
-            await api.post(`/helpdesk/${statusTicket.id}/status`, values);
+            await api.put(`/helpdesk/${statusTicket.id}/status`, values);
             setMessage("Status tiket berhasil diperbarui.");
             setStatusTicket(null);
             await loadTickets();

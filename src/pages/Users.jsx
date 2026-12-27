@@ -117,10 +117,9 @@ export default function Users() {
                 formData.append("production_sections_present", "1");
             }
             if (picture) formData.append("picture", picture);
-            await api.postForm(
-                editingUser ? `/users/${editingUser.user_id}/update` : "/users",
-                formData,
-            );
+            if (editingUser)
+                await api.putForm(`/users/${editingUser.user_id}`, formData);
+            else await api.postForm("/users", formData);
             setMessage(
                 editingUser
                     ? "User berhasil diperbarui."
@@ -145,10 +144,8 @@ export default function Users() {
             return;
         setError("");
         try {
-            await api.post(
-                `/users/${user.user_id}/${restore ? "restore" : "delete"}`,
-                {},
-            );
+            if (restore) await api.post(`/users/${user.user_id}/restore`, {});
+            else await api.delete(`/users/${user.user_id}`);
             setMessage(
                 restore
                     ? "User berhasil dipulihkan."

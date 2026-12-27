@@ -202,10 +202,29 @@ export default function GlobalStockMasters() {
         setError("");
         setMessage("");
         try {
-            const result = await api.post("/global-stock-masters", {
-                command,
-                ...body,
-            });
+            const payload = { command, ...body };
+            let result;
+            if (command === "delete")
+                result = await api.delete(
+                    `/global-stock-masters/${body.id}`,
+                    payload,
+                );
+            else if (command === "item" && Number(body.id) > 0)
+                result = await api.put(
+                    `/global-stock-masters/${body.id}`,
+                    payload,
+                );
+            else if (command === "category" && body.delete === "1")
+                result = await api.delete(
+                    `/global-stock-master-categories/${body.id}`,
+                    payload,
+                );
+            else if (command === "category" && Number(body.id) > 0)
+                result = await api.put(
+                    `/global-stock-master-categories/${body.id}`,
+                    payload,
+                );
+            else result = await api.post("/global-stock-masters", payload);
             setModal("");
             const counts = result?.counts
                 ? Object.entries(result.counts)

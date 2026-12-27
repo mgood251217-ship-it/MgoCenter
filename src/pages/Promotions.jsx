@@ -175,7 +175,7 @@ export default function Promotions() {
         setError("");
         setMessage("");
         try {
-            await api.post(`/stores/${storeId}/promotions`, {
+            await api.put(`/stores/${storeId}/promotions`, {
                 command: "save",
                 product_id: values.product_id,
                 buy_quantity: values.buy_quantity,
@@ -197,7 +197,7 @@ export default function Promotions() {
         setError("");
         setMessage("");
         try {
-            await api.post(`/stores/${storeId}/promotions`, {
+            await api.put(`/stores/${storeId}/promotions`, {
                 command: "delete",
                 product_id: deleteTarget.product_id,
             });

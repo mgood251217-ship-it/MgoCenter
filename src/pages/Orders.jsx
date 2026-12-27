@@ -104,8 +104,8 @@ export default function Orders() {
         setSaving(true);
         setError("");
         try {
-            const path = `/stores/${data.current_store_id}/orders/${activeOrder.order.order_id}/${activeOrder.action === "delete" ? "delete" : "clear"}`;
-            await api.post(
+            const path = `/stores/${data.current_store_id}/orders/${activeOrder.order.order_id}${activeOrder.action === "delete" ? "" : "/clear"}`;
+            await api.delete(
                 path,
                 activeOrder.action === "delete"
                     ? { keterangan_hapus: reason.trim() }

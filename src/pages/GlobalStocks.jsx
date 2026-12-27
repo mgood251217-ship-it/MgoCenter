@@ -147,12 +147,14 @@ export default function GlobalStocks() {
         setParams(next);
     }
 
-    async function submit(path, body, successText) {
+    async function submit(path, body, successText, method = "POST") {
         setSaving(true);
         setError("");
         setMessage("");
         try {
-            await api.post(path, body);
+            if (method === "PUT") await api.put(path, body);
+            else if (method === "DELETE") await api.delete(path, body);
+            else await api.post(path, body);
             setModal("");
             setDeleteTarget(null);
             setMessage(successText);
@@ -183,7 +185,7 @@ export default function GlobalStocks() {
 
     function saveItem(values) {
         const path = values.id
-            ? `/stores/${storeId}/global-stocks/items/${values.id}/update`
+            ? `/stores/${storeId}/global-stocks/items/${values.id}`
             : `/stores/${storeId}/global-stocks/items`;
         submit(
             path,
@@ -191,6 +193,7 @@ export default function GlobalStocks() {
             values.id
                 ? "Barang berhasil diperbarui."
                 : "Barang berhasil ditambahkan.",
+            values.id ? "PUT" : "POST",
         );
     }
 
@@ -205,9 +208,10 @@ export default function GlobalStocks() {
     async function saveCategory(values) {
         if (modal === "edit-category") {
             await submit(
-                `/stores/${storeId}/global-stocks/categories/${values.id}/update`,
+                `/stores/${storeId}/global-stocks/categories/${values.id}`,
                 { name: values.name },
                 "Kategori berhasil diperbarui.",
+                "PUT",
             );
         } else {
             await submit(
@@ -228,12 +232,13 @@ export default function GlobalStocks() {
         const { type, row } = deleteTarget;
         const path =
             type === "category"
-                ? `/stores/${storeId}/global-stocks/categories/${row.id}/delete`
-                : `/stores/${storeId}/global-stocks/items/${row.id}/delete`;
+                ? `/stores/${storeId}/global-stocks/categories/${row.id}`
+                : `/stores/${storeId}/global-stocks/items/${row.id}`;
         await submit(
             path,
             {},
             `${type === "category" ? "Kategori" : "Barang"} berhasil dihapus.`,
+            "DELETE",
         );
     }
 

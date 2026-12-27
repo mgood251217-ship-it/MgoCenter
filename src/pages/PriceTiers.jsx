@@ -278,7 +278,7 @@ export default function PriceTiers() {
         setError("");
         setMessage("");
         try {
-            await api.post(`/stores/${storeId}/price-tiers`, {
+            await api.put(`/stores/${storeId}/price-tiers`, {
                 command: "save",
                 product_id: values.product_id,
                 product_variant_id: values.product_variant_id,
@@ -314,7 +314,7 @@ export default function PriceTiers() {
         setError("");
         setMessage("");
         try {
-            await api.post(`/stores/${storeId}/price-tiers`, {
+            await api.put(`/stores/${storeId}/price-tiers`, {
                 command: "delete",
                 product_id: deleteTarget.product_id,
                 product_variant_id: deleteTarget.product_variant_id,

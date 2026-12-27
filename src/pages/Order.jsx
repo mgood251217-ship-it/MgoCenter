@@ -336,7 +336,7 @@ export default function Order() {
         setError("");
         setNotice("");
         try {
-            await api.post(`/stores/${storeId}/orders/${orderId}/note`, values);
+            await api.put(`/stores/${storeId}/orders/${orderId}/note`, values);
             setNotice("Catatan berhasil disimpan.");
             await loadOrder();
         } catch (cause) {
@@ -407,8 +407,8 @@ export default function Order() {
         setSaving(true);
         setError("");
         try {
-            await api.post(
-                `/stores/${storeId}/order-items/${deletingItem.order_item_id}/delete`,
+            await api.delete(
+                `/stores/${storeId}/order-items/${deletingItem.order_item_id}`,
                 { order_id: orderId },
             );
             setDeletingItem(null);
@@ -449,8 +449,8 @@ export default function Order() {
         setSaving(true);
         setError("");
         try {
-            await api.post(
-                `/stores/${storeId}/payments/${editingPayment.payment_id}/update`,
+            await api.put(
+                `/stores/${storeId}/payments/${editingPayment.payment_id}`,
                 {
                     order_id: orderId,
                     ...values,
@@ -478,8 +478,8 @@ export default function Order() {
         setSaving(true);
         setError("");
         try {
-            await api.post(
-                `/stores/${storeId}/payments/${deletingPayment.payment_id}/delete`,
+            await api.delete(
+                `/stores/${storeId}/payments/${deletingPayment.payment_id}`,
                 {
                     order_id: orderId,
                     keterangan_hapus: values.keterangan_hapus.trim(),

@@ -102,13 +102,35 @@ export const api = {
     post(path, body) {
         return request({ url: path, method: "POST", data: body });
     },
+    put(path, body) {
+        return request({ url: path, method: "PUT", data: body });
+    },
     postForm(path, formData) {
         return request({ url: path, method: "POST", data: formData });
+    },
+    putForm(path, formData) {
+        return request({ url: path, method: "PUT", data: formData });
     },
     postFormWithProgress(path, formData, onProgress) {
         return request({
             url: path,
             method: "POST",
+            data: formData,
+            onUploadProgress(event) {
+                if (event.total)
+                    onProgress?.(
+                        Math.min(
+                            100,
+                            Math.floor((event.loaded / event.total) * 100),
+                        ),
+                    );
+            },
+        });
+    },
+    putFormWithProgress(path, formData, onProgress) {
+        return request({
+            url: path,
+            method: "PUT",
             data: formData,
             onUploadProgress(event) {
                 if (event.total)

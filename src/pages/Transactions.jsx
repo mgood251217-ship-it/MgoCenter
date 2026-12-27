@@ -153,8 +153,8 @@ export default function Transactions() {
         setBusy(true);
         setError("");
         try {
-            await api.post(
-                `/stores/${editing.store_id}/payments/${editing.payment_id}/update`,
+            await api.put(
+                `/stores/${editing.store_id}/payments/${editing.payment_id}`,
                 {
                     order_id: editing.order_id,
                     ...values,
@@ -175,8 +175,8 @@ export default function Transactions() {
         setBusy(true);
         setError("");
         try {
-            await api.post(
-                `/stores/${deleting.store_id}/payments/${deleting.payment_id}/delete`,
+            await api.delete(
+                `/stores/${deleting.store_id}/payments/${deleting.payment_id}`,
                 {
                     order_id: deleting.order_id,
                     keterangan_hapus: values.keterangan_hapus.trim(),

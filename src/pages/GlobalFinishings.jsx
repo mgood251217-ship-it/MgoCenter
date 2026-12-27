@@ -145,10 +145,14 @@ export default function GlobalFinishings() {
         setError("");
         setMessage("");
         try {
-            const result = await api.post("/global-finishings", {
+            const payload = {
                 command,
                 ...body,
-            });
+            };
+            const result =
+                command === "save" && Number(body.global_id) > 0
+                    ? await api.put(`/global-finishings/${body.global_id}`, payload)
+                    : await api.post("/global-finishings", payload);
             setModal("");
             const counts = result?.counts
                 ? Object.entries(result.counts)

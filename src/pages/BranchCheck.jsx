@@ -3,7 +3,7 @@ import { formatRupiah as rupiah } from "../utils/formatRupiah";
 import Textarea from "../components/Textarea/Textarea";
 import Input from "../components/Input/Input";
 import Select from "../components/Select/Select";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { api } from "../api/axios";
@@ -62,13 +62,18 @@ export default function BranchCheck() {
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
     const [historyQuery, setHistoryQuery] = useState("");
+    const loadRequest = useRef(0);
     const filterForm = useForm({
         defaultValues: { store_id: "", check_date: "" },
     });
 
     async function loadCheck(store = storeId, date = checkDate) {
+        const requestId = ++loadRequest.current;
         setLoading(true);
         setError("");
+        if (String(store || "") !== String(storeId || "")) {
+            setData((current) => ({ ...current, history: [], history_count: 0 }));
+        }
         try {
             const params = new URLSearchParams();
             if (store) params.set("store_id", store);
@@ -76,6 +81,12 @@ export default function BranchCheck() {
             const result = await api.get(
                 `/branch-checks${params.size ? `?${params}` : ""}`,
             );
+            if (requestId !== loadRequest.current) return;
+            if (store && String(result.current_store_id) !== String(store)) {
+                throw new Error(
+                    `API mengembalikan toko ${result.current_store_id || "kosong"}, padahal toko ${store} dipilih.`,
+                );
+            }
             setData(result);
             setStoreId(String(result.current_store_id || ""));
             setCheckDate(result.check_date || "");
@@ -86,9 +97,9 @@ export default function BranchCheck() {
             setChecks(collectChecks(result.tables));
             setSummaryNote(result.branch_check?.summary || "");
         } catch (cause) {
-            setError(cause.message);
+            if (requestId === loadRequest.current) setError(cause.message);
         } finally {
-            setLoading(false);
+            if (requestId === loadRequest.current) setLoading(false);
         }
     }
 
@@ -234,10 +245,7 @@ export default function BranchCheck() {
         if (!window.confirm("Hapus foto ini?")) return;
         setError("");
         try {
-            await api.post(
-                `/stores/${storeId}/branch-checks/photos/${photoId}/delete`,
-                {},
-            );
+            await api.delete(`/stores/${storeId}/branch-checks/photos/${photoId}`);
             await loadCheck(storeId, checkDate);
             setMessage("Foto berhasil dihapus.");
         } catch (cause) {
@@ -411,7 +419,7 @@ export default function BranchCheck() {
                     <label htmlFor="branch-check-store">Pilih Cabang</label>
                     <Select
                         id="branch-check-store"
-                        {...filterForm.register("store_id")}
+                        value={storeId}
                         onChange={(event) => {
                             filterForm.setValue("store_id", event.target.value);
                             setStoreId(event.target.value);
@@ -487,6 +495,7 @@ export default function BranchCheck() {
                                 </div>
                                 <Button
                                     variant={row.check_date === checkDate ? "secondary" : "info"}
+                                    disabled={loading}
                                     onClick={() => loadCheck(storeId, row.check_date)}
                                 >
                                     <Icon name="folder-open" />
