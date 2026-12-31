@@ -27,6 +27,15 @@ const emptyForm = {
 };
 const productionSections = ["OUTDOOR", "INDOOR", "DTF", "SUBLIM", "ENGRAVE"];
 
+function passwordError(password) {
+    if (!password) return "";
+    if (password.length < 8) return "Password minimal 8 karakter.";
+    if (!/[a-z]/.test(password)) return "Password harus memiliki huruf kecil.";
+    if (!/[A-Z]/.test(password)) return "Password harus memiliki huruf besar.";
+    if (!/(?:\d|[^A-Za-z0-9\s])/.test(password)) return "Password harus memiliki angka atau karakter khusus.";
+    return "";
+}
+
 function errorMessage(cause) {
     return cause?.message || "Permintaan gagal. Coba lagi.";
 }
@@ -57,6 +66,8 @@ export default function Users() {
     const [loading, setLoading] = useState(true);
     const form = useForm({ defaultValues: emptyForm });
     const role = form.watch("role");
+    const password = form.watch("password");
+    const passwordValidationError = passwordError(password);
 
     const loadUsers = useCallback(async (showLoader = true) => {
         if (showLoader) setLoading(true);
@@ -331,8 +342,12 @@ export default function Users() {
                             type="password"
                             {...form.register("password", {
                                 required: !editingUser,
+                                validate: (password) => passwordError(password) || true,
                             })}
                         />
+                        <small style={{ display: "block", marginTop: 6, color: passwordValidationError ? "var(--danger)" : password ? "var(--success)" : "var(--text-muted)" }}>
+                            {passwordValidationError || (password ? "Password memenuhi aturan." : "Minimal 8 karakter, huruf besar & kecil, serta angka atau karakter khusus.")}
+                        </small>
                         <label htmlFor="user-initial">
                             Initial (Singkatan Nama)
                         </label>
