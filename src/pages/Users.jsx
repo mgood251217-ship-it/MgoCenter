@@ -36,6 +36,13 @@ function passwordError(password) {
     return "";
 }
 
+function usernameError(username) {
+    if (!username) return "";
+    if (username.length < 6) return "Username minimal 6 karakter.";
+    if (!/^[a-z0-9]+$/.test(username)) return "Username hanya boleh huruf kecil dan angka.";
+    return "";
+}
+
 function errorMessage(cause) {
     return cause?.message || "Permintaan gagal. Coba lagi.";
 }
@@ -67,7 +74,9 @@ export default function Users() {
     const form = useForm({ defaultValues: emptyForm });
     const role = form.watch("role");
     const password = form.watch("password");
+    const username = form.watch("username");
     const passwordValidationError = passwordError(password);
+    const usernameValidationError = usernameError(username);
 
     const loadUsers = useCallback(async (showLoader = true) => {
         if (showLoader) setLoading(true);
@@ -330,8 +339,14 @@ export default function Users() {
                         <label htmlFor="user-username">Username</label>
                         <Input
                             id="user-username"
-                            {...form.register("username", { required: true })}
+                            {...form.register("username", {
+                                required: true,
+                                validate: (username) => usernameError(username) || true,
+                            })}
                         />
+                        <small style={{ display: "block", marginTop: 6, color: usernameValidationError ? "var(--danger)" : username ? "var(--success)" : "var(--text-muted)" }}>
+                            {usernameValidationError || (username ? "Username memenuhi aturan." : "Minimal 6 karakter, huruf kecil dan angka.")}
+                        </small>
                         <label htmlFor="user-password">
                             {editingUser
                                 ? "Password (kosongkan jika tidak diubah)"
